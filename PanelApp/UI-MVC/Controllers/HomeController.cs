@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.UI.Web.Models;
-using UI_MVC.Models;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -38,13 +37,13 @@ public class HomeController : Controller
     
     [HttpPost] 
     public IActionResult Contact(ContactViewModel contactVM)
+    { 
+        if (ModelState.IsValid) 
         { 
-            if (ModelState.IsValid) 
-            { 
-                // Send an email or save the message in a table...
-                            // Redirect to a page that says "Thanks for contacting us!"...
-                return RedirectToAction("Index");
-            }
+            // Send an email or save the message in a table...
+            // Redirect to a page that says "Thanks for contacting us!"...
+            return RedirectToAction("Index"); 
+        } 
             return View();
-        }
+    }
 }

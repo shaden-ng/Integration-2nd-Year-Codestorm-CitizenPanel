@@ -1,4 +1,4 @@
-namespace UI_MVC.Models;
+namespace PanelApp.UI.Web.Models;
 
 public class ErrorViewModel
 {
