@@ -1,0 +1,19 @@
+using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
+
+namespace PanelApp.BL.Domain.citizenpanel;
+
+public class Panel
+{
+    public String Name { get; set; }
+    public int Size { get; set; }
+    public int Logo { get; set; }
+    public ICollection<PanelMember> ReserveesList { get; set; }
+    public long InvitationAmount { get; set; }
+    public LotteryCategory LotteryCategory { get; set; }
+    public ICollection<Question> Questions { get; set; }
+    public ICollection<SelectionLottery> SelectionLotteries { get; set; }
+    public Invitation Invitation { get; set; }
+}

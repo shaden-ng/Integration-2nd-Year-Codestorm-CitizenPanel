@@ -1,0 +1,9 @@
+using PanelApp.BL.Domain.meeting;
+
+namespace PanelApp.BL.Domain.citizenpanel;
+
+public class Timeline
+{
+    public int Id { get; set; }
+    public Meeting Meeting { get; set; }
+}
