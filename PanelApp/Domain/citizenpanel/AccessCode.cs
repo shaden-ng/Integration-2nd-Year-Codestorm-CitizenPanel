@@ -3,7 +3,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.citizenpanel;
 
-public class AccesCode
+public class AccessCode
 {
     public String Url { get; set; }
     public String SecurityCode { get; set; }
