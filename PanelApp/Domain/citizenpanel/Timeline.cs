@@ -6,4 +6,6 @@ public class Timeline
 {
     public int Id { get; set; }
     public Meeting Meeting { get; set; }
+    public PanelPage PanelPage { get; set; }
+    public ICollection<Step> Steps { get; set; }
 }

@@ -4,8 +4,9 @@ namespace PanelApp.BL.Domain.selection;
 
 public class Candidate
 {
-    public String Name { get; set; }
+    public string Name { get; set; }
     public int Age { get; set; }
     public Gender Gender { get; set; }
-    public String Location { get; set; }
+    public string Location { get; set; }
+    public Invitation Invitation { get; set; }
 }

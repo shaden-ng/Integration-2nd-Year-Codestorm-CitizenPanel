@@ -3,10 +3,12 @@ using PanelApp.BL.Domain.suggestion;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Admin
+public class Admin: IRole
 {
+    public string Username { get; set; }
+    public string Password { get; set; }
     public int AdminId { get; set; }
     public ICollection<Question> Questions { get; set; }
     public ICollection<Suggestion> Suggestions { get; set; }
-    public OrganizationAdmin OrganizationAdmin { get; set; }
+    public ICollection<OrganizationAdmin> OrganizationAdmins { get; set; }
 }

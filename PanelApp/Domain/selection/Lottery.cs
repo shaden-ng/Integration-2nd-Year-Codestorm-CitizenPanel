@@ -6,4 +6,6 @@ public class Lottery
 {
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<byte> CodeQr { get; set; }
+    public ICollection<Invitation> Invitations { get; set; }
+    public ICollection<SelectionLottery> SelectionLotteries { get; set; }
 }

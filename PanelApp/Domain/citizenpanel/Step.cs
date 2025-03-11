@@ -5,9 +5,10 @@ namespace PanelApp.BL.Domain.citizenpanel;
 public class Step
 {
     public int Id { get; set; }
-    public String Title { get; set; }
-    public String Description { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
     public DateTime Date { get; set; }
     public ICollection<Recommendation> Recommendations { get; set; }
     public ICollection<Report> Reports { get; set; }
+    public Timeline Timeline { get; set; }
 }

@@ -3,11 +3,15 @@ using PanelApp.BL.Domain.selection;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Organization
+public class Organization: IRole
 {
     public int Id { get; set; }
+    public string Username { get; set; }
+    public string Password { get; set; }
     public double Population { get; set; }
     public double SubmancipalityAmount { get; set; }
     public ICollection<Selection> Selections { get; set; }
     public ICollection<Panel> Panels { get; set; }
+    public ICollection<OrganizationAdmin> OrganizationAdmins { get; set; }
+    public ICollection<Survey> Surveys { get; set; }
 }

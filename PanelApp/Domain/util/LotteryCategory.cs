@@ -5,5 +5,5 @@ public class LotteryCategory
     public int Age { get; set; }
     public Gender Gender { get; set; }
     public Region Region { get; set; }
-    public String RequiredAnswer { get; set; }
+    public string RequiredAnswer { get; set; }
 }

@@ -4,8 +4,9 @@ namespace PanelApp.BL.Domain.meeting;
 
 public class Report
 {
-    public String Text { get; set; }
+    public string Text { get; set; }
     public Recommendation Result { get; set; }
-    public String File { get; set; }
+    public string File { get; set; }
     public PanelPage PanelPage { get; set; }
+    public Meeting Meeting { get; set; }
 }

@@ -2,8 +2,8 @@ using PanelApp.BL.Domain.citizenpanel;
 
 namespace PanelApp.BL.Domain.user;
 
-public class User
+public class User: IRoleOwner
 {
-    public String Name { get; set; }
+    public string Name { get; set; }
     public OrganizationAdmin OrganizationAdmin { get; set; }
 }

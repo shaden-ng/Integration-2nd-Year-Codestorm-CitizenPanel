@@ -7,13 +7,15 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class Panel
 {
-    public String Name { get; set; }
+    public string Name { get; set; }
     public int Size { get; set; }
     public int Logo { get; set; }
-    public ICollection<PanelMember> ReserveesList { get; set; }
     public long InvitationAmount { get; set; }
+    public ICollection<PanelMember> ReserveesList { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<Question> Questions { get; set; }
-    public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public Invitation Invitation { get; set; }
+    public ICollection<SelectionLottery> SelectionLotteries { get; set; }
+    public ICollection<Survey> Surveys { get; set; }
+    public ICollection<PanelPage> PanelPages { get; set; }
 }
