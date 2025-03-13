@@ -4,7 +4,9 @@ namespace PanelApp.BL.Domain.suggestion;
 
 public class Suggestion
 {
+    public int Id { get; set; }
     public string Links { get; set; }
     public Admin Admin { get; set; }
     public Quiz Quiz { get; set; }
+    public int QuizId { get; set; }
 }

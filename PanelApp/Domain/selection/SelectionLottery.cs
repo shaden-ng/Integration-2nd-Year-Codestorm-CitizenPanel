@@ -5,6 +5,7 @@ namespace PanelApp.BL.Domain.selection;
 
 public class SelectionLottery
 {
+    public int Id { get; set; }
     public ICollection<String> Criteria { get; set; }
     public Panel Panel { get; set; }
     public Selection Selection { get; set; }

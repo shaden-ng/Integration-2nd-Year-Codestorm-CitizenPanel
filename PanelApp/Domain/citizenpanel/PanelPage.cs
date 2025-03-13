@@ -6,6 +6,7 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class PanelPage
 {
+    public int Id { get; set; }
     public InformationType InformationType { get; set; }
     public string Information { get; set; }
     public Status Status { get; set; }
@@ -14,4 +15,5 @@ public class PanelPage
     public Panel Panel { get; set; }
     public ICollection<AccessCode> AccessCodes { get; set; }
     public Timeline Timeline { get; set; }
+    public int TimelineId { get; set; }
 }

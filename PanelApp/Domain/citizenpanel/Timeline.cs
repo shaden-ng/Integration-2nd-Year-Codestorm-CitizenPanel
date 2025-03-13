@@ -8,4 +8,6 @@ public class Timeline
     public Meeting Meeting { get; set; }
     public PanelPage PanelPage { get; set; }
     public ICollection<Step> Steps { get; set; }
+    public int PanelPageId { get; set; }
+    public int MeetingId { get; set; }
 }

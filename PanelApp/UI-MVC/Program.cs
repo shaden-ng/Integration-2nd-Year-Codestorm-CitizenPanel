@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 {
-    dbContextOptionsBuilder.UseSqlite("Data Source=Streamer.sqlite");
+    dbContextOptionsBuilder.UseSqlite("Data Source=PanelApp.sqlite");
 });
 
 // builder.Services.AddScoped<UnitOfWork>();

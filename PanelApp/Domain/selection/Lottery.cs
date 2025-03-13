@@ -4,6 +4,7 @@ namespace PanelApp.BL.Domain.selection;
 
 public class Lottery
 {
+    public int Id { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<byte> CodeQr { get; set; }
     public ICollection<Invitation> Invitations { get; set; }

@@ -12,4 +12,5 @@ public class PanelMember: IRole
     public AccessCode AccessCode { get; set; }
     public Survey Survey { get; set; }
     public ICollection<Vote> Votes { get; set; }
+    public int SurveyId { get; set; }
 }
