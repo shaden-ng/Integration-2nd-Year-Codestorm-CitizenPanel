@@ -8,6 +8,21 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="m-5">Welkom bij het Burgerpanel Platform</h1>
+    
+    <div class="row">
+        <div class="col-lg-6 col-sm-12 mt-3">
+            <img src="https://belgium.representation.ec.europa.eu/sites/default/files/styles/ewcms_metatag_image/public/2025-01/citizens%20panel.jpg?itok=Q7IlqeBO"
+                 alt="Burgerpanel" class="rounded img-fluid">
+        </div>
+        <div class="col-lg-6 col-sm-12 m-auto text-center">
+            <p class="lead">
+                Neem deel aan burgerpanels en help mee aan een betere samenleving!
+                <i class="bi bi-emoji-smile" style="font-size: 30px; margin-right: 10px;"></i>
+            </p>
+            <a href="@Url.Action("Participate", "Home")" class="btn btn-primary btn-lg mt-2">
+                <i class="bi bi-check-circle-fill"></i> Doe Mee!
+            </a>
+        </div>
+    </div>
 </div>

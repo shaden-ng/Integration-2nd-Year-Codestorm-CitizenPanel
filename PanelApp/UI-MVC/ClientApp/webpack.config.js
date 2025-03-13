@@ -14,8 +14,7 @@ module.exports = {
     devtool: 'source-map',
     mode: 'development',
     resolve: {
-        extensions: [".ts", ".js"],
-        extensionAlias: {'.js': ['.js', '.ts']}
+        extensions: [".ts", ".js"]
     },
     module: {
         rules: [
