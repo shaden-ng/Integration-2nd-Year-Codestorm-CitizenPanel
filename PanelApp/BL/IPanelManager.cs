@@ -1,6 +1,6 @@
 namespace PanelApp.BL;
 
-public class IPanelManager
+public interface IPanelManager
 {
-    
+    public void AddOrganization(string userId);
 }

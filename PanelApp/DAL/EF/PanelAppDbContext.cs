@@ -42,7 +42,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Organization> Organizations { get; set; }
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
-    public DbSet<User> Users { get; set; }
+    public DbSet<Users> DbUsers { get; set; }
     
     public PanelAppDbContext(DbContextOptions options) : base(options)
     {

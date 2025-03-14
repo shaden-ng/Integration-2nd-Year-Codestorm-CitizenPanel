@@ -1,13 +1,13 @@
+using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Organization: IRole
+public class Organization
 {
     public int Id { get; set; }
-    public string Username { get; set; }
-    public string Password { get; set; }
+    public IdentityUser OrganizationUser { get; set; }
     public double Population { get; set; }
     public double SubmancipalityAmount { get; set; }
     public ICollection<Selection> Selections { get; set; }
