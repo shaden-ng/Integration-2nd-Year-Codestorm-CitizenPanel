@@ -11,7 +11,7 @@ public class PanelManager: IPanelManager
     {
         _repository = repository;
     }
-    public void AddOrganization(string userId)
+    public void AddOrganizationWithUser(string userId)
     {
         var org = new Organization
         {
