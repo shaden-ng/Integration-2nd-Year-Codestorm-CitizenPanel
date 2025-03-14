@@ -73,6 +73,7 @@ using (var scope = app.Services.CreateScope())
         IdentitySeeder identitySeeder = new IdentitySeeder(userManager, roleManager);
         await identitySeeder.SeedAsync();
         // seeding
+        SeedIdentity(userManager,roleManager);
         DataSeeder.Seed(streamerDbContext);
     }
 }
@@ -101,3 +102,26 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 app.Run();
+
+void SeedIdentity(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager) //this should make IdentitySeeder.cs redundant
+{
+    var admin = new IdentityUser
+    {
+        UserName = "admin@kdg.be",
+        Email = "admin@kdg.be",
+        EmailConfirmed = true
+    };
+    userManager.CreateAsync(admin, "Adm1n!").Wait();
+    //Use CustomIdentityConstants.cs to avoid typos. Work smart!!
+    var adminRole = new IdentityRole
+    {
+        Name = CustomIdentityConstants.AdminRoleName
+    };
+    roleManager.CreateAsync(adminRole).Wait();
+    var orgRole = new IdentityRole
+    {
+        Name = CustomIdentityConstants.OrganizationRoleName
+    };
+    roleManager.CreateAsync(orgRole).Wait();
+    userManager.AddToRoleAsync(admin, CustomIdentityConstants.AdminRoleName).Wait();
+}
