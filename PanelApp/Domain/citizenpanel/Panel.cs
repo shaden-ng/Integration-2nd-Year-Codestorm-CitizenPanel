@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
@@ -10,7 +12,13 @@ public class Panel
     public int Id { get; set; }
     public string Name { get; set; }
     public int Size { get; set; }
-    public int Logo { get; set; }
+    public String Logo { get; set; }
+    
+    [Required]
+    public IdentityUser PanelManager { get; set; }
+    
+    
+    //invitation
     public long InvitationAmount { get; set; }
     public ICollection<PanelMember> ReserveesList { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
@@ -19,5 +27,4 @@ public class Panel
     public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public ICollection<PanelPage> PanelPages { get; set; }
-    public int InvitationId { get; set; }
 }
