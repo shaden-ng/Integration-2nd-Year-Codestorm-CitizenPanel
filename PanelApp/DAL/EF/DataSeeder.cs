@@ -1,3 +1,5 @@
+using PanelApp.BL.Domain.suggestion;
+
 namespace PanelApp.DAL.EF;
 
 public class DataSeeder

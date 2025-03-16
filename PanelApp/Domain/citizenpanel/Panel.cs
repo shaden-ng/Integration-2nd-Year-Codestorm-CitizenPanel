@@ -7,7 +7,7 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class Panel
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Name { get; set; }
     public int Size { get; set; }
     public int Logo { get; set; }
@@ -19,5 +19,5 @@ public class Panel
     public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public ICollection<PanelPage> PanelPages { get; set; }
-    public int InvitationId { get; set; }
+    public long InvitationId { get; set; }
 }

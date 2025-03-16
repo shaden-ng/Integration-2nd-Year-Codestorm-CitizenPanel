@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class AccessCode
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Url { get; set; }
     public string SecurityCode { get; set; }
     public Period Period { get; set; }
