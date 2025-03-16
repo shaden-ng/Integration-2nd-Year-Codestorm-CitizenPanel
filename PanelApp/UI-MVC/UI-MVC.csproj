@@ -31,6 +31,7 @@
 
     <ItemGroup>
       <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
     </ItemGroup>
     
     <ItemGroup>
