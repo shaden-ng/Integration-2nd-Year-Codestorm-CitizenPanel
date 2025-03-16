@@ -1,6 +1,6 @@
 namespace PanelApp.DAL;
 
-public class IPanelRepository
+public interface IPanelRepository
 {
     
 }
