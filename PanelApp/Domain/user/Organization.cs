@@ -1,11 +1,12 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.user.role;
 
 namespace PanelApp.BL.Domain.user;
 
 public class Organization: IRole
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
     public double Population { get; set; }
