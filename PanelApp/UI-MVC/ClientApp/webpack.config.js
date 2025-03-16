@@ -14,17 +14,18 @@ module.exports = {
     devtool: 'source-map',
     mode: 'development',
     resolve: {
-        extensions: [".ts", ".js"]
+        extensions: [".ts", ".js"],
+        extensionAlias: {'.js': ['.js', '.ts']}
     },
     module: {
         rules: [
             {
                 test: /\.ts$/i,
-                use: ['ts-loader'], 
+                use: ['ts-loader'],
                 exclude: /node_modules/
             },
             {
-            test: /\.s?css$/,
+                test: /\.s?css$/,
                 use: [{ loader: MiniCssExtractPlugin.loader }, 'css-loader', 'sass-loader']
             },
             {
@@ -35,11 +36,11 @@ module.exports = {
                 test: /\.(eot|woff(2)?|ttf|otf|svg)$/i,
                 type: 'asset'
             }
-            ]
+        ]
     },
     plugins: [
-            new MiniCssExtractPlugin({
-                filename: "[name].css"
+        new MiniCssExtractPlugin({
+            filename: "[name].css"
         })
     ]
 };

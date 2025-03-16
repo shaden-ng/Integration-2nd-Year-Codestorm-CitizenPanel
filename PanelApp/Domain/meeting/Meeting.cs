@@ -5,11 +5,11 @@ namespace PanelApp.BL.Domain.meeting;
 
 public class Meeting
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public Appointment Appointment { get; set; }
     public Timeline Timeline { get; set; }
     public ICollection<Recommendation> Recommendations { get; set; }
     public Report Report { get; set; }
-    public int ReportId { get; set; }
-    public int TimelineId { get; set; }
+    public long ReportId { get; set; }
+    public long TimelineId { get; set; }
 }
