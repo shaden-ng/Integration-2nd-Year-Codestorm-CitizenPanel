@@ -1,0 +1,38 @@
+﻿@model ParticipationFormModel
+@{
+    ViewBag.Title = "Participate in the Panel";
+}
+<h2>Participate in the Panel</h2>
+
+<form asp-action="SubmitParticipation" method="post">
+    <input type="hidden" asp-for="Code" value="@ViewBag.Code" />
+    <div class="form-group">
+        <label asp-for="WantsToParticipate">Would you like to participate in the panel?</label>
+        <select asp-for="WantsToParticipate" class="form-control">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+    <div class="form-group" id="detailsForm" style="display:none;">
+        <label asp-for="ContactDetails">Contact Details</label>
+        <input asp-for="ContactDetails" class="form-control" />
+        <label asp-for="AdditionalCriteria">Additional Criteria (e.g., cyclist)</label>
+        <input asp-for="AdditionalCriteria" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const participationSelect = document.querySelector('[name="WantsToParticipate"]');
+    const detailsForm = document.getElementById('detailsForm');
+
+    participationSelect.addEventListener('change', function () {
+        if (this.value === 'true') {
+            detailsForm.style.display = 'block';
+        } else {
+            detailsForm.style.display = 'none';
+        }
+    });
+});
+</script>
