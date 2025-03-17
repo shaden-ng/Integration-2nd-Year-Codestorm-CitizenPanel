@@ -9,6 +9,6 @@ public class Candidate
     public int Age { get; set; }
     public Gender Gender { get; set; }
     public string Location { get; set; }
-    public Invitation Invitation { get; set; }
+    public ICollection<Invitation> Invitations { get; set; }
     public int InvitationId { get; set; }
 }

@@ -8,6 +8,7 @@ using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
@@ -52,7 +53,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlite("Data Source=PanelApp.db");
+            optionsBuilder.UseSqlite("Data Source=PanelApp.sqlite");
         }
 
         optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
@@ -97,15 +98,18 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Candidate)
-            .WithOne(candidate => candidate.Invitation)
-            .HasForeignKey<Invitation>(invitation => invitation.CandidateId)
+            .WithMany(candidate => candidate.Invitations)
+            .HasForeignKey(invitation => invitation.CandidateId)
             .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Panel)
-            .WithOne(panel => panel.Invitation)
-            .HasForeignKey<Invitation>(invitation => invitation.PanelId)
+            .WithMany(panel => panel.Invitations)
+            .HasForeignKey(invitation => invitation.PanelId)
             .IsRequired();
+        
+        modelBuilder.Entity<Invitation>()
+            .OwnsOne(i => i.Period);
 
         modelBuilder.Entity<Suggestion>()
             .HasOne(suggestion => suggestion.Quiz)
@@ -130,7 +134,17 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .WithMany(organisationAdmin => organisationAdmin.OrganizationAdmins)  
             .HasForeignKey("organizationId")  
             .IsRequired();
+
+        modelBuilder.Entity<AccessCode>()
+            .OwnsOne(ac => ac.Period);
         
+        // Configure Status to be stored as a string
+        modelBuilder.Entity<Invitation>()
+            .Property(i => i.Status)
+            .HasConversion<string>();
+
+        modelBuilder.Entity<OrganizationAdmin>()
+            .OwnsOne(oa => oa.Period);
         modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
         
         //uitbreiden later...

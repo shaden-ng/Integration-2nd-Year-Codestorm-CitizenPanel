@@ -7526,6 +7526,91 @@ defineJQueryPlugin(Toast);
 //# sourceMappingURL=bootstrap.esm.js.map
 
 
+/***/ }),
+
+/***/ "./src/ts/invitation.ts":
+/*!******************************!*\
+  !*** ./src/ts/invitation.ts ***!
+  \******************************/
+/***/ (function() {
+
+"use strict";
+
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('invitationForm');
+    const qrCodeImage = document.getElementById('qrCodeImage');
+    const invitationUrlLink = document.getElementById('invitationUrl');
+    const securityCodeText = document.getElementById('securityCode');
+    const qrCodeWrapper = document.getElementById('qrCodeWrapper'); // For showing the QR code
+    const urlAndSecurityCodeWrapper = document.getElementById('urlAndSecurityCodeWrapper'); // For showing the URL
+    form.addEventListener('submit', (event) => __awaiter(void 0, void 0, void 0, function* () {
+        event.preventDefault();
+        const candidateId = document.getElementById('candidateId').value;
+        const panelId = document.getElementById('panelId').value;
+        const lotteryId = document.getElementById('lotteryId').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const invitation = {
+            CandidateId: parseInt(candidateId),
+            PanelId: parseInt(panelId),
+            LotteryId: parseInt(lotteryId),
+            Period: {
+                StartDate: new Date(startDate).toISOString(),
+                EndDate: new Date(endDate).toISOString()
+            },
+            Status: "ACTIVE" // Ensure this matches one of the valid enum values
+        };
+        console.log(invitation);
+        try {
+            const response = yield fetch('/api/invitations', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(invitation)
+            });
+            if (response.ok) {
+                const data = yield response.json();
+                console.log("API Response:", data);
+                if (data.qrCode) {
+                    qrCodeImage.src = `data:image/png;base64,${data.qrCode}`;
+                    // @ts-ignore
+                    qrCodeWrapper.style.display = 'block'; // Ensure it's visible
+                }
+                else {
+                    console.error('QR Code is undefined. Response:', data);
+                    qrCodeImage.alt = 'Failed to generate QR Code';
+                }
+                // @ts-ignore
+                invitationUrlLink.href = data.url;
+                // @ts-ignore
+                invitationUrlLink.textContent = data.url;
+                // @ts-ignore
+                securityCodeText.textContent = data.securityCode;
+                // @ts-ignore
+                urlAndSecurityCodeWrapper.style.display = 'block';
+            }
+            else {
+                const errorText = yield response.text();
+                console.error('Failed to generate QR code:', response.statusText, errorText);
+            }
+        }
+        catch (error) {
+            console.error('Error:', error);
+        }
+    }));
+});
+
+
 /***/ })
 
 /******/ 	});
@@ -7609,6 +7694,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var bootstrap_dist_css_bootstrap_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! bootstrap/dist/css/bootstrap.css */ "./node_modules/bootstrap/dist/css/bootstrap.css");
 /* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! bootstrap/dist/js/bootstrap.bundle.min.js */ "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js");
 /* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./invitation.ts */ "./src/ts/invitation.ts");
+/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_invitation_ts__WEBPACK_IMPORTED_MODULE_4__);
+
 
 
 
