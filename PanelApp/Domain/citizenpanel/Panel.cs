@@ -12,11 +12,12 @@ public class Panel
     public int Id { get; set; }
     public string Name { get; set; }
     public int Size { get; set; }
-    public String Logo { get; set; }
+    public string Logo { get; set; }
     
     [Required]
-    public IdentityUser PanelManager { get; set; }
-    
+    public Organization PanelManager { get; set; }
+    // public User PanelManager { get; set; }
+        
     
     //invitation
     public long InvitationAmount { get; set; }

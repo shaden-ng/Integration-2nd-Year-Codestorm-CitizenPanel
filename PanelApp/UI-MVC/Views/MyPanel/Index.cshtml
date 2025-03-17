@@ -1,0 +1,29 @@
+﻿@model IEnumerable<PanelApp.BL.Domain.citizenpanel.Panel>
+
+@{
+    ViewBag.Title = "Mijn Panelen";
+    Layout = "_Layout";
+}
+
+
+<h2>Mijn Panelen</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Logo</th>
+        <th>Name</th>
+    </tr>
+    </thead>
+    <tbody id="panelTableBody">
+    </tbody>
+</table>
+
+@* <a href="https://google.com"> *@
+@*     <img src="/images/CodeStormLogo.png" alt="Panel Logo"> *@
+@*     <p>Panel 1</p> *@
+@* </a> *@
+
+@section Scripts
+{
+    <script src="js/panel/index.js" defer></script>
+}

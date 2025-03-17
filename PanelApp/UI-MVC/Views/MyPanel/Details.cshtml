@@ -1,0 +1,23 @@
+﻿@model PanelApp.BL.Domain.citizenpanel.Panel
+
+@{
+    ViewBag.Title = "Panel Page";
+    Layout = "_Layout";
+}
+
+<h2>Panel Page</h2>
+
+<section class="my-3">
+    <div class="row mb-3">
+        <span class="col-sm-2 fw-bold">Name</span>
+        <span class="col-sm-10">@Model.Name</span>
+    </div>
+    <div class="row mb-3">
+        <span class="col-sm-2 fw-bold">Size</span>
+        <span class="col-sm-10">@Model.Size</span>
+    </div>
+    <div class="row mb-3">
+        <span class="col-sm-2 fw-bold">Logo</span>
+        <span class="col-sm-10"><img src="@Model.Logo" width="300" height="300" alt="logo van de panel"></span>
+    </div>
+</section>

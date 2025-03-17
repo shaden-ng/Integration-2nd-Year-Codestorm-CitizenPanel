@@ -12,15 +12,18 @@ public class PanelManager: IPanelManager
         _repository = repository;
     }
 
-    public Panel AddPanel(string name, int size, string logo, string userId)
+    public Panel AddPanel(string name, int size, string logo, string userName)
     {
-        var panelManager = _repository.ReadUserById(userId);
+        // var user = _repository.ReadUserById(userId);
+        // var panelManager = user.UserName;
+        var org = _repository.GetOrgByUsername(userName);
+        
         Panel panel = new Panel
         {
             Name = name,
             Size = size,
             Logo = logo,
-            PanelManager = panelManager
+            PanelManager = org
         };
         //TODO validation
         
@@ -48,4 +51,15 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanelWithPanelManager(panelId);
     }
+    
+    public IEnumerable<Panel> GetMyPanels()
+    {
+        return _repository.ReadMyPanels();
+    }
+
+    public Panel GetPanel(long panelId)
+    {
+        return _repository.ReadPanel(panelId);
+    }
+
 }

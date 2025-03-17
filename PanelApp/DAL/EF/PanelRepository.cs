@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.user;
 
 namespace PanelApp.DAL.EF;
 
@@ -42,7 +43,12 @@ public class PanelRepository: IPanelRepository
         return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
     }
 
-
+    public IEnumerable<Panel> ReadMyPanels()
+    {
+        return _context.Panels;
+    }
+    
+    
     /*
      * Users
      */
@@ -50,5 +56,18 @@ public class PanelRepository: IPanelRepository
     {
         // return _context.Users.Find(userId); 
         throw new NotImplementedException();
+    }
+    
+    /*
+     * Organizations
+     */
+    public Organization GetOrgByUsername(string userName)
+    {
+        return _context.Organizations.Single(org => org.Username == userName);
+    }
+
+    public Panel ReadPanel(long panelId)
+    {
+        return _context.Panels.Single(panel => panel.Id == panelId);
     }
 }

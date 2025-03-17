@@ -72,10 +72,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     {
         base.OnModelCreating(modelBuilder);
         
-        modelBuilder.Entity<OrganizationAdmin>()
-            .Property<int>("adminId");
-        modelBuilder.Entity<OrganizationAdmin>()
-            .Property<int>("organizationId");
+        // modelBuilder.Entity<OrganizationAdmin>()
+        //     .Property<long>("adminId");
+        // modelBuilder.Entity<OrganizationAdmin>()
+        //     .Property<long>("organizationId");
 
         modelBuilder.Entity<Timeline>()
             .HasOne(timeline => timeline.PanelPage)
@@ -120,18 +120,18 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .IsRequired();
         
         modelBuilder.Entity<OrganizationAdmin>()
-            .HasOne(organisationAdmin => organisationAdmin.Admin) 
-            .WithMany(organisationAdmin => organisationAdmin.OrganizationAdmins)  
+            .HasMany(organisationAdmin => organisationAdmin.Organizations)
+            .WithOne(organization => organization.OrganizationAdmin)  
+            .HasForeignKey("organizationId")  
+            .IsRequired();
+            
+        modelBuilder.Entity<OrganizationAdmin>()
+            .HasMany(organisationAdmin => organisationAdmin.Admins) 
+            .WithOne(admin => admin.OrganizationAdmin)  
             .HasForeignKey("adminId")  
             .IsRequired();
         
-        modelBuilder.Entity<OrganizationAdmin>()
-            .HasOne(organisationAdmin => organisationAdmin.Organization) 
-            .WithMany(organisationAdmin => organisationAdmin.OrganizationAdmins)  
-            .HasForeignKey("organizationId")  
-            .IsRequired();
-        
-        modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
+        // modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
         
         //uitbreiden later...
     }

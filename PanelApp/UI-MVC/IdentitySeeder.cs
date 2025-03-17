@@ -15,5 +15,20 @@ public class IdentitySeeder
 
     public async Task SeedAsync()
     {
+        //Creating Roles
+        var userRole = new IdentityRole(CustomIdentityConstants.UserRole);
+        _roleManager.CreateAsync(userRole).Wait();
+
+        var adminRole = new IdentityRole(CustomIdentityConstants.AdminRole);
+        _roleManager.CreateAsync(adminRole).Wait();
+        
+        var mark = new IdentityUser
+        {
+            Id = "markId",
+            UserName = "shaden@kdg.be",
+            Email = "shaden@kdg.be",
+            EmailConfirmed = true
+        };
+        _userManager.CreateAsync(mark, "Ng2004*").Wait();
     }
 }

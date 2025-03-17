@@ -1,0 +1,35 @@
+### get panel details
+GET http://localhost:5097/MyPanel/1
+Accept: application/json
+
+### Get my panels page
+GET https://localhost:5097/MyPanel
+
+### add panel
+POST https://localhost:5097/MyPanel
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "The Mental Condition",
+  "logo": "./images/CodeStormLogo.png",
+  "size": "156"
+}
+
+###
+GET https://localhost:5097/api/myPanels
+
+### maak panel pagina
+GET https://localhost:5097/MyPanel/Add
+Content-Type: application/x-www-form-urlencoded
+
+Id=25&Name=Always&Size=136&Logo=lovesong.png
+
+### adding a song
+
+#@no-cookie-jar
+POST https://localhost:5097/MyPanel/Add
+Content-Type: application/x-www-form-urlencoded
+Cookie: .AspNetCore.Identity.Application=CfDJ8A9qReexevJIqQ8laGFhu_dSdUXP1l7z3n4doSNt8Ydobi0EcGZGwG_Y7t8PiFu2A97XCl_CARl85gO1vr9YPpQekBzp5PbpDhaCi9MhMjtqLNlRfYgQUjtMQ0-MNz4sQDrS53EDZZv_xQH-hdYm-HF9B4y7r6hL4mKPc0fjxvuVKUBRVCtkz_INDizfGZFKJApU7qfQMuS1pnuM5peXsi3jH0mu1LKSm3BGrypagOu0W3SJBYlb6ji7dP-LrJPcE4uZcQOuLj1xosoCCFtKmPbsHI_lhNnGOrbB4gJJmuP_q0XAJ5vNj4y01GgGj792nhOpceApv-sMpbCbyGlvztAVoxsFIJcdCvcY8Z9KDPCO943_bDLsSL0CH3qS3h7YVndvJbSLWhHnPTguQKOQtJ6FGgrTg9KM3jYCUYOh6KoHOMR2oV0UJMkcZ9vTiKuqjWf0PLRm1LTp3V1GS7zUhWSRx9-MQgMfEDIvwJKvHKPKmO-otijH1M-JFCTdmSQfBg_nuCGrPvu3KkaYkQvE5Sivmg0PqEY8Tmi4H302rnMJlW69KbitCAPmLmzzGn3GK4zsUhczMbyq4GRN-XvRWpGUwkhMXClK6DbqsI4c5w6TSKjhe9PMAdQ2NU6gn39pEaJROeG886zPzPmHbAxHPQDFWpYt--OKxILrhMT_v7deQkLAYgeBMaNYYZit-zjOeqq61bFqfxtZ-cCaPaHSqunTD8RyAB5GooYXGHiOTAvNF7urPjkep4J0be25wPNKgYWysEGurSZjSBnWCZNiG9Qrlz8sl168zYXayZ_AhNPRo-2BjKqJrLRoDocSIpRKkovKRTIP2SjNEpw9IN6tUBWLlTbIOi9RCuK8VGyuIFML;.AspNetCore.Antiforgery.3mQFZEKQId8=CfDJ8A9qReexevJIqQ8laGFhu_eNuKI_J2eqt9ULG4S_ItLPW1RJDGzKhwgQVQu73kqEW9LCTNsEgb2gV8r-GECLDkKGWmqdr0kCFoEmPeixD6ZjlWfQ4kW6KVrJHzziftQBtUtp2-pJBYg3g2U5k8LDF9w
+
+Id=25&Title=Always&Bpm=136&Genre=lovesong&__RequestVerificationToken=CfDJ8A9qReexevJIqQ8laGFhu_eVkFNTl1LvfEsy0x8Gawy8lmT2_XIjYC_a8Ksb7tbv0oNLWk9c0PltVDw3gRbOwwGGDUQfx4uM_EnSRv5YTnEDeQ2ZluAu2LAKPt1YdAzgV0702zH0AIQrPviVdQttWl7zfelEAMVdWMQnZuwlILFw1N4E387lYQrExrMvkKhYWA
