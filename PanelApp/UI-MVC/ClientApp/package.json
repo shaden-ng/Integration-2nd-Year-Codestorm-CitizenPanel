@@ -17,8 +17,8 @@
     "@types/bootstrap": "^5.2.10",
     "css-loader": "^6.10.0",
     "mini-css-extract-plugin": "^2.8.1",
-    "sass": "^1.72.0",
-    "sass-loader": "^14.1.1",
+    "sass": "^1.85.1",
+    "sass-loader": "^16.0.5",
     "ts-loader": "^9.5.1",
     "typescript": "^5.4.3",
     "webpack": "^5.91.0",
@@ -27,7 +27,6 @@
   },
   "scripts": {
     "build": "webpack",
-    "watch": "webpack --watch",
-    "start": "webpack serve && opn-cli https://localhost:5097"
+    "watch": "webpack --watch"
   }
 }

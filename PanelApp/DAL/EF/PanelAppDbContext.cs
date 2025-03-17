@@ -74,9 +74,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         base.OnModelCreating(modelBuilder);
         
         modelBuilder.Entity<OrganizationAdmin>()
-            .Property<int>("adminId");
+            .Property<long>("adminId");
         modelBuilder.Entity<OrganizationAdmin>()
-            .Property<int>("organizationId");
+            .Property<long>("organizationId");
 
         modelBuilder.Entity<Timeline>()
             .HasOne(timeline => timeline.PanelPage)

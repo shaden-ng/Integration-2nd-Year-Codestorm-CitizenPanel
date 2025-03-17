@@ -2,6 +2,8 @@ using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 
+using PanelApp.BL.Domain.suggestion;
+
 namespace PanelApp.DAL.EF;
 
 public class DataSeeder
