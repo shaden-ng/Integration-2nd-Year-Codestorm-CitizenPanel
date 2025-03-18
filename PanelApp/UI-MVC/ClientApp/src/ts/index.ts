@@ -3,6 +3,9 @@ import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './invitation.ts'
+import './participate.ts'
+import './thankYou'
+import './submitParticipation'
 
 console.log('The \'index\' bundle has been loaded!');
 

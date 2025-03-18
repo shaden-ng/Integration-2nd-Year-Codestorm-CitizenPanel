@@ -7611,6 +7611,81 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+/***/ }),
+
+/***/ "./src/ts/participate.ts":
+/*!*******************************!*\
+  !*** ./src/ts/participate.ts ***!
+  \*******************************/
+/***/ (() => {
+
+"use strict";
+
+document.addEventListener('DOMContentLoaded', function () {
+    const btnJa = document.getElementById('btnJa');
+    const btnNee = document.getElementById('btnNee');
+    const detailsForm = document.getElementById('detailsForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const thankYouModal = document.getElementById('thankYouModal');
+    if (btnJa && btnNee && detailsForm && submitBtn) { // Ensure elements exist
+        btnJa.addEventListener('click', function () {
+            detailsForm.style.display = 'block';
+            submitBtn.style.display = 'block';
+        });
+        btnNee.addEventListener('click', function () {
+            // @ts-ignore
+            const thankYouModal = new bootstrap.Modal(document.getElementById('thankYouModal'));
+            thankYouModal.show();
+        });
+    }
+});
+
+
+/***/ }),
+
+/***/ "./src/ts/submitParticipation.ts":
+/*!***************************************!*\
+  !*** ./src/ts/submitParticipation.ts ***!
+  \***************************************/
+/***/ (() => {
+
+"use strict";
+
+document.addEventListener('DOMContentLoaded', function () {
+    // @ts-ignore
+    const submitParticipation = new bootstrap.Modal(document.getElementById('submitParticipation'));
+    // Show the modal immediately when the page loads
+    submitParticipation.show();
+    // Button to navigate to the panel
+    const navigateButton = document.getElementById('navigateToPanelButton');
+    if (navigateButton) {
+        navigateButton.addEventListener('click', function () {
+            window.location.href = '/Panel/Participate';
+        });
+    }
+});
+
+
+/***/ }),
+
+/***/ "./src/ts/thankYou.ts":
+/*!****************************!*\
+  !*** ./src/ts/thankYou.ts ***!
+  \****************************/
+/***/ (() => {
+
+"use strict";
+
+document.addEventListener('DOMContentLoaded', function () {
+    const closeButton = document.getElementById('closeButton');
+    if (closeButton) {
+        closeButton.addEventListener('click', function () {
+            window.location.href = '/';
+        });
+    }
+});
+
+
 /***/ })
 
 /******/ 	});
@@ -7696,6 +7771,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./invitation.ts */ "./src/ts/invitation.ts");
 /* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_invitation_ts__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./participate.ts */ "./src/ts/participate.ts");
+/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_participate_ts__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./thankYou */ "./src/ts/thankYou.ts");
+/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_thankYou__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./submitParticipation */ "./src/ts/submitParticipation.ts");
+/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_submitParticipation__WEBPACK_IMPORTED_MODULE_7__);
+
+
+
 
 
 

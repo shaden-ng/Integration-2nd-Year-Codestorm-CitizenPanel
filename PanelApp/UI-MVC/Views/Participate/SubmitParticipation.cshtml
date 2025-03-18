@@ -1,0 +1,31 @@
+﻿@model SubmitParticipationViewModel
+
+@{
+    ViewBag.Title = "Je Gegevens zijn Ontvangen";
+    Layout = "_Layout";
+}
+
+<!-- Modal -->
+<div class="modal fade" id="submitParticipation" tabindex="-1" aria-labelledby="submitParticipationLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="submitParticipationLabel">Je Gegevens zijn Ontvangen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success" role="alert">
+                    Bedankt voor je deelname aan het panel! We waarderen je tijd en moeite.
+                    <p>Je ontvangt een e-mail met verdere instructies.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="navigateToPanelButton" class="btn btn-primary">Ga naar het panel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+

@@ -25,9 +25,12 @@ public class ParticipateController : Controller
         if (ModelState.IsValid)
         {
             // Save the data to the database (add your save logic here)
+            //This should navigate to the panel page with questions 
             SaveParticipationData(model);
-            return RedirectToAction("ThankYou");
+            return RedirectToAction("SubmitParticipation");
         }
+        // Handle successful submission (e.g., save to database)
+
         return View("Index", model);
     }
 
@@ -42,7 +45,12 @@ public class ParticipateController : Controller
         // Add your data saving logic here
     }
 
-    public IActionResult ThankYou()
+    public IActionResult ThankYouModal()
+    {
+        return View();
+    }
+    
+    public IActionResult SubmitParticipation()
     {
         return View();
     }
