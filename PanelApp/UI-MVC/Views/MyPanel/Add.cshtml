@@ -1,0 +1,33 @@
+﻿@model PanelApp.BL.Domain.citizenpanel.Panel
+
+@{
+    ViewBag.Title = "Add Panel";
+    Layout = "_Layout";
+}
+
+<h2>Add Panel</h2>
+
+<form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
+    <div class="mb-3 row">
+        <label class="col-sm-2 form-label" asp-for="Name"></label>
+        <div class="col-sm-10">
+            <input class="form-control" asp-for="Name">
+        </div>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3 row">
+        <label class="col-sm-2 form-label" asp-for="Size"></label>
+        <div class="col-sm-10">
+            <input class="form-control" asp-for="Size">
+        </div>
+        <span asp-validation-for="Size" class="text-danger"></span>
+    </div>
+    <div class="mb-3 row">
+        <label class="col-sm-2 form-label"></label>
+        <div class="col-sm-10">
+            <input type="file" class="form-control" asp-for="Logo" accept="image/png" >
+        </div>
+        <span asp-validation-for="Logo" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>

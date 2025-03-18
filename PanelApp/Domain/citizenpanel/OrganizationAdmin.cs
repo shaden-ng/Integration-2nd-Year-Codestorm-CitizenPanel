@@ -6,11 +6,9 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class OrganizationAdmin
 {
-    public Period Period { get; set; }
-    [Key]
     [Required]
-    public Admin Admin { get; set; }
     [Key]
-    [Required]
-    public Organization Organization { get; set; }
+    public long OrganizationAdminId { get; set; }
+    public ICollection<Admin> Admins{ get; set; }  
+    public ICollection<Organization> Organizations { get; set; }
 }
