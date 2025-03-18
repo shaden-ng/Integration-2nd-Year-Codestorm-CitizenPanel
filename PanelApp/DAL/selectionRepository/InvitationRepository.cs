@@ -37,6 +37,12 @@ public class InvitationRepository : IInvitationRepository
             _context.SaveChanges();
         }
     }
+
+    public Invitation ReadInvitationBySecurityCode(string securityCode)
+    {
+        return _context.Invitations.FirstOrDefault(i => i.SecurityCode == securityCode);
+    }
+
     public Invitation ReadInvitationsByQrCode(string qrCode)
     {
         return _context.Invitations.FirstOrDefault(i => i.SecurityCode == qrCode);

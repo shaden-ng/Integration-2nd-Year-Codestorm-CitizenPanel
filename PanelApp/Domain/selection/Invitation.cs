@@ -1,10 +1,10 @@
-using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.selection;
 
-public class Invitation
+public class Invitation :IValidatableObject
 {
     public long Id { get; set; }
     public string SecurityCode { get; set; } = Guid.NewGuid().ToString("N").Substring(0,8).ToUpper();
@@ -25,6 +25,39 @@ public class Invitation
     public bool IsValid()
     {
         return Status == Status.ACTIVE && Period != null && Period.EndDate > DateTime.UtcNow;
-    }    
-        
+    }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        var results = new List<ValidationResult>();
+
+        // Validate StartDate and EndDate
+        if (Period != null)
+        {
+            if (Period.StartDate < DateTime.Today)
+            {
+                results.Add(new ValidationResult("Start date cannot be in the past.",
+                    [nameof(Period.StartDate)]));
+            }
+
+            if (Period.EndDate < DateTime.Today)
+            {
+                results.Add(new ValidationResult("End date cannot be in the past.",
+                    [nameof(Period.EndDate)]));
+            }
+
+            if (Period.StartDate >= Period.EndDate)
+            {
+                results.Add(new ValidationResult("Start date must be before the end date.",
+                    [nameof(Period.StartDate), nameof(Period.EndDate)]));
+            }
+        }
+        else
+        {
+            results.Add(new ValidationResult("Period is required.",
+                [nameof(Period)]));
+        }
+
+        return results;
+    }
 }

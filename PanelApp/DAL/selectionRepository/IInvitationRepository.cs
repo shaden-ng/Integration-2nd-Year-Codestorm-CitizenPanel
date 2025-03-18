@@ -9,5 +9,5 @@ public interface IInvitationRepository
     IEnumerable<Invitation> ReadAllInvitations();
     void UpdateInvitation(Invitation invitation);
     void DeleteInvitation(int id);
-    Invitation ReadInvitationsByQrCode(string invitationCode);
+    Invitation ReadInvitationBySecurityCode(string securityCode);
 }

@@ -1,4 +1,6 @@
-﻿namespace PanelApp.BL.selectionManager;
+﻿using Microsoft.Extensions.Logging;
+
+namespace PanelApp.BL.selectionManager;
 using Domain.selection;
 using System;
 using System.Collections.Generic;
@@ -9,17 +11,21 @@ using DAL.selectionRepository;
 public class InvitationManager : IInvitationManager
     {
         private readonly IInvitationRepository _invitationRepository;
-
-        public InvitationManager(IInvitationRepository invitationRepository)
+        private readonly ILogger<InvitationManager> _logger;
+        
+        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger)
         {
             _invitationRepository = invitationRepository;
+            _logger = logger;
         }
 
         public void AddInvitation(Invitation invitation)
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-            string invitationUrl = "https://example.com/" + invitation.SecurityCode;
+            // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
+            string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";  
+
             invitation.QrCode = GenerateQrCode(invitationUrl);
 
             _invitationRepository.CreateInvitation(invitation);
@@ -33,20 +39,16 @@ public class InvitationManager : IInvitationManager
             return qrCode.GetGraphic(10);  // 10px per module
         }
 
-        public bool ValidateQrCode(string invitationCode)
+        public bool VerifyCode(string securityCode)
         {
-            var invitation = _invitationRepository.ReadInvitationsByQrCode(invitationCode);
+            _logger.LogInformation($"Checking security code: {securityCode}");
+            var invitation = _invitationRepository.ReadInvitationBySecurityCode(securityCode);
 
-            if (invitation == null) 
-                throw new Exception("Invitation not found.");
+            if (invitation == null) return false;
 
-            if (invitation.IsValid())
-            {
-                _invitationRepository.UpdateInvitation(invitation);
-                return true;
-            }
-
-            return false;
+            if (!invitation.IsValid()) return false;
+            _invitationRepository.UpdateInvitation(invitation);
+            return true;
         }
 
         public Invitation GetInvitationById(int id)
@@ -74,5 +76,10 @@ public class InvitationManager : IInvitationManager
             if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
 
             _invitationRepository.DeleteInvitation(id);
+        }
+        
+        public Invitation GetInvitationBySecurityCode(string securityCode)
+        {
+            return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
         }
     }

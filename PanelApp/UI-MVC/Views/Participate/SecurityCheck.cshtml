@@ -1,8 +1,24 @@
-﻿@model TModel
+﻿@model SecurityCheckViewModel
 
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Security Check";
     Layout = "_Layout";
 }
 
-<h2>title</h2>
+<h2>Security Check</h2>
+
+@if (ViewData.ModelState.ErrorCount > 0)
+{
+    <div class="alert alert-danger" role="alert">
+        @Html.ValidationSummary()
+    </div>
+}
+
+<form asp-action="VerifySecurityCode" method="post">
+    <div class="form-group">
+        <label for="securityCode">Enter your security code:</label>
+        <input type="text" id="securityCode" name="securityCode" class="form-control" required />
+        <span asp-validation-for="securityCode" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Verify</button>
+</form>

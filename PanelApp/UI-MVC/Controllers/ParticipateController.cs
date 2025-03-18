@@ -1,23 +1,54 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.selectionManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
 
 public class ParticipateController : Controller
 {
+
+    private readonly IInvitationManager _invitationManager;
+    private readonly ILogger<ParticipateController> _logger;
+    
+    public ParticipateController(IInvitationManager invitationManager, ILogger<ParticipateController> logger)
+    {
+        _invitationManager = invitationManager;
+        _logger = logger;
+    }
+    
+    
     [HttpGet]
     public IActionResult Index(string code)
     {
-        // Verify the code (add your verification logic here)
-        // if (string.IsNullOrEmpty(code) || !VerifyCode(code))
-        // {
-        //     return BadRequest("Invalid code.");
-        // }
+        if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
+        {
+            return BadRequest("Invalid code.");
+        }
 
         // Pass the code to the view
-        // ViewBag.Code = code;
+        ViewBag.Code = code;
         return View();
     }
+    
+    [HttpGet]
+    public IActionResult SecurityCheck()
+    {
+        return View();
+    }
+    
+    [HttpPost]
+    public IActionResult VerifySecurityCode(string securityCode)
+    {
+        _logger.LogInformation($"Verifying security code: {securityCode}");
+        if (_invitationManager.VerifyCode(securityCode))
+        {
+            return RedirectToAction("Index", new { code = securityCode });
+        }
+
+        ModelState.AddModelError("", "Invalid security code.");
+        return View("SecurityCheck");
+    }
+
 
     [HttpPost]
     public IActionResult SubmitParticipation(ParticipationFormModel model)
@@ -32,12 +63,6 @@ public class ParticipateController : Controller
         // Handle successful submission (e.g., save to database)
 
         return View("Index", model);
-    }
-
-    private bool VerifyCode(string code)
-    {
-        // Add your code verification logic here
-        return true; // Placeholder
     }
 
     private void SaveParticipationData(ParticipationFormModel model)

@@ -3037,6 +3037,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/bootstrap/dist/css/bootstrap.min.css":
+/*!***********************************************************!*\
+  !*** ./node_modules/bootstrap/dist/css/bootstrap.min.css ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
 /***/ "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js":
 /*!****************************************************************!*\
   !*** ./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js ***!
@@ -7553,7 +7566,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const qrCodeWrapper = document.getElementById('qrCodeWrapper'); // For showing the QR code
     const urlAndSecurityCodeWrapper = document.getElementById('urlAndSecurityCodeWrapper'); // For showing the URL
     form.addEventListener('submit', (event) => __awaiter(void 0, void 0, void 0, function* () {
-        event.preventDefault();
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+            form.classList.add('was-validated'); // Bootstrap validation feedback
+            return;
+        }
+        event.preventDefault(); // Only prevent default if form is valid
         const candidateId = document.getElementById('candidateId').value;
         const panelId = document.getElementById('panelId').value;
         const lotteryId = document.getElementById('lotteryId').value;
@@ -7583,20 +7602,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log("API Response:", data);
                 if (data.qrCode) {
                     qrCodeImage.src = `data:image/png;base64,${data.qrCode}`;
-                    // @ts-ignore
                     qrCodeWrapper.style.display = 'block'; // Ensure it's visible
                 }
                 else {
                     console.error('QR Code is undefined. Response:', data);
                     qrCodeImage.alt = 'Failed to generate QR Code';
                 }
-                // @ts-ignore
-                invitationUrlLink.href = data.url;
-                // @ts-ignore
+                invitationUrlLink.setAttribute('href', data.url);
                 invitationUrlLink.textContent = data.url;
-                // @ts-ignore
                 securityCodeText.textContent = data.securityCode;
-                // @ts-ignore
                 urlAndSecurityCodeWrapper.style.display = 'block';
             }
             else {
@@ -7767,16 +7781,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var bootstrap_icons_font_bootstrap_icons_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! bootstrap-icons/font/bootstrap-icons.css */ "./node_modules/bootstrap-icons/font/bootstrap-icons.css");
 /* harmony import */ var bootstrap__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.esm.js");
 /* harmony import */ var bootstrap_dist_css_bootstrap_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! bootstrap/dist/css/bootstrap.css */ "./node_modules/bootstrap/dist/css/bootstrap.css");
-/* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! bootstrap/dist/js/bootstrap.bundle.min.js */ "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js");
-/* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./invitation.ts */ "./src/ts/invitation.ts");
-/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_invitation_ts__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./participate.ts */ "./src/ts/participate.ts");
-/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_participate_ts__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./thankYou */ "./src/ts/thankYou.ts");
-/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_thankYou__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./submitParticipation */ "./src/ts/submitParticipation.ts");
-/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_submitParticipation__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var bootstrap_dist_css_bootstrap_min_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! bootstrap/dist/css/bootstrap.min.css */ "./node_modules/bootstrap/dist/css/bootstrap.min.css");
+/* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! bootstrap/dist/js/bootstrap.bundle.min.js */ "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js");
+/* harmony import */ var bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(bootstrap_dist_js_bootstrap_bundle_min_js__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./invitation.ts */ "./src/ts/invitation.ts");
+/* harmony import */ var _invitation_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_invitation_ts__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./participate.ts */ "./src/ts/participate.ts");
+/* harmony import */ var _participate_ts__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_participate_ts__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./thankYou */ "./src/ts/thankYou.ts");
+/* harmony import */ var _thankYou__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_thankYou__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./submitParticipation */ "./src/ts/submitParticipation.ts");
+/* harmony import */ var _submitParticipation__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_submitParticipation__WEBPACK_IMPORTED_MODULE_8__);
+
 
 
 

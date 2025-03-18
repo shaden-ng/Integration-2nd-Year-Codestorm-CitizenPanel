@@ -2,5 +2,5 @@
 
 public class SecurityCheckViewModel
 {
-    
+    public string securityCode{ get; set; }
 }
