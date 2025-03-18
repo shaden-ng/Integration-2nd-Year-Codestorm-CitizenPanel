@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user.role;
@@ -13,6 +14,7 @@ public class Organization: IRole
     public double SubmancipalityAmount { get; set; }
     public ICollection<Selection> Selections { get; set; }
     public ICollection<Panel> Panels { get; set; }
-    public ICollection<OrganizationAdmin> OrganizationAdmins { get; set; }
+    [Required]
+    public OrganizationAdmin OrganizationAdmin { get; set; }
     public ICollection<Survey> Surveys { get; set; }
 }

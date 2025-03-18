@@ -49,6 +49,6 @@ public class HomeController : Controller
             // Redirect to a page that says "Thanks for contacting us!"...
             return RedirectToAction("Index"); 
         } 
-            return View();
+        return View();
     }
 }

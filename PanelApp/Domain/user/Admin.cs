@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user.role;
@@ -11,5 +12,6 @@ public class Admin: IRole
     public long Id { get; set; }
     public ICollection<Question> Questions { get; set; }
     public ICollection<Suggestion> Suggestions { get; set; }
-    public ICollection<OrganizationAdmin> OrganizationAdmins { get; set; }
+    [Required]
+    public OrganizationAdmin OrganizationAdmin { get; set; }
 }
