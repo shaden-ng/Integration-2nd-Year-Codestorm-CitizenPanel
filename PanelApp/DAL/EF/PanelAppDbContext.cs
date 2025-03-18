@@ -143,8 +143,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .Property(i => i.Status)
             .HasConversion<string>();
 
-        modelBuilder.Entity<OrganizationAdmin>()
-            .OwnsOne(oa => oa.Period);
+        // modelBuilder.Entity<OrganizationAdmin>()
+        //     .OwnsOne(oa => oa.Period);
         // modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
         
         //uitbreiden later...

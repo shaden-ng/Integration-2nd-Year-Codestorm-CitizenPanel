@@ -44,11 +44,8 @@
     
     <ItemGroup>
       <Folder Include="Controllers\Api\" />
-<<<<<<< HEAD
-=======
       <Folder Include="Models\Dto\" />
       <Folder Include="wwwroot\images\" />
->>>>>>> origin/31
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
