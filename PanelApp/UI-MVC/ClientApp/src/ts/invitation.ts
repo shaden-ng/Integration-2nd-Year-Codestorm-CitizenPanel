@@ -8,7 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     form.addEventListener('submit', async (event) => {
-        event.preventDefault();
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+            form.classList.add('was-validated'); // Bootstrap validation feedback
+            return;
+        }
+
+        event.preventDefault(); // Only prevent default if form is valid
 
         const candidateId = (document.getElementById('candidateId') as HTMLInputElement).value;
         const panelId = (document.getElementById('panelId') as HTMLInputElement).value;
@@ -43,20 +50,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log("API Response:", data);
                 if (data.qrCode) {
                     qrCodeImage.src = `data:image/png;base64,${data.qrCode}`;
-                    // @ts-ignore
-                    qrCodeWrapper.style.display = 'block'; // Ensure it's visible
+                    qrCodeWrapper!.style.display = 'block'; // Ensure it's visible
                 } else {
                     console.error('QR Code is undefined. Response:', data);
                     qrCodeImage.alt = 'Failed to generate QR Code';
                 }
-                // @ts-ignore
-                invitationUrlLink.href = data.url;
-                // @ts-ignore
-                invitationUrlLink.textContent = data.url;
-                // @ts-ignore
-                securityCodeText.textContent = data.securityCode;
-                // @ts-ignore
-                urlAndSecurityCodeWrapper.style.display = 'block';
+                invitationUrlLink!.setAttribute('href', data.url);
+                invitationUrlLink!.textContent = data.url;
+                securityCodeText!.textContent = data.securityCode;
+                urlAndSecurityCodeWrapper!.style.display = 'block';
             } else {
                 const errorText = await response.text();
                 console.error('Failed to generate QR code:', response.statusText, errorText);
