@@ -4,7 +4,7 @@ namespace PanelApp.BL.Domain.meeting;
 
 public class Report
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Text { get; set; }
     public Recommendation Result { get; set; }
     public string File { get; set; }

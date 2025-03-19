@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.user;
 
 public class PanelMember: IRole
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
     public AccessCode AccessCode { get; set; }

@@ -1,0 +1,23 @@
+@model PanelApp.BL.Domain.user.Organization
+
+@{
+    ViewBag.Title = "Organization Details";
+    Layout = "_Layout";
+}
+
+<h2>Organization Details</h2>
+
+<section class="mb-3">
+    <div class="mb-3 row">
+        <span class="col-2 fw-bold">Maintainer</span>
+        <span class="col-10">@Model.OrganizationUser.Email</span>
+    </div>
+    <div class="mb-3 row">
+        <span class="col-2 fw-bold">Population</span>
+        <span class="col-10">@Model.Population</span>
+    </div>
+    <div class="mb-3 row">
+        <span class="col-2 fw-bold">Submancipality Amount</span>
+        <span class="col-10">@Model.SubmancipalityAmount</span>
+    </div>
+</section>

@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.citizenpanel;
 
 public class Survey
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public ICollection<Question> Questions { get; set; }
     public ICollection<PanelMember> PanelMembers { get; set; }
     public Organization Organization { get; set; }

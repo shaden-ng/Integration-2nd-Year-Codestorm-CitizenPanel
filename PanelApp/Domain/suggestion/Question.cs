@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.suggestion;
 
 public class Question
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string Description { get; set; }
     public ICollection<AnswerOption> Options { get; set; }
     public string CorrectAnswer { get; set; }

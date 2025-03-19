@@ -39,6 +39,12 @@
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
     </ItemGroup>
     
+    
+    
+    
+    
+    
+    
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
         <!-- Ensure Node.js is installed -->
         <Exec Command="node --version" ContinueOnError="true">

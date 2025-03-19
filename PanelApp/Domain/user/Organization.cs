@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.user;
 
 public class Organization
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public IdentityUser OrganizationUser { get; set; }
     public double Population { get; set; }
     public double SubmancipalityAmount { get; set; }

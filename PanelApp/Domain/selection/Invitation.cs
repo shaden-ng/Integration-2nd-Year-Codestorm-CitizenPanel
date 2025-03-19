@@ -5,7 +5,7 @@ namespace PanelApp.BL.Domain.selection;
 
 public class Invitation
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string InvitationCode { get; set; }
     public Period Period { get; set; }
     public ICollection<byte> CodeQr { get; set; }
