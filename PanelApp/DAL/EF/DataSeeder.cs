@@ -61,7 +61,7 @@ public class DataSeeder
             LastName = "Leung",
             Gender = Gender.MALE,
             Email = "Ka.leung@kdg.be",
-            DateOfBirth = new DateTime(2002,09,09),
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc), // ✅ UTC databank
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
@@ -76,7 +76,7 @@ public class DataSeeder
             LastName = "Khalaf",
             Gender = Gender.MALE,
             Email = "Said.khalaf@kdg.be",
-            DateOfBirth = new DateTime(1997,06,21),
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc), //UTC
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
@@ -91,7 +91,7 @@ public class DataSeeder
             LastName = "Ng",
             Gender = Gender.MALE,
             Email = "Shaden.ng@kdg.be",
-            DateOfBirth = new DateTime(2001,04,05),
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), //UTC
             Municipality = "Berchem",
             Username = "ng",
             Password = "Password123",
@@ -157,8 +157,8 @@ public class DataSeeder
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
-                        StartDate = DateTime.UtcNow,
-                        EndDate = DateTime.UtcNow.AddMonths(1)
+                        StartDate = DateTime.UtcNow, // ✅ FIXED
+                        EndDate = DateTime.UtcNow.AddMonths(1) // ✅ FIXED
                     },
                     Status = Status.ACTIVE,
                     QrCode = new byte[0]

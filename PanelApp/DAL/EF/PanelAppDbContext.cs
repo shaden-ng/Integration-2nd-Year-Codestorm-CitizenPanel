@@ -47,41 +47,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
-    public override int SaveChanges()
-    {
-        ConvertDateTimesToUtc();
-        return base.SaveChanges();
-    }
+   
 
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-    {
-        ConvertDateTimesToUtc();
-        return await base.SaveChangesAsync(cancellationToken);
-    }
-
-    private void ConvertDateTimesToUtc()
-    {
-        foreach (var entry in ChangeTracker.Entries())
-        {
-            if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
-            {
-                foreach (var property in entry.Properties)
-                {
-                    if (property.Metadata.ClrType == typeof(DateTime))
-                    {
-                        if (property.CurrentValue is DateTime dateTime && dateTime.Kind == DateTimeKind.Unspecified)
-                        {
-                            Debug.WriteLine($" DateTime issue gevonden! Entiteit: {entry.Entity.GetType().Name}, Eigenschap: {property.Metadata.Name}, Waarde: {dateTime}");
-
-                           
-                                property.CurrentValue = DateTime.SpecifyKind(dateTime, DateTimeKind.Utc);
-                            
-                        }
-                    }
-                }
-            }
-        }
-    }
+   
 
     
     
