@@ -1,3 +1,4 @@
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
@@ -15,5 +16,17 @@ public class UserRepository : IUserRepository
     public PanelMember ReadPanelMemberById(long id)
     {
         return _context.PanelMembers.Find(id);
+    }
+    
+    public Candidate AddCandidate(Candidate candidate)
+    {
+        _context.Candidates.Add(candidate);
+        _context.SaveChanges();
+        return candidate;
+    }
+
+    public IEnumerable<Candidate> ReadAllCandidates()
+    {
+        return _context.Candidates.ToList();
     }
 }

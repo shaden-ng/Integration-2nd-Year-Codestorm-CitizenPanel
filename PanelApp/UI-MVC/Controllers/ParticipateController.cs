@@ -34,7 +34,7 @@ public class ParticipateController : Controller
         var panelMember = _userManager.GetPanelMemberById(id);
         return View(panelMember);
     }
-
+    
     public IActionResult RejectedByUser()
     {
         return View();
@@ -58,9 +58,9 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult ConfirmParticipation(int id)
     {
-        var panelMember = _userManager.GetPanelMemberById(id);
-    
-        return View("ConfirmParticipation", panelMember);
+            _userManager.AddPanelMemberAsCandidate(id);
+            var panelMember = _userManager.GetPanelMemberById(id);
+            return View("ConfirmParticipation", panelMember);
     }
 
     [HttpPost]
@@ -99,6 +99,14 @@ public class ParticipateController : Controller
     {
         return View();
     }
+    
+    [HttpGet]
+    public IActionResult CandidateInfo()
+    {
+        var candidate = _userManager.GetAllCandidates();
+        return View(candidate);
+    }
+    
     
     // [HttpPost]
     // public IActionResult SubmitParticipation(ParticipationFormModel model)

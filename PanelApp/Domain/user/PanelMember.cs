@@ -25,11 +25,12 @@ public class PanelMember: IRole
     {
     }
 
-    public PanelMember(long id, string firstName, string lastName, string email, string password, string municipality, DateTime dateOfBirth, AccessCode accessCode)
+    public PanelMember(long id, string firstName, string lastName, Gender gender, string email, string password, string municipality, DateTime dateOfBirth, AccessCode accessCode)
     {
         Id = id;
         FirstName = firstName;
         LastName = lastName;
+        Gender = gender;
         Email = email;
         Password = password;
         Municipality = municipality;

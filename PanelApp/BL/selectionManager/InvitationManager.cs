@@ -82,4 +82,6 @@ public class InvitationManager : IInvitationManager
         {
             return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
         }
+        
+
     }

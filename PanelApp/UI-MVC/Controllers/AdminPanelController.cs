@@ -7,13 +7,13 @@ using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
 
-public class MyPanelController : Controller
+public class AdminPanelController : Controller
 {
     private readonly IPanelManager _manager;
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IWebHostEnvironment _webHostEnvironment;
 
-    public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
+    public AdminPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
         IWebHostEnvironment webHostEnvironment)
     {
         _manager = manager;
@@ -55,7 +55,7 @@ public class MyPanelController : Controller
         var userName = "shaden@kdg.be";
         var addedPanel = _manager.AddPanel(panel.Name, panel.Size, "/uploads/" + stringFileName, userName);
         //redirect to details page of the added panel
-        return RedirectToAction("Details", "MyPanel", new { id = addedPanel.Id });
+        return RedirectToAction("Details", "AdminPanel", new { id = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)
