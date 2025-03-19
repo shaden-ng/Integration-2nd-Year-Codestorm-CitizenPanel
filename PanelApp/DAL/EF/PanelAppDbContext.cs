@@ -71,11 +71,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                     {
                         if (property.CurrentValue is DateTime dateTime && dateTime.Kind == DateTimeKind.Unspecified)
                         {
-                            // Alleen naar UTC omzetten als de database PostgreSQL is
-                            if (Database.ProviderName == "Npgsql.EntityFrameworkCore.PostgreSQL")
-                            {
+                            Debug.WriteLine($" DateTime issue gevonden! Entiteit: {entry.Entity.GetType().Name}, Eigenschap: {property.Metadata.Name}, Waarde: {dateTime}");
+
+                           
                                 property.CurrentValue = DateTime.SpecifyKind(dateTime, DateTimeKind.Utc);
-                            }
                             
                         }
                     }
@@ -83,6 +82,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             }
         }
     }
+
     
     
     
