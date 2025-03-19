@@ -2,10 +2,13 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using PanelApp.BL.panelManager;
 using PanelApp.BL.selectionManager;
+using PanelApp.BL.userManager;
 using PanelApp.DAL;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.selectionRepository;
+using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,6 +38,8 @@ builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>

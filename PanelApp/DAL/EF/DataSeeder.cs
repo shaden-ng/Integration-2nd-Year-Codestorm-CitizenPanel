@@ -56,7 +56,22 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
-
+        
+        PanelMember panelMember = new PanelMember()
+        {
+            Id = 1,
+            FirstName = "Ka",
+            LastName = "Leung",
+            Gender = Gender.MALE,
+            Email = "Ka.leung@kdg.be",
+            DateOfBirth = new DateTime(2002,09,09),
+            Municipality = "Antwerpen",
+            Username = "Kaleung",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
         /*
          * Database seeding
          */
@@ -64,7 +79,8 @@ public class DataSeeder
         context.OrganizationAdmins.Add(organizationAdmin);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
-
+        context.PanelMembers.Add(panelMember);
+        
         context.SaveChanges();
 
         /*

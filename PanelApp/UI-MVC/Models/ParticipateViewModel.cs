@@ -2,5 +2,5 @@
 
 public class ParticipateViewModel
 {
-    
+    public bool WantsToParticipate { get; set; }
 }

@@ -1,6 +1,19 @@
+using PanelApp.BL.Domain.user;
+using PanelApp.DAL.EF;
+
 namespace PanelApp.DAL.userRepository;
 
-public class UserRepository
+public class UserRepository : IUserRepository
 {
+    private readonly PanelAppDbContext _context;
+
+    public UserRepository(PanelAppDbContext context)
+    {
+        _context = context;
+    }
     
+    public PanelMember ReadPanelMemberById(long id)
+    {
+        return _context.PanelMembers.Find(id);
+    }
 }
