@@ -5,4 +5,5 @@ namespace PanelApp.DAL.userRepository;
 public interface IUserRepository
 {
     public PanelMember ReadPanelMemberById(long id);
+    
 }

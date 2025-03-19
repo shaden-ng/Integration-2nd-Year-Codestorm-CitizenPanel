@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
 using PanelApp.BL.panelManager;
@@ -38,6 +39,7 @@ public class MyPanelController : Controller
         return View(song);
     }
 
+    [Authorize (Roles = "admin")]
     [HttpPost]
     public IActionResult Add(NewPanelViewModel panel)
     {

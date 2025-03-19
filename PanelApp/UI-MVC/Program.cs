@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.selectionManager;
 using PanelApp.BL.userManager;
@@ -12,6 +11,7 @@ using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 
 // Haal de connection string op uit de environment variable
@@ -23,7 +23,6 @@ var builder = WebApplication.CreateBuilder(args);
 // {
 //     dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
 // });
-
 
 
 // Add services to the container.
@@ -84,9 +83,9 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var streamerDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
-        streamerDbContext.Database.EnsureDeleted();
-    bool isDbCreated = streamerDbContext.Database.EnsureCreated(); // Code First-trigger
+    var panelAppDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
+        panelAppDbContext.Database.EnsureDeleted();
+    bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
     if (isDbCreated)
     {
         // identity seeding
@@ -95,7 +94,7 @@ using (var scope = app.Services.CreateScope())
         IdentitySeeder identitySeeder = new IdentitySeeder(userManager, roleManager);
         await identitySeeder.SeedAsync();
         // seeding
-        DataSeeder.Seed(streamerDbContext);
+        DataSeeder.Seed(panelAppDbContext);
     }
 }
 
@@ -119,5 +118,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapRazorPages();
 
 app.Run();

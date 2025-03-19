@@ -1,3 +1,4 @@
+@using PanelApp.DAL.userRepository
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -10,16 +11,16 @@
     @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
-                
-                <!-- Burger Button -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
+
+            <!-- Burger Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
@@ -38,11 +39,18 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde Panels</a>
                     </li>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                    {
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Invitation" asp-action="CreateInvitation">QRCode Generator</a>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="Index">Deelnemen</a>
                     </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="MyPanel" asp-action="Index">Mijn Panelen</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="MyPanel" asp-action="Add">Maak Panel</a>
+                        </li>
+                    }
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
                     </li>
@@ -52,17 +60,15 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="MyPanel" asp-action="Index">Mijn Panelen</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="MyPanel" asp-action="Add">Maak Panel</a>
-                    </li>
                 </ul>
+                <div class="ms-auto d-flex align-items-center">
+                    <partial name="_LoginPartial"/>
+                </div>
             </div>
         </div>
     </nav>
 </header>
+
 
 <div class="container">
     <main role="main" class="pb-3">
@@ -86,7 +92,6 @@
             <div class="col-md-3 text-end">
                 <h6 class="fw-bold">Quick Link</h6>
                 <ul class="list-unstyled">
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="Participate">Deelnemen</a></li>
                     <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende Panels</a></li>
                     <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde Panels</a></li>
                 </ul>

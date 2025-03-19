@@ -1,10 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
@@ -57,7 +54,7 @@ public class DataSeeder
             PanelManager = organization
         };
         
-        PanelMember panelMember = new PanelMember()
+        PanelMember ka = new PanelMember()
         {
             Id = 1,
             FirstName = "Ka",
@@ -72,6 +69,36 @@ public class DataSeeder
             Survey = new Survey()
         };
         
+        PanelMember said = new PanelMember()
+        {
+            Id = 2,
+            FirstName = "Said",
+            LastName = "Khalaf",
+            Gender = Gender.MALE,
+            Email = "Said.khalaf@kdg.be",
+            DateOfBirth = new DateTime(1997,06,21),
+            Municipality = "Antwerpen",
+            Username = "said",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
+        PanelMember shaden = new PanelMember()
+        {
+            Id = 3,
+            FirstName = "Shaden",
+            LastName = "Ng",
+            Gender = Gender.MALE,
+            Email = "Shaden.ng@kdg.be",
+            DateOfBirth = new DateTime(2001,04,05),
+            Municipality = "Berchem",
+            Username = "ng",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
         /*
          * Database seeding
          */
@@ -79,7 +106,9 @@ public class DataSeeder
         context.OrganizationAdmins.Add(organizationAdmin);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
-        context.PanelMembers.Add(panelMember);
+        context.PanelMembers.Add(ka);
+        context.PanelMembers.Add(said);
+        context.PanelMembers.Add(shaden);
         
         context.SaveChanges();
 
