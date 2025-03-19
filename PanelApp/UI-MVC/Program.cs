@@ -11,26 +11,36 @@ using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 
 // Haal de connection string op uit de environment variable
-// var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                        ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL");
 
-// Configureer de database met PostgreSQL
-// builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-// {
-//     dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-// });
+builder.Services.AddDbContext<PanelAppDbContext>(options =>
+{
+    if (!string.IsNullOrEmpty(connectionString))
+    {
+        // Gebruik PostgreSQL als DATABASE_URL is ingesteld
+        options.UseNpgsql(connectionString);
+        Console.WriteLine(" Verbinding met PostgreSQL...");
+    }
+    else
+    {
+        // Gebruik SQLite als DATABASE_URL niet bestaat
+        string sqliteConnection = "Data Source=PanelApp.sqlite";
+        options.UseSqlite(sqliteConnection);
+        Console.WriteLine(" Verbinding met SQLite...");
+    }
+});
 
-
+/*
 // Add services to the container.
 builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 {
     dbContextOptionsBuilder.UseSqlite("Data Source=PanelApp.sqlite");
 });
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
