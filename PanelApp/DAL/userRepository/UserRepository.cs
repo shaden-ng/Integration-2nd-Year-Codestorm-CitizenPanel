@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
@@ -13,9 +14,9 @@ public class UserRepository : IUserRepository
         _context = context;
     }
     
-    public PanelMember ReadPanelMemberById(long id)
+    public PanelMember ReadPanelMemberWithCandidateNameById(long id)
     {
-        return _context.PanelMembers.Find(id);
+        return _context.PanelMembers.Include(p => p.Name).FirstOrDefault(p => p.Id == id);
     }
     
     public Candidate AddCandidate(Candidate candidate)

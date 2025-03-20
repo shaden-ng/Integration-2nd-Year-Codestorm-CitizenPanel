@@ -8,6 +8,7 @@ using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
@@ -30,10 +31,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
     public DbSet<Lottery> Lotteries { get; set; }
-    public DbSet<Selection> Selections { get; set; }
-    public DbSet<SelectionLottery> SelectionLotteries { get; set; }
-    public DbSet<SpreadData> SpreadDatas { get; set; }
-
+    // public DbSet<Selection> Selections { get; set; }
+    // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
+    // public DbSet<SpreadData> SpreadDatas { get; set; }
+    public DbSet<CitizenCriteria> Selections { get; set; }
+    // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
+    // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<Quiz> Quizs { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }

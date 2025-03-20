@@ -26,8 +26,9 @@ public class Panel
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<Question> Questions { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
-    public ICollection<SelectionLottery> SelectionLotteries { get; set; }
+    // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public ICollection<PanelPage> PanelPages { get; set; }
     public long InvitationId { get; set; }
+    public CitizenCriteria CitizenCriteria { get; set; }
 }

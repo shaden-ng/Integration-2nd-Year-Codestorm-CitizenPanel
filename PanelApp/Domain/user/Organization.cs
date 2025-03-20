@@ -12,7 +12,7 @@ public class Organization: IRole
     public string Password { get; set; }
     public double Population { get; set; }
     public double SubmancipalityAmount { get; set; }
-    public ICollection<Selection> Selections { get; set; }
+    // public ICollection<Selection> Selections { get; set; }
     public ICollection<Panel> Panels { get; set; }
     [Required]
     public OrganizationAdmin OrganizationAdmin { get; set; }

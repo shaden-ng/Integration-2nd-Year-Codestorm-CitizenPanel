@@ -14,24 +14,26 @@ public class UserManager: IUserManager
         _userRepository = userRepository;
     }
 
-    public PanelMember GetPanelMemberById(long id)
+    public PanelMember GetPanelMemberWithCandidateNameById(long id)
     {
-        return _userRepository.ReadPanelMemberById(id);
+        return _userRepository.ReadPanelMemberWithCandidateNameById(id);
     }
     
     public void AddPanelMemberAsCandidate(long panelMemberId)
     {
-        var panelMember = _userRepository.ReadPanelMemberById(panelMemberId);
+        var panelMember = _userRepository.ReadPanelMemberWithCandidateNameById(panelMemberId);
         
-        var criteria = Enum.GetName(typeof(SurveyType), panelMember.SurveyId) ?? "Onbekend";
+        // var criteria = Enum.GetName(typeof(SurveyType), panelMember.SurveyId) ?? "Onbekend";
 
         var candidate = new Candidate
         {
-            Name = $"{panelMember.FirstName} {panelMember.LastName}",
-            Age = DateTime.Now.Year - panelMember.DateOfBirth.Year,
+            
+            Name = panelMember.Name,
+            DateOfBirth = panelMember.DateOfBirth,
+            // Age = DateTime.Now.Year - panelMember.DateOfBirth.Year,
             Gender = panelMember.Gender,
             Location = panelMember.Municipality,
-            Criteria = criteria
+            // Criteria = criteria
         };
 
         _userRepository.AddCandidate(candidate);

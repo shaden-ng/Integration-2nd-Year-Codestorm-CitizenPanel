@@ -6,7 +6,7 @@ namespace PanelApp.BL.userManager;
 
 public interface IUserManager
 {
-    public PanelMember GetPanelMemberById(long id);
+    public PanelMember GetPanelMemberWithCandidateNameById(long id);
     public void AddPanelMemberAsCandidate(long panelMemberId);
     public IEnumerable<Candidate> GetAllCandidates();
 }
