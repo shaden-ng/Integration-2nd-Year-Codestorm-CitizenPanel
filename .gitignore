@@ -1,7 +1,3 @@
-PanelApp.sqlite
-PanelApp.sqlite-shm
-PanelApp.sqlite-wal
-
 dist/
 
 # test
