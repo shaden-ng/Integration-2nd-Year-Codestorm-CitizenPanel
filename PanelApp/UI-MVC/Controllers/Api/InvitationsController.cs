@@ -46,7 +46,7 @@ public class InvitationsController : ControllerBase
                     ? status
                     : throw new ArgumentException("Invalid status value")
             };
-            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
+            invitation.Url = $"https://codestorm.be/Participate/SecurityCheck";   
             _selectionManager.AddInvitation(invitation);
             
             return Ok(new
