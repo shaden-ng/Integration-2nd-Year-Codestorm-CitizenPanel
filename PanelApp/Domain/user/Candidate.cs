@@ -1,3 +1,4 @@
+using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;
@@ -9,8 +10,16 @@ public class Candidate : IRole, IAccountDetails
     public long Id { get; set; }
 
     public FullName Name { get; set; }
+    public string Email { get; set; }
     public Gender Gender { get; set; }
     public DateTime DateOfBirth { get; set; }
+    public string Municipality { get; set; }
+    public string Criteria { get; set; }
+    public AccessCode AccessCode { get; set; }
+    public ICollection<Invitation> Invitations { get; set; }
+    public string Username { get; set; }
+    public string Password { get; set; }
+    public long PanelMemberId { get; set; }
     public int Age => CalculateAge();
     
     private int CalculateAge()
@@ -23,12 +32,4 @@ public class Candidate : IRole, IAccountDetails
         }
         return age;
     }
-
-    public string Location { get; set; }
-    public string Criteria { get; set; }
-    public ICollection<Invitation> Invitations { get; set; }
-    public long InvitationId { get; set; }
-    
-    public string Username { get; set; }
-    public string Password { get; set; }
 }

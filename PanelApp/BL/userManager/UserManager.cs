@@ -1,4 +1,3 @@
-using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.userRepository;
@@ -14,34 +13,43 @@ public class UserManager: IUserManager
         _userRepository = userRepository;
     }
 
-    public PanelMember GetPanelMemberWithCandidateNameById(long id)
+    public Candidate GetCandidateById(long id)
     {
-        return _userRepository.ReadPanelMemberWithCandidateNameById(id);
+        return _userRepository.ReadCandidateById(id);
     }
     
-    public void AddPanelMemberAsCandidate(long panelMemberId)
+    public Candidate AddCandidate(long id)
     {
-        var panelMember = _userRepository.ReadPanelMemberWithCandidateNameById(panelMemberId);
+        var candidate = _userRepository.ReadCandidateById(id);
         
-        // var criteria = Enum.GetName(typeof(SurveyType), panelMember.SurveyId) ?? "Onbekend";
+        var criteria = Enum.GetName(typeof(SurveyType), candidate.Id) ?? "Onbekend";
 
-        var candidate = new Candidate
+        var cand = new Candidate
         {
+            Name = new FullName
+            {
+                FirstName = candidate.Name.FirstName,
+                LastName = candidate.Name.LastName
+            },
+            Email = candidate.Email,
+            DateOfBirth = candidate.DateOfBirth,
+            Gender = candidate.Gender,
+            Municipality = candidate.Municipality,
+            Criteria = criteria
             
-            Name = panelMember.Name,
-            DateOfBirth = panelMember.DateOfBirth,
-            // Age = DateTime.Now.Year - panelMember.DateOfBirth.Year,
-            Gender = panelMember.Gender,
-            Location = panelMember.Municipality,
-            // Criteria = criteria
         };
 
-        _userRepository.AddCandidate(candidate);
+        _userRepository.AddCandidate(cand);
+        return cand;
     }
-
-
+    
     public IEnumerable<Candidate> GetAllCandidates()
     {
         return _userRepository.ReadAllCandidates();
+    }
+    
+    public IEnumerable<Candidate> GetAllCandidatesWithName()
+    {
+        return _userRepository.ReadAllCandidatesWithName();
     }
 }

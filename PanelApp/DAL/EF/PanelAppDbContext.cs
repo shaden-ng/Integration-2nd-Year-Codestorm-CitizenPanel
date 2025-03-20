@@ -134,7 +134,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<OrganizationAdmin>()
             .HasMany(organisationAdmin => organisationAdmin.Admins) 
             .WithOne(admin => admin.OrganizationAdmin)  
-            .HasForeignKey("adminId")  
+            .HasForeignKey("adminId")
             .IsRequired();
 
         modelBuilder.Entity<AccessCode>()

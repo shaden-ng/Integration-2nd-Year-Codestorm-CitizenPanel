@@ -1,5 +1,7 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model PanelApp.BL.Domain.user.PanelMember
+@using PanelApp.BL.Domain.user
+@using PanelApp.BL.Domain.util
+@model PanelApp.BL.Domain.user.Candidate
 
 @{
     ViewBag.Title = "Participate in the Panel";
@@ -15,7 +17,7 @@
                 <label asp-for="Name.FirstName" class="form-label d-block">Voornaam</label>
                 <input asp-for="Name.FirstName" value="@Model.Name.FirstName" class="form-control" readonly />
             </div>
-
+            
             <div class="form-group">
                 <label asp-for="Name.LastName" class="form-label d-block">Achternaam</label>
                 <input asp-for="Name.LastName" class="form-control" readonly />
@@ -43,7 +45,7 @@
 
             <div class="form-group">
                 <label class="form-label d-block">Heeft u interesse als?</label>
-                <select asp-for="SurveyId" class="form-control">
+                <select asp-for="Id" class="form-control">
                     <option value="1">Fietser</option>
                     <option value="2">Automobilist</option>
                     <option value="3">Loper</option>

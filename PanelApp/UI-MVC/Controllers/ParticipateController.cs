@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.selectionManager;
 using PanelApp.BL.userManager;
@@ -31,7 +31,7 @@ public class ParticipateController : Controller
     
     public IActionResult AcceptedByUser(int id)
     {
-        var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
+        var panelMember = _userManager.GetCandidateById(id);
         return View(panelMember);
     }
     
@@ -45,7 +45,7 @@ public class ParticipateController : Controller
     {
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(1);
+            var panelMember = _userManager.GetCandidateById(1);
             return View("AcceptedByUser", panelMember);
         }
         else
@@ -58,9 +58,8 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult ConfirmParticipation(int id)
     {
-            _userManager.AddPanelMemberAsCandidate(id);
-            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
-            return View("ConfirmParticipation", panelMember);
+            var candidate = _userManager.AddCandidate(id);
+            return View("ConfirmParticipation", candidate);
     }
 
     [HttpPost]
@@ -103,7 +102,7 @@ public class ParticipateController : Controller
     [HttpGet]
     public IActionResult CandidateInfo()
     {
-        var candidate = _userManager.GetAllCandidates();
+        var candidate = _userManager.GetAllCandidatesWithName();
         return View(candidate);
     }
     
