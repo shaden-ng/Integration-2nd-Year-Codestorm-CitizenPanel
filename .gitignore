@@ -6,11 +6,6 @@ dist/
 *.db-shm
 *.db-wal
 
-# sqlite files (shaden,said)
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
-
 # Created by https://www.toptal.com/developers/gitignore/api/csharp,rider,visualstudio,visualstudiocode,aspnetcore,dotnetcore
 # Edit at https://www.toptal.com/developers/gitignore?templates=csharp,rider,visualstudio,visualstudiocode,aspnetcore,dotnetcore
 

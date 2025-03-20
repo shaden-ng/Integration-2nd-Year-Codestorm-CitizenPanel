@@ -8,12 +8,12 @@ using System.Collections.Generic;
 using QRCoder;
 using DAL.selectionRepository;
 
-public class InvitationManager : IInvitationManager
+public class SelectionManager : ISelectionManager
     {
         private readonly IInvitationRepository _invitationRepository;
-        private readonly ILogger<InvitationManager> _logger;
+        private readonly ILogger<SelectionManager> _logger;
         
-        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger)
+        public SelectionManager(IInvitationRepository invitationRepository, ILogger<SelectionManager> logger)
         {
             _invitationRepository = invitationRepository;
             _logger = logger;

@@ -5,7 +5,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.selection;
 
-public class Invitation :IValidatableObject
+public class Invitation : IValidatableObject
 {
     public long Id { get; set; }
     public string SecurityCode { get; set; } = Guid.NewGuid().ToString("N").Substring(0,8).ToUpper();

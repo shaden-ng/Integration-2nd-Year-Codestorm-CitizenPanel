@@ -55,7 +55,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlite("Data Source=PanelApp.sqlite");
+            optionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
         }
 
         optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);

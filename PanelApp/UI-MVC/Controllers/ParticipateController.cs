@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.selectionManager;
 using PanelApp.BL.userManager;
@@ -14,11 +14,11 @@ public class ParticipateController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
     private readonly UserManager<IdentityUser> _identityUser;
-    private readonly IInvitationManager _invitationManager;
+    private readonly ISelectionManager _selectionManager;
 
-    public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
+    public ParticipateController(ISelectionManager selectionManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
     {
-        _invitationManager = invitationManager;
+        _selectionManager = selectionManager;
         _panelManager = panelManager;
         _userManager = userManager;
         _identityUser = user;
@@ -31,7 +31,7 @@ public class ParticipateController : Controller
     
     public IActionResult AcceptedByUser(int id)
     {
-        var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
+        var panelMember = _userManager.GetCandidateById(id);
         return View(panelMember);
     }
     
@@ -45,7 +45,7 @@ public class ParticipateController : Controller
     {
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(1);
+            var panelMember = _userManager.GetCandidateById(1);
             return View("AcceptedByUser", panelMember);
         }
         else
@@ -58,15 +58,14 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult ConfirmParticipation(int id)
     {
-            _userManager.AddPanelMemberAsCandidate(id);
-            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
-            return View("ConfirmParticipation", panelMember);
+            var candidate = _userManager.AddCandidate(id);
+            return View("ConfirmParticipation", candidate);
     }
 
     [HttpPost]
     public IActionResult VerifySecurityCode(string securityCode)
     {
-        if (_invitationManager.VerifyCode(securityCode))
+        if (_selectionManager.VerifyCode(securityCode))
         {
             return RedirectToAction("Index", new { code = securityCode });
         }
@@ -83,7 +82,7 @@ public class ParticipateController : Controller
         // {
         //     return BadRequest("Invalid code.");
         // }
-        if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
+        if (string.IsNullOrEmpty(code) || !_selectionManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }
@@ -103,7 +102,7 @@ public class ParticipateController : Controller
     [HttpGet]
     public IActionResult CandidateInfo()
     {
-        var candidate = _userManager.GetAllCandidates();
+        var candidate = _userManager.GetAllCandidatesWithName();
         return View(candidate);
     }
     

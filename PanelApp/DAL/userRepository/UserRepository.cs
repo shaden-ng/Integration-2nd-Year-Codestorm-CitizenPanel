@@ -14,9 +14,11 @@ public class UserRepository : IUserRepository
         _context = context;
     }
     
-    public PanelMember ReadPanelMemberWithCandidateNameById(long id)
+    public Candidate ReadCandidateById(long id)
     {
-        return _context.PanelMembers.Include(p => p.Name).FirstOrDefault(p => p.Id == id);
+        return _context.Candidates
+            .Include(c => c.Name)
+            .FirstOrDefault(c => c.Id == id);
     }
     
     public Candidate AddCandidate(Candidate candidate)
@@ -29,5 +31,10 @@ public class UserRepository : IUserRepository
     public IEnumerable<Candidate> ReadAllCandidates()
     {
         return _context.Candidates.ToList();
+    }
+
+    public IEnumerable<Candidate> ReadAllCandidatesWithName()
+    {
+        return _context.Candidates.Include(c => c.Name);
     }
 }

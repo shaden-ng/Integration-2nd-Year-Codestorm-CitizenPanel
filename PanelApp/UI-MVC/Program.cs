@@ -12,7 +12,7 @@ using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+// var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 
 // Haal de connection string op uit de environment variable
@@ -28,7 +28,7 @@ var connectionString = builder.Configuration.GetConnectionString("PanelAppDbCont
 // Add services to the container.
 builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 {
-    dbContextOptionsBuilder.UseSqlite("Data Source=PanelApp.sqlite");
+    dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
 });
 
 // builder.Services.AddScoped<UnitOfWork>();
@@ -36,7 +36,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
-builder.Services.AddScoped<IInvitationManager, InvitationManager>();
+builder.Services.AddScoped<ISelectionManager, SelectionManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddControllersWithViews()

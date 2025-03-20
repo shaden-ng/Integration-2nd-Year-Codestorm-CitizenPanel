@@ -83,46 +83,40 @@ public class DataSeeder
             PanelManager = organization
         };
 
-        PanelMember ka = new PanelMember
+        Candidate ka = new Candidate
         {
-            Id = 1,
             Name = fullNameKa,
             Gender = Gender.MALE,
-            Email = "Ka.leung@kdg.be",
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc), // ✅ UTC databank
+            Email = "ka@kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Survey = new Survey(),
         };
-
-        PanelMember said = new PanelMember
+        
+        Candidate said = new Candidate
         {
-            Id = 2,
             Name = fullNameSaid,
             Gender = Gender.MALE,
-            Email = "Said.khalaf@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc), //UTC
+            Email = "said@kdg.be",
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Survey = new Survey()
+            AccessCode = new AccessCode()
         };
-
-        PanelMember shaden = new PanelMember()
+        
+        Candidate shaden = new Candidate
         {
-            Id = 3,
             Name = fullNameShaden,
             Gender = Gender.MALE,
-            Email = "Shaden.ng@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), //UTC
+            Email = "shaden@kdg.be",
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
             Municipality = "Berchem",
-            Username = "ng",
+            Username = "shaden",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Survey = new Survey()
         };
 
         /*
@@ -132,9 +126,10 @@ public class DataSeeder
         context.AdminPlatform.Add(adminPlatform);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
-        context.PanelMembers.Add(ka);
-        context.PanelMembers.Add(said);
-        context.PanelMembers.Add(shaden);
+                
+        context.Candidates.Add(ka);
+        context.Candidates.Add(said);
+        context.Candidates.Add(shaden);
         
         context.SaveChanges();
 

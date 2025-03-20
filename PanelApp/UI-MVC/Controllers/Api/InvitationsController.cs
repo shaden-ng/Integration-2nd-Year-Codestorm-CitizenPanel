@@ -11,12 +11,12 @@ namespace PanelApp.UI.Web.Controllers.Api;
 [ApiController]
 public class InvitationsController : ControllerBase
 {
-    private readonly IInvitationManager _invitationManager;
+    private readonly ISelectionManager _selectionManager;
     private readonly ILogger<InvitationsController> _logger;
 
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger)
+    public InvitationsController(ISelectionManager selectionManager, ILogger<InvitationsController> logger)
     {
-        _invitationManager = invitationManager;
+        _selectionManager = selectionManager;
         _logger = logger;
     }
     
@@ -47,7 +47,7 @@ public class InvitationsController : ControllerBase
                     : throw new ArgumentException("Invalid status value")
             };
             invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
-            _invitationManager.AddInvitation(invitation);
+            _selectionManager.AddInvitation(invitation);
             
             return Ok(new
             {
