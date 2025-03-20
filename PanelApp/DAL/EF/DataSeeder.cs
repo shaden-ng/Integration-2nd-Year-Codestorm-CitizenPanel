@@ -29,32 +29,40 @@ public class DataSeeder
             FirstName = "Shaden",
             LastName = "Ng"
         };
-
+        
+        FullName fullNameMark = new FullName
+        {
+            Id = 4,
+            FirstName = "Mark",
+            LastName = "Ng"
+        };
+        
         Admin admin = new Admin
         {
             Id = 456,
             Password = "123456",
             Username = "mark@kdg.be",
-            OrganizationAdmin = new OrganizationAdmin()
+            Name = fullNameMark,
+            AdminPlatform = new AdminPlatform()
         };
 
-        OrganizationAdmin organizationAdmin = new OrganizationAdmin
+        AdminPlatform adminPlatform = new AdminPlatform
         {
-            OrganizationAdminId = 1,
+            // OrganizationAdminId = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
-        admin.OrganizationAdmin = organizationAdmin;
-        organizationAdmin.Admins.Add(admin);
+        admin.AdminPlatform = adminPlatform;
+        adminPlatform.Admins.Add(admin);
 
         Organization organization = new Organization
         {
             Id = 1,
             Username = "shaden@kdg.be",
             Password = "Delim9%",
-            OrganizationAdmin = organizationAdmin
+            AdminPlatform = adminPlatform
         };
-        organizationAdmin.Organizations.Add(organization);
+        adminPlatform.Organizations.Add(organization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
         {
@@ -121,7 +129,7 @@ public class DataSeeder
          * Database seeding
          */
 
-        context.OrganizationAdmins.Add(organizationAdmin);
+        context.AdminPlatform.Add(adminPlatform);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
         context.PanelMembers.Add(ka);

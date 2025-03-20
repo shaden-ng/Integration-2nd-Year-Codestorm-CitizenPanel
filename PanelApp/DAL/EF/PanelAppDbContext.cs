@@ -15,7 +15,7 @@ namespace PanelApp.DAL.EF;
 public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 {
     public DbSet<AccessCode> AccessCodes { get; set; }
-    public DbSet<OrganizationAdmin> OrganizationAdmins { get; set; }
+    public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelPage> Pages { get; set; }
     public DbSet<Step> Steps { get; set; }
@@ -83,59 +83,63 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Timeline>()
             .HasOne(timeline => timeline.PanelPage)
             .WithOne(panelpage => panelpage.Timeline)
-            .HasForeignKey<Timeline>(timeline => timeline.PanelPageId)
+            .HasForeignKey<Timeline>(timeline => timeline.Id)
             .IsRequired();
-        
-        modelBuilder.Entity<Meeting>()
-            .HasOne(meeting => meeting.Report)
-            .WithOne(report => report.Meeting)
-            .HasForeignKey<Meeting>(meeting => meeting.ReportId)
+
+            modelBuilder.Entity<Meeting>()
+                .HasOne(meeting => meeting.Report)
+                .WithOne(report => report.Meeting)
+                .HasForeignKey<Meeting>(meeting => meeting.Id)
             .IsRequired();
-        
-        modelBuilder.Entity<Meeting>()
-            .HasOne(meeting => meeting.Timeline)
-            .WithOne(timeline => timeline.Meeting)
-            .HasForeignKey<Meeting>(meeting => meeting.TimelineId)
+
+            modelBuilder.Entity<Timeline>()
+                .HasOne(timeline => timeline.Meeting)
+                .WithOne(meeting => meeting.Timeline)
+                .HasForeignKey<Timeline>(timeline => timeline.Id)
             .IsRequired();
-        
-        modelBuilder.Entity<Invitation>()
-            .HasOne(invitation => invitation.Candidate)
-            .WithMany(candidate => candidate.Invitations)
-            .HasForeignKey(invitation => invitation.CandidateId)
+
+            modelBuilder.Entity<Invitation>()
+                .HasOne(invitation => invitation.Candidate)
+                .WithMany(candidate => candidate.Invitations)
+            // .HasForeignKey(invitation => invitation.CandidateId)
             .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Panel)
             .WithMany(panel => panel.Invitations)
-            .HasForeignKey(invitation => invitation.PanelId)
+            // .HasForeignKey(invitation => invitation.PanelId)
             .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .OwnsOne(i => i.Period);
 
-        modelBuilder.Entity<Suggestion>()
-            .HasOne(suggestion => suggestion.Quiz)
-            .WithOne(quiz => quiz.Suggestion)
-            .HasForeignKey<Suggestion>(suggestion => suggestion.QuizId)
+        modelBuilder.Entity<Quiz>()
+            .HasOne(quiz => quiz.Suggestion)
+            .WithOne(suggestion => suggestion.Quiz)
+            .HasForeignKey<Quiz>(quiz => quiz.Id)
             .IsRequired();
 
-        modelBuilder.Entity<PanelMember>()
-            .HasOne(panelMember => panelMember.Survey)  
-            .WithMany(survey => survey.PanelMembers)  
-            .HasForeignKey(panelMember => panelMember.SurveyId)  
+            modelBuilder.Entity<PanelMember>()
+                .HasOne(panelMember => panelMember.Survey)
+                .WithMany(survey => survey.PanelMembers)
+            // .HasForeignKey(panelMember => panelMember.SurveyId)  
             .IsRequired();
-        
-        modelBuilder.Entity<OrganizationAdmin>()
-            .HasMany(organisationAdmin => organisationAdmin.Organizations)
-            .WithOne(organization => organization.OrganizationAdmin)  
-            .HasForeignKey("organizationId")  
+
+            modelBuilder.Entity<AdminPlatform>()
+                .HasMany(ap => ap.Organizations)
+                .WithOne(org => org.AdminPlatform)
+            // .HasForeignKey("adminId")  
             .IsRequired();
             
-        modelBuilder.Entity<OrganizationAdmin>()
-            .HasMany(organisationAdmin => organisationAdmin.Admins) 
-            .WithOne(admin => admin.OrganizationAdmin)  
-            .HasForeignKey("adminId")  
-            .IsRequired();
+        // modelBuilder.Entity<AdminPlatform>()
+        //     .HasMany(ap => ap.Admins) 
+        //     .WithOne(admin => admin.AdminPlatform)  
+        //     // .HasForeignKey(AdminPlatform => admin.Id)  
+        //     .IsRequired();
+
+        modelBuilder.Entity<Admin>()
+            .HasOne(a => a.AdminPlatform)
+            .WithMany(ap => ap.Admins);
 
         modelBuilder.Entity<AccessCode>()
             .OwnsOne(ac => ac.Period);

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using PanelApp.BL.Domain.user;
 
 namespace PanelApp.UI.Web;
 
@@ -22,15 +23,20 @@ public class IdentitySeeder
         var adminRole = new IdentityRole(CustomIdentityConstants.AdminRole);
         _roleManager.CreateAsync(adminRole).Wait();
         
+        var organizationRole = new IdentityRole(CustomIdentityConstants.OrganizationRole);
+        _roleManager.CreateAsync(organizationRole).Wait();
+        
+        var panelMember = new IdentityRole(CustomIdentityConstants.PanelMemberRole);
+        _roleManager.CreateAsync(panelMember).Wait();
         var mark = new IdentityUser
         {
-            Id = "markId",
+            Id = "shadenId",
             UserName = "shaden@kdg.be",
             Email = "shaden@kdg.be",
             EmailConfirmed = true
         };
         _userManager.CreateAsync(mark, "Ng2004*").Wait();
-        await _userManager.AddToRoleAsync(mark, CustomIdentityConstants.UserRole);
+        await _userManager.AddToRoleAsync(mark, CustomIdentityConstants.AdminRole);
         
         var ka = new IdentityUser
         {
@@ -60,7 +66,7 @@ public class IdentitySeeder
             EmailConfirmed = true
         };
         _userManager.CreateAsync(jori, "Password123*").Wait();
-        await _userManager.AddToRoleAsync(jori, CustomIdentityConstants.UserRole);
+        await _userManager.AddToRoleAsync(jori, CustomIdentityConstants.PanelMemberRole);
         
         var anas = new IdentityUser
         {
@@ -71,5 +77,32 @@ public class IdentitySeeder
         };
         _userManager.CreateAsync(anas, "Password123*").Wait();
         await _userManager.AddToRoleAsync(anas, CustomIdentityConstants.UserRole);
+        
+        var markAdmin = new IdentityUser
+        {
+            Id = "markId",
+            Email = "mark@kdg.be",
+            UserName = "mark@kdg.be",
+            EmailConfirmed = true,
+        };
+        _userManager.CreateAsync(markAdmin, "Password123*").Wait();
+        await _userManager.AddToRoleAsync(markAdmin, CustomIdentityConstants.AdminRole);
     }
+    
+    // private async Task AddAdminToTable(IdentityUser identityUser)
+    // {
+    //     if (await _userManager.IsInRoleAsync(identityUser, CustomIdentityConstants.AdminRole))
+    //     {
+    //         var admin = new Admin
+    //         {
+    //             Id = identityUser.Id, // Assuming Admin has UserId as IdentityUser Id
+    //             Username = identityUser.UserName,
+    //             Password = 
+    //             // Add other properties for Admin if needed
+    //         };
+    //
+    //         _context.Admins.Add(admin);
+    //         await _context.SaveChangesAsync();
+    //     }
+    // }
 }

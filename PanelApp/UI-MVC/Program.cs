@@ -6,6 +6,7 @@ using PanelApp.BL.selectionManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL;
 using PanelApp.DAL.EF;
+using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
@@ -77,6 +78,7 @@ builder.Services.ConfigureApplicationCookie(cfg =>
         return Task.CompletedTask;
     };
 });
+
 
 var app = builder.Build();
 

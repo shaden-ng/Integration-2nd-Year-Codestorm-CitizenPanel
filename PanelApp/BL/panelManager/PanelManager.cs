@@ -1,5 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.user;
 using PanelApp.DAL;
+using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.panelManager;
 
@@ -12,22 +14,28 @@ public class PanelManager: IPanelManager
         _repository = repository;
     }
 
-    public Panel AddPanel(string name, int size, string logo, string userName)
+    public Panel AddPanel(string name, int size, string logo, Organization organization)
     {
         // var user = _repository.ReadUserById(userId);
         // var panelManager = user.UserName;
-        var org = _repository.GetOrgByUsername(userName);
         
+        // var org = _repository.GetOrgByUsername(userName);
+        // if (org == null)
+        // {
+        //
+        // }
+
         Panel panel = new Panel
-        {
-            Name = name,
-            Size = size,
-            Logo = logo,
-            PanelManager = org
-        };
-        //TODO validation
-        
-        _repository.CreatePanel(panel);
+            {
+                Name = name,
+                Size = size,
+                Logo = logo,
+                PanelManager = organization
+            };
+            //TODO validation
+
+            _repository.CreatePanel(panel);
+
         return panel;
     }
 
@@ -62,4 +70,32 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanel(panelId);
     }
 
+    public Organization GetOrgByUsername(string userId)
+    {
+        return _repository.ReadOrgByUserName(userId);
+    }
+
+    public Organization AddOrg(string userName, AdminPlatform adminPlatform)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Organization AddOrg(string userName)
+    {
+        Organization org = new Organization
+        {
+         Username = userName,
+         Password = "",
+         AdminPlatform = new AdminPlatform()
+        };
+        
+        _repository.CreateOrg(org);
+        
+        return org;
+    }
+    
+    public AdminPlatform GetAdminPlatformById(long adminPlatformId)
+    {
+        return _repository.ReadAdminPlatformById(adminPlatformId);
+    }
 }

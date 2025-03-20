@@ -7,13 +7,13 @@ using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
 
-public class AdminPanelController : Controller
+public class MyPanelController : Controller
 {
     private readonly IPanelManager _manager;
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IWebHostEnvironment _webHostEnvironment;
 
-    public AdminPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
+    public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
         IWebHostEnvironment webHostEnvironment)
     {
         _manager = manager;
@@ -39,9 +39,9 @@ public class AdminPanelController : Controller
         return View(song);
     }
 
-    [Authorize (Roles = "admin")]
+    [Authorize (Roles = "organization")]
     [HttpPost]
-    public IActionResult Add(NewPanelViewModel panel)
+    public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
         if (!ModelState
                 .IsValid) //check if the object is not valid using the validation set by validation keywords and costum
@@ -52,10 +52,16 @@ public class AdminPanelController : Controller
         string stringFileName = UploadFile(panel.Logo);
         
         // TODO replace username var with this when identity user implemented "userName = _userManager.GetUserName(User);"
-        var userName = "shaden@kdg.be";
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Size, "/uploads/" + stringFileName, userName);
+        var user = await _userManager.GetUserAsync(User);
+        var userEmail = await _userManager.GetEmailAsync(user);
+
+        var org = _manager.GetOrgByUsername(userEmail);
+
+        
+        
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Size, "/uploads/" + stringFileName, org);
         //redirect to details page of the added panel
-        return RedirectToAction("Details", "AdminPanel", new { id = addedPanel.Id });
+        return RedirectToAction("Details", "MyPanel", new { id = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)

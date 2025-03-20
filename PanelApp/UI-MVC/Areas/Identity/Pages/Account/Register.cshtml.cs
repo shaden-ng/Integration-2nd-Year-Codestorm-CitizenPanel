@@ -17,7 +17,9 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
+using PanelApp.BL.panelManager;
 
 namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
 {
@@ -29,7 +31,7 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<IdentityUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
-
+        private readonly IPanelManager _panelManager;
         public RegisterModel(
             UserManager<IdentityUser> userManager,
             IUserStore<IdentityUser> userStore,
@@ -88,7 +90,7 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
             [DataType(DataType.Password)]
             [Display(Name = "Password")]
             public string Password { get; set; }
-
+            
             /// <summary>
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
@@ -134,8 +136,16 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
                     await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
                         $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
+                    //add default role (organization) + add  new organization
+                    await _userManager.AddToRoleAsync(user, CustomIdentityConstants.OrganizationRole); //add a default role
+                    
+                    //TODO maak een nieuwe organisatie aan doe overeen kom met de nieuwe user die zich registreert
+                    // string email = await _userManager.GetEmailAsync(user);
+                    // _panelManager.AddOrg(email);
+                    
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
+
                         return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl = returnUrl });
                     }
                     else

@@ -14,5 +14,5 @@ public class PanelPage
     public Panel Panel { get; set; }
     public ICollection<AccessCode> AccessCodes { get; set; }
     public Timeline Timeline { get; set; }
-    public long TimelineId { get; set; }
+    // public long TimelineId { get; set; }
 }

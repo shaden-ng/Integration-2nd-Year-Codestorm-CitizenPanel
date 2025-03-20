@@ -6,7 +6,7 @@ public class Quiz
     public int TotalWeight { get; set; }
     public ICollection<Question> Questions { get; set; }
     public Suggestion Suggestion { get; set; }
-    public long SuggestionId { get; set; }
+    // public long SuggestionId { get; set; }
 
     public Quiz()
     {

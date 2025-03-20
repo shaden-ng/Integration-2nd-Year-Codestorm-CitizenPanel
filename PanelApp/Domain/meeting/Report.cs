@@ -10,5 +10,5 @@ public class Report
     public string File { get; set; }
     public PanelPage PanelPage { get; set; }
     public Meeting Meeting { get; set; }
-    public long MeetingId { get; set; }
+    // public long MeetingId { get; set; }
 }

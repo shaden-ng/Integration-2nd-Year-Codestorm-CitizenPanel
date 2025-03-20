@@ -11,5 +11,5 @@ public class Meeting
     public ICollection<Recommendation> Recommendations { get; set; }
     public Report Report { get; set; }
     public long ReportId { get; set; }
-    public long TimelineId { get; set; }
+    // public long TimelineId { get; set; }
 }

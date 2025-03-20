@@ -7,5 +7,5 @@ public class User: IRoleOwner
 {
     public long Id { get; set; }
     public string Name { get; set; }
-    public OrganizationAdmin OrganizationAdmin { get; set; }
+    public AdminPlatform AdminPlatform { get; set; }
 }

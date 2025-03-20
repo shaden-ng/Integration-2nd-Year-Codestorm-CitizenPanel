@@ -15,6 +15,6 @@ public class Organization: IRole
     // public ICollection<Selection> Selections { get; set; }
     public ICollection<Panel> Panels { get; set; }
     [Required]
-    public OrganizationAdmin OrganizationAdmin { get; set; }
+    public AdminPlatform AdminPlatform { get; set; }
     public ICollection<Survey> Surveys { get; set; }
 }

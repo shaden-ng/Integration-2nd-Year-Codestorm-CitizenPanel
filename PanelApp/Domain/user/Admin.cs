@@ -14,7 +14,7 @@ public class Admin: IRole, IAccountDetails
     public ICollection<Question> Questions { get; set; }
     public ICollection<Suggestion> Suggestions { get; set; }
     [Required]
-    public OrganizationAdmin OrganizationAdmin { get; set; }
+    public AdminPlatform AdminPlatform { get; set; }
 
     public FullName Name { get; set; }
     public Gender Gender { get; set; }

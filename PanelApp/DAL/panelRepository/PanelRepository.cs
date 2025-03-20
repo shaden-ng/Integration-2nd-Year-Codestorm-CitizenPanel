@@ -2,8 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
+using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.EF;
+namespace PanelApp.DAL.panelRepository;
 
 public class PanelRepository: IPanelRepository
 {
@@ -63,11 +64,40 @@ public class PanelRepository: IPanelRepository
      */
     public Organization GetOrgByUsername(string userName)
     {
-        return _context.Organizations.Single(org => org.Username == userName);
+        Organization org = _context.Organizations.SingleOrDefault(org => org.Username == userName);
+
+        if (org == null)
+        {
+            // CreateOrganization();
+        }
+        return org;
+    }
+
+    public void CreateOrganization(Organization organization)
+    {
+        _context.Organizations.Add(organization);
+        _context.SaveChanges();
     }
 
     public Panel ReadPanel(long panelId)
     {
         return _context.Panels.Single(panel => panel.Id == panelId);
     }
+
+    public Organization ReadOrgByUserName(string userId)
+    {
+        return _context.Organizations.SingleOrDefault(org => org.Username == userId);
+    }
+
+    public void CreateOrg(Organization organization)
+    {
+        _context.Organizations.Add(organization);
+        _context.SaveChanges();
+    }
+
+    public AdminPlatform ReadAdminPlatformById(long adminPlatformId)
+    {
+        return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
+    }
+
 }
