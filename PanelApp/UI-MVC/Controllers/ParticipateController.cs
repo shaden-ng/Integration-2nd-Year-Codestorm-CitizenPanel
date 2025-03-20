@@ -14,11 +14,11 @@ public class ParticipateController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
     private readonly UserManager<IdentityUser> _identityUser;
-    private readonly IInvitationManager _invitationManager;
+    private readonly ISelectionManager _selectionManager;
 
-    public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
+    public ParticipateController(ISelectionManager selectionManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
     {
-        _invitationManager = invitationManager;
+        _selectionManager = selectionManager;
         _panelManager = panelManager;
         _userManager = userManager;
         _identityUser = user;
@@ -65,7 +65,7 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult VerifySecurityCode(string securityCode)
     {
-        if (_invitationManager.VerifyCode(securityCode))
+        if (_selectionManager.VerifyCode(securityCode))
         {
             return RedirectToAction("Index", new { code = securityCode });
         }
@@ -82,7 +82,7 @@ public class ParticipateController : Controller
         // {
         //     return BadRequest("Invalid code.");
         // }
-        if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
+        if (string.IsNullOrEmpty(code) || !_selectionManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }

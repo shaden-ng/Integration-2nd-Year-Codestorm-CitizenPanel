@@ -2,7 +2,7 @@
 
 namespace PanelApp.BL.selectionManager;
 
-public interface IInvitationManager
+public interface ISelectionManager
 {
     void AddInvitation(Invitation invitation);
     bool VerifyCode(string invitationCode);

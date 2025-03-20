@@ -35,7 +35,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
-builder.Services.AddScoped<IInvitationManager, InvitationManager>();
+builder.Services.AddScoped<ISelectionManager, SelectionManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddControllersWithViews()
