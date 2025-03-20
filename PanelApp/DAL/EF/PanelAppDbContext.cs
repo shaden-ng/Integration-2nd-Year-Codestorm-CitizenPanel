@@ -50,7 +50,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
-    
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
