@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.selectionManager;
@@ -18,7 +19,8 @@ public class InvitationsController : ControllerBase
         _invitationManager = invitationManager;
         _logger = logger;
     }
-
+    
+    [Authorize (Roles = "admin")]
     [HttpPost]
     public IActionResult CreateInvitation([FromBody] CreateInvitationDto invitationDto)
     {

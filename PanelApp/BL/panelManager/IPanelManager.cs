@@ -1,6 +1,6 @@
 using PanelApp.BL.Domain.citizenpanel;
 
-namespace PanelApp.BL;
+namespace PanelApp.BL.panelManager;
 
 public interface IPanelManager
 {

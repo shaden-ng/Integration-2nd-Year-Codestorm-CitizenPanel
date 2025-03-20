@@ -1,10 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
@@ -56,7 +53,52 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
-
+        
+        PanelMember ka = new PanelMember()
+        {
+            Id = 1,
+            FirstName = "Ka",
+            LastName = "Leung",
+            Gender = Gender.MALE,
+            Email = "Ka.leung@kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc), // ✅ UTC databank
+            Municipality = "Antwerpen",
+            Username = "Kaleung",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
+        PanelMember said = new PanelMember()
+        {
+            Id = 2,
+            FirstName = "Said",
+            LastName = "Khalaf",
+            Gender = Gender.MALE,
+            Email = "Said.khalaf@kdg.be",
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc), //UTC
+            Municipality = "Antwerpen",
+            Username = "said",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
+        PanelMember shaden = new PanelMember()
+        {
+            Id = 3,
+            FirstName = "Shaden",
+            LastName = "Ng",
+            Gender = Gender.MALE,
+            Email = "Shaden.ng@kdg.be",
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), //UTC
+            Municipality = "Berchem",
+            Username = "ng",
+            Password = "Password123",
+            AccessCode = new AccessCode(),
+            Survey = new Survey()
+        };
+        
         /*
          * Database seeding
          */
@@ -64,7 +106,10 @@ public class DataSeeder
         context.OrganizationAdmins.Add(organizationAdmin);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
-
+        context.PanelMembers.Add(ka);
+        context.PanelMembers.Add(said);
+        context.PanelMembers.Add(shaden);
+        
         context.SaveChanges();
 
         /*
@@ -112,8 +157,8 @@ public class DataSeeder
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
-                        StartDate = DateTime.UtcNow,
-                        EndDate = DateTime.UtcNow.AddMonths(1)
+                        StartDate = DateTime.UtcNow, // ✅ FIXED
+                        EndDate = DateTime.UtcNow.AddMonths(1) // ✅ FIXED
                     },
                     Status = Status.ACTIVE,
                     QrCode = new byte[0]

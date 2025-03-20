@@ -1,0 +1,27 @@
+﻿@model ParticipateViewModel
+@{
+    ViewBag.Title = "Participate in the Panel";
+    Layout = "_Layout";
+}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="col-md-6 text-center">
+        <h2>Doe mee aan deze panel</h2>
+
+        <form asp-action="SubmitParticipation" method="post">
+            <input type="hidden"/>
+            <div class="form-group">
+                <label asp-for="WantsToParticipate" class="form-label d-block">Wilt u meedoen aan deze panel?</label>
+                <select asp-for="WantsToParticipate" class="form-control mx-auto w-50">
+                    <option value="true">Ja</option>
+                    <option value="false">Nee</option>
+                </select>
+            </div>
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Verzend</button>
+            </div>
+        </form>
+    </div>
+</div>
+

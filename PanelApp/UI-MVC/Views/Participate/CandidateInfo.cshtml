@@ -1,0 +1,31 @@
+@model IEnumerable<PanelApp.BL.Domain.selection.Candidate>
+
+@{
+    ViewBag.Title = "Kandidaat Informatie";
+    Layout = "_Layout";
+}
+
+<section>
+    <div class="container">
+        <h2 class="mb-4">Kandidaat Informatie</h2>
+
+        <div class="row">
+            @foreach (var candidate in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm p-3">
+                        <h5 class="card-title">@candidate.Name</h5>
+                        <p class="mb-1"><strong>Leeftijd:</strong> @candidate.Age</p>
+                        <p class="mb-1"><strong>Geslacht:</strong> @candidate.Gender.ToString()</p>
+                        <p class="mb-1"><strong>Locatie:</strong> @candidate.Location</p>
+                        <p class="mb-1"><strong>Criteria:</strong> @candidate.Criteria</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mt-3">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Terug naar Home</a>
+        </div>
+    </div>
+</section>

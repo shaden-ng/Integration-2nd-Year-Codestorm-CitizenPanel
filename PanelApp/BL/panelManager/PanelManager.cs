@@ -1,7 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.DAL;
 
-namespace PanelApp.BL;
+namespace PanelApp.BL.panelManager;
 
 public class PanelManager: IPanelManager
 {

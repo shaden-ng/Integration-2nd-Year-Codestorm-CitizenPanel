@@ -8,7 +8,6 @@ using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
@@ -45,7 +44,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
     
-    public PanelAppDbContext(DbContextOptions options) : base(options)
+    public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
 
