@@ -9,6 +9,27 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
+        FullName fullNameKa = new FullName
+        {
+            Id = 1,
+            FirstName = "Ka",
+            LastName = "Leung"
+        };
+
+        FullName fullNameSaid = new FullName
+        {
+            Id = 2,
+            FirstName = "Said",
+            LastName = "Khalaf"
+        };
+
+        FullName fullNameShaden = new FullName
+        {
+            Id = 3,
+            FirstName = "Shaden",
+            LastName = "Ng"
+        };
+
         Admin admin = new Admin
         {
             Id = 456,
@@ -53,52 +74,49 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
-        
-        PanelMember ka = new PanelMember()
+
+        PanelMember ka = new PanelMember
         {
             Id = 1,
-            FirstName = "Ka",
-            LastName = "Leung",
+            Name = fullNameKa,
             Gender = Gender.MALE,
             Email = "Ka.leung@kdg.be",
-            DateOfBirth = new DateTime(2002,09,09),
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc), // ✅ UTC databank
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Survey = new Survey()
+            Survey = new Survey(),
         };
-        
-        PanelMember said = new PanelMember()
+
+        PanelMember said = new PanelMember
         {
             Id = 2,
-            FirstName = "Said",
-            LastName = "Khalaf",
+            Name = fullNameSaid,
             Gender = Gender.MALE,
             Email = "Said.khalaf@kdg.be",
-            DateOfBirth = new DateTime(1997,06,21),
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc), //UTC
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
             AccessCode = new AccessCode(),
             Survey = new Survey()
         };
-        
+
         PanelMember shaden = new PanelMember()
         {
             Id = 3,
-            FirstName = "Shaden",
-            LastName = "Ng",
+            Name = fullNameShaden,
             Gender = Gender.MALE,
             Email = "Shaden.ng@kdg.be",
-            DateOfBirth = new DateTime(2001,04,05),
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), //UTC
             Municipality = "Berchem",
             Username = "ng",
             Password = "Password123",
             AccessCode = new AccessCode(),
             Survey = new Survey()
         };
-        
+
         /*
          * Database seeding
          */
@@ -113,15 +131,29 @@ public class DataSeeder
         context.SaveChanges();
 
         /*
-         * 
+         *
          */
-        
-        
+
+
         if (!context.Candidates.Any())
         {
             context.Candidates.AddRange(
-                new Candidate { Name = "John Doe" },
-                new Candidate { Name = "Jane Smith" }
+                new Candidate
+                {
+                    Name = new FullName
+                    {
+                        FirstName = "John",
+                        LastName = "Doe"
+                    }
+                },
+                new Candidate
+                {
+                    Name = new FullName
+                    {
+                        FirstName = "Jane",
+                        LastName = "Smith"
+                    }
+                }
             );
         }
 
@@ -157,8 +189,8 @@ public class DataSeeder
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
-                        StartDate = DateTime.UtcNow,
-                        EndDate = DateTime.UtcNow.AddMonths(1)
+                        StartDate = DateTime.UtcNow, // ✅ FIXED
+                        EndDate = DateTime.UtcNow.AddMonths(1) // ✅ FIXED
                     },
                     Status = Status.ACTIVE,
                     QrCode = new byte[0]

@@ -31,7 +31,7 @@ public class ParticipateController : Controller
     
     public IActionResult AcceptedByUser(int id)
     {
-        var panelMember = _userManager.GetPanelMemberById(id);
+        var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
         return View(panelMember);
     }
     
@@ -45,7 +45,7 @@ public class ParticipateController : Controller
     {
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetPanelMemberById(1);
+            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(1);
             return View("AcceptedByUser", panelMember);
         }
         else
@@ -59,7 +59,7 @@ public class ParticipateController : Controller
     public IActionResult ConfirmParticipation(int id)
     {
             _userManager.AddPanelMemberAsCandidate(id);
-            var panelMember = _userManager.GetPanelMemberById(id);
+            var panelMember = _userManager.GetPanelMemberWithCandidateNameById(id);
             return View("ConfirmParticipation", panelMember);
     }
 
