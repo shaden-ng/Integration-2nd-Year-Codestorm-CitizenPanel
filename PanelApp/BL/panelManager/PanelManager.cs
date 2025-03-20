@@ -61,5 +61,4 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanel(panelId);
     }
-
 }
