@@ -39,7 +39,7 @@ public class MyPanelController : Controller
         return View(song);
     }
 
-    [Authorize (Roles = "organization")]
+    [Authorize (Roles = "admin")]
     [HttpPost]
     public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
