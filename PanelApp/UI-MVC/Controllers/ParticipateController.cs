@@ -46,7 +46,7 @@ public class ParticipateController : Controller
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
-            var panelMember = invitation.Candidate;
+            var panelMember = _userManager.GetCandidateById(invitation.CandidateId);
             
             return View("AcceptedByUser", panelMember);
         }

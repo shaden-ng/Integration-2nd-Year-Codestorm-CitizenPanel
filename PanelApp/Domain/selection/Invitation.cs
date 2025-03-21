@@ -18,9 +18,9 @@ public class Invitation : IValidatableObject
     public Candidate Candidate { get; set; }
     public Lottery Lottery { get; set; }
     
-    /*public long PanelId { get; set; }
-    public long CandidateId { get; set; }*/
-    public long LotteryId { get; set; } //Cannot remove LotteryId until Lottery logic/manager is added.
+    public long PanelId { get; set; }
+    public long CandidateId { get; set; }
+    public long LotteryId { get; set; }
     
     
     public bool IsValid()
