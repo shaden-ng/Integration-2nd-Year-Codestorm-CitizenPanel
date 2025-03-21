@@ -42,10 +42,11 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult SubmitParticipation(ParticipateViewModel model)
     {
+        var invitation = _invitationManager.GetInvitationBySecurityCode(model.SecurityCode);
+        _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetCandidateById(1);
-            _invitationManager.CloseInvitation(_invitationManager.GetInvitationByCandidate(panelMember));
+            var panelMember = _userManager.GetCandidateById(invitation.CandidateId);
             
             return View("AcceptedByUser", panelMember);
         }

@@ -9,7 +9,7 @@
         <h2>Doe mee aan deze panel</h2>
 
         <form asp-action="SubmitParticipation" method="post">
-            <input type="hidden"/>
+            <input type="hidden" name="SecurityCode" value="@ViewBag.Code"/>
             <div class="form-group">
                 <label asp-for="WantsToParticipate" class="form-label d-block">Wilt u meedoen aan deze panel?</label>
                 <select asp-for="WantsToParticipate" class="form-control mx-auto w-50">
