@@ -1,4 +1,6 @@
-﻿namespace PanelApp.DAL.selectionRepository;
+﻿using PanelApp.BL.Domain.user;
+
+namespace PanelApp.DAL.selectionRepository;
 using BL.Domain.selection;
 using EF;
 
@@ -15,7 +17,7 @@ public class InvitationRepository : IInvitationRepository
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
-    public Invitation ReadInvitationById(int id)
+    public Invitation ReadInvitationById(long id)
     {
         return _context.Invitations.FirstOrDefault(i => i.Id == id);
     }
@@ -28,7 +30,7 @@ public class InvitationRepository : IInvitationRepository
         _context.Invitations.Update(invitation);
         _context.SaveChanges();
     }
-    public void DeleteInvitation(int id)
+    public void DeleteInvitation(long id)
     {
         var invitation = _context.Invitations.FirstOrDefault(i => i.Id == id);
         if (invitation != null)
@@ -46,5 +48,10 @@ public class InvitationRepository : IInvitationRepository
     public Invitation ReadInvitationsByQrCode(string qrCode)
     {
         return _context.Invitations.FirstOrDefault(i => i.SecurityCode == qrCode);
+    }
+
+    public Invitation ReadInvitationByCandidate(Candidate candidate)
+    {
+        return _context.Invitations.FirstOrDefault(i => i.Candidate == candidate);
     }
 }

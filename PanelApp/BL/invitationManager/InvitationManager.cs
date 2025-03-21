@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
@@ -81,5 +83,27 @@ public class InvitationManager : IInvitationManager
         public Invitation GetInvitationBySecurityCode(string securityCode)
         {
             return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
+        }
+
+        public Invitation GetInvitationByCandidate(Candidate candidate)
+        {
+            return _invitationRepository.ReadInvitationByCandidate(candidate);
+        }
+
+        public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
+        {
+            if (invitation == null) throw new ArgumentNullException(nameof(invitation));
+
+            if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+
+            invitation.Status = Status.USED;
+
+            _invitationRepository.UpdateInvitation(invitation);
+
+            if (_invitationRepository.ReadInvitationById(invitation.Id).Status == Status.USED)
+            {
+                return true;
+            }
+            else return false;
         }
     }

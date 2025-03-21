@@ -31,7 +31,7 @@ public class ParticipateController : Controller
     public IActionResult AcceptedByUser(int id)
     {
         var panelMember = _userManager.GetCandidateById(id);
-        return View(panelMember);
+        return View(panelMember);   
     }
     
     public IActionResult RejectedByUser()
@@ -45,6 +45,8 @@ public class ParticipateController : Controller
         if (model.WantsToParticipate)
         {
             var panelMember = _userManager.GetCandidateById(1);
+            _invitationManager.CloseInvitation(_invitationManager.GetInvitationByCandidate(panelMember));
+            
             return View("AcceptedByUser", panelMember);
         }
         else

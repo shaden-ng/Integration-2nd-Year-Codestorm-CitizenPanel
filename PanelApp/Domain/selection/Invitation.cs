@@ -17,9 +17,9 @@ public class Invitation : IValidatableObject
     public Panel Panel { get; set; }
     public Candidate Candidate { get; set; }
     public Lottery Lottery { get; set; }
-
-    public long CandidateId { get; set; }
+    
     public long PanelId { get; set; }
+    public long CandidateId { get; set; }
     public long LotteryId { get; set; }
     
     
@@ -49,7 +49,7 @@ public class Invitation : IValidatableObject
 
             if (Period.StartDate >= Period.EndDate)
             {
-                results.Add(new ValidationResult("Start date must be before the end date.",
+                results.Add(new ValidationResult("Start date must be before the end date.", 
                     [nameof(Period.StartDate), nameof(Period.EndDate)]));
             }
         }

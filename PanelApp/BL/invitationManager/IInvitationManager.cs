@@ -1,4 +1,5 @@
 ﻿using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.InvitationManager;
 
@@ -13,4 +14,6 @@ public interface IInvitationManager
     byte[] GenerateQrCode(string url);
     
     Invitation GetInvitationBySecurityCode(string securityCode);
+    Invitation GetInvitationByCandidate(Candidate candidate);
+    bool CloseInvitation(Invitation invitation);
 }
