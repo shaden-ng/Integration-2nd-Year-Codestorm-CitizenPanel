@@ -184,12 +184,12 @@ public class DataSeeder
             var panel1 = context.Panels.OrderBy(p => p.Id).First();
             var lottery1 = context.Lotteries.OrderBy(l => l.Id).First();
 
-            context.Invitations.AddRange(
+            context.Invitations.AddRange( //Using LotteryId as Lottery Repository has not been implemented
                 new Invitation
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    Lottery = lottery1,
+                    LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow, // ✅ FIXED
@@ -202,7 +202,7 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    Lottery = lottery1,
+                    LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow,
