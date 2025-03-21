@@ -19,7 +19,6 @@ public class Candidate : IRole, IAccountDetails
     public ICollection<Invitation> Invitations { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
-    public long PanelMemberId { get; set; }
     public int Age => CalculateAge();
     
     private int CalculateAge()

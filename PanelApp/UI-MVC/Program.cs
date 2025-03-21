@@ -1,10 +1,9 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.InvitationManager;
 using PanelApp.BL.panelManager;
-using PanelApp.BL.selectionManager;
 using PanelApp.BL.userManager;
-using PanelApp.DAL;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
@@ -36,7 +35,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
-builder.Services.AddScoped<ISelectionManager, SelectionManager>();
+builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddControllersWithViews()

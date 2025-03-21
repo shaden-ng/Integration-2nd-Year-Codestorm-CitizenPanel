@@ -1,8 +1,8 @@
 ﻿using PanelApp.BL.Domain.selection;
 
-namespace PanelApp.BL.selectionManager;
+namespace PanelApp.BL.InvitationManager;
 
-public interface ISelectionManager
+public interface IInvitationManager
 {
     void AddInvitation(Invitation invitation);
     bool VerifyCode(string invitationCode);

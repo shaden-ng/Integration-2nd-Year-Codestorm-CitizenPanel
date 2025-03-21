@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.user;
 using PanelApp.BL.panelManager;
-using PanelApp.BL.selectionManager;
+using PanelApp.BL.InvitationManager;
 using PanelApp.BL.userManager;
 using PanelApp.UI.Web.Models;
 
@@ -14,11 +13,11 @@ public class ParticipateController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
     private readonly UserManager<IdentityUser> _identityUser;
-    private readonly ISelectionManager _selectionManager;
+    private readonly IInvitationManager _invitationManager;
 
-    public ParticipateController(ISelectionManager selectionManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
+    public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
     {
-        _selectionManager = selectionManager;
+        _invitationManager = invitationManager;
         _panelManager = panelManager;
         _userManager = userManager;
         _identityUser = user;
@@ -65,7 +64,7 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult VerifySecurityCode(string securityCode)
     {
-        if (_selectionManager.VerifyCode(securityCode))
+        if (_invitationManager.VerifyCode(securityCode))
         {
             return RedirectToAction("Index", new { code = securityCode });
         }
@@ -82,7 +81,7 @@ public class ParticipateController : Controller
         // {
         //     return BadRequest("Invalid code.");
         // }
-        if (string.IsNullOrEmpty(code) || !_selectionManager.VerifyCode(code))
+        if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }

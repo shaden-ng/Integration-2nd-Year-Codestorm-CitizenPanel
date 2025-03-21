@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.selectionManager;
+using PanelApp.BL.InvitationManager;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
@@ -11,12 +11,12 @@ namespace PanelApp.UI.Web.Controllers.Api;
 [ApiController]
 public class InvitationsController : ControllerBase
 {
-    private readonly ISelectionManager _selectionManager;
+    private readonly IInvitationManager _invitationManager;
     private readonly ILogger<InvitationsController> _logger;
 
-    public InvitationsController(ISelectionManager selectionManager, ILogger<InvitationsController> logger)
+    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger)
     {
-        _selectionManager = selectionManager;
+        _invitationManager = invitationManager;
         _logger = logger;
     }
     
@@ -47,7 +47,7 @@ public class InvitationsController : ControllerBase
                     : throw new ArgumentException("Invalid status value")
             };
             invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
-            _selectionManager.AddInvitation(invitation);
+            _invitationManager.AddInvitation(invitation);
             
             return Ok(new
             {

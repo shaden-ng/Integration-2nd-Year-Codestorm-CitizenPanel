@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace PanelApp.BL.selectionManager;
+namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
 using System;
 using System.Collections.Generic;
@@ -8,12 +8,12 @@ using System.Collections.Generic;
 using QRCoder;
 using DAL.selectionRepository;
 
-public class SelectionManager : ISelectionManager
+public class InvitationManager : IInvitationManager
     {
         private readonly IInvitationRepository _invitationRepository;
-        private readonly ILogger<SelectionManager> _logger;
+        private readonly ILogger<InvitationManager> _logger;
         
-        public SelectionManager(IInvitationRepository invitationRepository, ILogger<SelectionManager> logger)
+        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger)
         {
             _invitationRepository = invitationRepository;
             _logger = logger;
