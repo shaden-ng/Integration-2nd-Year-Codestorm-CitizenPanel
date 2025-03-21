@@ -187,9 +187,9 @@ public class DataSeeder
             context.Invitations.AddRange(
                 new Invitation
                 {
-                    CandidateId = candidate1.Id,
-                    PanelId = panel1.Id,
-                    LotteryId = lottery1.Id,
+                    Candidate = candidate1,
+                    Panel = panel1,
+                    Lottery = lottery1,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow, // ✅ FIXED
@@ -200,9 +200,9 @@ public class DataSeeder
                 },
                 new Invitation
                 {
-                    CandidateId = candidate1.Id,
-                    PanelId = panel1.Id,
-                    LotteryId = lottery1.Id,
+                    Candidate = candidate1,
+                    Panel = panel1,
+                    Lottery = lottery1,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow,
