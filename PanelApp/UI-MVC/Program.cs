@@ -11,9 +11,9 @@ using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 
 var builder = WebApplication.CreateBuilder(args);
-//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-
+/*
 // Haal de connection string op uit de environment variable
   var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                          ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
@@ -23,14 +23,14 @@ var builder = WebApplication.CreateBuilder(args);
  {
       dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
   });
+*/
 
-/*
 // Add services to the container.
 builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 {
     dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
 });
-*/
+
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
@@ -121,5 +121,8 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
+
+//Testing something don't mind me.
+Console.Out.WriteLine();
 
 app.Run();

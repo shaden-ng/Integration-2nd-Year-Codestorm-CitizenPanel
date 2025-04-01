@@ -84,6 +84,11 @@ public class InvitationManager : IInvitationManager
         {
             return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
         }
+        public Invitation GetInvitationBySecurityCodeWithCandidate(string securityCode)
+        {
+            return _invitationRepository.ReadInvitationBySecurityCodeWithCandidate(securityCode);
+        }
+
 
         public Invitation GetInvitationByCandidate(Candidate candidate)
         {
@@ -106,4 +111,11 @@ public class InvitationManager : IInvitationManager
             }
             else return false;
         }
+
+        public Invitation GetInvitationWithCandidate(long id)
+        {
+            return _invitationRepository.ReadInvitationWithCandidate(id);
+        }
+
+
     }

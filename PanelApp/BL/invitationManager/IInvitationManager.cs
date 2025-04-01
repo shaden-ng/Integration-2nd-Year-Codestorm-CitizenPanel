@@ -16,4 +16,5 @@ public interface IInvitationManager
     Invitation GetInvitationBySecurityCode(string securityCode);
     Invitation GetInvitationByCandidate(Candidate candidate);
     bool CloseInvitation(Invitation invitation);
+    Invitation GetInvitationWithCandidate(long id);
 }

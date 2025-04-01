@@ -12,4 +12,6 @@ public interface IInvitationRepository
     void DeleteInvitation(long id);
     Invitation ReadInvitationBySecurityCode(string securityCode);
     Invitation ReadInvitationByCandidate(Candidate candidate);
+    Invitation ReadInvitationWithCandidate(long id);
+    Invitation ReadInvitationBySecurityCodeWithCandidate(string securityCode);
 }
