@@ -1,6 +1,19 @@
-﻿namespace PanelApp.UI.Web.Controllers;
+﻿using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.quizManager;
 
-public class QuizController
+namespace PanelApp.UI.Web.Controllers;
+
+public class QuizController : Controller
 {
-    
+    private readonly IQuizManager _quizManager;
+    public QuizController(IQuizManager quizManager)
+    {
+        _quizManager = quizManager;
+    }
+
+    public IActionResult PanelQuiz()
+    {
+        var panelQuiz = _quizManager.GetQuiz(1);
+        return View(panelQuiz);
+    }
 }

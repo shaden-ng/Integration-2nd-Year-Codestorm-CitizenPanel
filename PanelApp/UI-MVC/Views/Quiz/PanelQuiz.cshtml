@@ -1,6 +1,4 @@
-﻿@using PanelApp.BL.Domain.util
-@using PanelApp.BL.Domain.suggestion
-@model PanelApp.BL.Domain.suggestion.Quiz
+﻿@model PanelApp.BL.Domain.suggestion.Quiz
 
 @{
     ViewBag.Title = "Burgerpanelquiz";
@@ -17,12 +15,10 @@
                 {
                     <div>
                         <label>@question.Description</label>
-                        <select>
-                            @foreach (var answer in question.Answers)
-                            {
-                                <option value=@answer.Score>@answer.Description</option>
-                            }
-                        </select>
+                        @foreach (var answer in question.Answers)
+                        {
+                            <input type="radio" value="@answer.Score" name="@question.Id"/> @answer.Description
+                        }
                     </div>
                 }
                 <button type="submit">Submit Answers</button>
