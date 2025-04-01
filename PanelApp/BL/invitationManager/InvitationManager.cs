@@ -25,8 +25,8 @@ public class InvitationManager : IInvitationManager
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-            // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-            string invitationUrl = "https://codestorm.be/Participate/SecurityCheck";
+            string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
+            // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck";
 
             invitation.QrCode = GenerateQrCode(invitationUrl);
 

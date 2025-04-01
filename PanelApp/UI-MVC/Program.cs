@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
+using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.userManager;
@@ -10,6 +12,8 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
+
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 //var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
@@ -41,7 +45,7 @@ builder.Services.AddOptions();
 builder.Services.AddHttpClient<ResendClient>();
 builder.Services.Configure<ResendClientOptions>( o =>
 {
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
+    o.ApiToken = "re_iUb441fW_37JQAMwiT3AB4BoKQQj7KptR";
 } );
 builder.Services.AddTransient<IResend, ResendClient>();
 
@@ -51,6 +55,7 @@ builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddTransient<IEmailManager, EmailManager>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>

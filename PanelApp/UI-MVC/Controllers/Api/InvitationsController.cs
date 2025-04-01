@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.InvitationManager;
@@ -13,21 +14,23 @@ public class InvitationsController : ControllerBase
 {
     private readonly IInvitationManager _invitationManager;
     private readonly ILogger<InvitationsController> _logger;
+    private readonly IEmailManager _emailManager;
 
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger)
+    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger, IEmailManager emailManager)
     {
         _invitationManager = invitationManager;
         _logger = logger;
+        _emailManager = emailManager;
     }
     
-    [Authorize (Roles = "admin")]
+    [Authorize(Roles = "admin")]
     [HttpPost]
-    public IActionResult CreateInvitation([FromBody] CreateInvitationDto invitationDto)
+    public async Task<IActionResult> CreateInvitation(CreateInvitationDto invitationDto)
     {
         if (invitationDto == null)
         {
             _logger.LogError("Invitation DTO is null");
-            return BadRequest("invitation DTO is null.");
+            return BadRequest("Invitation DTO is null.");
         }
 
         try
@@ -46,9 +49,25 @@ public class InvitationsController : ControllerBase
                     ? status
                     : throw new ArgumentException("Invalid status value")
             };
-            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
+            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck"; 
             _invitationManager.AddInvitation(invitation);
+
+            string htmlMessage = $@"
+    <html>
+    <body>
+        <h3>Your Invitation</h3>
+        <p>Click the link below to access your invitation:</p>
+        <a href='{invitation.Url}'>Go to Invitation</a>
+        <p><strong>Security Code:</strong> {invitation.SecurityCode}</p>
+        <h4>QR Code:</h4>
+        <img src='data:image/png;base64,{Convert.ToBase64String(invitation.QrCode)}' alt='QR Code' />
+    </body>
+    </html>
+";
             
+            var recipientEmail = "partybeast690@gmail.com";
+            var subject = "";
+            await _emailManager.Execute(recipientEmail, subject, htmlMessage);
             return Ok(new
             {
                 InvitationId = invitation.Id,
