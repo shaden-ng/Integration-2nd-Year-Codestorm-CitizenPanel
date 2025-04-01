@@ -9,4 +9,5 @@ public interface IUserRepository
     public Candidate AddCandidate(Candidate candidate);
     public IEnumerable<Candidate> ReadAllCandidates();
     IEnumerable<Candidate> ReadAllCandidatesWithName();
+    Candidate ReadCandidateWithName(Candidate candidate);
 }

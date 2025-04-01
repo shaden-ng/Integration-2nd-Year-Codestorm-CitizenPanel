@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.panelManager;
+using PanelApp.BL.userManager;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
@@ -13,11 +16,16 @@ public class InvitationsController : ControllerBase
 {
     private readonly IInvitationManager _invitationManager;
     private readonly ILogger<InvitationsController> _logger;
+    private readonly IUserManager _userManager;
+    private readonly IPanelManager _panelManager;
 
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger)
+    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger, IUserManager userManager,IPanelManager panelManager)
     {
         _invitationManager = invitationManager;
         _logger = logger;
+        _userManager = userManager;
+        _panelManager = panelManager;
+
     }
     
     [Authorize (Roles = "admin")]
@@ -34,8 +42,8 @@ public class InvitationsController : ControllerBase
         {
             var invitation = new Invitation
             {
-                PanelId = invitationDto.PanelId,
-                CandidateId = invitationDto.CandidateId,
+                Panel = _panelManager.GetPanel(invitationDto.PanelId),
+                Candidate = _userManager.GetCandidateById(invitationDto.CandidateId),
                 LotteryId = invitationDto.LotteryId,
                 Period = new Period
                 {

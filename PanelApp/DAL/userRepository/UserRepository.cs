@@ -37,4 +37,12 @@ public class UserRepository : IUserRepository
     {
         return _context.Candidates.Include(c => c.Name);
     }
+
+    public Candidate ReadCandidateWithName(Candidate candidate)
+    {
+        return _context.Candidates
+            .Include(c => c.Name)
+            .FirstOrDefault(c => c.Id == candidate.Id);
+    }
+
 }

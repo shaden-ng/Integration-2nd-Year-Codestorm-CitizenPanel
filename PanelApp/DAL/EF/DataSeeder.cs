@@ -184,11 +184,11 @@ public class DataSeeder
             var panel1 = context.Panels.OrderBy(p => p.Id).First();
             var lottery1 = context.Lotteries.OrderBy(l => l.Id).First();
 
-            context.Invitations.AddRange(
+            context.Invitations.AddRange( //LotteryId can't be made into Lottery until we add logic or BL/DAL
                 new Invitation
                 {
-                    CandidateId = candidate1.Id,
-                    PanelId = panel1.Id,
+                    Candidate = candidate1,
+                    Panel = panel1,
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
@@ -200,8 +200,8 @@ public class DataSeeder
                 },
                 new Invitation
                 {
-                    CandidateId = candidate1.Id,
-                    PanelId = panel1.Id,
+                    Candidate = candidate1,
+                    Panel = panel1,
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {

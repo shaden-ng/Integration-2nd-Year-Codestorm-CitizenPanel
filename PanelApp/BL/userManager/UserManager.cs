@@ -52,4 +52,9 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadAllCandidatesWithName();
     }
+
+    public Candidate ReadCandidateWithName(Candidate candidate)
+    {
+        return _userRepository.ReadCandidateWithName(candidate);
+    }
 }
