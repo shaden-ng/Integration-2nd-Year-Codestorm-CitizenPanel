@@ -14,7 +14,7 @@ public interface IPanelRepository
     public void CreatePanel(Panel panel);
     public Panel ReadPanelWithPanelManager(long panelId);
     public IEnumerable<Panel> ReadMyPanels();
-    public Panel ReadPanel(long panelId);
+    public Panel ReadPanelById(long panelId);
 
     /*
      * Users

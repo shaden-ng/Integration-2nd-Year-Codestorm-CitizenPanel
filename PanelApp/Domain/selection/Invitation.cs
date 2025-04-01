@@ -16,11 +16,11 @@ public class Invitation : IValidatableObject
 
     public Panel Panel { get; set; }
     public Candidate Candidate { get; set; }
-    public Lottery Lottery { get; set; }
+    // public Lottery Lottery { get; set; }
     
-    public long PanelId { get; set; }
-    public long CandidateId { get; set; }
-    public long LotteryId { get; set; }
+    // public long PanelId { get; set; }
+    // public long CandidateId { get; set; }
+    // public long LotteryId { get; set; }
     
     
     public bool IsValid()

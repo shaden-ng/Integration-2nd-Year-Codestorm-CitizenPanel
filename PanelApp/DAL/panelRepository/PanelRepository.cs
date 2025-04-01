@@ -79,7 +79,7 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanel(long panelId)
+    public Panel ReadPanelById(long panelId)
     {
         return _context.Panels.Single(panel => panel.Id == panelId);
     }

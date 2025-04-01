@@ -65,9 +65,9 @@ public class PanelManager: IPanelManager
         return _repository.ReadMyPanels();
     }
 
-    public Panel GetPanel(long panelId)
+    public Panel GetPanelById(long panelId)
     {
-        return _repository.ReadPanel(panelId);
+        return _repository.ReadPanelById(panelId);
     }
 
     public Organization GetOrgByUsername(string userId)

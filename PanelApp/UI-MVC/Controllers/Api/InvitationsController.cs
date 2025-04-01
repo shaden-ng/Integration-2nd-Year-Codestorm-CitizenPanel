@@ -22,45 +22,85 @@ public class InvitationsController : ControllerBase
     
     [Authorize (Roles = "admin")]
     [HttpPost]
-    public IActionResult CreateInvitation([FromBody] CreateInvitationDto invitationDto)
+    public IActionResult CreateInvitation(NewInvitationDto newInvitationDto)
     {
-        if (invitationDto == null)
-        {
-            _logger.LogError("Invitation DTO is null");
-            return BadRequest("invitation DTO is null.");
-        }
-
-        try
-        {
-            var invitation = new Invitation
-            {
-                PanelId = invitationDto.PanelId,
-                CandidateId = invitationDto.CandidateId,
-                LotteryId = invitationDto.LotteryId,
-                Period = new Period
-                {
-                    StartDate = invitationDto.Period.StartDate,
-                    EndDate = invitationDto.Period.EndDate,
-                },
-                Status = Enum.TryParse(invitationDto.Status, out Status status)
-                    ? status
-                    : throw new ArgumentException("Invalid status value")
-            };
-            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
-            _invitationManager.AddInvitation(invitation);
+        // Add new Invitation using data from body
+        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateId,
+            newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
             
-            return Ok(new
-            {
-                InvitationId = invitation.Id,
-                QrCode = Convert.ToBase64String(invitation.QrCode),
-                Url = invitation.Url,
-                SecurityCode = invitation.SecurityCode
-            });
-        }
-        catch (Exception ex)
+        
+        return CreatedAtAction("GetOneInvitation"
+            , new InvitationDto 
         {
-            _logger.LogError(ex, "Internal server error while creating invitation.");
-            return StatusCode(500, $"Internal server error: {ex.Message}");
+            Id = createdInvitation.Id,
+            SecurityCode = createdInvitation.SecurityCode,
+            Url = createdInvitation.Url,
+            Status = createdInvitation.Status.ToString(),
+            QrCode = createdInvitation.QrCode
+            // QrCode = Convert.ToBase64String(createdInvitation.QrCode),
+            // InvitationId = invitation.Id,
+            // QrCode = Convert.ToBase64String(invitation.QrCode),
+            // Url = invitation.Url,
+            // SecurityCode = invitation.SecurityCode
+        });
+        
+        // if (newInvitationDto == null)
+        // {
+        //     _logger.LogError("Invitation DTO is null");
+        //     return BadRequest("invitation DTO is null.");
+        // }
+        // try
+        // {
+        //     var invitation = new Invitation
+        //     {
+        //         PanelId = newInvitationDto.PanelId,
+        //         CandidateId = invitationDto.CandidateId,
+        //         LotteryId = invitationDto.LotteryId,
+        //         Period = new Period
+        //         {
+        //             StartDate = newInvitationDto.Period.StartDate,
+        //             EndDate = newInvitationDto.Period.EndDate,
+        //         },
+        //         Status = Enum.TryParse(newInvitationDto.Status, out Status status)
+        //             ? status
+        //             : throw new ArgumentException("Invalid status value")
+        //     };
+        //     invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
+        //     _invitationManager.AddInvitation(invitation);
+        //     
+        //     return Ok(new
+        //     {
+        //         InvitationId = invitation.Id,
+        //         QrCode = Convert.ToBase64String(invitation.QrCode),
+        //         Url = invitation.Url,
+        //         SecurityCode = invitation.SecurityCode
+        //     });
+        // }
+        // catch (Exception ex)
+        // {
+        //     _logger.LogError(ex, "Internal server error while creating invitation.");
+        //     return StatusCode(500, $"Internal server error: {ex.Message}");
+        // }
+    }
+    
+    public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
+    {
+        var invitation = _invitationManager.GetInvitationById(invitationId);
+        if (invitation == null)
+        {
+            return NotFound();   
         }
+        // Map to a PerformanceDto object
+        return Ok(new InvitationDto
+        {
+            Id = invitation.Id,
+            SecurityCode = invitation.SecurityCode,
+            Url = invitation.Url,
+            QrCode = invitation.QrCode,
+            // // Status = invitation.Status,
+            // // Panel = invitation.Panel,
+            // SongTitle = invitation.Song.Title,
+            // PerformanceDate = invitation.PerformanceDate
+        });
     }
 }
