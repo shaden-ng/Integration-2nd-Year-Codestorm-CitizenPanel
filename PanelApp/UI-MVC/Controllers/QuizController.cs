@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.quizManager;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -22,9 +22,16 @@ public class QuizController : Controller
     [HttpPost]
     public IActionResult SubmitQuiz(QuizSubmissionViewModel model)
     {
-        int total = model.SelectedAnswers.Sum();
-        Console.Out.WriteLine(total);
-        return null;
-        //return View("PanelSuggestion");
+        int total = model.AnswerScores.Sum();
+        var suggestion = new Suggestion();
+        if (total > 5)
+        {
+            suggestion = _quizManager.GetSuggestion(1);
+        }
+        else
+        {
+            suggestion = _quizManager.GetSuggestion(2);
+        }
+        return View("PanelSuggestion", suggestion);
     }
 }

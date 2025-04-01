@@ -32,5 +32,11 @@ public class QuizRepository : IQuizRepository
             .FirstOrDefault(q => q.Id == id);
     }
 
+    public Question ReadQuestion(long id)
+    {
+        return _context.Questions.Find(id);
+    }
+
+
 
 }

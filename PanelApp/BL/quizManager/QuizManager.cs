@@ -21,5 +21,16 @@ public class QuizManager : IQuizManager
     {
         return _quizRepository.ReadQuizWithQuestionsAndAnswers(id);
     }
+
+    public Suggestion GetSuggestion(long id)
+    {
+        return _quizRepository.ReadSuggestion(id);
+    }
+
+    public Question GetQuestion(long id)
+    {
+        return _quizRepository.ReadQuestion(id);
+    }
+
     
 }
