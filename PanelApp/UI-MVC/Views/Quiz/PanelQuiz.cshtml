@@ -1,12 +1,32 @@
-﻿@model PanelApp.BL.Domain.suggestion.Quiz
+﻿@using PanelApp.BL.Domain.util
+@using PanelApp.BL.Domain.suggestion
+@model PanelApp.BL.Domain.suggestion.Quiz
 
-<h2>Panelquiz</h2>
-<ul>
-    @foreach (var question in Model.Questions)
-    {
-        <li>
-            <strong>@question.Description</strong>
-            
-        </li>
-    }
-</ul>
+@{
+    ViewBag.Title = "Burgerpanelquiz";
+    Layout = "_Layout";
+}
+
+
+<section>
+    <div class="container">
+        <div>
+            <h2>Panelquiz</h2>
+            <form method="post">
+                @foreach (var question in Model.Questions)
+                {
+                    <div>
+                        <label>@question.Description</label>
+                        <select>
+                            @foreach (var answer in question.Answers)
+                            {
+                                <option value=@answer.Score>@answer.Description</option>
+                            }
+                        </select>
+                    </div>
+                }
+                <button type="submit">Submit Answers</button>
+            </form>
+        </div>
+    </div>
+</section>
