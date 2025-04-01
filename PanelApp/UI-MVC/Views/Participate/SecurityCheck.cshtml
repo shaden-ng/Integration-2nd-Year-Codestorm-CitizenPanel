@@ -12,7 +12,7 @@
         @if (ViewData.ModelState.ErrorCount > 0)
         {
             <div class="alert alert-danger" role="alert">
-                @Html.ValidationSummary()
+                @Html.ValidationSummary(false, "", new { @class = "m-0" })
             </div>
         }
 
