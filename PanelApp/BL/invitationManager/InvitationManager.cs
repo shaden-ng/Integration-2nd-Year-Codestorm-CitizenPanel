@@ -61,11 +61,47 @@ public class InvitationManager : IInvitationManager
             _logger.LogInformation($"Checking security code: {securityCode}");
             var invitation = _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
 
-            if (invitation == null) return false;
+                if (invitation == null)
+                {
+                    _logger.LogWarning($"No invitation found for security code: {securityCode}");
+                    return false;
+                }
+                
+                // Controleer of de uitnodiging al is gebruikt
+                if (invitation.Status == Status.USED)
+                {
+                    _logger.LogWarning($"Invitation {invitation.Id} has already been used");
+                    return false;
+                }
+                
+                // Controleer de geldigheidsperiode
+                var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
+                if (now < invitation.Period.StartDate)
+                {
+                    _logger.LogWarning($"Invitation {invitation.Id} is not yet valid (starts at {invitation.Period.StartDate})");
+                    return false;
+                }
 
-            if (!invitation.IsValid()) return false;
-            _invitationRepository.UpdateInvitation(invitation);
-            return true;
+                if (now > invitation.Period.EndDate)
+                {
+                    _logger.LogWarning($"Invitation {invitation.Id} has expired (ended at {invitation.Period.EndDate})");
+                    return false;
+                }
+                
+                if (!invitation.IsValid()) return false;
+                _invitationRepository.UpdateInvitation(invitation);
+                return true;
+
+                
+                // Alles is in orde - uitnodiging is geldig
+                _logger.LogInformation($"Valid invitation found: {invitation.Id}");
+                return true;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, $"Error verifying security code: {securityCode}");
+                return false;
+            }
         }
 
         public Invitation GetInvitationById(long id)

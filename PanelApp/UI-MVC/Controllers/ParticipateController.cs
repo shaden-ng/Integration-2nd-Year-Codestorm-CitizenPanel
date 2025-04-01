@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Domain.util;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.userManager;
@@ -67,13 +68,48 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult VerifySecurityCode(string securityCode)
     {
-        if (_invitationManager.VerifyCode(securityCode))
+        if (string.IsNullOrWhiteSpace(securityCode))
         {
-            return RedirectToAction("Index", new { code = securityCode });
+            ModelState.AddModelError("", "Please enter a security code.");
+            return View("SecurityCheck");
         }
 
-        ModelState.AddModelError("", "Invalid security code.");
-        return View("SecurityCheck");
+        // Get the invitation first to check specific conditions
+        var invitation = _invitationManager.GetInvitationBySecurityCode(securityCode);
+    
+        if (invitation == null)
+        {
+            ModelState.AddModelError("", "Invalid security code. Please check and try again.");
+            return View("SecurityCheck");
+        }
+
+        // Check specific conditions and return appropriate messages
+        if (invitation.Status == Status.USED)
+        {
+            ModelState.AddModelError("", "This invitation has already been used.");
+            return View("SecurityCheck");
+        }
+
+        var now = DateTime.UtcNow;
+        if (now < invitation.Period.StartDate)
+        {
+            ModelState.AddModelError("", $"This invitation is not yet valid. It will be active from {invitation.Period.StartDate.ToString("dd/MM/yyyy")}.");
+            return View("SecurityCheck");
+        }
+
+        if (now > invitation.Period.EndDate)
+        {
+            ModelState.AddModelError("", $"This invitation has expired since {invitation.Period.EndDate.ToString("dd/MM/yyyy")}.");
+            return View("SecurityCheck");
+        }
+
+        if (!_invitationManager.VerifyCode(securityCode))
+        {
+            ModelState.AddModelError("", "Invalid security code. Please check and try again.");
+            return View("SecurityCheck");
+        }
+
+        return RedirectToAction("Index", new { code = securityCode });
     }
 
     [HttpGet]
