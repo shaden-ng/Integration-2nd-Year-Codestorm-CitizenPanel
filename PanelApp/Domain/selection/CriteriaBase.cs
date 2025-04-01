@@ -12,5 +12,5 @@ public class CriteriaBase
     public long CitizenCriteriaId { get; set; }  // Foreign key
     public CitizenCriteria CitizenCriteria { get; set; }
     
-    public ICollection<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();
+    public ICollection<Answer> AnswerOptions { get; set; } = new List<Answer>();
 }

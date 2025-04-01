@@ -1,5 +1,6 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
 
@@ -214,6 +215,64 @@ public class DataSeeder
             );
         }
 
+        context.SaveChanges();
+        
+        //Vragenlijst quiz
+        Question question1 = new Question
+        {
+            Description = "Heeft u meer dan 6 maanden tijd voordat u uw feedback klaar wilt?",
+            Answers = new List<Answer>
+            {
+                new Answer{Description = "Ja", Score = 3},
+                new Answer{Description = "Nee", Score = 0}
+            },
+            Weight = 10
+        };
+        Question question2 = new Question
+        {
+            Description = "Heeft uw gemeente een openbare ruimte die minstens 100 mensen kan huizen voor de panel?",
+            Answers = new List<Answer>
+            {
+                new Answer{Description = "Ja", Score = 3},
+                new Answer{Description = "Nee", Score = 0}
+            },
+            Weight = 10
+        };
+        Question question3 = new Question
+        {
+            Description = "Vraag 3",
+            Answers = new List<Answer>
+            {
+                new Answer{Description = "Optie 1", Score = 3},
+                new Answer{Description = "Optie 2", Score = 2},
+                new Answer{Description = "Optie 3", Score = 0}
+            },
+            Weight = 10
+        };
+
+        Quiz panelQuiz = new Quiz
+        {
+            Questions = new List<Question>
+            {
+                question1, question2, question3
+            },
+            TotalWeight = 0
+        };
+
+        Suggestion panelAanraden = new Suggestion
+        {
+            Text = "We raden panels aan!"
+        };
+        Suggestion panelAfraden = new Suggestion
+        {
+            Text = "We raden panels niet aan!"
+        };
+        context.Questions.Add(question1);
+        context.Questions.Add(question2);
+        context.Questions.Add(question3);
+        context.Quizs.Add(panelQuiz);
+        context.Suggestions.Add(panelAanraden);
+        context.Suggestions.Add(panelAfraden);
         context.SaveChanges();
     }
 }

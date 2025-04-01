@@ -10,5 +10,5 @@ public class Criteria<T>
     public bool AskPanellist { get; set; } = false;
     public int Target { get; set; }
     public int Amount { get; set; }
-    public ICollection<AnswerOption> AnswerOptions { get; set; }
+    public ICollection<Answer> AnswerOptions { get; set; }
 }

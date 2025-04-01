@@ -1,0 +1,12 @@
+﻿@model PanelApp.BL.Domain.suggestion.Quiz
+
+<h2>Panelquiz</h2>
+<ul>
+    @foreach (var question in Model.Questions)
+    {
+        <li>
+            <strong>@question.Description</strong>
+            
+        </li>
+    }
+</ul>
