@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.panelManager;
+using PanelApp.BL.quizManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.panelRepository;
+using PanelApp.DAL.quizRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
@@ -39,6 +41,8 @@ builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddScoped<IQuizRepository, QuizRepository>();
+builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>

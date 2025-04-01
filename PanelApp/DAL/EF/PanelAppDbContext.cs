@@ -118,6 +118,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .WithOne(suggestion => suggestion.Quiz)
             .HasForeignKey<Quiz>(quiz => quiz.Id)
             .IsRequired();
+        modelBuilder.Entity<Question>()
+            .HasOne(q => q.Quiz)
+            .WithMany(q => q.Questions);
 
             modelBuilder.Entity<PanelMember>()
                 .HasOne(panelMember => panelMember.Survey)

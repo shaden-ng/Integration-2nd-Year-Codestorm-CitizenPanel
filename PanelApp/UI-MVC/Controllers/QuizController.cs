@@ -13,7 +13,7 @@ public class QuizController : Controller
 
     public IActionResult PanelQuiz()
     {
-        var panelQuiz = _quizManager.GetQuiz(1);
+        var panelQuiz = _quizManager.GetQuizWithQuestionsAndAnswers(1);
         return View(panelQuiz);
     }
 }

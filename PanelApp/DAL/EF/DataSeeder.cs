@@ -217,48 +217,8 @@ public class DataSeeder
 
         context.SaveChanges();
         
-        //Vragenlijst quiz
-        Question question1 = new Question
-        {
-            Description = "Heeft u meer dan 6 maanden tijd voordat u uw feedback klaar wilt?",
-            Answers = new List<Answer>
-            {
-                new Answer{Description = "Ja", Score = 3},
-                new Answer{Description = "Nee", Score = 0}
-            },
-            Weight = 10
-        };
-        Question question2 = new Question
-        {
-            Description = "Heeft uw gemeente een openbare ruimte die minstens 100 mensen kan huizen voor de panel?",
-            Answers = new List<Answer>
-            {
-                new Answer{Description = "Ja", Score = 3},
-                new Answer{Description = "Nee", Score = 0}
-            },
-            Weight = 10
-        };
-        Question question3 = new Question
-        {
-            Description = "Vraag 3",
-            Answers = new List<Answer>
-            {
-                new Answer{Description = "Optie 1", Score = 3},
-                new Answer{Description = "Optie 2", Score = 2},
-                new Answer{Description = "Optie 3", Score = 0}
-            },
-            Weight = 10
-        };
-
-        Quiz panelQuiz = new Quiz
-        {
-            Questions = new List<Question>
-            {
-                question1, question2, question3
-            },
-            TotalWeight = 0
-        };
-
+        //Panelquiz
+        
         Suggestion panelAanraden = new Suggestion
         {
             Text = "We raden panels aan!"
@@ -267,12 +227,60 @@ public class DataSeeder
         {
             Text = "We raden panels niet aan!"
         };
-        context.Questions.Add(question1);
-        context.Questions.Add(question2);
-        context.Questions.Add(question3);
-        context.Quizs.Add(panelQuiz);
+        
         context.Suggestions.Add(panelAanraden);
         context.Suggestions.Add(panelAfraden);
         context.SaveChanges();
+
+        Quiz panelQuiz = new Quiz
+        {
+            Id=1,
+            Questions= new List<Question>(),
+            TotalWeight = 0
+        };
+        panelQuiz.Suggestion = panelAanraden;
+        context.Quizs.Add(panelQuiz);
+        context.SaveChanges();
+        
+        Question question1 = new Question
+        {
+            Description = "Heeft u meer dan 6 maanden tijd voordat u uw feedback klaar wilt?",
+            Answers = new List<QuestionAnswer>
+            {
+                new QuestionAnswer{Description = "Ja", Score = 3},
+                new QuestionAnswer{Description = "Nee", Score = 0}
+            },
+            Weight = 10
+        };
+        question1.Quiz = panelQuiz;
+        Question question2 = new Question
+        {
+            Description = "Heeft uw gemeente een openbare ruimte die minstens 100 mensen kan huizen voor de panel?",
+            Answers = new List<QuestionAnswer>
+            {
+                new QuestionAnswer{Description = "Ja", Score = 3},
+                new QuestionAnswer{Description = "Nee", Score = 0}
+            },
+            Weight = 10
+        };
+        question2.Quiz = panelQuiz;
+        Question question3 = new Question
+        {
+            Description = "Vraag 3",
+            Answers = new List<QuestionAnswer>
+            {
+                new QuestionAnswer{Description = "Optie 1", Score = 3},
+                new QuestionAnswer{Description = "Optie 2", Score = 2},
+                new QuestionAnswer{Description = "Optie 3", Score = 0}
+            },
+            Weight = 10
+        };
+        question3.Quiz = panelQuiz;
+        
+        context.Questions.Add(question1);
+        context.Questions.Add(question2);
+        context.Questions.Add(question3);
+        context.SaveChanges();
+
     }
 }
