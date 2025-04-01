@@ -3,6 +3,7 @@
 @{
     ViewBag.Title = "Burgerpanelquiz";
     Layout = "_Layout";
+    var questionsList = Model.Questions.ToList();
 }
 
 
@@ -10,14 +11,14 @@
     <div class="container">
         <div>
             <h2>Panelquiz</h2>
-            <form method="post">
-                @foreach (var question in Model.Questions)
+            <form method="post" asp-action="SubmitQuiz">
+                @for (int i = 0; i < Model.Questions.Count; i++)
                 {
                     <div>
-                        <label>@question.Description</label>
-                        @foreach (var answer in question.Answers)
+                        <label>@questionsList[i].Description</label>
+                        @foreach (var answer in questionsList[i].Answers)
                         {
-                            <input type="radio" value="@answer.Score" name="@question.Id"/> @answer.Description
+                            <input type="radio" value="@answer.Score" name="SelectedAnswers[@i]"/> @answer.Description
                         }
                     </div>
                 }
