@@ -9,29 +9,41 @@ using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
+using Resend;
 
 var builder = WebApplication.CreateBuilder(args);
 //var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-
 // Haal de connection string op uit de environment variable
-  var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                         ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-
- //Configureer de database met PostgreSQL
-  builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
- {
-      dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-  });
-
-/*
-// Add services to the container.
-builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL");
+                       // ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+if (!string.IsNullOrEmpty(connectionString))
 {
-    dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
-});
-*/
+//Configureer de database met PostgreSQL
+    builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+    {
+        dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+    });
+
+}
+else
+{
+// Add services to the container.
+    builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+    {
+        dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
+    });    
+}
+
 // builder.Services.AddScoped<UnitOfWork>();
+
+builder.Services.AddOptions();
+builder.Services.AddHttpClient<ResendClient>();
+builder.Services.Configure<ResendClientOptions>( o =>
+{
+    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
+} );
+builder.Services.AddTransient<IResend, ResendClient>();
 
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
@@ -85,7 +97,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var panelAppDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
-        panelAppDbContext.Database.EnsureDeleted();
+    panelAppDbContext.Database.EnsureDeleted();
     bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
     if (isDbCreated)
     {
