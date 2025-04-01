@@ -192,11 +192,12 @@ public class DataSeeder
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
-                        StartDate = DateTime.UtcNow, // ✅ FIXED
-                        EndDate = DateTime.UtcNow.AddMonths(1) // ✅ FIXED
+                        StartDate = DateTime.UtcNow,
+                        EndDate = DateTime.UtcNow.AddMonths(1)
                     },
                     Status = Status.ACTIVE,
-                    QrCode = new byte[0]
+                    QrCode = new byte[0],
+                    SecurityCode = "123456AB"
                 },
                 new Invitation
                 {
@@ -205,11 +206,12 @@ public class DataSeeder
                     LotteryId = lottery1.Id,
                     Period = new Period
                     {
-                        StartDate = DateTime.UtcNow,
-                        EndDate = DateTime.UtcNow.AddMonths(1)
+                        StartDate = DateTime.UtcNow.AddMonths(-2),
+                        EndDate = DateTime.UtcNow.AddMonths(-1)
                     },
                     Status = Status.PENDING,
-                    QrCode = new byte[0]
+                    QrCode = new byte[0],
+                    SecurityCode = "12345678"
                 }
             );
         }
