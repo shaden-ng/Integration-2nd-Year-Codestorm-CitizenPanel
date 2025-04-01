@@ -15,21 +15,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 // Haal de connection string op uit de environment variable
- //  var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
- //                         ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
- //
- // //Configureer de database met PostgreSQL
- //  builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
- // {
- //      dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
- //  });
+  var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                         ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+ 
+ //Configureer de database met PostgreSQL
+  builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+ {
+      dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+  });
 
 
 // Add services to the container.
-builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-{
-    dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
-});
+// builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+// {
+//     dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
+// });
 
 // builder.Services.AddScoped<UnitOfWork>();
 
