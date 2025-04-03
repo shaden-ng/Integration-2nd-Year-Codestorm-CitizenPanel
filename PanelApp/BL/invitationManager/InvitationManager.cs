@@ -97,12 +97,12 @@ public class InvitationManager : IInvitationManager
                 _logger.LogInformation($"Valid invitation found: {invitation.Id}");
                 return true;
             }
-            catch (Exception e)
-            {
-                _logger.LogError(e, $"Error verifying security code: {securityCode}");
-                return false;
-            }
-        }
+            // catch (Exception e)
+            // {
+            //     _logger.LogError(e, $"Error verifying security code: {securityCode}");
+            //     return false;
+            // }
+        // }
 
         public Invitation GetInvitationById(long id)
         {
