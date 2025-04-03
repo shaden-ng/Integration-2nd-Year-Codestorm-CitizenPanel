@@ -57,7 +57,6 @@
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
-      <Folder Include="Models\Dto\" />
       <Folder Include="wwwroot\images\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />

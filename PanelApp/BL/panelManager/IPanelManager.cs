@@ -15,7 +15,7 @@ public interface IPanelManager
 
     public IEnumerable<Panel> GetMyPanels();
 
-    public Panel GetPanel(long panelId);
+    public Panel GetPanelById(long panelId);
 
     /*
      * Organizations

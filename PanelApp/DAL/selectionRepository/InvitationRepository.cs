@@ -18,9 +18,9 @@ public class InvitationRepository : IInvitationRepository
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
-    public Invitation ReadInvitationById(long id)
+    public Invitation ReadInvitationWithPeriodById(long id)
     {
-        return _context.Invitations.Find(id);
+        return _context.Invitations.Include(i => i.Period).Single(i => i.Id == id);
     }
     public IEnumerable<Invitation> ReadAllInvitations()
     {
@@ -33,7 +33,7 @@ public class InvitationRepository : IInvitationRepository
     }
     public void DeleteInvitation(long id)
     {
-        var invitation = _context.Invitations.FirstOrDefault(i => i.Id == id);
+        var invitation = _context.Invitations.SingleOrDefault(i => i.Id == id);
         if (invitation != null)
         {
             _context.Invitations.Remove(invitation);
@@ -43,10 +43,7 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        return _context.Invitations
-            .Include(i=> i.Candidate)
-            .AsNoTracking()
-            .SingleOrDefault(i => i.SecurityCode == securityCode);
+        return _context.Invitations.Include(i=> i.Candidate).SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
     public Invitation ReadInvitationsByQrCode(string qrCode)
@@ -56,6 +53,11 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationByCandidate(Candidate candidate)
     {
-        return _context.Invitations.FirstOrDefault(i => i.Candidate == candidate);
+        return _context.Invitations.SingleOrDefault(i => i.Candidate == candidate);
+    }
+
+    public Candidate ReadCandidateById(long candidateId)
+    {
+        return _context.Candidates.Find(candidateId);
     }
 }
