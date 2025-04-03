@@ -66,8 +66,8 @@ public class InvitationsController : ControllerBase
     </html>
 ";
             
-            var recipientEmail = "partybeast690@gmail.com";
-            var subject = "";
+            var recipientEmail = "moerat.khamzalyev@student.kdg.be";
+            var subject = "owo";
             await _emailManager.Execute(recipientEmail, subject, htmlMessage);
             return Ok(new
             {
