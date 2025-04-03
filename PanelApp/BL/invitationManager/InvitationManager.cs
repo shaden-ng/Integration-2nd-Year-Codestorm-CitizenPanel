@@ -25,8 +25,8 @@ public class InvitationManager : IInvitationManager
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
             
-            // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-            string invitationUrl = $"https://codestorm.be/Participate?code={invitation.SecurityCode}";
+            string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
+            // string invitationUrl = $"https://codestorm.be/Participate?code={invitation.SecurityCode}";
 
             invitation.QrCode = GenerateQrCode(invitationUrl);
 
@@ -46,7 +46,7 @@ public class InvitationManager : IInvitationManager
             try
             {
                 _logger.LogInformation($"Checking security code: {securityCode}");
-                var invitation = _invitationRepository.ReadInvitationBySecurityCode(securityCode);
+                var invitation = _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
 
                 if (invitation == null)
                 {
@@ -118,9 +118,9 @@ public class InvitationManager : IInvitationManager
             _invitationRepository.DeleteInvitation(id);
         }
         
-        public Invitation GetInvitationBySecurityCode(string securityCode)
+        public Invitation GetInvitationWithCandidateBySecurityCode(string securityCode)
         {
-            return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
+            return _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
         }
 
         public Invitation GetInvitationByCandidate(Candidate candidate)

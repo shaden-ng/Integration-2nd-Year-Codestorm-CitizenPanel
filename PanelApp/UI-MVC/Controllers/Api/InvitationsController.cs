@@ -50,7 +50,8 @@ public class InvitationsController : ControllerBase
                     : throw new ArgumentException("Invalid status value")
             };
 
-            invitation.Url = $"https://codestorm.be/Participate/SecurityCheck";   
+            // invitation.Url = $"https://codestorm.be/Participate/SecurityCheck";   
+            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck"; 
             _invitationManager.AddInvitation(invitation);
 
             string htmlMessage = $@"

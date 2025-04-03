@@ -1,6 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
-using PanelApp.DAL;
 using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.panelManager;

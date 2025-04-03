@@ -10,6 +10,6 @@ public interface IInvitationRepository
     IEnumerable<Invitation> ReadAllInvitations();
     void UpdateInvitation(Invitation invitation);
     void DeleteInvitation(long id);
-    Invitation ReadInvitationBySecurityCode(string securityCode);
+    Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode);
     Invitation ReadInvitationByCandidate(Candidate candidate);
 }

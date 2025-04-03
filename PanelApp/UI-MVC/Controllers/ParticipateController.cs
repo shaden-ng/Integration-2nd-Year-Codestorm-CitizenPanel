@@ -43,7 +43,7 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult SubmitParticipation(ParticipateViewModel model)
     {
-        var invitation = _invitationManager.GetInvitationBySecurityCode(model.SecurityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(model.SecurityCode);
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
@@ -75,7 +75,7 @@ public class ParticipateController : Controller
         }
 
         // Get the invitation first to check specific conditions
-        var invitation = _invitationManager.GetInvitationBySecurityCode(securityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(securityCode);
     
         if (invitation == null)
         {
@@ -143,33 +143,4 @@ public class ParticipateController : Controller
         var candidate = _userManager.GetAllCandidatesWithName();
         return View(candidate);
     }
-    
-    
-    // [HttpPost]
-    // public IActionResult SubmitParticipation(ParticipationFormModel model)
-    // {
-    //     if (ModelState.IsValid)
-    //     {
-    //         // Save the data to the database (add your save logic here)
-    //         SaveParticipationData(model);
-    //         return RedirectToAction("ThankYou");
-    //     }
-    //     return View("Index", model);
-    // }
-    //
-    // private bool VerifyCode(string code)
-    // {
-    //     // Add your code verification logic here
-    //     return true; // Placeholder
-    // }
-    //
-    // private void SaveParticipationData(ParticipationFormModel model)
-    // {
-    //     // Add your data saving logic here
-    // }
-    //
-    // public IActionResult ThankYou()
-    // {
-    //     return View();
-    // }
 }

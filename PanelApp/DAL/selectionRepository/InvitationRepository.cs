@@ -1,4 +1,5 @@
-﻿using PanelApp.BL.Domain.user;
+﻿using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.Domain.user;
 
 namespace PanelApp.DAL.selectionRepository;
 using BL.Domain.selection;
@@ -19,7 +20,7 @@ public class InvitationRepository : IInvitationRepository
     }
     public Invitation ReadInvitationById(long id)
     {
-        return _context.Invitations.FirstOrDefault(i => i.Id == id);
+        return _context.Invitations.Find(id);
     }
     public IEnumerable<Invitation> ReadAllInvitations()
     {
@@ -40,9 +41,12 @@ public class InvitationRepository : IInvitationRepository
         }
     }
 
-    public Invitation ReadInvitationBySecurityCode(string securityCode)
+    public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        return _context.Invitations.FirstOrDefault(i => i.SecurityCode == securityCode);
+        return _context.Invitations
+            .Include(i=> i.Candidate)
+            .AsNoTracking()
+            .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
     public Invitation ReadInvitationsByQrCode(string qrCode)

@@ -13,7 +13,7 @@ public interface IInvitationManager
     void DeleteInvitation(int id);
     byte[] GenerateQrCode(string url);
     
-    Invitation GetInvitationBySecurityCode(string securityCode);
+    Invitation GetInvitationWithCandidateBySecurityCode(string securityCode);
     Invitation GetInvitationByCandidate(Candidate candidate);
     bool CloseInvitation(Invitation invitation);
 }

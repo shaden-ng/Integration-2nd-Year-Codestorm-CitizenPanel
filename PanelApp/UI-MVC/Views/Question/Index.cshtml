@@ -1,0 +1,151 @@
+﻿@* @model PanelApp.UI.Web.Models.QuestionViewModel *@
+@* *@
+@* @{ *@
+@*     ViewBag.Title = "Vragenlijst"; *@
+@*     // ViewBag.Title = "Vragenlijst - " + Model.PanelName; *@
+@*     Layout = "_Layout"; *@
+@* } *@
+@* *@
+@* <div class="container py-5"> *@
+@*     <div class="row justify-content-center"> *@
+@*         <div class="col-lg-8"> *@
+@*             <div class="card shadow-sm"> *@
+@*                 <div class="card-header bg-primary text-white"> *@
+@*                     <h2 class="h4 mb-0">Vragenlijst</h2> *@
+@*                     <p class="mb-0">Panel: @Model.PanelName</p> *@
+@*                 </div> *@
+@* *@
+@*                 <div class="card-body"> *@
+@*                     @if (!Model.Questions.Any()) *@
+@*                     { *@
+@*                         <div class="alert alert-warning"> *@
+@*                             Er zijn geen vragen beschikbaar voor dit panel. *@
+@*                         </div> *@
+@*                     } *@
+@*                     else *@
+@*                     { *@
+@*                         <form asp-action="Submit" method="post" id="questionsForm"> *@
+@*                             <input type="hidden" asp-for="SecurityCode" /> *@
+@*                             <input type="hidden" asp-for="PanelId" /> *@
+@*                             <input type="hidden" asp-for="PanelName" /> *@
+@* *@
+@*                             <div class="alert alert-info"> *@
+@*                                 <i class="fas fa-info-circle"></i> Gelieve alle vragen te beantwoorden. *@
+@*                             </div> *@
+@* *@
+@*                             @for (int i = 0; i < Model.Questions.Count; i++) *@
+@*                             { *@
+@*                                 var question = Model.Questions[i]; *@
+@*                                 <div class="question-card mb-4 p-3 border rounded"> *@
+@*                                     <div class="d-flex justify-content-between align-items-start"> *@
+@*                                         <h5 class="question-number mb-3"> *@
+@*                                             <span class="badge bg-secondary">Vraag @(i+1)</span> *@
+@*                                         </h5> *@
+@*                                         <span class="text-danger small">* Verplicht</span> *@
+@*                                     </div> *@
+@* *@
+@*                                     <p class="question-text lead">@question.Description</p> *@
+@* *@
+@*                                     <input type="hidden" name="Questions[@i].Id" value="@question.Id" /> *@
+@* *@
+@*                                     <div class="form-group"> *@
+@*                                         @if (question.Options?.Any() ?? false) *@
+@*                                         { *@
+@*                                             <div class="multiple-choice-options"> *@
+@*                                                 @foreach (var option in question.Options) *@
+@*                                                 { *@
+@*                                                     <div class="form-check"> *@
+@*                                                         <input class="form-check-input" *@
+@*                                                                type="radio" *@
+@*                                                                name="Answers[@question.Id]" *@
+@*                                                                id="option_@(question.Id)_@option.Id" *@
+@*                                                                value="@option.Id" *@
+@*                                                                required> *@
+@*                                                         <label class="form-check-label" for="option_@(question.Id)_@option.Id"> *@
+@*                                                             @option.Description *@
+@*                                                         </label> *@
+@*                                                     </div> *@
+@*                                                 } *@
+@*                                             </div> *@
+@*                                         } *@
+@*                                         else *@
+@*                                         { *@
+@*                                             <textarea name="Answers[@question.Id]" *@
+@*                                                       class="form-control answer-textarea" *@
+@*                                                       rows="4" *@
+@*                                                       required></textarea> *@
+@*                                             <small class="form-text text-muted float-end counter" data-target="@question.Id">0/500</small> *@
+@*                                         } *@
+@*                                     </div> *@
+@*                                 </div> *@
+@*                             } *@
+@* *@
+@*                             <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4"> *@
+@*                                 <button type="submit" class="btn btn-primary btn-lg"> *@
+@*                                     <i class="fas fa-paper-plane me-2"></i>Antwoorden indienen *@
+@*                                 </button> *@
+@*                             </div> *@
+@*                         </form> *@
+@*                     } *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+@* *@
+@* $1$ @section Scripts { #1# *@
+@* $1$     <script> #1# *@
+@* $1$         $(document).ready(function() { #1# *@
+@* $1$             // Client-side validation #1# *@
+@* $1$             $('#questionsForm').on('submit', function(e) { #1# *@
+@* $1$                 let isValid = true; #1# *@
+@* $1$                 $('[required]').each(function() { #1# *@
+@* $1$                     if (!$(this).val().trim()) { #1# *@
+@* $1$                         isValid = false; #1# *@
+@* $1$                         $(this).addClass('is-invalid'); #1# *@
+@* $1$                     } else { #1# *@
+@* $1$                         $(this).removeClass('is-invalid'); #1# *@
+@* $1$                     } #1# *@
+@* $1$                 }); #1# *@
+@* $1$ #1# *@
+@* $1$                 if (!isValid) { #1# *@
+@* $1$                     e.preventDefault(); #1# *@
+@* $1$                     alert('Gelieve alle verplichte vragen in te vullen.'); #1# *@
+@* $1$                 } #1# *@
+@* $1$             }); #1# *@
+@* $1$ #1# *@
+@* $1$             // Character counter for text answers #1# *@
+@* $1$             $('.answer-textarea').each(function() { #1# *@
+@* $1$                 const textarea = $(this); #1# *@
+@* $1$                 const counter = $('.counter[data-target="' + textarea.attr('name').match(/\d+/)[0] + '"]'); #1# *@
+@* $1$ #1# *@
+@* $1$                 textarea.on('input', function() { #1# *@
+@* $1$                     counter.text(textarea.val().length + '/500'); #1# *@
+@* $1$                 }); #1# *@
+@* $1$             }); #1# *@
+@* $1$         }); #1# *@
+@* $1$     </script> #1# *@
+@* *@
+@*     <style> *@
+@*         .question-card { *@
+@*             background-color: #f8f9fa; *@
+@*             transition: all 0.3s ease; *@
+@*         } *@
+@*         .question-card:hover { *@
+@*             background-color: #e9ecef; *@
+@*         } *@
+@*         .question-number .badge { *@
+@*             font-size: 0.9rem; *@
+@*         } *@
+@*         .question-text { *@
+@*             font-weight: 500; *@
+@*         } *@
+@*         .answer-textarea { *@
+@*             resize: vertical; *@
+@*             min-height: 100px; *@
+@*         } *@
+@*         .is-invalid { *@
+@*             border-color: #dc3545; *@
+@*         } *@
+@*     </style> *@
+@* } *@
