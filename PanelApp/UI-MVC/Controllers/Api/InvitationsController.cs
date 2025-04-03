@@ -43,69 +43,7 @@ public class InvitationsController : ControllerBase
                 Url = createdInvitation.Url,
                 Status = createdInvitation.Status.ToString(),
                 QrCode = createdInvitation.QrCode
-                // QrCode = Convert.ToBase64String(createdInvitation.QrCode),
-                // InvitationId = invitation.Id,
-                // QrCode = Convert.ToBase64String(invitation.QrCode),
-                // Url = invitation.Url,
-                // SecurityCode = invitation.SecurityCode
             });
-
-        
-//         if (invitationDto == null)
-//         {
-//             _logger.LogError("Invitation DTO is null");
-//             return BadRequest("Invitation DTO is null.");
-//         }
-//
-//         try
-//         {
-//             var invitation = new Invitation
-//             {
-//                 PanelId = invitationDto.PanelId,
-//                 CandidateId = invitationDto.CandidateId,
-//                 LotteryId = invitationDto.LotteryId,
-//                 Period = new Period
-//                 {
-//                     StartDate = invitationDto.Period.StartDate,
-//                     EndDate = invitationDto.Period.EndDate,
-//                 },
-//                 Status = Enum.TryParse(invitationDto.Status, out Status status)
-//                     ? status
-//                     : throw new ArgumentException("Invalid status value")
-//             };
-//
-//             invitation.Url = $"https://codestorm.be/Participate/SecurityCheck";   
-//             _invitationManager.AddInvitation(invitation);
-//
-//             string htmlMessage = $@"
-//     <html>
-//     <body>
-//         <h3>Your Invitation</h3>
-//         <p>Click the link below to access your invitation:</p>
-//         <a href='{invitation.Url}'>Go to Invitation</a>
-//         <p><strong>Security Code:</strong> {invitation.SecurityCode}</p>
-//         <h4>QR Code:</h4>
-//         <img src='data:image/png;base64,{Convert.ToBase64String(invitation.QrCode)}' alt='QR Code' />
-//     </body>
-//     </html>
-// ";
-//             
-//             var recipientEmail = "partybeast690@gmail.com";
-//             var subject = "";
-//             await _emailManager.Execute(recipientEmail, subject, htmlMessage);
-//             return Ok(new
-//             {
-//                 InvitationId = invitation.Id,
-//                 QrCode = Convert.ToBase64String(invitation.QrCode),
-//                 Url = invitation.Url,
-//                 SecurityCode = invitation.SecurityCode
-//             });
-//         }
-//         catch (Exception ex)
-//         {
-//             _logger.LogError(ex, "Internal server error while creating invitation.");
-//             return StatusCode(500, $"Internal server error: {ex.Message}");
-//         }
     }
     
     public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
@@ -122,10 +60,6 @@ public class InvitationsController : ControllerBase
             SecurityCode = invitation.SecurityCode,
             Url = invitation.Url,
             QrCode = invitation.QrCode,
-            // // Status = invitation.Status,
-            // // Panel = invitation.Panel,
-            // SongTitle = invitation.Song.Title,
-            // PerformanceDate = invitation.PerformanceDate
         });
     }
 

@@ -31,8 +31,6 @@ public class InvitationManager : IInvitationManager
             Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
             Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
             
-            // if (invitation == null) throw new ArgumentNullException(nameof(invitation));
-
             // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
             string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
             // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
@@ -91,18 +89,8 @@ public class InvitationManager : IInvitationManager
                 if (!invitation.IsValid()) return false;
                 _invitationRepository.UpdateInvitation(invitation);
                 return true;
-
                 
-                // Alles is in orde - uitnodiging is geldig
-                _logger.LogInformation($"Valid invitation found: {invitation.Id}");
-                return true;
             }
-            // catch (Exception e)
-            // {
-            //     _logger.LogError(e, $"Error verifying security code: {securityCode}");
-            //     return false;
-            // }
-        // }
 
         public Invitation GetInvitationById(long id)
         {

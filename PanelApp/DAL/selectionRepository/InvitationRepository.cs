@@ -43,7 +43,6 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        // return _context.Invitations.FirstOrDefault(i => i.SecurityCode == securityCode);
         return _context.Invitations.Include(i=> i.Candidate).SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
@@ -54,7 +53,6 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationByCandidate(Candidate candidate)
     {
-        // return _context.Invitations.FirstOrDefault(i => i.Candidate == candidate);
         return _context.Invitations.SingleOrDefault(i => i.Candidate == candidate);
     }
 
