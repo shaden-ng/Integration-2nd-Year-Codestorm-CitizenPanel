@@ -16,15 +16,6 @@ public class PanelManager: IPanelManager
 
     public Panel AddPanel(string name, int size, string logo, Organization organization)
     {
-        // var user = _repository.ReadUserById(userId);
-        // var panelManager = user.UserName;
-        
-        // var org = _repository.GetOrgByUsername(userName);
-        // if (org == null)
-        // {
-        //
-        // }
-
         Panel panel = new Panel
             {
                 Name = name,
@@ -65,9 +56,9 @@ public class PanelManager: IPanelManager
         return _repository.ReadMyPanels();
     }
 
-    public Panel GetPanel(long panelId)
+    public Panel GetPanelById(long panelId)
     {
-        return _repository.ReadPanel(panelId);
+        return _repository.ReadPanelById(panelId);
     }
 
     public Organization GetOrgByUsername(string userId)

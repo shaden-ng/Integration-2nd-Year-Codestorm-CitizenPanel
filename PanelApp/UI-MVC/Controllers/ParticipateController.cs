@@ -29,7 +29,7 @@ public class ParticipateController : Controller
         return View();
     }
     
-    public IActionResult AcceptedByUser(int id)
+    public IActionResult AcceptedByUser(long id)
     {
         var panelMember = _userManager.GetCandidateById(id);
         return View(panelMember);   
@@ -47,7 +47,7 @@ public class ParticipateController : Controller
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetCandidateById(invitation.CandidateId);
+            var panelMember = _userManager.GetCandidateById(invitation.Candidate.Id); //TODO kan zn null
             
             return View("AcceptedByUser", panelMember);
         }
@@ -59,7 +59,7 @@ public class ParticipateController : Controller
 
     
     [HttpPost]
-    public IActionResult ConfirmParticipation(int id)
+    public IActionResult ConfirmParticipation(long id)
     {
             var candidate = _userManager.AddCandidate(id);
             return View("ConfirmParticipation", candidate);

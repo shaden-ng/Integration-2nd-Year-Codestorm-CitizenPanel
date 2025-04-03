@@ -1,38 +1,51 @@
 ﻿using Microsoft.Extensions.Logging;
+using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.panelManager;
 
 namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
 using System;
 using System.Collections.Generic;
-
 using QRCoder;
 using DAL.selectionRepository;
 
 public class InvitationManager : IInvitationManager
     {
         private readonly IInvitationRepository _invitationRepository;
+        private readonly IPanelManager _panelManager;
         private readonly ILogger<InvitationManager> _logger;
         
-        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger)
+        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger, IPanelManager panelManager)
         {
             _invitationRepository = invitationRepository;
             _logger = logger;
+            _panelManager = panelManager;
         }
 
-        public void AddInvitation(Invitation invitation)
+        public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
         {
-            if (invitation == null) throw new ArgumentNullException(nameof(invitation));
+            Candidate candidate =  GetCandidateById(candidateId);
+            Panel panel = _panelManager.GetPanelById(panelId);
+            Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
+            Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
             
             // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-            string invitationUrl = $"https://codestorm.be/Participate?code={invitation.SecurityCode}";
-
+            string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
+            // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
             invitation.QrCode = GenerateQrCode(invitationUrl);
-
+            invitation.Url = invitationUrl;
+            
             _invitationRepository.CreateInvitation(invitation);
+            return invitation;
         }
-        
+
+        private Candidate GetCandidateById(long candidateId)
+        {
+            return _invitationRepository.ReadCandidateById(candidateId);
+        }
+
         public byte[] GenerateQrCode(string url)
         {
             using var qrGenerator = new QRCodeGenerator();
@@ -43,10 +56,8 @@ public class InvitationManager : IInvitationManager
 
         public bool VerifyCode(string securityCode)
         {
-            try
-            {
-                _logger.LogInformation($"Checking security code: {securityCode}");
-                var invitation = _invitationRepository.ReadInvitationBySecurityCode(securityCode);
+            _logger.LogInformation($"Checking security code: {securityCode}");
+            var invitation = _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
 
                 if (invitation == null)
                 {
@@ -78,22 +89,12 @@ public class InvitationManager : IInvitationManager
                 if (!invitation.IsValid()) return false;
                 _invitationRepository.UpdateInvitation(invitation);
                 return true;
-
                 
-                // Alles is in orde - uitnodiging is geldig
-                _logger.LogInformation($"Valid invitation found: {invitation.Id}");
-                return true;
             }
-            catch (Exception e)
-            {
-                _logger.LogError(e, $"Error verifying security code: {securityCode}");
-                return false;
-            }
-        }
 
-        public Invitation GetInvitationById(int id)
+        public Invitation GetInvitationById(long id)
         {
-            return _invitationRepository.ReadInvitationById(id);
+            return _invitationRepository.ReadInvitationWithPeriodById(id);
         }
 
         public IEnumerable<Invitation> GetAllInvitations()
@@ -101,7 +102,7 @@ public class InvitationManager : IInvitationManager
             return _invitationRepository.ReadAllInvitations();
         }
 
-        public void UpdateInvitation(Invitation invitation)
+        public void ChangeInvitation(Invitation invitation)
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
@@ -110,9 +111,9 @@ public class InvitationManager : IInvitationManager
             _invitationRepository.UpdateInvitation(invitation);
         }
 
-        public void DeleteInvitation(int id)
+        public void RemoveInvitation(long id)
         {
-            var invitation = _invitationRepository.ReadInvitationById(id);
+            var invitation = _invitationRepository.ReadInvitationWithPeriodById(id);
             if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
 
             _invitationRepository.DeleteInvitation(id);
@@ -120,7 +121,7 @@ public class InvitationManager : IInvitationManager
         
         public Invitation GetInvitationBySecurityCode(string securityCode)
         {
-            return _invitationRepository.ReadInvitationBySecurityCode(securityCode);
+            return _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
         }
 
         public Invitation GetInvitationByCandidate(Candidate candidate)
@@ -138,10 +139,12 @@ public class InvitationManager : IInvitationManager
 
             _invitationRepository.UpdateInvitation(invitation);
 
-            if (_invitationRepository.ReadInvitationById(invitation.Id).Status == Status.USED)
+            if (_invitationRepository.ReadInvitationWithPeriodById(invitation.Id).Status == Status.USED)
             {
                 return true;
             }
             else return false;
         }
+        
+        
     }
