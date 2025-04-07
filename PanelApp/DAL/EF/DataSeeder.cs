@@ -11,28 +11,24 @@ public class DataSeeder
     {
         FullName fullNameKa = new FullName
         {
-            Id = 1,
             FirstName = "Ka",
             LastName = "Leung"
         };
 
         FullName fullNameSaid = new FullName
         {
-            Id = 2,
             FirstName = "Said",
             LastName = "Khalaf"
         };
 
         FullName fullNameShaden = new FullName
         {
-            Id = 3,
             FirstName = "Shaden",
             LastName = "Ng"
         };
         
         FullName fullNameMark = new FullName
         {
-            Id = 4,
             FirstName = "Mark",
             LastName = "Ng"
         };

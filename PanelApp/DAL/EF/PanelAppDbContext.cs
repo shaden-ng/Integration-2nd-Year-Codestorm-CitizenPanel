@@ -86,23 +86,59 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasForeignKey<Timeline>(timeline => timeline.Id)
             .IsRequired();
 
-            modelBuilder.Entity<Meeting>()
-                .HasOne(meeting => meeting.Report)
-                .WithOne(report => report.Meeting)
-                .HasForeignKey<Meeting>(meeting => meeting.Id)
-            .IsRequired();
+        modelBuilder.Entity<Candidate>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<Admin>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<PanelMember>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<PlanningGroupMember>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<Meeting>()
+            .HasOne(meeting => meeting.Report)
+            .WithOne(report => report.Meeting)
+            .HasForeignKey<Meeting>(meeting => meeting.Id)
+        .IsRequired();
 
-            modelBuilder.Entity<Timeline>()
-                .HasOne(timeline => timeline.Meeting)
-                .WithOne(meeting => meeting.Timeline)
-                .HasForeignKey<Timeline>(timeline => timeline.Id)
-            .IsRequired();
+        modelBuilder.Entity<Timeline>()
+            .HasOne(timeline => timeline.Meeting)
+            .WithOne(meeting => meeting.Timeline)
+            .HasForeignKey<Timeline>(timeline => timeline.Id)
+        .IsRequired();
 
-            modelBuilder.Entity<Invitation>()
-                .HasOne(invitation => invitation.Candidate)
-                .WithMany(candidate => candidate.Invitations)
-            // .HasForeignKey(invitation => invitation.CandidateId)
-            .IsRequired();
+        modelBuilder.Entity<Invitation>()
+            .HasOne(invitation => invitation.Candidate)
+            .WithMany(candidate => candidate.Invitations)
+        // .HasForeignKey(invitation => invitation.CandidateId)
+        .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Panel)
