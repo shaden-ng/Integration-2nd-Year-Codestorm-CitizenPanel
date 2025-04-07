@@ -44,7 +44,7 @@ public class PanelRepository: IPanelRepository
         return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
     }
 
-    public IEnumerable<Panel> ReadMyPanels()
+    public IEnumerable<Panel> ReadAllPanels()
     {
         return _context.Panels;
     }

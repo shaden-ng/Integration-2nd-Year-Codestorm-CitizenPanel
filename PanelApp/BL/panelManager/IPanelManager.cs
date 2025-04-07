@@ -13,7 +13,7 @@ public interface IPanelManager
     public void RemovePanel(long panelId);
     public Panel ChangePanel(long panelId, string name, int size, string logo);
 
-    public IEnumerable<Panel> GetMyPanels();
+    public IEnumerable<Panel> GetAllPanels();
 
     public Panel GetPanelById(long panelId);
 
