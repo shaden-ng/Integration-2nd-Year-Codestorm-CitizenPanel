@@ -13,7 +13,7 @@ public interface IPanelRepository
     void DeletePanel(long panelId);
     public void CreatePanel(Panel panel);
     public Panel ReadPanelWithPanelManager(long panelId);
-    public IEnumerable<Panel> ReadMyPanels();
+    public IEnumerable<Panel> ReadAllPanels();
     public Panel ReadPanelById(long panelId);
 
     /*

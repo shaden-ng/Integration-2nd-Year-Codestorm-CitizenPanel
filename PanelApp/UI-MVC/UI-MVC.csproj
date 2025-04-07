@@ -45,6 +45,7 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
     </ItemGroup>
     
     <ItemGroup>
@@ -65,8 +66,6 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Folder Include="Controllers\Api\" />
-      <Folder Include="Models\Dto\" />
       <Folder Include="wwwroot\images\" />
     </ItemGroup>
     

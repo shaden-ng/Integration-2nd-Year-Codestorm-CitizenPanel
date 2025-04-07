@@ -11,28 +11,24 @@ public class DataSeeder
     {
         FullName fullNameKa = new FullName
         {
-            Id = 1,
             FirstName = "Ka",
             LastName = "Leung"
         };
 
         FullName fullNameSaid = new FullName
         {
-            Id = 2,
             FirstName = "Said",
             LastName = "Khalaf"
         };
 
         FullName fullNameShaden = new FullName
         {
-            Id = 3,
             FirstName = "Shaden",
             LastName = "Ng"
         };
         
         FullName fullNameMark = new FullName
         {
-            Id = 4,
             FirstName = "Mark",
             LastName = "Ng"
         };
@@ -92,7 +88,7 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = new AccessCode(),
+            AccessCode = "FDSE6574",
         };
         
         Candidate said = new Candidate
@@ -104,7 +100,7 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode()
+            AccessCode = "CA885EF7"
         };
         
         Candidate shaden = new Candidate
@@ -116,7 +112,7 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = new AccessCode(),
+            AccessCode = "vCdE0923"
         };
 
         /*
@@ -147,7 +143,8 @@ public class DataSeeder
                     {
                         FirstName = "John",
                         LastName = "Doe"
-                    }
+                    },
+                    Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -155,7 +152,8 @@ public class DataSeeder
                     {
                         FirstName = "Jane",
                         LastName = "Smith"
-                    }
+                    },
+                    Gender = Gender.FEMALE
                 }
             );
         }
