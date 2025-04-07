@@ -88,7 +88,7 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = new AccessCode(),
+            AccessCode = "FDSE6574",
         };
         
         Candidate said = new Candidate
@@ -100,7 +100,7 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode()
+            AccessCode = "CA885EF7"
         };
         
         Candidate shaden = new Candidate
@@ -112,7 +112,7 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = new AccessCode(),
+            AccessCode = "vCdE0923"
         };
 
         /*
@@ -143,7 +143,8 @@ public class DataSeeder
                     {
                         FirstName = "John",
                         LastName = "Doe"
-                    }
+                    },
+                    Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -151,7 +152,8 @@ public class DataSeeder
                     {
                         FirstName = "Jane",
                         LastName = "Smith"
-                    }
+                    },
+                    Gender = Gender.FEMALE
                 }
             );
         }

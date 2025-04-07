@@ -93,6 +93,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                 name.Property(n => n.FirstName).HasColumnName("FirstName");
                 name.Property(n => n.LastName).HasColumnName("LastName");
             });
+            entity.Property(c => c.Gender).HasConversion<string>();
         });
         
         modelBuilder.Entity<Admin>(entity =>
