@@ -115,18 +115,12 @@ public class ParticipateController : Controller
     [HttpGet]
     public IActionResult Index(string code)
     {
-        // Verify the code (add your verification logic here)
-        // if (string.IsNullOrEmpty(code) || !VerifyCode(code))
-        // {
-        //     return BadRequest("Invalid code.");
-        // }
         if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }
 
         // Pass the code to the view
-        // ViewBag.Code = code;
         ViewBag.Code = code;
         return View();
     }
