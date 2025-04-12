@@ -22,6 +22,11 @@ public class PanelController: Controller
         return View();
     }
     
+    public IActionResult Process()
+    {
+        return View();
+    }
+    
     [HttpGet]
     public IActionResult TestPanel()
     {
