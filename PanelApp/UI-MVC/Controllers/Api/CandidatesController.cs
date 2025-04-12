@@ -1,17 +1,15 @@
-﻿using Azure.Core;
-using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.user;
+﻿using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.userManager;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UsersController: ControllerBase
+public class CandidatesController: ControllerBase
 {
     private readonly IUserManager _userManager;
 
-    public UsersController(IUserManager userManager)
+    public CandidatesController(IUserManager userManager)
     {
         _userManager = userManager;
     }

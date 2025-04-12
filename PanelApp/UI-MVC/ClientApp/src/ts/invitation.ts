@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     await Promise.all([
-        populateDropdown('/api/users', 'candidateId'),
+        populateDropdown('/api/candidates', 'candidateId'),
         populateDropdown('/api/panels', 'panelId'),
         populateDropdown('/api/lotteries', 'lotteryId')
     ]);

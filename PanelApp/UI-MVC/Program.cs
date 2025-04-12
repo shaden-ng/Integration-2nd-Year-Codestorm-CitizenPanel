@@ -1,3 +1,4 @@
+using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
@@ -18,28 +19,28 @@ using Resend;
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // Haal de connection string op uit de environment variable
- var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                         ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
- if (!string.IsNullOrEmpty(connectionString))
- {
- //Configureer de database met PostgreSQL
-     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-     {
-         dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-    });
-
- }
-//if(!string.IsNullOrEmpty(connectionString))
-//{
-// Add services to the container.
-  //  builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-    //{
-      //  dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
-    //});    
-//}
+ // var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                         // ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+ // if (!string.IsNullOrEmpty(connectionString))
+ // {
+ // //Configureer de database met PostgreSQL
+ //     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+ //     {
+ //         dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+ //    });
+ //
+ // }
+if(!string.IsNullOrEmpty(connectionString))
+{
+ // Add services to the container.
+    builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+    {
+        dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
+    });    
+}
 
 // builder.Services.AddScoped<UnitOfWork>();
 
@@ -60,6 +61,8 @@ builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
+// builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
+// builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>
@@ -117,9 +120,12 @@ using (var scope = app.Services.CreateScope())
         await identitySeeder.SeedAsync();
         // seeding
         DataSeeder.Seed(panelAppDbContext);
+        
+        // Seed candidates data
+        var candidateDataSeeder = scope.ServiceProvider.GetService<CandidateDataSeeder>();
+        // await candidateDataSeeder.SeedCandidatesAsync();
     }
 }
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
