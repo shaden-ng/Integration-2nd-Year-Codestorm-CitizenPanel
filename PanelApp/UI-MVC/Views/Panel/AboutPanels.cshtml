@@ -1,80 +1,116 @@
 @model PanelApp.UI.Web.Models.AboutViewModel
-
 @{
     ViewBag.Title = "Over BurgerPanels";
     Layout = "_Layout";
 }
 
-<div class="row mt-5">
-    <!-- Image Section -->
-    <div class="col-lg-6 col-sm-12 mt-3">
-        <img src="/images/citizenPanel5.png" alt="Burgerpanel" class="rounded img-fluid">
-    </div>
+<div class="container">
 
-    <!-- Content Section -->
-    <div class="col-lg-6 col-sm-12 m-auto text-center">
-        <h2 class="lead">Wat zijn Burgerpanels?</h2>
-        <p>
-            Burgerpanels brengen een representatieve groep burgers samen om beleidskeuzes te overwegen 
-            en aanbevelingen te doen. Deze panels werken onafhankelijk en worden vaak begeleid door experts.
-        </p>
-        <p>
-            Dit platform ondersteunt het proces door tools te bieden voor rekrutering, organisatie, bijeenkomsten, 
-            en het delen van resultaten.
-        </p>
-        <p>
-            <strong>Waarom zijn burgerpanels belangrijk?</strong><br>
-            Ze geven een directe stem aan burgers en bevorderen participatie in beleidsvorming. 
-            Dit zorgt voor meer transparantie en vertrouwen in het beleid.
-        </p>
-        <a href="https://dewakkereburger.be/burgerpanels/" target="_blank" class="btn btn-primary mt-3">
-            Meer informatie over burgerpanels
-        </a>
+    <div class="row py-4">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold">Wat zijn Burgerpanels?</h1>
+        </div>
     </div>
-</div>
+    
+    <!-- Hero Section -->
+    <div class="row align-items-center py-5">
+        <!-- Image Section -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <img src="/images/citizenPanel5.png" alt="Burgerpanel" class="img-fluid rounded shadow">
+        </div>
 
-<div class="row mt-5">
-    <div class="col-12 text-center">
-        <h3>Voorbeelden van Burgerpanels</h3>
+        <!-- Content Section -->
+        <div class="col-lg-6">
+            <div class="mb-4">
+                <p class="mb-3 fs-5">
+                    Burgerpanels brengen een representatieve groep burgers samen om beleidskeuzes te overwegen
+                    en aanbevelingen te doen. Deze panels werken onafhankelijk en worden vaak begeleid door experts.
+                </p>
+                <p class="mb-3 fs-5">
+                    Dit platform ondersteunt het proces door tools te bieden voor rekrutering, organisatie, bijeenkomsten,
+                    en het delen van resultaten.
+                </p>
+            </div>
+            <div class="bg-primary bg-opacity-10 p-4 rounded mb-4 border-start border-primary border-5">
+                <h4 class="fw-bold">Waarom zijn burgerpanels belangrijk?</h4>
+                <p class="mb-0">
+                    Ze geven een directe stem aan burgers en bevorderen participatie in beleidsvorming.
+                    Dit zorgt voor meer transparantie en vertrouwen in het beleid.
+                </p>
+            </div>
+            <a href="https://dewakkereburger.be/burgerpanels/" target="_blank" class="btn btn-primary btn-lg">
+                Meer informatie over burgerpanels <i class="bi bi-box-arrow-up-right ms-2"></i>
+            </a>
+        </div>
     </div>
 
     <!-- Examples Section -->
-    <div class="col-lg-4 col-sm-12 mt-4">
-        <h5>Federale Partijfinanciering</h5>
-        <p>
-            Een panel over partijfinanciering op initiatief van diverse organisaties.
-        </p>
-        <a href="https://www.weneedtotalk.be/nl/burgerdebat" target="_blank" class="btn btn-secondary btn-sm">
-            Lees meer
-        </a>
-    </div>
-    <div class="col-lg-4 col-sm-12 mt-4">
-        <h5>Masterplan voor de Dijle</h5>
-        <p>
-            Een panel in Mechelen dat zich richtte op het masterplan voor de Dijle.
-        </p>
-        <a href="https://www.mechelen.be/burgerpanel" target="_blank" class="btn btn-secondary btn-sm">
-            Lees meer
-        </a>
-    </div>
-    <div class="col-lg-4 col-sm-12 mt-4">
-        <h5>Zoet Water Ontwikkeling</h5>
-        <p>
-            Een panel in Oud-Heverlee over de ontwikkeling van de site ‘Zoet Water’.
-        </p>
-        <a href="https://www.vlaanderen.be/intern/goede-voorbeelden/burgerberaad-voor-het-zoet-water" target="_blank" class="btn btn-secondary btn-sm">
-            Lees meer
-        </a>
-    </div>
-</div>
+    <div class="row py-5">
+        <div class="col-12 text-center mb-5">
+            <h2 class="fw-bold">Voorbeelden van Burgerpanels</h2>
+            <p class="lead text-muted">Inspirerende cases uit heel België</p>
+        </div>
 
-<div class="row mt-5">
-    <div class="col-12 text-center">
-        <h3>Hoe werkt een burgerpanel?</h3>
-        <p>
-            Burgerpanels volgen een goed gedefinieerd proces: van planning en rekrutering tot bijeenkomsten 
-            en het delen van resultaten. Lees meer over de verschillende fasen en hoe dit platform ondersteuning biedt.
-        </p>
-        <a href="@Url.Action("Process", "Panel")" class="btn btn-success mt-3">Lees meer over het proces</a>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Federale Partijfinanciering</h5>
+                    <p class="card-text">
+                        Een panel over partijfinanciering op initiatief van diverse organisaties.
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="https://www.weneedtotalk.be/nl/burgerdebat" target="_blank" class="btn btn-outline-primary">
+                        Lees meer <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Masterplan voor de Dijle</h5>
+                    <p class="card-text">
+                        Een panel in Mechelen dat zich richtte op het masterplan voor de Dijle.
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="https://www.mechelen.be/burgerpanel" target="_blank" class="btn btn-outline-primary">
+                        Lees meer <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Zoet Water Ontwikkeling</h5>
+                    <p class="card-text">
+                        Een panel in Oud-Heverlee over de ontwikkeling van de site 'Zoet Water'.
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="https://www.vlaanderen.be/intern/goede-voorbeelden/burgerberaad-voor-het-zoet-water" target="_blank" class="btn btn-outline-primary">
+                        Lees meer <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process CTA Section -->
+    <div class="row py-5 text-center">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4">Hoe werkt een burgerpanel?</h2>
+            <p class="lead mb-4">
+                Burgerpanels volgen een goed gedefinieerd proces: van planning en rekrutering tot bijeenkomsten
+                en het delen van resultaten. Lees meer over de verschillende fasen en hoe dit platform ondersteuning biedt.
+            </p>
+            <a href="@Url.Action("Process", "Panel")" class="btn btn-success btn-lg">
+                Lees meer over het proces <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
     </div>
 </div>
