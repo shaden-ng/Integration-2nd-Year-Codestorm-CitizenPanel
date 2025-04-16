@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.InvitationManager;
@@ -29,8 +30,9 @@ public class ParticipateController : Controller
         return View();
     }
     
-    public IActionResult AcceptedByUser(long id)
+    public IActionResult AcceptedByUser(long id, string securityCode)
     {
+        ViewBag.Code = securityCode;
         var panelMember = _userManager.GetCandidateById(id);
         return View(panelMember);   
     }
@@ -49,7 +51,7 @@ public class ParticipateController : Controller
         {
             var panelMember = _userManager.GetCandidateById(invitation.Candidate.Id); //TODO kan zn null
             
-            return View("AcceptedByUser", panelMember);
+            return RedirectToAction("AcceptedByUser", new { id = panelMember.Id, securityCode = model.SecurityCode });
         }
         else
         {
@@ -59,10 +61,10 @@ public class ParticipateController : Controller
 
     
     [HttpPost]
-    public IActionResult ConfirmParticipation(long id)
+    public IActionResult ConfirmParticipation(Candidate candidate, string securityCode)
     {
-            var candidate = _userManager.AddCandidate(id);
-            return View("ConfirmParticipation", candidate);
+        _userManager.UpdateCandidate(candidate, securityCode);
+        return View("ConfirmParticipation", candidate);
     }
 
     [HttpPost]
@@ -115,18 +117,12 @@ public class ParticipateController : Controller
     [HttpGet]
     public IActionResult Index(string code)
     {
-        // Verify the code (add your verification logic here)
-        // if (string.IsNullOrEmpty(code) || !VerifyCode(code))
-        // {
-        //     return BadRequest("Invalid code.");
-        // }
         if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }
 
         // Pass the code to the view
-        // ViewBag.Code = code;
         ViewBag.Code = code;
         return View();
     }

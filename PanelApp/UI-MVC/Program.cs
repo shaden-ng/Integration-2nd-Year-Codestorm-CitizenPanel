@@ -1,13 +1,16 @@
+using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL.EF;
+using PanelApp.DAL.lotteryRepository;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
@@ -21,20 +24,20 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // Haal de connection string op uit de environment variable
-// var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL");
-//                        // ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-// if (!string.IsNullOrEmpty(connectionString))
-// {
-// //Configureer de database met PostgreSQL
-//     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//     {
-//         dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//     });
-//
-// }
+ // var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                         // ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+ // if (!string.IsNullOrEmpty(connectionString))
+ // {
+ // //Configureer de database met PostgreSQL
+ //     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+ //     {
+ //         dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+ //    });
+ //
+ // }
 if(!string.IsNullOrEmpty(connectionString))
 {
-// Add services to the container.
+ // Add services to the container.
     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     {
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
@@ -55,11 +58,15 @@ builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
+builder.Services.AddScoped<ILotteryRepository, LotteryRepository>();
+builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
+// builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
+// builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>
@@ -117,9 +124,12 @@ using (var scope = app.Services.CreateScope())
         await identitySeeder.SeedAsync();
         // seeding
         DataSeeder.Seed(panelAppDbContext);
+        
+        // Seed candidates data
+        var candidateDataSeeder = scope.ServiceProvider.GetService<CandidateDataSeeder>();
+        // await candidateDataSeeder.SeedCandidatesAsync();
     }
 }
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

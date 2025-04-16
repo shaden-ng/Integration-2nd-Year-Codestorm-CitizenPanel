@@ -37,4 +37,10 @@ public class UserRepository : IUserRepository
     {
         return _context.Candidates.Include(c => c.Name);
     }
+
+    public void UpdateCandidate(Candidate candidate, string securityCode)
+    {
+        _context.Candidates.Update(candidate);
+        _context.SaveChanges();
+    }
 }

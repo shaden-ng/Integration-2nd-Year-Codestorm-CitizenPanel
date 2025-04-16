@@ -1,10 +1,35 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const form = document.getElementById('invitationForm') as HTMLFormElement;
     const qrCodeImage = document.getElementById('qrCodeImage') as HTMLImageElement;
     const invitationUrlLink = document.getElementById('invitationUrl');
     const securityCodeText = document.getElementById('securityCode');
     const qrCodeWrapper = document.getElementById('qrCodeWrapper'); // For showing the QR code
     const urlAndSecurityCodeWrapper = document.getElementById('urlAndSecurityCodeWrapper'); // For showing the URL
+
+    //Fetch and populate dropdowns
+    const populateDropdown = async (url: string, dropdownId: string): Promise<void> => {
+        const response = await fetch(url);
+        const data: { id: number; name: string }[] = await response.json();
+        console.log(`Data for ${dropdownId}:`, data); // Add logging to verify data
+        const dropdown = document.getElementById(dropdownId) as HTMLSelectElement | null;
+
+        if (dropdown) {
+            data.forEach((item: { id: number; name: string }) => {
+                const option = document.createElement('option');
+                option.value = item.id.toString();
+                option.textContent = item.name;
+                dropdown.appendChild(option);
+            });
+        } else {
+            console.error(`Dropdown element with id "${dropdownId}" not found.`);
+        }
+    };
+
+    await Promise.all([
+        populateDropdown('/api/candidates', 'candidateId'),
+        populateDropdown('/api/panels', 'panelId'),
+        populateDropdown('/api/lotteries', 'lotteryId')
+    ]);
 
 
     form.addEventListener('submit', async (event) => {
@@ -17,12 +42,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         event.preventDefault(); // Only prevent default if form is valid
 
-        const candidateId = (document.getElementById('candidateId') as HTMLInputElement).value;
-        const panelId = (document.getElementById('panelId') as HTMLInputElement).value;
-        const lotteryId = (document.getElementById('lotteryId') as HTMLInputElement).value;
+        const candidateId = (document.getElementById('candidateId') as HTMLSelectElement).value;
+        const panelId = (document.getElementById('panelId') as HTMLSelectElement).value;
+        const lotteryId = (document.getElementById('lotteryId') as HTMLSelectElement).value;
         const startDate = (document.getElementById('startDate') as HTMLInputElement).value;
         const endDate = (document.getElementById('endDate') as HTMLInputElement).value;
 
+        if (!candidateId || !panelId || !lotteryId || !startDate || !endDate) {
+            console.error('One or more form fields are missing.');
+            return;
+        }
+        
         const invitation = {
             CandidateId: parseInt(candidateId),
             PanelId: parseInt(panelId),

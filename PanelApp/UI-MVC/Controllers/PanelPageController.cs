@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
@@ -34,6 +35,7 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
+    [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
     {

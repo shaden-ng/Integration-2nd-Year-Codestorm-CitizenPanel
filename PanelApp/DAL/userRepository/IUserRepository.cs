@@ -9,4 +9,5 @@ public interface IUserRepository
     public Candidate CreateCandidate(Candidate candidate);
     public IEnumerable<Candidate> ReadAllCandidates();
     IEnumerable<Candidate> ReadAllCandidatesWithName();
+    public void UpdateCandidate(Candidate candidate, string securityCode);
 }

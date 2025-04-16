@@ -52,4 +52,10 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadAllCandidatesWithName();
     }
+
+    public void UpdateCandidate(Candidate candidate, string securityCode)
+    {
+        candidate.AccessCode = securityCode;
+        _userRepository.UpdateCandidate(candidate, securityCode);
+    }
 }
