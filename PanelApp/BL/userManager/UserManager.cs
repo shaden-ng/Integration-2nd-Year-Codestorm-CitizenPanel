@@ -39,7 +39,7 @@ public class UserManager: IUserManager
             
         };
 
-        _userRepository.AddCandidate(cand);
+        _userRepository.CreateCandidate(cand);
         return cand;
     }
     

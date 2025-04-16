@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.meetingManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL.EF;
+using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
@@ -55,6 +57,8 @@ builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
+builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
