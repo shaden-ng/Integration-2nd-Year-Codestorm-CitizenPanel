@@ -1,0 +1,52 @@
+@model NewPanelPageViewModel
+
+@{
+    ViewBag.Title = "Aanbeveling aanmaken";
+    Layout = "_Layout";
+}
+
+<form asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" method="post">
+    <section class="mt-3">
+        <h2 class="text-center">Panel page</h2>
+        <div class="container-fluid mt-3">
+            <div class="form-group">
+                <label for="TitlePanelPage" asp-for="Title">Titel</label>
+                <input type="text" id="TitlePanelPage" name="Title" class="form-control" placeholder="Vul je titel in"/>
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="DescriptionPanelPage" asp-for="Description">Beschrijving</label>
+                <input type="text" id="DescriptionPanelPage" name="Description" class="form-control" placeholder="Description"/>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-3">
+        <h2 class="text-center">Aanbevelingen aanmaken</h2>
+        <div class="container-fluid">
+            <div id="recommendations">
+                <div class="recommendation-item">
+                    <div class="form-group mt-3">
+                        <label asp-for="Title">Titel aanbeveling</label>
+                        <input type="text" name="Recommendations[0].Title" class="form-control" placeholder="Vul je titel in"/>
+                        <span asp-validation-for="Recommendations" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label asp-for="Description">Beschrijving</label>
+                        <input type="text" name="Recommendations[0].Description" class="form-control" placeholder="Description"/>
+                        <span asp-validation-for="Recommendations" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-2" type="button" id="addRecommendationButton">Aanbeveling toevoegen</button>
+
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-primary">aanmaken</button>
+            </div>
+        </div>
+    </section>
+</form>

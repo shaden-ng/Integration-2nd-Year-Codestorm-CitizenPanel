@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
@@ -101,4 +102,8 @@ public class PanelRepository: IPanelRepository
         return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
 
+    // public Recommendation Recommendation()
+    // {
+    //     
+    // }
 }

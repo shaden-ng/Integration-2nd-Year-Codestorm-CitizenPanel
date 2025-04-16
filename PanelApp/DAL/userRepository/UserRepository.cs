@@ -21,7 +21,7 @@ public class UserRepository : IUserRepository
             .FirstOrDefault(c => c.Id == id);
     }
     
-    public Candidate AddCandidate(Candidate candidate)
+    public Candidate CreateCandidate(Candidate candidate)
     {
         _context.Candidates.Add(candidate);
         _context.SaveChanges();
