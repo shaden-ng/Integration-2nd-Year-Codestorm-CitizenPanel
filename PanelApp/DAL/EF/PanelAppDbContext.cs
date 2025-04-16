@@ -88,6 +88,19 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         //     .HasForeignKey<Timeline>(timeline => timeline.Id)
         //     .IsRequired();
 
+        modelBuilder.Entity<Panel>()
+            .HasOne(p => p.PanelPage)
+            .WithOne(pp => pp.Panel)   // PanelPage has one Panel
+            .HasForeignKey<PanelPage>(pp => pp.PanelId);
+        
+        modelBuilder.Entity<PanelPage>()
+            .Property(pp => pp.Status)
+            .HasConversion<string>();
+        
+        modelBuilder.Entity<PanelPage>()
+            .Property(pp => pp.InformationType)
+            .HasConversion<string>();
+        
         modelBuilder.Entity<Candidate>(entity =>
         {
             entity.OwnsOne(c => c.Name, name =>

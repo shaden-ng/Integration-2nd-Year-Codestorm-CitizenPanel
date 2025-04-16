@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.meetingManager;
+using PanelApp.BL.panelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -10,18 +11,39 @@ namespace PanelApp.UI.Web.Controllers;
 public class PanelPageController : Controller
 {
     private readonly IMeetingManager _meetingManager;
-
-    public PanelPageController(IMeetingManager meetingManager)
+    private readonly IPanelManager _panelManager;
+    
+    public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager)
     {
         _meetingManager = meetingManager;
+        _panelManager = panelManager;
     }
-    
+
+    [HttpGet]
+    public IActionResult Index(long panelId)
+    {
+        ViewBag.PanelId = panelId;
+        var panel = _panelManager.GetPanelById(panelId);
+        if (panel == null)
+        {
+            return NotFound();
+        }
+
+        var panelPage = panel.PanelPage;
+        if (panelPage == null)
+        {
+            return NotFound();
+        }
+        return View(panelPage);
+    }
+
     [HttpGet]
     public IActionResult AddPanelPageWithRecommendation()
     {
         return View();
     }
     
+    [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult AddPanelPage()
     {

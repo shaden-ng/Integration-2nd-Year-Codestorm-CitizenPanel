@@ -83,7 +83,9 @@ public class PanelRepository: IPanelRepository
 
     public Panel ReadPanelById(long panelId)
     {
-        return _context.Panels.Single(panel => panel.Id == panelId);
+        return _context.Panels
+            .Include(p => p.PanelPage)
+            .Single(panel => panel.Id == panelId);
     }
 
     public Organization ReadOrgByUserName(string userId)
