@@ -1,6 +1,24 @@
+@model PanelApp.UI.Web.Models.AboutViewModel
+
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Over BurgerPanels";
     Layout = "_Layout";
 }
 
-<h2>Lopende panels</h2>
+<div class="container mt-4">
+    <div class="row text-center">
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <img src="/images/citizenPanel2.png"
+                 alt="Burgerpanel 1" class="rounded img-fluid">
+            <h3 class="mt-3">Duurzaamheid en Klimaat</h3>
+            <p>
+                Duurzaamheid draait om het verantwoord omgaan met natuurlijke hulpbronnen, zodat toekomstige generaties ook in hun behoeften kunnen voorzien. 
+                Klimaatverandering, veroorzaakt door broeikasgassen, leidt tot extreme weersomstandigheden en zeespiegelstijging. 
+                Door hernieuwbare energie, circulaire economie en energiebesparing kunnen we de impact verminderen en een leefbare planeet behouden.
+            </p>
+            <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="PanelPage" asp-action="AddPanelPage">
+                Bekijken 
+            </a>
+        </div>
+    </div>
+</div>

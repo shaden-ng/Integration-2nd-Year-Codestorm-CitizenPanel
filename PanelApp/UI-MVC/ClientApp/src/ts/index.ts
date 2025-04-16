@@ -7,6 +7,7 @@ import './invitation.ts'
 import './participate.ts'
 import './thankYou'
 import './submitParticipation'
+import './recommendation'
 
 console.log('The \'index\' bundle has been loaded!');
 

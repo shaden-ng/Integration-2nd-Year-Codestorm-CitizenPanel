@@ -1,0 +1,15 @@
+@model PanelApp.BL.Domain.citizenpanel.PanelPage
+
+@{
+    ViewBag.Title = "Aanmaken van een Panel Pagina";
+    Layout = "_Layout";
+}
+
+@if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+{
+    <div>
+        <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation">
+            Maak nieuw Panel Pagina aan
+        </a>
+    </div>
+}

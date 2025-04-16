@@ -1,11 +1,10 @@
-@using PanelApp.DAL.userRepository
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - BurgerPanel</title>
-    
+
     <link rel="stylesheet" href="~/dist/site.css"/>
     <script type="module" src="~/dist/index.entry.js" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
@@ -50,6 +49,9 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Add">Maak Panel</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
+                        </li>
                     }
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
@@ -60,9 +62,12 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
-                    </li>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Aanbeveling</a>
+                        </li>
+                    }
                 </ul>
                 <div class="ms-auto d-flex align-items-center">
                     <partial name="_LoginPartial"/>
