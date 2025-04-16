@@ -29,6 +29,7 @@
       </PackageReference>
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+      <PackageReference Include="ScottPlot" Version="5.0.55" />
     </ItemGroup>
 
     <ItemGroup>
@@ -45,6 +46,7 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
     </ItemGroup>
     
     <ItemGroup>
@@ -57,7 +59,6 @@
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
-      <Folder Include="wwwroot\images\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
@@ -65,12 +66,9 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Folder Include="Controllers\Api\" />
-    </ItemGroup>
-    
-    <ItemGroup>
-      <Folder Include="Controllers\Api\" />
       <Folder Include="Models\Dto\" />
+      <Folder Include="wwwroot\images\" />
+      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
       <Folder Include="wwwroot\images\" />
     </ItemGroup>
     

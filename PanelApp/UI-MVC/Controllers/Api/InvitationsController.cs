@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.util;
 using PanelApp.BL.InvitationManager;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -62,5 +60,4 @@ public class InvitationsController : ControllerBase
             QrCode = invitation.QrCode,
         });
     }
-
 }

@@ -1,0 +1,37 @@
+@model PanelApp.BL.Domain.citizenpanel.PanelPage
+
+@{
+    ViewBag.Title = "Panel Pagina";
+    Layout = "_Layout";
+}
+
+<h2>Panel Page</h2>
+
+<section class="mt-3">
+    <div class="row mb-3">
+        <span class="col-sm-2 fw-bold">Titel</span>
+        <span class="col-sm-10">@Model.Title</span>
+    </div>
+    <div class="row mb-3">
+        <span class="col-sm-2 fw-bold">Beschrijving</span>
+        <span class="col-sm-10">@Model.Description</span>
+    </div>
+</section>
+
+<section class="mt-3">
+    <h3>Aanbevelingen</h3>
+            @foreach (var recommendation in Model.Recommendations)
+            {
+                <li class="list-group-item">
+                    <div class="row mb-3">
+                        <span class="col-sm-2 fw-bold">Titel</span>
+                        <span class="col-sm-10">@recommendation.Title</span>
+                    </div>
+                    <div class="row mb-3">
+                        <span class="col-sm-2 fw-bold">Beschrijving</span>
+                        <span class="col-sm-10">@recommendation.Description</span>
+                    </div>
+                    @* <small>Van: @recommendation.Period.StartDate.ToShortDateString() tot @recommendation.Period.EndDate.ToShortDateString()</small> *@
+                </li>
+            }
+</section>

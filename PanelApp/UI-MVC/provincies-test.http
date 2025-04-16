@@ -1,0 +1,25 @@
+﻿GET https://provincies.incijfers.be/jiveservices/odata/GeoLevels('gemeente')/GeoItems('gemeente_11002')
+apikey: 4d245c4f-ca7c-4e6a-a18c-246cb549415c
+Accept: application/json
+
+
+
+### get all variables
+GET https://provincies.incijfers.be/jiveservices/odata/Variables
+apikey: 4d245c4f-ca7c-4e6a-a18c-246cb549415c
+Accept: application/json
+
+### get all geo levels
+GET provincies.incijfers.be/jiveservices/odata/DataSources
+apikey: 4d245c4f-ca7c-4e6a-a18c-246cb549415c
+Accept: application/json
+
+### 
+GET https://provincies.incijfers.be/jiveservices/odata/Variables('v1111a_tot_bevolking')/GeoLevels('gemeente')/PeriodLevels('year')/Periods('mrp')/Values
+apikey: 4d245c4f-ca7c-4e6a-a18c-246cb549415c
+Accept: application/json
+
+### 
+GET https://provincies.incijfers.be/jiveservices/odata/Variables('bev_voorlopig_voorlaadpunten')/DataSource
+apikey: 4d245c4f-ca7c-4e6a-a18c-246cb549415c
+Accept: application/json

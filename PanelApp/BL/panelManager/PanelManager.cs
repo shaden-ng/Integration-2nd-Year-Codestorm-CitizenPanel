@@ -1,6 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
-using PanelApp.DAL;
 using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.panelManager;
@@ -51,9 +50,9 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanelWithPanelManager(panelId);
     }
     
-    public IEnumerable<Panel> GetMyPanels()
+    public IEnumerable<Panel> GetAllPanels()
     {
-        return _repository.ReadMyPanels();
+        return _repository.ReadAllPanels();
     }
 
     public Panel GetPanelById(long panelId)

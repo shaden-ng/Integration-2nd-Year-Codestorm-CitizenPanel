@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.InvitationManager;
@@ -29,8 +30,9 @@ public class ParticipateController : Controller
         return View();
     }
     
-    public IActionResult AcceptedByUser(long id)
+    public IActionResult AcceptedByUser(long id, string securityCode)
     {
+        ViewBag.Code = securityCode;
         var panelMember = _userManager.GetCandidateById(id);
         return View(panelMember);   
     }
@@ -43,13 +45,13 @@ public class ParticipateController : Controller
     [HttpPost]
     public IActionResult SubmitParticipation(ParticipateViewModel model)
     {
-        var invitation = _invitationManager.GetInvitationBySecurityCode(model.SecurityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(model.SecurityCode);
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
             var panelMember = _userManager.GetCandidateById(invitation.Candidate.Id); //TODO kan zn null
             
-            return View("AcceptedByUser", panelMember);
+            return RedirectToAction("AcceptedByUser", new { id = panelMember.Id, securityCode = model.SecurityCode });
         }
         else
         {
@@ -59,10 +61,10 @@ public class ParticipateController : Controller
 
     
     [HttpPost]
-    public IActionResult ConfirmParticipation(long id)
+    public IActionResult ConfirmParticipation(Candidate candidate, string securityCode)
     {
-            var candidate = _userManager.AddCandidate(id);
-            return View("ConfirmParticipation", candidate);
+        _userManager.UpdateCandidate(candidate, securityCode);
+        return View("ConfirmParticipation", candidate);
     }
 
     [HttpPost]
@@ -75,7 +77,7 @@ public class ParticipateController : Controller
         }
 
         // Get the invitation first to check specific conditions
-        var invitation = _invitationManager.GetInvitationBySecurityCode(securityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(securityCode);
     
         if (invitation == null)
         {
@@ -115,18 +117,12 @@ public class ParticipateController : Controller
     [HttpGet]
     public IActionResult Index(string code)
     {
-        // Verify the code (add your verification logic here)
-        // if (string.IsNullOrEmpty(code) || !VerifyCode(code))
-        // {
-        //     return BadRequest("Invalid code.");
-        // }
         if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
         {
             return BadRequest("Invalid code.");
         }
 
         // Pass the code to the view
-        // ViewBag.Code = code;
         ViewBag.Code = code;
         return View();
     }
@@ -143,33 +139,4 @@ public class ParticipateController : Controller
         var candidate = _userManager.GetAllCandidatesWithName();
         return View(candidate);
     }
-    
-    
-    // [HttpPost]
-    // public IActionResult SubmitParticipation(ParticipationFormModel model)
-    // {
-    //     if (ModelState.IsValid)
-    //     {
-    //         // Save the data to the database (add your save logic here)
-    //         SaveParticipationData(model);
-    //         return RedirectToAction("ThankYou");
-    //     }
-    //     return View("Index", model);
-    // }
-    //
-    // private bool VerifyCode(string code)
-    // {
-    //     // Add your code verification logic here
-    //     return true; // Placeholder
-    // }
-    //
-    // private void SaveParticipationData(ParticipationFormModel model)
-    // {
-    //     // Add your data saving logic here
-    // }
-    //
-    // public IActionResult ThankYou()
-    // {
-    //     return View();
-    // }
 }

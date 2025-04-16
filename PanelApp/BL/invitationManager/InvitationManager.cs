@@ -8,6 +8,7 @@ namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
 using System;
 using System.Collections.Generic;
+
 using QRCoder;
 using DAL.selectionRepository;
 
@@ -52,6 +53,11 @@ public class InvitationManager : IInvitationManager
             using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
             using var qrCode = new PngByteQRCode(qrCodeData);
             return qrCode.GetGraphic(10);  // 10px per module
+        }
+
+        public Invitation GetInvitationWithCandidateBySecurityCode(string securityCode)
+        {
+            return _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
         }
 
         public bool VerifyCode(string securityCode)
@@ -117,11 +123,6 @@ public class InvitationManager : IInvitationManager
             if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
 
             _invitationRepository.DeleteInvitation(id);
-        }
-        
-        public Invitation GetInvitationBySecurityCode(string securityCode)
-        {
-            return _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
         }
 
         public Invitation GetInvitationByCandidate(Candidate candidate)

@@ -21,7 +21,7 @@ public class UserRepository : IUserRepository
             .FirstOrDefault(c => c.Id == id);
     }
     
-    public Candidate AddCandidate(Candidate candidate)
+    public Candidate CreateCandidate(Candidate candidate)
     {
         _context.Candidates.Add(candidate);
         _context.SaveChanges();
@@ -36,5 +36,11 @@ public class UserRepository : IUserRepository
     public IEnumerable<Candidate> ReadAllCandidatesWithName()
     {
         return _context.Candidates.Include(c => c.Name);
+    }
+
+    public void UpdateCandidate(Candidate candidate, string securityCode)
+    {
+        _context.Candidates.Update(candidate);
+        _context.SaveChanges();
     }
 }

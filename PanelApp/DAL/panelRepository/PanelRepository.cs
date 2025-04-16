@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
@@ -44,7 +45,7 @@ public class PanelRepository: IPanelRepository
         return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
     }
 
-    public IEnumerable<Panel> ReadMyPanels()
+    public IEnumerable<Panel> ReadAllPanels()
     {
         return _context.Panels;
     }
@@ -53,6 +54,7 @@ public class PanelRepository: IPanelRepository
     /*
      * Users
      */
+
     public IdentityUser ReadUserById(string userId)
     {
         // return _context.Users.Find(userId); 
@@ -100,4 +102,8 @@ public class PanelRepository: IPanelRepository
         return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
 
+    // public Recommendation Recommendation()
+    // {
+    //     
+    // }
 }
