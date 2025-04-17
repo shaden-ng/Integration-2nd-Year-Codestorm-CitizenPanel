@@ -6,7 +6,7 @@ namespace PanelApp.BL.meetingManager;
 
 public interface IMeetingManager
 {
-    PanelPage AddPanelPage(string title, string description, Status status, ICollection<Recommendation> recommendation);
+    PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation);
 
     Recommendation AddRecommendation(string title, string description, Status status, ICollection<Vote> votes,
         PanelPage panelPage);

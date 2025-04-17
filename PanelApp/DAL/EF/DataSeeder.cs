@@ -147,6 +147,16 @@ public class DataSeeder
             context.PanelPages.Add(panelPage);
         }
 
+        var panel = new Panel
+        {
+            Name = "Test Panel",
+            Description = "Dit is een test panel.",
+            Size = 10,
+            Logo = "citizenPanel3.jpeg",
+            LotteryCategory = lotteryCategory,
+            PanelManager = organization
+        };
+
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
@@ -190,6 +200,7 @@ public class DataSeeder
         context.AdminPlatform.Add(adminPlatform);
         context.Organizations.Add(organization);
         context.Panels.AddRange(panels);
+        context.Panels.Add(panel);
         
                 
         context.Candidates.Add(ka);

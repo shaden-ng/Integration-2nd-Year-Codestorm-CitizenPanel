@@ -55,6 +55,12 @@ public class PanelRepository: IPanelRepository
      * Users
      */
 
+    public Panel ReadPanelById(long panelId)
+    {
+        return _context.Panels
+            .Single(panel => panel.Id == panelId);
+    }
+
     public IdentityUser ReadUserById(string userId)
     {
         // return _context.Users.Find(userId); 
@@ -81,7 +87,7 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanelById(long panelId)
+    public Panel ReadPanelByIdWithPanelPage(long panelId)
     {
         return _context.Panels
             .Include(p => p.PanelPage)

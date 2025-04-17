@@ -2,31 +2,38 @@ using System.Collections;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.panelManager;
 using PanelApp.DAL.meetingRepository;
+using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.meetingManager;
 
 public class MeetingManager : IMeetingManager
 {
     
-    private readonly IMeetingRepository _repository;
-
-    public MeetingManager(IMeetingRepository repository)
+    private readonly IMeetingRepository _meetingRepository;
+    private readonly IPanelRepository _panelRepository;
+    
+    public MeetingManager(IMeetingRepository meetingRepository, IPanelRepository panelRepository)
     {
-        _repository = repository;
+        _meetingRepository = meetingRepository;
+        _panelRepository = panelRepository;
     }
     
-    public PanelPage AddPanelPage(string title, string description, Status status, ICollection<Recommendation> recommendation)
+    public PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation)
     {
+        var panel = _panelRepository.ReadPanelById(panelId);
         PanelPage panelPage = new PanelPage
         {
             Title = title,
             Description = description,
             Status = status,
+            PanelId = panelId,
+            Panel = panel,
             Recommendations = recommendation
         };
         //TODO validation
-        _repository.CreatePanelPage(panelPage);
+        _meetingRepository.CreatePanelPage(panelPage);
         
         return panelPage;
     }
@@ -42,13 +49,13 @@ public class MeetingManager : IMeetingManager
             PanelPage = panelPage
         };
         //TODO validation
-        _repository.CreateRecommendation(recommendation);
+        _meetingRepository.CreateRecommendation(recommendation);
         
         return recommendation;
     }
 
     public PanelPage GetPanelPageWithRecommendationById(long id)
     {
-        return _repository.ReadPanelPageWithRecommendationById(id);
+        return _meetingRepository.ReadPanelPageWithRecommendationById(id);
     } 
 }
