@@ -18,7 +18,7 @@ public class PanelsController : ControllerBase
     [HttpGet]
     public IActionResult GetPanels()
     {
-        var panels = _panelManager.GetAllPanels()
+        var panels = _panelManager.GetAllPanelsWithPanelPage()
             .Select(panel => new { panel.Id, panel.Name });
         return Ok(panels);
     }

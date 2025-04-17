@@ -18,7 +18,7 @@ public class PanelController: Controller
     [HttpGet]
     public IActionResult OngoingPanels()
     {
-        var panels = _panelManager.GetAllPanels(); // Fetch panels from the database
+        var panels = _panelManager.GetAllPanelsWithPanelPage(); // Fetch panels from the database
         return View(panels); // Pass panels to the view
     }
 
