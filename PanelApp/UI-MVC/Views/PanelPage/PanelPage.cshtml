@@ -22,7 +22,7 @@
     <h3>Aanbevelingen</h3>
             @foreach (var recommendation in Model.Recommendations)
             {
-                <li class="list-group-item">
+                <section class="mt-3">
                     <div class="row mb-3">
                         <span class="col-sm-2 fw-bold">Titel</span>
                         <span class="col-sm-10">@recommendation.Title</span>
@@ -31,7 +31,52 @@
                         <span class="col-sm-2 fw-bold">Beschrijving</span>
                         <span class="col-sm-10">@recommendation.Description</span>
                     </div>
-                    @* <small>Van: @recommendation.Period.StartDate.ToShortDateString() tot @recommendation.Period.EndDate.ToShortDateString()</small> *@
-                </li>
+                    @* @if (recommendation.Votes.Any()) *@
+                    @* { *@
+                    @*     @foreach (var vote in recommendation.Votes) *@
+                    @*     { *@
+                    @*         <div class="row mb-3"> *@
+                    @*             <span class="col-sm-2 fw-bold">Tegenstander</span> *@
+                    @*             <span class="col-sm-10">@vote.OppositionTotalVote</span> *@
+                    @*         </div> *@
+                    @*         <div class="row mb-3"> *@
+                    @*             <span class="col-sm-2 fw-bold">Voorstander</span> *@
+                    @*             <span class="col-sm-10">@vote.SupporterTotalVote</span> *@
+                    @*         </div> *@
+                    @*     } *@
+                    @* } *@
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#voting">stemmen</button>
+                </section>
+                
+                <section class="mt-3">
+                    <div class="modal fade" id="voting" tabindex="-1" aria-labelledby="votingLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="votingLabel">@recommendation.Title</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Bent u voor- of tegenstander van deze aanbeveling?
+                                </div>
+                                <div class="modal-footer">
+                                    @* <form asp-action="VoteOnRecommendation" method="post"> *@
+                                    @*     <input type="hidden" name="recommendationId" value="@recommendation.Id" /> *@
+                                    @*     <input type="hidden" name="isSupporter" value="false" /> *@
+                                    @*     <button type="submit" class="btn btn-secondary">Tegenstander</button> *@
+                                    @* </form> *@
+                                    @* *@
+                                    @* <form asp-action="VoteOnRecommendation" method="post"> *@
+                                    @*     <input type="hidden" name="recommendationId" value="@recommendation.Id" /> *@
+                                    @*     <input type="hidden" name="isSupporter" value="true" /> *@
+                                    @*     <button type="submit" class="btn btn-primary">Voorstander</button> *@
+                                    @* </form> *@
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             }
 </section>
+

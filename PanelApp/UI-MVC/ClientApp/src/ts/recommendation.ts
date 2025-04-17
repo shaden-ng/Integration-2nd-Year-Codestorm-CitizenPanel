@@ -13,6 +13,7 @@ export function addRecommendation(): void {
         <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control" />
         <label>Beschrijving</label>
         <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control" />
+        <button type="submit" class="btn btn-primary">stemmen</button>
     `;
  
     container.appendChild(newItem);

@@ -50,5 +50,31 @@ public class MeetingManager : IMeetingManager
     public PanelPage GetPanelPageWithRecommendationById(long id)
     {
         return _repository.ReadPanelPageWithRecommendationById(id);
-    } 
+    }
+
+    public Recommendation GetRecommendationById(long id)
+    {
+        return _repository.ReadRecommendationById(id);
+    }
+
+    public Recommendation GetRecommendationWithVotes(long id)
+    {
+        return _repository.ReadRecommendationWithVotes(id);
+    }
+
+    public Vote GetVoteById(long id)
+    {
+        return _repository.ReadVoteById(id);
+    }
+
+    // public void UpdateVotes(long votes, long totalAmount)
+    // {
+    //     var vote = _repository.ReadVoteById(votes);
+    //     vote.AgreementTotalVote = totalAmount;
+    //     vote.DisagreementTotalVote = totalAmount;
+    //     
+    //     _repository.UpdateVotes(votes, totalAmount);
+    // }
+    
+    //create votes en daarna update votes
 }

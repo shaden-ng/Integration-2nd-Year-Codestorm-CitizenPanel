@@ -5,7 +5,12 @@ namespace PanelApp.DAL.meetingRepository;
 
 public interface IMeetingRepository
 {
-    PanelPage CreatePanelPage(PanelPage panelPage);
-    Recommendation CreateRecommendation(Recommendation recommendation);
+    void CreatePanelPage(PanelPage panelPage);
+    void CreateRecommendation(Recommendation recommendation);
     PanelPage ReadPanelPageWithRecommendationById(long id);
+    Recommendation ReadRecommendationById(long id);
+    Recommendation ReadRecommendationWithVotes(long id);
+    Vote ReadVoteById(long id);
+    // void UpdateVotes(long votes, long totalAmount);
+    void CreateVote(Vote vote);
 }
