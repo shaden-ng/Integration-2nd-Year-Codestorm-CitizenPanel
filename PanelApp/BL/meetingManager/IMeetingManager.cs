@@ -11,4 +11,5 @@ public interface IMeetingManager
     Recommendation AddRecommendation(string title, string description, Status status, ICollection<Vote> votes,
         PanelPage panelPage);
     PanelPage GetPanelPageWithRecommendationById(long id);
+    PanelPage GetPanelPagelById(long panelPageId);
 }

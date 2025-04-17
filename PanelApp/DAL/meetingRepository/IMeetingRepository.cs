@@ -8,4 +8,5 @@ public interface IMeetingRepository
     PanelPage CreatePanelPage(PanelPage panelPage);
     Recommendation CreateRecommendation(Recommendation recommendation);
     PanelPage ReadPanelPageWithRecommendationById(long id);
+    PanelPage ReadPanelPageById(long panelPageId);
 }

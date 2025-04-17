@@ -57,5 +57,10 @@ public class MeetingManager : IMeetingManager
     public PanelPage GetPanelPageWithRecommendationById(long id)
     {
         return _meetingRepository.ReadPanelPageWithRecommendationById(id);
-    } 
+    }
+
+    public PanelPage GetPanelPagelById(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPageById(panelPageId);
+    }
 }

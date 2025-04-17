@@ -18,6 +18,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelPage> PanelPages { get; set; }
+    public DbSet<Post> Posts { get; set; }
     public DbSet<Step> Steps { get; set; }
     public DbSet<Survey> Surveys { get; set; }
     public DbSet<Timeline> Timelines { get; set; }
@@ -100,6 +101,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<PanelPage>()
             .Property(pp => pp.InformationType)
             .HasConversion<string>();
+        
+        modelBuilder.Entity<Post>()
+            .HasOne(post => post.PanelPage)
+            .WithMany(panelPage => panelPage.Posts) 
+            .HasForeignKey(post => post.PanelPageId)
+            .IsRequired();
         
         modelBuilder.Entity<Candidate>(entity =>
         {

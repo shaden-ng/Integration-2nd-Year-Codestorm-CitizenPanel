@@ -34,4 +34,9 @@ public class MeetingRepository : IMeetingRepository
             .Include(p => p.Recommendations)
             .FirstOrDefault(p => p.Id == id);
     }
+
+    public PanelPage ReadPanelPageById(long panelPageId)
+    {
+        return _context.PanelPages.Find(panelPageId);
+    }
 }
