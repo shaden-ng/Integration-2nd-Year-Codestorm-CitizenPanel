@@ -15,6 +15,8 @@ public interface IPanelManager
 
     public IEnumerable<Panel> GetAllPanels();
 
+    public Panel GetPanelByIdWithPanelPage(long panelId);
+
     public Panel GetPanelById(long panelId);
 
     /*

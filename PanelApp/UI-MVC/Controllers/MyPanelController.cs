@@ -35,7 +35,7 @@ public class MyPanelController : Controller
     [HttpGet]
     public IActionResult Details(int id)
     {
-        var song = _manager.GetPanelById(id);
+        var song = _manager.GetPanelByIdWithPanelPage(id);
         return View(song);
     }
 

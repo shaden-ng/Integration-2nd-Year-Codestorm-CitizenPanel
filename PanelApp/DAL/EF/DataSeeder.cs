@@ -1,4 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
@@ -69,12 +70,89 @@ public class DataSeeder
             RequiredAnswer = "test"
         };
 
-        Panel panel = new Panel
+        var panels = new List<Panel>
         {
-            Id = 1,
-            Name = "The Mental Condition",
-            Size = 156,
-            Logo = "./images/CodeStromLogo.png",
+            new Panel
+            {
+                Name = "Duurzaamheid en Klimaat",
+                Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen om toekomstige generaties te ondersteunen. Klimaatverandering leidt tot extreme weersomstandigheden, maar door hernieuwbare energie en energiebesparing kunnen we de impact verminderen.",
+                Size = 156,
+                Logo = "citizenPanel2.png",
+                LotteryCategory = lotteryCategory,
+                PanelManager = organization
+            },
+            new Panel
+            {
+                Name = "Federale Partijfinanciering",
+                Description = "Dit panel richt zich op het analyseren en verbeteren van de transparantie en eerlijkheid in de financiering van federale politieke partijen. Het doel is om concrete aanbevelingen te formuleren die bijdragen aan een eerlijk en transparant beleid.",
+                Size = 100,
+                Logo = "citizenPanel4.png",
+                LotteryCategory = lotteryCategory,
+                PanelManager = organization
+            },
+            new Panel
+            {
+                Name = "Toekomst van Mobiliteit",
+                Description = "Dit panel onderzoekt innovatieve en duurzame manieren om mobiliteit in steden en dorpen te verbeteren. Ideeën zoals fietssnelwegen, deelmobiliteit en milieuvriendelijke vervoersopties komen aan bod.",
+                Size = 120,
+                Logo = "citizenPanel6.jpg",
+                LotteryCategory = lotteryCategory,
+                PanelManager = organization
+            },
+            new Panel
+            {
+                Name = "Sociale Inclusie en Gemeenschap",
+                Description = "Het panel streeft naar meer sociale cohesie door barrières te identificeren en oplossingen te bieden voor inclusie van kwetsbare groepen binnen de gemeenschap.",
+                Size = 90,
+                Logo = "citizenPanel3.jpeg",
+                LotteryCategory = lotteryCategory,
+                PanelManager = organization
+            },
+            new Panel
+            {
+                Name = "Participatie bij Stedelijke Planning",
+                Description = "Burgers worden uitgenodigd om deel te nemen aan de stedelijke planning van hun gemeente. Hier worden ideeën gedeeld over infrastructuur, mobiliteit en leefbaarheid.",
+                Size = 150,
+                Logo = "citizenPanel5.png",
+                LotteryCategory = lotteryCategory,
+                PanelManager = organization
+            }
+        };
+        
+        // Associate a variety of PanelPages for each Panel
+        var informationTypes = new[] { InformationType.DOCUMENT, InformationType.IMAGE, InformationType.VIDEO, InformationType.TEXT, InformationType.DOCUMENT };
+        for (int i = 0; i < panels.Count; i++)
+        {
+            InformationType type = informationTypes[i % informationTypes.Length];
+            string content = type switch
+            {
+                InformationType.TEXT => $"Welkom bij het panel {panels[i].Name}. In deze sessie onderzoeken we belangrijke thema’s en vragen we je mening om samen aanbevelingen te formuleren.",
+                InformationType.DOCUMENT => "https://example.com/docs/voorbeeld-document.pdf", // Replace with real link or public test doc
+                InformationType.VIDEO => "https://www.youtube.com/embed/dQw4w9WgXcQ", // Embed link for testing
+                InformationType.IMAGE => "/images/citizenPanel4.png",
+                _ => "Geen informatie beschikbaar"
+            };
+
+            var panelPage = new PanelPage
+            {
+                Id = panels[i].Id,
+                Title = $"Introductie voor {panels[i].Name}",
+                Description = content,
+                InformationType = type,
+                Status = Status.ACTIVE,
+                Recommendations = new List<Recommendation>(),
+                Panel = panels[i]
+            };
+
+            context.PanelPages.Add(panelPage);
+        }
+
+        var panel = new Panel
+        {
+            Name = "Test Panel",
+            Description = "Dit is een test panel.",
+            Size = 10,
+            Logo = "citizenPanel3.jpeg",
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
@@ -121,7 +199,9 @@ public class DataSeeder
 
         context.AdminPlatform.Add(adminPlatform);
         context.Organizations.Add(organization);
+        context.Panels.AddRange(panels);
         context.Panels.Add(panel);
+        
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);

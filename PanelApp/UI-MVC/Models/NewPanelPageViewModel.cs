@@ -5,7 +5,7 @@ namespace PanelApp.UI.Web.Models;
 
 public class NewPanelPageViewModel
 {
-    public long Id { get; set; }
+    public long PanelId { get; set; }
     public string Title { get; set; }
     public string Description { get; set; }
     public Status Status { get; set; }

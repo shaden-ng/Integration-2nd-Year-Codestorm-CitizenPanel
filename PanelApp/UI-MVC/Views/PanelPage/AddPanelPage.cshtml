@@ -1,4 +1,4 @@
-@model PanelApp.BL.Domain.citizenpanel.PanelPage
+@model PanelApp.BL.Domain.citizenpanel.Panel
 
 @{
     ViewBag.Title = "Aanmaken van een Panel Pagina";
@@ -7,8 +7,11 @@
 
 @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
 {
+    <input type="hidden" name="panelId" value="@ViewBag.PanelId"/>
     <div>
-        <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation">
+        <a class="btn btn-primary btn-lg mt-2" 
+           asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation"
+           asp-route-panelId="@Model.Id">
             Maak nieuw Panel Pagina aan
         </a>
     </div>
