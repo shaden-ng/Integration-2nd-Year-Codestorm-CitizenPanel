@@ -9,4 +9,6 @@ public interface IUserManager
     public Candidate AddCandidate(long id);
     public IEnumerable<Candidate> GetAllCandidates();
     public IEnumerable<Candidate> GetAllCandidatesWithName();
+    public IEnumerable<Candidate> GetAllCandidatesWithCriteria(Dictionary<string, string> requiredCriteria);
+
 }

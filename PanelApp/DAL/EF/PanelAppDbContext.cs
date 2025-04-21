@@ -35,6 +35,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<CitizenCriteria> Selections { get; set; }
+    public DbSet<Criteria> Criteria { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }

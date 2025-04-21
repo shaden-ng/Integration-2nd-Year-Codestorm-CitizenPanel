@@ -14,12 +14,13 @@ public class Candidate : IRole, IAccountDetails
     public Gender Gender { get; set; }
     public DateTime DateOfBirth { get; set; }
     public string Municipality { get; set; }
-    public string Criteria { get; set; }
+    //public string Criteria { get; set; } //replaced with an ICollection.
     public AccessCode AccessCode { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
     public int Age => CalculateAge();
+    public ICollection<Criteria> Criteria { get; set; }
     
     private int CalculateAge()
     {

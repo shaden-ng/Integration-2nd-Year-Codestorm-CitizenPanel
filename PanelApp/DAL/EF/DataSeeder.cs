@@ -82,6 +82,12 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
+        
+        //Criteria seeding
+        Criteria male = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "MALE" };
+        Criteria female = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "FEMALE" };
+        Criteria driver = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "CAR" };
+        Criteria biker = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "BIKE" };
 
         Candidate ka = new Candidate
         {
@@ -93,6 +99,7 @@ public class DataSeeder
             Username = "Kaleung",
             Password = "Password123",
             AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, driver}
         };
         
         Candidate said = new Candidate
@@ -104,7 +111,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode()
+            AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, driver}
         };
         
         Candidate shaden = new Candidate
@@ -117,8 +125,8 @@ public class DataSeeder
             Username = "shaden",
             Password = "Password123",
             AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, biker}
         };
-
         /*
          * Database seeding
          */
@@ -126,10 +134,31 @@ public class DataSeeder
         context.AdminPlatform.Add(adminPlatform);
         context.Organizations.Add(organization);
         context.Panels.Add(panel);
+
+        context.Criteria.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
+        
+        //Seeding to test lottery
+        context.AddRange(
+            new Candidate
+            {
+                Criteria = new List<Criteria> { female, biker }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { female, driver }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { male, biker }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { male, driver }
+            });
         
         context.SaveChanges();
 

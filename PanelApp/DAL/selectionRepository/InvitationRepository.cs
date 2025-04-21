@@ -43,7 +43,9 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        return _context.Invitations.Include(i=> i.Candidate).SingleOrDefault(i => i.SecurityCode == securityCode);
+        return _context.Invitations
+            .Include(i=> i.Candidate)
+            .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
     public Invitation ReadInvitationsByQrCode(string qrCode)

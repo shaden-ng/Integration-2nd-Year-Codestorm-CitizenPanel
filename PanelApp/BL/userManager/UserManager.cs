@@ -35,7 +35,7 @@ public class UserManager: IUserManager
             DateOfBirth = candidate.DateOfBirth,
             Gender = candidate.Gender,
             Municipality = candidate.Municipality,
-            Criteria = criteria
+            //Criteria = criteria
             
         };
 
@@ -51,5 +51,10 @@ public class UserManager: IUserManager
     public IEnumerable<Candidate> GetAllCandidatesWithName()
     {
         return _userRepository.ReadAllCandidatesWithName();
+    }
+
+    public IEnumerable<Candidate> GetAllCandidatesWithCriteria(Dictionary<string, string> requiredCriteria)
+    {
+        return _userRepository.ReadAllCandidatesWithCriteria(requiredCriteria);
     }
 }

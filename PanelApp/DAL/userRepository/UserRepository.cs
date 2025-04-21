@@ -37,4 +37,19 @@ public class UserRepository : IUserRepository
     {
         return _context.Candidates.Include(c => c.Name);
     }
+
+    public IEnumerable<Candidate> ReadAllCandidatesWithCriteria(Dictionary<string,string> requiredCriteria)
+    {
+        var query = _context.Candidates.Include(c => c.Criteria).AsQueryable();
+
+        foreach (var kvp in requiredCriteria)
+        {
+            string key = kvp.Key.ToUpper();
+            string value = kvp.Value.ToUpper();
+
+            query = query.Where(c =>
+                c.Criteria.Any(c => c.CriteriaKey == key && c.CriteriaValue == value));
+        }
+        return query.ToList();
+    }
 }
