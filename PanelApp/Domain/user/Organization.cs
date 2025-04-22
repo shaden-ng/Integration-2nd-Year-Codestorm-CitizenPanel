@@ -10,6 +10,7 @@ public class Organization: IRole
     public long Id { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
+    public string OrganizationName { get; set; }
     public double Population { get; set; }
     public double SubmancipalityAmount { get; set; }
     // public ICollection<Selection> Selections { get; set; }

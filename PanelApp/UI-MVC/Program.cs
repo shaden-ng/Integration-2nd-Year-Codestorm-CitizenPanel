@@ -3,9 +3,11 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using PanelApp.BL.invitationManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.userManager;
+using PanelApp.DAL.criteriaRepository;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.panelRepository;
 using PanelApp.DAL.selectionRepository;
@@ -55,6 +57,9 @@ builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddScoped<ICriteriaManager, CriteriaManager>();
+builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
+
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()

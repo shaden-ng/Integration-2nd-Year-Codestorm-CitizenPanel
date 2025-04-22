@@ -34,11 +34,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<Selection> Selections { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
-    public DbSet<CitizenCriteria> Selections { get; set; }
+    public DbSet<Criteria> Criterias { get; set; }
+    public DbSet<PanelCriteria> PanelCriterias { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
-    public DbSet<Quiz> Quizs { get; set; }
+    public DbSet<Quiz> Quizzes { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }
 
     public DbSet<Admin> Admins { get; set; }

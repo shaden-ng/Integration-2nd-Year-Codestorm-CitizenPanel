@@ -6,7 +6,8 @@ using PanelApp.BL.panelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
-
+    
+[Authorize (Roles = "organization")]
 public class MyPanelController : Controller
 {
     private readonly IPanelManager _manager;
@@ -38,8 +39,7 @@ public class MyPanelController : Controller
         var song = _manager.GetPanelById(id);
         return View(song);
     }
-
-    [Authorize (Roles = "admin")]
+    
     [HttpPost]
     public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
@@ -61,7 +61,7 @@ public class MyPanelController : Controller
         
         var addedPanel = _manager.AddPanel(panel.Name, panel.Size, "/uploads/" + stringFileName, org);
         //redirect to details page of the added panel
-        return RedirectToAction("Details", "MyPanel", new { id = addedPanel.Id });
+        return RedirectToAction("Add", "Criteria", new { id = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)

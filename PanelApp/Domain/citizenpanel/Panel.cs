@@ -18,7 +18,7 @@ public class Panel
     [Required]
     public Organization PanelManager { get; set; }
     // public User PanelManager { get; set; }
-        
+    public ICollection<PanelCriteria> PanelCriterias { get; set; } = new List<PanelCriteria>();
     
     //invitation
     public long InvitationAmount { get; set; }
@@ -30,5 +30,5 @@ public class Panel
     public ICollection<Survey> Surveys { get; set; }
     public ICollection<PanelPage> PanelPages { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCriteria CitizenCriteria { get; set; }
+    public PanelCriteria PanelCriteria { get; set; }
 }

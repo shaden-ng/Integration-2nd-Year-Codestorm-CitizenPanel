@@ -40,9 +40,9 @@ public class DataSeeder
         Admin admin = new Admin
         {
             Id = 456,
-            Password = "123456",
-            Username = "mark@kdg.be",
-            Name = fullNameMark,
+            Password = "Delim9%",
+            Username = "shaden@kdg.be",
+            Name = fullNameShaden,
             AdminPlatform = new AdminPlatform()
         };
 
@@ -58,8 +58,9 @@ public class DataSeeder
         Organization organization = new Organization
         {
             Id = 1,
-            Username = "shaden@kdg.be",
-            Password = "Delim9%",
+            Username = "mark@kdg.be",
+            Password = "Password123*",
+            OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
         adminPlatform.Organizations.Add(organization);
