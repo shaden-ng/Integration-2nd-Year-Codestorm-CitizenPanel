@@ -1,4 +1,3 @@
-@using PanelApp.DAL.userRepository
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -59,6 +58,9 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Index">Mijn
                                 Panelen</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
+                        </li>
                     }
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
@@ -69,10 +71,12 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Participate"
-                           asp-action="CandidateInfo">Candidate</a>
-                    </li>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Aanbeveling</a>
+                        </li>
+                    }
                 </ul>
                 <div class="ms-auto d-flex align-items-center">
                     <partial name="_LoginPartial"/>

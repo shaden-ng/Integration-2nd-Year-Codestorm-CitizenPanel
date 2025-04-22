@@ -6,7 +6,9 @@ namespace PanelApp.DAL.userRepository;
 public interface IUserRepository
 {
     public Candidate ReadCandidateById(long id);
-    public Candidate AddCandidate(Candidate candidate);
+    public Candidate CreateCandidate(Candidate candidate);
     public IEnumerable<Candidate> ReadAllCandidates();
     IEnumerable<Candidate> ReadAllCandidatesWithName();
+    public void UpdateCandidate(Candidate candidate, string securityCode);
+    IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
 }

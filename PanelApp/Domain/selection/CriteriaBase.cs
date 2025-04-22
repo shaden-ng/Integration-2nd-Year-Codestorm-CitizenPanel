@@ -9,8 +9,8 @@ public class CriteriaBase
     public int Target { get; set; }
     public int Amount { get; set; }
     
-    // public long CitizenCriteriaId { get; set; }  // Foreign key
-    public PanelCriteria PanelCriteria { get; set; }
+    public long CitizenCriteriaId { get; set; }  // Foreign key
+    public CitizenCharacteristic CitizenCharacteristic { get; set; }
     
     public ICollection<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();
 }

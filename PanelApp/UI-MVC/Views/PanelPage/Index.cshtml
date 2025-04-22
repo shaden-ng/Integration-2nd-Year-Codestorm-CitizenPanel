@@ -1,0 +1,204 @@
+﻿@using PanelApp.BL.Domain.util
+@model PanelApp.BL.Domain.citizenpanel.PanelPage
+
+@{
+    ViewBag.Title = "Panel Pagina - Voorbereidende Informatie";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-12 col-xl-10"> <!-- Consistent width container -->
+
+            <!-- Header Section -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">Voorbereidende Informatie</h1>
+                <h2 class="h3 text-muted">@Model.Title</h2>
+                <div class="d-flex justify-content-center">
+                    <div class="border-bottom border-primary border-2" style="width: 100px;"></div>
+                </div>
+            </div>
+
+            <!-- Information Card -->
+            <div class="card shadow-lg rounded-4 border-0 mb-5">
+                <div class="card-header bg-primary bg-opacity-10 py-3 border-0">
+                    <h3 class="card-title text-center text-dark mb-0">
+                        <i class="bi bi-tools me-2"></i>Hulpmiddelen voor jouw bijdrage
+                    </h3>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    @if (Model.InformationType == InformationType.TEXT)
+                    {
+                        <div class="bg-light p-4 rounded-3 mb-4">
+                            <p class="lead mb-0 text-dark">
+                                @Model.Description
+                            </p>
+                        </div>
+                    }
+                    else if (Model.InformationType == InformationType.DOCUMENT)
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                            <p class="text-muted mb-4">
+                                Download het document hieronder voor meer informatie:
+                            </p>
+                            <a href="@Model.Description" target="_blank"
+                               class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                                <i class="bi bi-download me-2"></i>Document Downloaden
+                            </a>
+                        </div>
+                    }
+                    else if (Model.InformationType == InformationType.VIDEO)
+                    {
+                        <div class="mb-4">
+                            <p class="text-muted mb-3">
+                                <i class="bi bi-play-circle-fill text-primary me-2"></i>
+                                Bekijk deze video ter voorbereiding:
+                            </p>
+                            <div class="ratio ratio-16x9 rounded-3 shadow">
+                                <iframe src="@Model.Description" title="Panel Video" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    }
+                    else if (Model.InformationType == InformationType.IMAGE)
+                    {
+                        <div class="text-center mb-4">
+                            <p class="text-muted mb-3">
+                                <i class="bi bi-image text-primary me-2"></i>
+                                Bekijk onderstaande afbeelding:
+                            </p>
+                            <img src="@Model.Description" alt="@Model.Title"
+                                 class="img-fluid rounded-3 shadow-lg border border-4 border-light">
+                        </div>
+                    }
+
+                    <div class="bg-primary bg-opacity-10 p-4 rounded-3 mt-4">
+                        <h5 class="text-dark d-flex align-items-center mb-3">
+                            <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                            Waarom deze informatie belangrijk is:
+                        </h5>
+                        <p class="text-dark mb-0">
+                            Deze voorbereidingen helpen jou als panellid om een goed geïnformeerde en constructieve bijdrage te leveren aan de aanbevelingen die worden opgesteld in dit project.
+                        </p>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-5">
+                        <a href="#" class="btn btn-outline-primary btn-lg rounded-pill px-4 me-md-2">
+                            <i class="bi bi-arrow-left me-2"></i>Terug
+                        </a>
+                        <a href="#" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                            Volgende Stap <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussion Forum Section -->
+            <div class="mb-5">
+                <h2 class="h4 text-primary mb-4 border-bottom pb-2">Discussieforum</h2>
+
+                @if (Model.Posts != null && Model.Posts.Any())
+{
+    // Check if the user is in the "organization" role
+    if (User.IsInRole("organization"))
+    {
+        // Organization: Show all posts (public and non-public)
+        foreach (var post in Model.Posts)
+        {
+            <div class="card mb-4 shadow-sm border-0 rounded-3">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="bi bi-person-fill text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0 fw-bold">Panel Beheerder</h5>
+                            <small class="text-muted">Gepubliceerd op: @post.CreatedAt.ToString("dd MMMM yyyy 'om' HH:mm")</small>
+                        </div>
+                    </div>
+
+                    <h4 class="card-title fw-bold mt-3">@post.Title</h4>
+                    <p class="card-text mt-3 mb-4">@post.Content</p>
+
+                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2 rounded-pill">
+                                <i class="bi bi-hand-thumbs-up me-1"></i> Like
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill">
+                                <i class="bi bi-chat-left-text me-1"></i> Reactie
+                            </button>
+                        </div>
+
+                        <div>
+                            <a href="@Url.Action("EditPost", "PanelPage", new { postId = post.Id })"
+                               class="btn btn-sm btn-warning me-2 rounded-pill">
+                                <i class="bi bi-pencil-square me-1"></i> Bewerken
+                            </a>
+                            <a href="@Url.Action("DeletePost", "PanelPage", new { postId = post.Id, panelPageId = Model.Id })"
+                               class="btn btn-sm btn-danger rounded-pill"
+                               onclick="return confirm('Weet je zeker dat je deze post wilt verwijderen?')">
+                                <i class="bi bi-trash me-1"></i> Verwijderen
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        // Regular users: Show only public posts
+        foreach (var post in Model.Posts.Where(p => p.IsPublic))
+        {
+            <div class="card mb-4 shadow-sm border-0 rounded-3">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="bi bi-person-fill text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0 fw-bold">Panel Beheerder</h5>
+                            <small class="text-muted">Gepubliceerd op: @post.CreatedAt.ToString("dd MMMM yyyy 'om' HH:mm")</small>
+                        </div>
+                    </div>
+
+                    <h4 class="card-title fw-bold mt-3">@post.Title</h4>
+                    <p class="card-text mt-3 mb-4">@post.Content</p>
+
+                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2 rounded-pill">
+                                <i class="bi bi-hand-thumbs-up me-1"></i> Like
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill">
+                                <i class="bi bi-chat-left-text me-1"></i> Reactie
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+}
+                else
+                {
+                    <div class="text-center py-5 bg-light rounded-3">
+                        <i class="bi bi-chat-square-text fs-1 text-muted mb-3"></i>
+                        <h5 class="text-muted">Nog geen discussies gestart</h5>
+                        <p class="text-muted">Wees de eerste die een bijdrage levert aan dit panel</p>
+                    </div>
+                }
+
+                @if (User.IsInRole("organization"))
+                {
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("AddPost", "PanelPage", new { panelPageId = Model.Id })" class="btn btn-primary rounded-pill px-4">
+                            <i class="bi bi-plus-circle me-2"></i>Nieuwe post
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -38,15 +38,25 @@ public class IdentitySeeder
         _userManager.CreateAsync(mark, "Ng2004*").Wait();
         await _userManager.AddToRoleAsync(mark, CustomIdentityConstants.AdminRole);
         
-        var ka = new IdentityUser
+        var adminKa = new IdentityUser
         {
-            Id = "kaId",
+            Id = "adminKaId",
             UserName = "ka@kdg.be",
             Email = "ka@kdg.be",
             EmailConfirmed = true
         };
-        _userManager.CreateAsync(ka, "Password123*").Wait();
-        await _userManager.AddToRoleAsync(ka, CustomIdentityConstants.AdminRole);
+        _userManager.CreateAsync(adminKa, "Password123*").Wait();
+        await _userManager.AddToRoleAsync(adminKa, CustomIdentityConstants.AdminRole);
+        
+        var organizationKa = new IdentityUser
+        {
+            Id = "organizationKaId",
+            UserName = "leung@kdg.be",
+            Email = "leung@kdg.be",
+            EmailConfirmed = true
+        };
+        _userManager.CreateAsync(organizationKa, "Password1*").Wait();
+        await _userManager.AddToRoleAsync(organizationKa, CustomIdentityConstants.OrganizationRole);
 
         var said = new IdentityUser
         {

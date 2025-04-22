@@ -14,4 +14,5 @@ public class Recommendation
     public PanelPage PanelPage { get; set; }
     public Meeting Meeting { get; set; }
     public ICollection<Vote> Votes { get; set; }
+    // public Chart Chart { get; set; }
 }

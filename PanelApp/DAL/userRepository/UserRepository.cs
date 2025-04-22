@@ -21,7 +21,7 @@ public class UserRepository : IUserRepository
             .FirstOrDefault(c => c.Id == id);
     }
     
-    public Candidate AddCandidate(Candidate candidate)
+    public Candidate CreateCandidate(Candidate candidate)
     {
         _context.Candidates.Add(candidate);
         _context.SaveChanges();
@@ -37,4 +37,27 @@ public class UserRepository : IUserRepository
     {
         return _context.Candidates.Include(c => c.Name);
     }
+
+    public void UpdateCandidate(Candidate candidate, string securityCode)
+    {
+        _context.Candidates.Update(candidate);
+        _context.SaveChanges();
+    }
+
+    public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics)
+    {
+        var query = _context.Candidates.Include(c => c.Characteristics).AsQueryable();
+
+        foreach (var kvp in characteristics)
+        {
+            string key = kvp.Key.ToUpper();
+            string value = kvp.Value.ToUpper();
+
+            query = query.Where(c =>
+                c.Characteristics.Any(c => c.CharacteristicKey == key && c.CharacteristicValue == value));
+        }
+
+        return query.ToList();
+    }
+
 }

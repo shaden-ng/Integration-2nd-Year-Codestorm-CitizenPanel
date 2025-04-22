@@ -12,6 +12,8 @@ public class Panel
 {
     public long Id { get; set; }
     public string Name { get; set; }
+    
+    public string Description { get; set; }
     public int Size { get; set; }
     public string Logo { get; set; }
     
@@ -28,7 +30,7 @@ public class Panel
     public ICollection<Invitation> Invitations { get; set; }
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
-    public ICollection<PanelPage> PanelPages { get; set; }
+    public PanelPage PanelPage { get; set; }
     public long InvitationId { get; set; }
-    public PanelCriteria PanelCriteria { get; set; }
+    public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }
