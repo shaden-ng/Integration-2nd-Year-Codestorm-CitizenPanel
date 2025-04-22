@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.Domain.meeting;

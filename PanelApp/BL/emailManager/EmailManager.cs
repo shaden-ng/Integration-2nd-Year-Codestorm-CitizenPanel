@@ -1,7 +1,7 @@
 using PanelApp.BL.Domain.selection;
 using Resend;
 
-namespace PanelApp.BL;
+namespace PanelApp.BL.emailmanager;
 
 public class EmailManager : IEmailManager
 {

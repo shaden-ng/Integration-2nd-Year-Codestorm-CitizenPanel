@@ -1,3 +1,5 @@
+// we hadden aangepast naar vite (zoals in gitlab), maar het werkte niet
+
 const path = require('path');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 module.exports = {
@@ -44,3 +46,4 @@ module.exports = {
         })
     ]
 };
+

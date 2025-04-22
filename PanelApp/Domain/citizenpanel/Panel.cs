@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
@@ -20,7 +18,6 @@ public class Panel
     [Required]
     public Organization PanelManager { get; set; }
     // public User PanelManager { get; set; }
-        
     
     //invitation
     public long InvitationAmount { get; set; }

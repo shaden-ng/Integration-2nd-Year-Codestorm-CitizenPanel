@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
 

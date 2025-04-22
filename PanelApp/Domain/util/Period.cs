@@ -1,5 +1,3 @@
-using PanelApp.BL.Domain.meeting;
-
 namespace PanelApp.BL.Domain.util;
 
 public class Period

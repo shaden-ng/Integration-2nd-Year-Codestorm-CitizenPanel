@@ -1,9 +1,7 @@
-using System.Collections;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.panelManager;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.DAL.panelRepository;

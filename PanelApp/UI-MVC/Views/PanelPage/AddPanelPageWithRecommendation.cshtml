@@ -18,7 +18,6 @@
                     <form asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" method="post">
                         <input asp-for="PanelId" type="hidden" name="panelId" value="@ViewBag.PanelId" />
 
-                        <!-- Panel Information Section -->
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">
                                 <i class="bi bi-info-circle me-2"></i>Basisinformatie
@@ -38,8 +37,7 @@
                                 <span asp-validation-for="Description" class="text-danger small"></span>
                             </div>
                         </section>
-
-                        <!-- Recommendations Section -->
+                        
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">
                                 <i class="bi bi-list-check me-2"></i>Aanbevelingen
@@ -76,7 +74,6 @@
                             </button>
                         </section>
 
-                        <!-- Form Actions -->
                         <div class="d-flex justify-content-end mt-4 pt-3 border-top">
                             <button type="submit" class="btn btn-primary rounded-pill px-4">
                                 <i class="bi bi-check-circle me-1"></i>Aanmaken

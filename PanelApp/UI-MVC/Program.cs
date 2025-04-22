@@ -1,9 +1,8 @@
-using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL;
+using PanelApp.BL.emailmanager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;

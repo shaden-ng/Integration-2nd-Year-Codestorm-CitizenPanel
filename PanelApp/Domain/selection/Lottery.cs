@@ -1,5 +1,3 @@
-using PanelApp.BL.Domain.util;
-
 namespace PanelApp.BL.Domain.selection;
 
 public class Lottery
