@@ -40,13 +40,6 @@ var connectionString = builder.Configuration.GetConnectionString("PanelAppDbCont
  //
 <<<<<<< HEAD
   }*/
-  
-
-=======
-  }
-  */
-  
->>>>>>> 50da0081b8409968ebdb7cd7273d996847ce09bc
 if(!string.IsNullOrEmpty(connectionString))
 {
  // Add services to the container.
