@@ -1,6 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.panelRepository;
+using SQLitePCL;
 
 namespace PanelApp.BL.panelManager;
 
@@ -13,11 +14,12 @@ public class PanelManager: IPanelManager
         _repository = repository;
     }
 
-    public Panel AddPanel(string name, int size, string logo, Organization organization)
+    public Panel AddPanel(string name,string description, int size, string logo, Organization organization)
     {
         Panel panel = new Panel
             {
                 Name = name,
+                Description = description,
                 Size = size,
                 Logo = logo,
                 PanelManager = organization
@@ -63,6 +65,11 @@ public class PanelManager: IPanelManager
     public Panel GetPanelById(long panelId)
     {
         return _repository.ReadPanelById(panelId);
+    }
+
+    public IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail)
+    {
+        return _repository.ReadPanelsWithPanelPageByOrganization(organizationEmail);
     }
 
     public Organization GetOrgByUsername(string userId)

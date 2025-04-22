@@ -16,6 +16,7 @@ public interface IPanelRepository
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage();
     public Panel ReadPanelByIdWithPanelPage(long panelId);
     public Panel ReadPanelById(long panelId);
+    public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
 
     /*
      * Users

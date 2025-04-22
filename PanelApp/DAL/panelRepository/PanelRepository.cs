@@ -61,6 +61,14 @@ public class PanelRepository: IPanelRepository
             .Single(panel => panel.Id == panelId);
     }
 
+    public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
+    {
+        return _context.Panels
+            .Include(p => p.PanelPage)
+            .Where(p => p.PanelManager.Username == organizationEmail)
+            .ToList();
+    }
+
     public IdentityUser ReadUserById(string userId)
     {
         // return _context.Users.Find(userId); 
