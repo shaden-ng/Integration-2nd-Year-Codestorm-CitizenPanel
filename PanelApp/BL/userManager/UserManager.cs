@@ -58,4 +58,8 @@ public class UserManager: IUserManager
         candidate.AccessCode = securityCode;
         _userRepository.UpdateCandidate(candidate, securityCode);
     }
+    public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics)
+    {
+        return _userRepository.ReadCandidatesByCharacteristics(characteristics);
+    }
 }

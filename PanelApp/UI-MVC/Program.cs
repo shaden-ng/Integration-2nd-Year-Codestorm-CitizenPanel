@@ -23,10 +23,10 @@ using Resend;
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // Haal de connection string op uit de environment variable
-  var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+ /* var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                           ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
   if (!string.IsNullOrEmpty(connectionString))
   {
@@ -36,9 +36,9 @@ var builder = WebApplication.CreateBuilder(args);
           dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
      });
  //
-  }
+  }*/
   
-/*
+
 if(!string.IsNullOrEmpty(connectionString))
 {
  // Add services to the container.
@@ -47,7 +47,7 @@ if(!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-*/
+
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();

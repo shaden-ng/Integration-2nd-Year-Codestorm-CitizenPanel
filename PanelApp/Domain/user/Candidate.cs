@@ -20,6 +20,7 @@ public class Candidate : IRole, IAccountDetails
     public string Username { get; set; }
     public string Password { get; set; }
     public int Age => CalculateAge();
+    public ICollection<CitizenCharacteristic> Characteristics { get; set; }
     
     private int CalculateAge()
     {

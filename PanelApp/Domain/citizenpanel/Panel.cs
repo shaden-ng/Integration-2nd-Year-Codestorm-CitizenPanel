@@ -32,5 +32,5 @@ public class Panel
     public ICollection<Survey> Surveys { get; set; }
     public PanelPage PanelPage { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCriteria CitizenCriteria { get; set; }
+    public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }

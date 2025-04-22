@@ -2,5 +2,5 @@ namespace PanelApp.BL.Domain.util;
 
 public enum Status
 {
-    ACTIVE, USED, PENDING
+    ACTIVE, USED, PENDING, OPEN
 }
