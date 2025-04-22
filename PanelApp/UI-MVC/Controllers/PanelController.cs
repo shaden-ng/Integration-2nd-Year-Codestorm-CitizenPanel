@@ -16,6 +16,13 @@ public class PanelController: Controller
     }
 
     [HttpGet]
+    public IActionResult OngoingPanels()
+    {
+        var panels = _panelManager.GetAllPanelsWithPanelPage(); // Fetch panels from the database
+        return View(panels); // Pass panels to the view
+    }
+
+    [HttpGet]
     public IActionResult AboutPanels()
     {
         return View();
@@ -34,12 +41,6 @@ public class PanelController: Controller
     
     [HttpGet]
     public IActionResult Participate()
-    {
-        return View();
-    }
-    
-    [HttpGet]
-    public IActionResult OngoingPanels()
     {
         return View();
     }

@@ -45,15 +45,21 @@ public class PanelRepository: IPanelRepository
         return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
     }
 
-    public IEnumerable<Panel> ReadAllPanels()
+    public IEnumerable<Panel> ReadAllPanelsWithPanelPage()
     {
-        return _context.Panels;
+        return _context.Panels.Include(p => p.PanelPage).ToList();
     }
     
     
     /*
      * Users
      */
+
+    public Panel ReadPanelById(long panelId)
+    {
+        return _context.Panels
+            .Single(panel => panel.Id == panelId);
+    }
 
     public IdentityUser ReadUserById(string userId)
     {
@@ -81,9 +87,11 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanelById(long panelId)
+    public Panel ReadPanelByIdWithPanelPage(long panelId)
     {
-        return _context.Panels.Single(panel => panel.Id == panelId);
+        return _context.Panels
+            .Include(p => p.PanelPage)
+            .Single(panel => panel.Id == panelId);
     }
 
     public Organization ReadOrgByUserName(string userId)

@@ -50,9 +50,14 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanelWithPanelManager(panelId);
     }
     
-    public IEnumerable<Panel> GetAllPanels()
+    public IEnumerable<Panel> GetAllPanelsWithPanelPage()
     {
-        return _repository.ReadAllPanels();
+        return _repository.ReadAllPanelsWithPanelPage();
+    }
+
+    public Panel GetPanelByIdWithPanelPage(long panelId)
+    {
+        return _repository.ReadPanelByIdWithPanelPage(panelId);
     }
 
     public Panel GetPanelById(long panelId)

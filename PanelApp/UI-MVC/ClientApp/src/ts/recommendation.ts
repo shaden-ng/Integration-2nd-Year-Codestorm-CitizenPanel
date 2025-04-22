@@ -9,33 +9,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-export function addRecommendation(): void {
+function addRecommendation(): void {
     const container = document.getElementById('recommendations');
     if (!container) return;
 
     const newItem = document.createElement('div');
-    newItem.className = 'recommendation-item mt-2';
+    newItem.className = 'recommendation-item card mb-3 p-3 bg-light bg-opacity-10';
     newItem.innerHTML = `
-        <div class="form-group mt-3">
-            <label>Titel aanbeveling</label>
-            <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control" placeholder="Vul je titel in" required/>
-            <span data-valmsg-for="Recommendations[${recommendationIndex}].Title" data-val="true" class="text-danger"></span>
-        </div>
+<div id="recommendations">
+    <div class="form-floating mb-3">
+        <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control"
+               placeholder="Vul je titel in" required />
+        <label>Titel aanbeveling</label>
+    </div>
 
-        <div class="form-group mt-3">
-            <label>Beschrijving</label>
-            <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control" placeholder="Description" required/>
-            <span data-valmsg-for="Recommendations[${recommendationIndex}].Description" data-val="true" class="text-danger"></span>
-        </div>
+    <div class="form-floating mb-3">
+        <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control"
+               placeholder="Beschrijving" required />
+        <label>Beschrijving</label>
+    </div>
 
-        <div class="form-group mt-3">
-            <label>Type stemoptie</label>
-            <select name="Recommendations[${recommendationIndex}].SelectedVoteOptionType" class="form-control">
-                <option value="Majority">Meerderheid (Voor/Tegen)</option>
-                <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
-            </select>
-        </div>
-    `;
+    <div class="form-floating mb-3">
+        <select name="Recommendations[${recommendationIndex}].SelectedVoteOptionType" class="form-control">
+            <option value="Majority">Meerderheid (Voor/Tegen)</option>
+            <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
+        </select>
+        <label>Type stemoptie</label>
+    </div>
+    </div>
+  </div>
+`;
     container.appendChild(newItem);
     recommendationIndex++;
 }

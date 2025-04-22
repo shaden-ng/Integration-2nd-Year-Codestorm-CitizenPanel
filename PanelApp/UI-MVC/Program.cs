@@ -8,11 +8,13 @@ using PanelApp.BL.InvitationManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;
 using PanelApp.BL.panelManager;
+using PanelApp.BL.postManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.lotteryRepository;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.panelRepository;
+using PanelApp.DAL.postRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
@@ -21,20 +23,22 @@ using Resend;
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // Haal de connection string op uit de environment variable
- // var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                         // ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
- // if (!string.IsNullOrEmpty(connectionString))
- // {
- // //Configureer de database met PostgreSQL
- //     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
- //     {
- //         dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
- //    });
+  var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                          ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+  if (!string.IsNullOrEmpty(connectionString))
+  {
+ //Configureer de database met PostgreSQL
+      builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+      {
+          dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+     });
  //
- // }
+  }
+  
+/*
 if(!string.IsNullOrEmpty(connectionString))
 {
  // Add services to the container.
@@ -43,7 +47,7 @@ if(!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -64,6 +68,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
 builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
+builder.Services.AddScoped<IPostRepository, PostRepository>();
+builder.Services.AddScoped<IPostManager, PostManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();

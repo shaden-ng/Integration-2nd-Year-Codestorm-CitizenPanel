@@ -3,8 +3,10 @@ using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.panelManager;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.userRepository;
+using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.meetingManager;
 
@@ -13,20 +15,25 @@ public class MeetingManager : IMeetingManager
     
     private readonly IMeetingRepository _meetingRepository;
     private readonly IUserRepository _userRepository;
-
-    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository)
+    private readonly IPanelRepository _panelRepository;
+    
+    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository)
     {
         _meetingRepository = meetingRepository;
         _userRepository = userRepository;
+        _panelRepository = panelRepository;
     }
     
-    public PanelPage AddPanelPage(string title, string description, Status status, ICollection<Recommendation> recommendation)
+    public PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation)
     {
+        var panel = _panelRepository.ReadPanelById(panelId);
         PanelPage panelPage = new PanelPage
         {
             Title = title,
             Description = description,
             Status = status,
+            PanelId = panelId,
+            Panel = panel,
             Recommendations = recommendation
         };
         //TODO validation
@@ -51,12 +58,7 @@ public class MeetingManager : IMeetingManager
         
         return recommendation;
     }
-
-    public PanelPage GetPanelPageWithRecommendationById(long id)
-    {
-        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesById(id);
-    }
-
+    
     public VoteOption AddVoteOption(long recommendationId)
     {
         var recommendation = _meetingRepository.ReadRecommendationWithVoteOptionsById(recommendationId);
@@ -90,7 +92,7 @@ public class MeetingManager : IMeetingManager
 
     public VoteOption GetVoteOptionWithVotesById(long id)
     {
-       return _meetingRepository.ReadVoteOptionWithVotesById(id); 
+        return _meetingRepository.ReadVoteOptionWithVotesById(id); 
     }
     
     public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, string voteType)
@@ -105,5 +107,15 @@ public class MeetingManager : IMeetingManager
         //TODO validation
         _meetingRepository.CreateVote(vote);
         return vote;
+    }
+
+    public PanelPage GetPanelPageWithRecommendationById(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesById(id);
+    }
+
+    public PanelPage GetPanelPagelById(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPageById(panelPageId);
     }
 }

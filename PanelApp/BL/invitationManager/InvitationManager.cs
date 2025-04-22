@@ -28,7 +28,7 @@ public class InvitationManager : IInvitationManager
         public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
         {
             Candidate candidate =  GetCandidateById(candidateId);
-            Panel panel = _panelManager.GetPanelById(panelId);
+            Panel panel = _panelManager.GetPanelByIdWithPanelPage(panelId);
             Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
             Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
             

@@ -67,9 +67,7 @@
     
     <ItemGroup>
       <Folder Include="Models\Dto\" />
-      <Folder Include="wwwroot\images\" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
-      <Folder Include="wwwroot\images\" />
     </ItemGroup>
     
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
