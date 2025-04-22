@@ -10,7 +10,7 @@ public class CriteriaBase
     public int Amount { get; set; }
     
     public long CitizenCriteriaId { get; set; }  // Foreign key
-    public CitizenCriteria CitizenCriteria { get; set; }
+    public CitizenCharacteristic CitizenCharacteristic { get; set; }
     
     public ICollection<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();
 }

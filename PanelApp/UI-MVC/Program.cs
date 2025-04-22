@@ -47,6 +47,7 @@ if(!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
+
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
