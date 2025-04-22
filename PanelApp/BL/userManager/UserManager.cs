@@ -39,7 +39,7 @@ public class UserManager: IUserManager
             
         };
 
-        _userRepository.AddCandidate(cand);
+        _userRepository.CreateCandidate(cand);
         return cand;
     }
     
@@ -51,5 +51,11 @@ public class UserManager: IUserManager
     public IEnumerable<Candidate> GetAllCandidatesWithName()
     {
         return _userRepository.ReadAllCandidatesWithName();
+    }
+
+    public void UpdateCandidate(Candidate candidate, string securityCode)
+    {
+        candidate.AccessCode = securityCode;
+        _userRepository.UpdateCandidate(candidate, securityCode);
     }
 }

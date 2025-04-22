@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -13,54 +12,52 @@ public class InvitationsController : ControllerBase
 {
     private readonly IInvitationManager _invitationManager;
     private readonly ILogger<InvitationsController> _logger;
+    private readonly IEmailManager _emailManager;
 
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger)
+    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger, IEmailManager emailManager)
     {
         _invitationManager = invitationManager;
         _logger = logger;
+        _emailManager = emailManager;
     }
     
-    [Authorize (Roles = "admin")]
+    [Authorize(Roles = "admin")]
     [HttpPost]
-    public IActionResult CreateInvitation([FromBody] CreateInvitationDto invitationDto)
+    public async Task<IActionResult> CreateInvitation(NewInvitationDto newInvitationDto)
     {
-        if (invitationDto == null)
-        {
-            _logger.LogError("Invitation DTO is null");
-            return BadRequest("invitation DTO is null.");
-        }
-
-        try
-        {
-            var invitation = new Invitation
-            {
-                PanelId = invitationDto.PanelId,
-                CandidateId = invitationDto.CandidateId,
-                LotteryId = invitationDto.LotteryId,
-                Period = new Period
-                {
-                    StartDate = invitationDto.Period.StartDate,
-                    EndDate = invitationDto.Period.EndDate,
-                },
-                Status = Enum.TryParse(invitationDto.Status, out Status status)
-                    ? status
-                    : throw new ArgumentException("Invalid status value")
-            };
-            invitation.Url = $"https://localhost:5097/Participate/SecurityCheck";   
-            _invitationManager.AddInvitation(invitation);
+        // Add new Invitation using data from body
+        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateId,
+            newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
             
-            return Ok(new
+        string recipientEmail1 = "partybeast690@gmail.com";
+        string recipientEmail2 = "ka.leung@student.kdg.be";
+        await _emailManager.SendEmail(recipientEmail2, createdInvitation);
+
+        return CreatedAtAction("GetOneInvitation"
+            , new InvitationDto 
             {
-                InvitationId = invitation.Id,
-                QrCode = Convert.ToBase64String(invitation.QrCode),
-                Url = invitation.Url,
-                SecurityCode = invitation.SecurityCode
+                Id = createdInvitation.Id,
+                SecurityCode = createdInvitation.SecurityCode,
+                Url = createdInvitation.Url,
+                Status = createdInvitation.Status.ToString(),
+                QrCode = createdInvitation.QrCode
             });
-        }
-        catch (Exception ex)
+    }
+    
+    public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
+    {
+        var invitation = _invitationManager.GetInvitationById(invitationId);
+        if (invitation == null)
         {
-            _logger.LogError(ex, "Internal server error while creating invitation.");
-            return StatusCode(500, $"Internal server error: {ex.Message}");
+            return NotFound();   
         }
+        // Map to a PerformanceDto object
+        return Ok(new InvitationDto
+        {
+            Id = invitation.Id,
+            SecurityCode = invitation.SecurityCode,
+            Url = invitation.Url,
+            QrCode = invitation.QrCode,
+        });
     }
 }

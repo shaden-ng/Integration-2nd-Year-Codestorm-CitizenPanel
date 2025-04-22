@@ -13,4 +13,8 @@
       <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Resend" Version="0.1.0" />
+    </ItemGroup>
+
 </Project>

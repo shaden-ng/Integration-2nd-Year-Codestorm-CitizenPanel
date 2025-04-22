@@ -25,7 +25,7 @@ Content-Type: application/x-www-form-urlencoded
 
 Id=25&Name=Always&Size=136&Logo=lovesong.png
 
-### adding a song
+### adding a panel
 
 #@no-cookie-jar
 POST https://localhost:5097/MyPanel/Add

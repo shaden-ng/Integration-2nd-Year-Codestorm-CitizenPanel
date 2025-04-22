@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -7,10 +8,12 @@ namespace PanelApp.UI.Web.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    private readonly IEmailManager _emailManager;
+    
+    public HomeController(ILogger<HomeController> logger, IEmailManager emailManager)
     {
         _logger = logger;
+       _emailManager = emailManager;
     }
 
     public IActionResult Index()

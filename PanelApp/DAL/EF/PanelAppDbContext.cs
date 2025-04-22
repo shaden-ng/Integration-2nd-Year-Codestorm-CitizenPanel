@@ -17,7 +17,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<AccessCode> AccessCodes { get; set; }
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }
-    public DbSet<PanelPage> Pages { get; set; }
+    public DbSet<PanelPage> PanelPages { get; set; }
+    public DbSet<Post> Posts { get; set; }
     public DbSet<Step> Steps { get; set; }
     public DbSet<Survey> Surveys { get; set; }
     public DbSet<Timeline> Timelines { get; set; }
@@ -27,6 +28,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Report> Reports { get; set; }
     public DbSet<Vote> Votes { get; set; }
     public DbSet<VoteOption> VoteOptions { get; set; }
+    public DbSet<Chart> Charts{ get; set; }
+    public DbSet<ChartDataItem> ChartDataItems { get; set; }
 
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
@@ -80,29 +83,96 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("organizationId");
 
+        // modelBuilder.Entity<Timeline>()
+        //     .HasOne(timeline => timeline.PanelPage)
+        //     .WithOne(panelpage => panelpage.Timeline)
+        //     .HasForeignKey<Timeline>(timeline => timeline.Id)
+        //     .IsRequired();
+
+        modelBuilder.Entity<Panel>()
+            .HasOne(p => p.PanelPage)
+            .WithOne(pp => pp.Panel)   // PanelPage has one Panel
+            .HasForeignKey<PanelPage>(pp => pp.PanelId);
+        
+        modelBuilder.Entity<PanelPage>()
+            .Property(pp => pp.Status)
+            .HasConversion<string>();
+        
+        modelBuilder.Entity<PanelPage>()
+            .Property(pp => pp.InformationType)
+            .HasConversion<string>();
+        
+        modelBuilder.Entity<Post>()
+            .HasOne(post => post.PanelPage)
+            .WithMany(panelPage => panelPage.Posts) 
+            .HasForeignKey(post => post.PanelPageId)
+            .IsRequired();
+        
+        modelBuilder.Entity<Candidate>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+            entity.Property(c => c.Gender).HasConversion<string>();
+        });
+        
+        modelBuilder.Entity<Admin>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<PanelMember>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<PlanningGroupMember>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
+        
+        modelBuilder.Entity<Meeting>()
+            .HasOne(meeting => meeting.Report)
+            .WithOne(report => report.Meeting)
+            .HasForeignKey<Meeting>(meeting => meeting.Id)
+        .IsRequired();
+
         modelBuilder.Entity<Timeline>()
-            .HasOne(timeline => timeline.PanelPage)
-            .WithOne(panelpage => panelpage.Timeline)
+            .HasOne(timeline => timeline.Meeting)
+            .WithOne(meeting => meeting.Timeline)
             .HasForeignKey<Timeline>(timeline => timeline.Id)
-            .IsRequired();
-
-            modelBuilder.Entity<Meeting>()
-                .HasOne(meeting => meeting.Report)
-                .WithOne(report => report.Meeting)
-                .HasForeignKey<Meeting>(meeting => meeting.Id)
-            .IsRequired();
-
+        .IsRequired();
+            // modelBuilder.Entity<Meeting>()
+            //     .HasOne(meeting => meeting.Report)
+            //     .WithOne(report => report.Meeting)
+            //     .HasForeignKey<Meeting>(meeting => meeting.Id)
+            // .IsRequired();
+            
             modelBuilder.Entity<Timeline>()
                 .HasOne(timeline => timeline.Meeting)
                 .WithOne(meeting => meeting.Timeline)
                 .HasForeignKey<Timeline>(timeline => timeline.Id)
             .IsRequired();
 
-            modelBuilder.Entity<Invitation>()
-                .HasOne(invitation => invitation.Candidate)
-                .WithMany(candidate => candidate.Invitations)
-            // .HasForeignKey(invitation => invitation.CandidateId)
-            .IsRequired();
+        modelBuilder.Entity<Invitation>()
+            .HasOne(invitation => invitation.Candidate)
+            .WithMany(candidate => candidate.Invitations)
+        // .HasForeignKey(invitation => invitation.CandidateId)
+        .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Panel)
@@ -130,6 +200,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                 .WithOne(org => org.AdminPlatform)
             // .HasForeignKey("adminId")  
             .IsRequired();
+
+            // modelBuilder.Entity<Chart>()
+            //     .HasOne(c => c.Recommendation)
+            //     .WithOne(r => r.Chart)
+            //     .HasForeignKey<Chart>(chart => chart.Id)
+            //     .IsRequired();
             
         // modelBuilder.Entity<AdminPlatform>()
         //     .HasMany(ap => ap.Admins) 

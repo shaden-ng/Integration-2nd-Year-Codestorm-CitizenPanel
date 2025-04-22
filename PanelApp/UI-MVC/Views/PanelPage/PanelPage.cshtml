@@ -1,0 +1,81 @@
+@model PanelApp.BL.Domain.citizenpanel.PanelPage
+
+@{
+    ViewBag.Title = "Panel Pagina";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h4 mb-0">
+                        <i class="bi bi-file-earmark-text me-2"></i>@Model.Title
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Panel Information Section -->
+                    <section class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <span class="fw-bold text-primary me-3" style="min-width: 120px;">Titel:</span>
+                            <span>@Model.Title</span>
+                        </div>
+                        <div class="d-flex align-items-start mb-3">
+                            <span class="fw-bold text-primary me-3" style="min-width: 120px;">Beschrijving:</span>
+                            <span>@Model.Description</span>
+                        </div>
+                    </section>
+
+                    <!-- Recommendations Section -->
+                    <section class="mt-4">
+                        <h3 class="h5 text-primary border-bottom pb-2 mb-4">
+                            <i class="bi bi-list-check me-2"></i>Aanbevelingen
+                        </h3>
+
+                        @if (Model.Recommendations != null && Model.Recommendations.Any())
+                        {
+                            <div class="list-group">
+                                @foreach (var recommendation in Model.Recommendations)
+                                {
+                                    <div class="list-group-item border-0 mb-3 p-3 bg-light rounded-3">
+                                        <div class="d-flex align-items-start mb-2">
+                                            <span class="fw-bold text-primary me-3" style="min-width: 120px;">Titel:</span>
+                                            <span>@recommendation.Title</span>
+                                        </div>
+                                        <div class="d-flex align-items-start">
+                                            <span class="fw-bold text-primary me-3" style="min-width: 120px;">Beschrijving:</span>
+                                            <span>@recommendation.Description</span>
+                                        </div>
+                                        @* @if (recommendation.Period != null)
+                                        {
+                                            <small class="text-muted mt-2 d-block">
+                                                Periode: @recommendation.Period.StartDate.ToShortDateString() - @recommendation.Period.EndDate.ToShortDateString()
+                                            </small>
+                                        } *@
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>Er zijn nog geen aanbevelingen voor dit panel.
+                            </div>
+                        }
+                    </section>
+
+                    <!-- Back Button -->
+                    <div class="mt-4 pt-3 border-top">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            <i class="bi bi-arrow-left me-1"></i>Terug
+                        </a>
+                        <a asp-controller="Panel" asp-action="OngoingPanels" class="btn btn-primary rounded-pill">
+                            <i class="bi bi-collection me-1"></i>Naar Lopende Pagina's
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

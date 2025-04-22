@@ -1,4 +1,4 @@
-﻿@model PanelApp.UI.Web.Models.Dto.CreateInvitationDto
+﻿@model PanelApp.UI.Web.Models.Dto.NewInvitationDto
 
 @{
     ViewBag.Title = "Create Invitation";
@@ -10,26 +10,32 @@
 
     <form id="invitationForm" class="needs-validation" novalidate>
         <div class="mb-3">
-            <label for="candidateId" class="form-label">Candidate ID:</label>
-            <input type="number" class="form-control" id="candidateId" name="candidateId" required>
+            <label for="candidateId" class="form-label">Candidate:</label>
+            <select class="form-control" id="candidateId" name="candidateId" required>
+                <option value="">Select a candidate</option>
+            </select>
             <div class="invalid-feedback">
-                Please provide a valid Candidate ID.
+                Please select a valid Candidate.
             </div>
         </div>
 
         <div class="mb-3">
-            <label for="panelId" class="form-label">Panel ID:</label>
-            <input type="number" class="form-control" id="panelId" name="panelId" required>
+            <label for="panelId" class="form-label">Panel:</label>
+            <select class="form-control" id="panelId" name="panelId" required>
+                <option value="">Select a panel</option>
+            </select>
             <div class="invalid-feedback">
-                Please provide a valid Panel ID.
+                Please select a valid Panel.
             </div>
         </div>
 
         <div class="mb-3">
-            <label for="lotteryId" class="form-label">Lottery ID:</label>
-            <input type="number" class="form-control" id="lotteryId" name="lotteryId" required>
+            <label for="lotteryId" class="form-label">Lottery:</label>
+            <select class="form-control" id="lotteryId" name="lotteryId" required>
+                <option value="">Select a lottery</option>
+            </select>
             <div class="invalid-feedback">
-                Please provide a valid Lottery ID.
+                Please select a valid Lottery.
             </div>
         </div>
 

@@ -1,19 +1,20 @@
 ﻿using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.InvitationManager;
 
 public interface IInvitationManager
 {
-    void AddInvitation(Invitation invitation);
-    bool VerifyCode(string invitationCode);
-    Invitation GetInvitationById(int id);
+    Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status);
+    bool VerifyCode(string securityCode);
+    Invitation GetInvitationById(long id);
     IEnumerable<Invitation> GetAllInvitations();
-    void UpdateInvitation(Invitation invitation);
-    void DeleteInvitation(int id);
+    void ChangeInvitation(Invitation invitation);
+    void RemoveInvitation(long id);
     byte[] GenerateQrCode(string url);
     
-    Invitation GetInvitationBySecurityCode(string securityCode);
+    Invitation GetInvitationWithCandidateBySecurityCode(string securityCode);
     Invitation GetInvitationByCandidate(Candidate candidate);
     bool CloseInvitation(Invitation invitation);
 }

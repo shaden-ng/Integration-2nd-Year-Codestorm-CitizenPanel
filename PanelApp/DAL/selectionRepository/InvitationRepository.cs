@@ -1,4 +1,6 @@
-﻿using PanelApp.BL.Domain.user;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using PanelApp.BL.Domain.user;
 
 namespace PanelApp.DAL.selectionRepository;
 using BL.Domain.selection;
@@ -7,19 +9,21 @@ using EF;
 public class InvitationRepository : IInvitationRepository
 {
     private readonly PanelAppDbContext _context;
-
-    public InvitationRepository(PanelAppDbContext context)
+    private readonly ILogger<InvitationRepository> _logger;
+    
+    public InvitationRepository(PanelAppDbContext context, ILogger<InvitationRepository> logger)
     {
         _context = context;
+        _logger = logger;
     }
     public void CreateInvitation(Invitation invitation)
     {
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
-    public Invitation ReadInvitationById(long id)
+    public Invitation ReadInvitationWithPeriodById(long id)
     {
-        return _context.Invitations.FirstOrDefault(i => i.Id == id);
+        return _context.Invitations.Include(i => i.Period).Single(i => i.Id == id);
     }
     public IEnumerable<Invitation> ReadAllInvitations()
     {
@@ -32,7 +36,7 @@ public class InvitationRepository : IInvitationRepository
     }
     public void DeleteInvitation(long id)
     {
-        var invitation = _context.Invitations.FirstOrDefault(i => i.Id == id);
+        var invitation = _context.Invitations.SingleOrDefault(i => i.Id == id);
         if (invitation != null)
         {
             _context.Invitations.Remove(invitation);
@@ -40,9 +44,12 @@ public class InvitationRepository : IInvitationRepository
         }
     }
 
-    public Invitation ReadInvitationBySecurityCode(string securityCode)
+    public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        return _context.Invitations.FirstOrDefault(i => i.SecurityCode == securityCode);
+        _logger.LogInformation("Retrieving invitation with security code: {SecurityCode}", securityCode);
+        return _context.Invitations
+            .Include(i => i.Candidate)
+            .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
     public Invitation ReadInvitationsByQrCode(string qrCode)
@@ -52,6 +59,11 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationByCandidate(Candidate candidate)
     {
-        return _context.Invitations.FirstOrDefault(i => i.Candidate == candidate);
+        return _context.Invitations.SingleOrDefault(i => i.Candidate == candidate);
+    }
+
+    public Candidate ReadCandidateById(long candidateId)
+    {
+        return _context.Candidates.Find(candidateId);
     }
 }
