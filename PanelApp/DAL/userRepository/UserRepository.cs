@@ -43,4 +43,9 @@ public class UserRepository : IUserRepository
         _context.Candidates.Update(candidate);
         _context.SaveChanges();
     }
+
+    public PanelMember ReadPanelMemberById(long id)
+    {
+        return _context.PanelMembers.Find(id);
+    }
 }

@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
+using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.meetingRepository;
@@ -28,10 +30,37 @@ public class MeetingRepository : IMeetingRepository
         return recommendation;
     }
     
-    public PanelPage ReadPanelPageWithRecommendationById(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesById(long id)
     {
         return _context.PanelPages
             .Include(p => p.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
             .FirstOrDefault(p => p.Id == id);
+    }
+
+    public void CreateVoteOption(VoteOption voteOption)
+    {
+        _context.VoteOptions.Add(voteOption);
+        _context.SaveChanges();
+    }
+    
+    public Recommendation ReadRecommendationWithVoteOptionsById(long id)
+    {
+        return _context.Recommendations
+            .Include(r => r.VoteOptions)
+            .FirstOrDefault(r => r.Id == id);
+    }
+
+    public VoteOption ReadVoteOptionWithVotesById(long id)
+    {
+        return _context.VoteOptions
+            .Include(v => v.Votes)
+            .FirstOrDefault(v => v.Id == id);
+    }
+
+    public void CreateVote(Vote vote)
+    {
+        _context.Votes.Add(vote);
+        _context.SaveChanges();
     }
 }

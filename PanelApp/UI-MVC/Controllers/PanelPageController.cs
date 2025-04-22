@@ -4,7 +4,6 @@ using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.meetingManager;
 using PanelApp.UI.Web.Models;
-
 namespace PanelApp.UI.Web.Controllers;
 
 public class PanelPageController : Controller
@@ -15,19 +14,19 @@ public class PanelPageController : Controller
     {
         _meetingManager = meetingManager;
     }
-    
+
     [HttpGet]
     public IActionResult AddPanelPageWithRecommendation()
     {
         return View();
     }
-    
+
     [HttpGet]
     public IActionResult AddPanelPage()
     {
         return View();
     }
-    
+
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
@@ -37,22 +36,21 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpPost]
-    public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
+    public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPageViewModel)
     {
         if (!ModelState.IsValid)
-        {
-            return View();
-        }
+            return View(panelPageViewModel);
 
-        var createdPanelPage = _meetingManager.AddPanelPage(panelPage.Title, panelPage.Description, panelPage.Status, new List<Recommendation>());
-
-        if (panelPage.Recommendations != null)
+        var createdPanelPage = _meetingManager.AddPanelPage(panelPageViewModel.Title, panelPageViewModel.Description, 
+            panelPageViewModel.Status, new List<Recommendation>()
+        );
+        
+        foreach (var recViewModel in panelPageViewModel.Recommendations)
         {
-            foreach (var rec in panelPage.Recommendations)
-            {
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, new List<Vote>(), createdPanelPage);
-                createdPanelPage.Recommendations.Add(recommendation);
-            }
+            var recommendation = _meetingManager.AddRecommendation(recViewModel.Title, recViewModel.Description, Status.OPEN, 
+                new List<VoteOption>(), createdPanelPage, recViewModel.SelectedVoteOptionType);
+
+            _meetingManager.AddVoteOption(recommendation.Id);
         }
 
         return RedirectToAction("PanelPage", new { id = createdPanelPage.Id });

@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using PanelApp.BL.Domain.util
 @model NewPanelPageViewModel
 
 @{
@@ -11,13 +13,15 @@
         <div class="container-fluid mt-3">
             <div class="form-group">
                 <label for="TitlePanelPage" asp-for="Title">Titel</label>
-                <input type="text" id="TitlePanelPage" name="Title" class="form-control" placeholder="Vul je titel in"/>
+                <input type="text" id="TitlePanelPage" name="Title" class="form-control" placeholder="Vul je titel in"
+                       required/>
                 <span asp-validation-for="Title" class="text-danger"></span>
             </div>
 
             <div class="form-group mt-3">
                 <label for="DescriptionPanelPage" asp-for="Description">Beschrijving</label>
-                <input type="text" id="DescriptionPanelPage" name="Description" class="form-control" placeholder="Description"/>
+                <input type="text" id="DescriptionPanelPage" name="Description" class="form-control"
+                       placeholder="Description" required/>
                 <span asp-validation-for="Description" class="text-danger"></span>
             </div>
         </div>
@@ -29,20 +33,42 @@
             <div id="recommendations">
                 <div class="recommendation-item">
                     <div class="form-group mt-3">
-                        <label asp-for="Title">Titel aanbeveling</label>
-                        <input type="text" name="Recommendations[0].Title" class="form-control" placeholder="Vul je titel in"/>
-                        <span asp-validation-for="Recommendations" class="text-danger"></span>
+                        <label>Titel aanbeveling</label>
+                        <input type="text" name="Recommendations[0].Title" class="form-control"
+                               placeholder="Vul je titel in" required/>
                     </div>
 
                     <div class="form-group mt-3">
-                        <label asp-for="Description">Beschrijving</label>
-                        <input type="text" name="Recommendations[0].Description" class="form-control" placeholder="Description"/>
-                        <span asp-validation-for="Recommendations" class="text-danger"></span>
+                        <label>Beschrijving</label>
+                        <input type="text" name="Recommendations[0].Description" class="form-control"
+                               placeholder="Description" required/>
+                    </div>
+
+                    <div id="majorityVoteOptions_0">
+                        <div class="form-group mt-3">
+                            <label>Standaard stem</label>
+                            <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
+                                <option value="Majority">Meerderheid (Voor/Tegen)</option>
+                                <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="opinionVoteOptions_0">
+                        <div class="form-group mt-3">
+                            <label>Standaard mening</label>
+                            <select name="Recommendations[0].OpinionVoteOption" class="form-control">
+                                <option value="Agree">Eens</option>
+                                <option value="Disagree">Oneens</option>
+                                <option value="Neutral">Neutraal</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <button class="btn btn-primary mt-2" type="button" id="addRecommendationButton">Aanbeveling toevoegen</button>
+            <button class="btn btn-primary mt-2" type="button" id="addRecommendationButton">Aanbeveling toevoegen
+            </button>
 
             <div class="d-flex justify-content-between mt-3">
                 <button type="submit" class="btn btn-primary">aanmaken</button>
