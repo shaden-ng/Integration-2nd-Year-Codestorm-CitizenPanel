@@ -156,7 +156,7 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                Title = $"Introductie voor {panels[i].Name}",
+                Title = $"{panels[i].Name}",
                 Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
