@@ -26,14 +26,14 @@ var builder = WebApplication.CreateBuilder(args);
 //var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // Haal de connection string op uit de environment variable
-   var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+   var connectionStringg = Environment.GetEnvironmentVariable("DATABASE_URL")
                            ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-   if (!string.IsNullOrEmpty(connectionString))
+   if (!string.IsNullOrEmpty(connectionStringg))
    {
   //Configureer de database met PostgreSQL
       builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
      {
-           dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+           dbContextOptionsBuilder.UseNpgsql(connectionStringg); // Gebruik PostgreSQL in plaats van SQLite
       });
  // //
    }
