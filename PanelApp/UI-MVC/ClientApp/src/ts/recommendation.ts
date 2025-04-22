@@ -1,20 +1,60 @@
 let recommendationIndex: number = 1;
 
-document.getElementById('addRecommendationButton')?.addEventListener('click', addRecommendation);
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('addRecommendationButton')?.addEventListener('click', addRecommendation);
+    
+    const initialSelect = document.querySelector<HTMLSelectElement>('select[name="Recommendations[0].SelectedVoteOptionType"]');
+    if (initialSelect) {
+        toggleVoteOptions(initialSelect, 0);
+    }
+});
 
-export function addRecommendation(): void {
+function addRecommendation(): void {
     const container = document.getElementById('recommendations');
     if (!container) return;
 
     const newItem = document.createElement('div');
-    newItem.className = 'recommendation-item mt-2';
+    newItem.className = 'recommendation-item card mb-3 p-3 bg-light bg-opacity-10';
     newItem.innerHTML = `
-        <label>Titel</label>
-        <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control" />
+<div id="recommendations">
+    <div class="form-floating mb-3">
+        <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control"
+               placeholder="Vul je titel in" required />
+        <label>Titel aanbeveling</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control"
+               placeholder="Beschrijving" required />
         <label>Beschrijving</label>
-        <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control" />
-    `;
- 
+    </div>
+
+    <div class="form-floating mb-3">
+        <select name="Recommendations[${recommendationIndex}].SelectedVoteOptionType" class="form-control">
+            <option value="Majority">Meerderheid (Voor/Tegen)</option>
+            <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
+        </select>
+        <label>Type stemoptie</label>
+    </div>
+    </div>
+  </div>
+`;
     container.appendChild(newItem);
     recommendationIndex++;
+}
+
+function toggleVoteOptions(selectElement: HTMLSelectElement, index: number): void {
+    const majorityOptions = document.getElementById(`majorityVoteOptions_${index}`);
+    const opinionOptions = document.getElementById(`opinionVoteOptions_${index}`);
+
+    if (selectElement.value === 'Majority') {
+        if (majorityOptions) majorityOptions.style.display = 'block';
+        if (opinionOptions) opinionOptions.style.display = 'none';
+    } else if (selectElement.value === 'Opinion') {
+        if (majorityOptions) majorityOptions.style.display = 'none';
+        if (opinionOptions) opinionOptions.style.display = 'block';
+    } else {
+        if (majorityOptions) majorityOptions.style.display = 'none';
+        if (opinionOptions) opinionOptions.style.display = 'none';
+    }
 }

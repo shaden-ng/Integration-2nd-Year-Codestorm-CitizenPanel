@@ -6,7 +6,7 @@ namespace PanelApp.BL.Domain.selection;
 public class Criteria<T>
 {
     public T Type { get; set; }
-    public CitizenCriteria CitizenCriteria { get; set; }
+    public CitizenCharacteristic CitizenCharacteristic { get; set; }
     public bool AskPanellist { get; set; } = false;
     public int Target { get; set; }
     public int Amount { get; set; }

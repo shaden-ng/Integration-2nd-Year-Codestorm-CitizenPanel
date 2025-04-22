@@ -37,7 +37,7 @@ var connectionString = builder.Configuration.GetConnectionString("PanelAppDbCont
  //     });
  // //
  //  }
-
+  
 
 if(!string.IsNullOrEmpty(connectionString))
 {

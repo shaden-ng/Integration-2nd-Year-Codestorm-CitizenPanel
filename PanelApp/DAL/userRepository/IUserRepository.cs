@@ -10,4 +10,6 @@ public interface IUserRepository
     public IEnumerable<Candidate> ReadAllCandidates();
     IEnumerable<Candidate> ReadAllCandidatesWithName();
     public void UpdateCandidate(Candidate candidate, string securityCode);
+    PanelMember ReadPanelMemberById(long id);
+    IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
 }

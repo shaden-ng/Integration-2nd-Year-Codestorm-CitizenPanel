@@ -1,3 +1,4 @@
+@using PanelApp.BL.Domain.util
 @model PanelApp.BL.Domain.citizenpanel.PanelPage
 
 @{
@@ -47,12 +48,52 @@
                                             <span class="fw-bold text-primary me-3" style="min-width: 120px;">Beschrijving:</span>
                                             <span>@recommendation.Description</span>
                                         </div>
-                                        @* @if (recommendation.Period != null)
+
+                                        @foreach (var voteOption in recommendation.VoteOptions)
                                         {
-                                            <small class="text-muted mt-2 d-block">
-                                                Periode: @recommendation.Period.StartDate.ToShortDateString() - @recommendation.Period.EndDate.ToShortDateString()
-                                            </small>
-                                        } *@
+                                            @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
+                                            {
+                                                <p class="mt-2">Stemoptie: <strong>Meerderheid</strong></p>
+                                                <div class="d-flex gap-2 align-items-center">
+                                                    <button type="button" class="btn btn-success vote-btn"
+                                                            data-voteoptionid="@voteOption.Id"
+                                                            data-votetype="SUPPORTER">
+                                                        Voorstander
+                                                        <span class="badge bg-light text-dark ms-2 vote-count" id="supporter-@voteOption.Id"></span>
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger vote-btn"
+                                                            data-voteoptionid="@voteOption.Id"
+                                                            data-votetype="OPPOSITION">
+                                                        Tegenstander
+                                                        <span class="badge bg-light text-dark ms-2 vote-count" id="opposition-@voteOption.Id"></span>
+                                                    </button>
+                                                </div>
+                                            }
+                                            else if (voteOption.VoteOptionType == VoteOptionType.OPINION)
+                                            {
+                                                <p class="mt-2">Stemoptie: <strong>Mening</strong></p>
+                                                <div class="d-flex gap-2 align-items-center">
+                                                    <button type="button" class="btn btn-success vote-btn"
+                                                            data-voteoptionid="@voteOption.Id"
+                                                            data-votetype="AGREE">
+                                                        Eens
+                                                        <span class="badge bg-light text-dark ms-2 vote-count" id="agree-@voteOption.Id"></span>
+                                                    </button>
+                                                    <button type="button" class="btn btn-warning vote-btn"
+                                                            data-voteoptionid="@voteOption.Id"
+                                                            data-votetype="NEUTRAL">
+                                                        Neutraal
+                                                        <span class="badge bg-light text-dark ms-2 vote-count" id="neutral-@voteOption.Id"></span>
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger vote-btn"
+                                                            data-voteoptionid="@voteOption.Id"
+                                                            data-votetype="DISAGREE">
+                                                        Oneens
+                                                        <span class="badge bg-light text-dark ms-2 vote-count" id="disagree-@voteOption.Id"></span>
+                                                    </button>
+                                                </div>
+                                            }
+                                        }
                                     </div>
                                 }
                             </div>

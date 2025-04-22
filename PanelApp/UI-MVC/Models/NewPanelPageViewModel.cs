@@ -9,8 +9,5 @@ public class NewPanelPageViewModel
     public string Title { get; set; }
     public string Description { get; set; }
     public Status Status { get; set; }
-    public ICollection<VoteOption> VoteOptions { get; set; }
-    public ICollection<Recommendation> Recommendations { get; set; } = new List<Recommendation>();
-    public long TotalVoteAmount { get; set; }
-    public ICollection<Vote> Votes { get; set; }
+    public List<Recommendation> Recommendations { get; set; }
 }

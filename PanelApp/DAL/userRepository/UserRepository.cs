@@ -43,4 +43,26 @@ public class UserRepository : IUserRepository
         _context.Candidates.Update(candidate);
         _context.SaveChanges();
     }
+
+    public PanelMember ReadPanelMemberById(long id)
+    {
+        return _context.PanelMembers.Find(id);
+    }
+
+    public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics)
+    {
+        var query = _context.Candidates.Include(c => c.Characteristics).AsQueryable();
+
+        foreach (var kvp in characteristics)
+        {
+            string key = kvp.Key.ToUpper();
+            string value = kvp.Value.ToUpper();
+
+            query = query.Where(c =>
+                c.Characteristics.Any(c => c.CharacteristicKey == key && c.CharacteristicValue == value));
+        }
+
+        return query.ToList();
+    }
+
 }
