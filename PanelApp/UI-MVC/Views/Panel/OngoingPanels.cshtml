@@ -23,17 +23,42 @@
                             @panel.Description
                         </p>
                         <div>
-                            <a class="btn btn-primary btn-lg px-4 rounded-pill"
-                               asp-area="" asp-controller="PanelPage" asp-action="Index"
-                               asp-route-panelId="@panel.Id">Bekijken <i class="fas fa-arrow-right ms-2"></i>
-                            </a>
+                            @if (panel.PanelPage != null)
+                            {
+                                <!-- Show 'Bekijken' button only if PanelPage exists -->
+                                <a class="btn btn-primary btn-lg px-4 rounded-pill"
+                                   asp-area="" asp-controller="PanelPage" asp-action="Index"
+                                   asp-route-panelId="@panel.Id">Bekijken <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                @if (!User.IsInRole("organization"))
+                                {
+                                    <div class="d-flex align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
+                                        <i class="fas fa-info-circle text-primary me-2 fs-4"></i>
+                                        <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit panel.</p>
+                                    </div>
+                                }
+                            }
                             @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                             {
-                                <a class="btn btn-primary btn-lg px-4 rounded-pill"
-                                   asp-area="" asp-controller="PanelPage" asp-action="AddPanelPage"
-                                   asp-route-panelId="@panel.Id">Add Page <i class="fas fa-arrow-right ms-2"></i>
-                                </a>
-                                <input type="hidden" name="panelId" value="@ViewBag.PanelId"/>
+                                @if (panel.PanelPage != null)
+                                {
+                                    <!-- Render Edit Pagina button if PanelPage exists -->
+                                    <a class="btn btn-warning btn-lg px-3 rounded-pill"
+                                       asp-area="" asp-controller="PanelPage" asp-action="PanelPage"
+                                       asp-route-id="@panel.PanelPage.Id">Edit Pagina <i class="fas fa-edit ms-1"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <!-- Render Maak Pagina button if PanelPage does not exist -->
+                                    <a class="btn btn-success btn-lg px-3 rounded-pill"
+                                       asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation"
+                                       asp-route-panelId="@panel.Id">Maak Pagina <i class="fas fa-plus ms-1"></i>
+                                    </a>
+                                }
                             }
                         </div>
                     </div>

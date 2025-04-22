@@ -36,7 +36,6 @@ public class DataSeeder
         
         Admin admin = new Admin
         {
-            Id = 456,
             Password = "123456",
             Username = "mark@kdg.be",
             Name = fullNameMark,
@@ -45,37 +44,39 @@ public class DataSeeder
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
-            // OrganizationAdminId = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
+        context.AdminPlatform.Add(adminPlatform);
+        context.SaveChanges();
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
-
+        
         Organization organization = new Organization
         {
-            Id = 1,
             Username = "shaden@kdg.be",
             Password = "Delim9%",
             AdminPlatform = adminPlatform
         };
+        context.Organizations.Add(organization);
+        context.SaveChanges();
         adminPlatform.Organizations.Add(organization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
         {
-            Id = 1,
             Age = 5,
             Gender = Gender.MALE,
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
 
+        // 1. Create and save Panels
         var panels = new List<Panel>
         {
             new Panel
             {
                 Name = "Duurzaamheid en Klimaat",
-                Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen om toekomstige generaties te ondersteunen. Klimaatverandering leidt tot extreme weersomstandigheden, maar door hernieuwbare energie en energiebesparing kunnen we de impact verminderen.",
+                Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
                 Size = 156,
                 Logo = "citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
@@ -84,7 +85,7 @@ public class DataSeeder
             new Panel
             {
                 Name = "Federale Partijfinanciering",
-                Description = "Dit panel richt zich op het analyseren en verbeteren van de transparantie en eerlijkheid in de financiering van federale politieke partijen. Het doel is om concrete aanbevelingen te formuleren die bijdragen aan een eerlijk en transparant beleid.",
+                Description = "Dit panel richt zich op het analyseren en verbeteren...",
                 Size = 100,
                 Logo = "citizenPanel4.png",
                 LotteryCategory = lotteryCategory,
@@ -93,7 +94,7 @@ public class DataSeeder
             new Panel
             {
                 Name = "Toekomst van Mobiliteit",
-                Description = "Dit panel onderzoekt innovatieve en duurzame manieren om mobiliteit in steden en dorpen te verbeteren. Ideeën zoals fietssnelwegen, deelmobiliteit en milieuvriendelijke vervoersopties komen aan bod.",
+                Description = "Dit panel onderzoekt innovatieve en duurzame manieren...",
                 Size = 120,
                 Logo = "citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
@@ -102,7 +103,7 @@ public class DataSeeder
             new Panel
             {
                 Name = "Sociale Inclusie en Gemeenschap",
-                Description = "Het panel streeft naar meer sociale cohesie door barrières te identificeren en oplossingen te bieden voor inclusie van kwetsbare groepen binnen de gemeenschap.",
+                Description = "Het panel streeft naar meer sociale cohesie...",
                 Size = 90,
                 Logo = "citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
@@ -111,43 +112,19 @@ public class DataSeeder
             new Panel
             {
                 Name = "Participatie bij Stedelijke Planning",
-                Description = "Burgers worden uitgenodigd om deel te nemen aan de stedelijke planning van hun gemeente. Hier worden ideeën gedeeld over infrastructuur, mobiliteit en leefbaarheid.",
+                Description = "Burgers worden uitgenodigd om deel te nemen aan stedelijke planning...",
                 Size = 150,
                 Logo = "citizenPanel5.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = organization
             }
         };
-        
-        // Associate a variety of PanelPages for each Panel
-        var informationTypes = new[] { InformationType.DOCUMENT, InformationType.IMAGE, InformationType.VIDEO, InformationType.TEXT, InformationType.DOCUMENT };
-        for (int i = 0; i < panels.Count; i++)
-        {
-            InformationType type = informationTypes[i % informationTypes.Length];
-            string content = type switch
-            {
-                InformationType.TEXT => $"Welkom bij het panel {panels[i].Name}. In deze sessie onderzoeken we belangrijke thema’s en vragen we je mening om samen aanbevelingen te formuleren.",
-                InformationType.DOCUMENT => "https://example.com/docs/voorbeeld-document.pdf", // Replace with real link or public test doc
-                InformationType.VIDEO => "https://www.youtube.com/embed/dQw4w9WgXcQ", // Embed link for testing
-                InformationType.IMAGE => "/images/citizenPanel4.png",
-                _ => "Geen informatie beschikbaar"
-            };
 
-            var panelPage = new PanelPage
-            {
-                Id = panels[i].Id,
-                Title = $"Introductie voor {panels[i].Name}",
-                Description = content,
-                InformationType = type,
-                Status = Status.ACTIVE,
-                Recommendations = new List<Recommendation>(),
-                Panel = panels[i]
-            };
+        context.Panels.AddRange(panels);
+        context.SaveChanges(); // ✅ Save to get IDs
+        Console.WriteLine("✅ Panels saved.");
 
-            context.PanelPages.Add(panelPage);
-        }
-
-        var panel = new Panel
+        Panel panel = new Panel
         {
             Name = "Test Panel",
             Description = "Dit is een test panel.",
@@ -156,7 +133,151 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = organization
         };
+        
+        // 2. Create and save PanelPages
+        var informationTypes = new[]
+        {
+            InformationType.DOCUMENT, InformationType.IMAGE,
+            InformationType.VIDEO, InformationType.TEXT, InformationType.DOCUMENT
+        };
 
+        var panelPages = new List<PanelPage>();
+        for (int i = 0; i < panels.Count; i++)
+        {
+            InformationType type = informationTypes[i % informationTypes.Length];
+            string content = type switch
+            {
+                InformationType.TEXT => $"Welkom bij het panel {panels[i].Name}. In deze sessie...",
+                InformationType.DOCUMENT => "https://example.com/docs/voorbeeld-document.pdf",
+                InformationType.VIDEO => "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                InformationType.IMAGE => "/images/citizenPanel4.png",
+                _ => "Geen informatie beschikbaar"
+            };
+
+            var panelPage = new PanelPage
+            {
+                Title = $"Introductie voor {panels[i].Name}",
+                Description = content,
+                InformationType = type,
+                Status = Status.ACTIVE,
+                Recommendations = new List<Recommendation>(),
+                Panel = panels[i] // ✅ EF will auto-bind by FK
+            };
+
+            panelPages.Add(panelPage);
+        }
+
+        context.PanelPages.AddRange(panelPages);
+        context.SaveChanges(); // ✅ Save to get PanelPage IDs
+        Console.WriteLine("✅ PanelPages saved.");
+
+        // 3. Create and save Posts linked to PanelPages
+        foreach (var panelPage in panelPages)
+{
+    var posts = new List<Post>
+    {
+        new Post
+        {
+            Title = "Kick-off bijeenkomst succesvol verlopen",
+            Content = "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
+            IsPublic = true,
+            CreatedAt = DateTime.UtcNow.AddDays(-3),
+            PanelPageId = panelPage.Id
+        },
+        new Post
+        {
+            Title = "Belangrijke documenten beschikbaar",
+            Content = "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
+            IsPublic = true,
+            CreatedAt = DateTime.UtcNow.AddDays(-7),
+            PanelPageId = panelPage.Id
+        },
+        new Post
+        {
+            Title = "Tussenstand: eerste aanbevelingen",
+            Content = "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
+            IsPublic = false,
+            CreatedAt = DateTime.UtcNow.AddDays(-10),
+            PanelPageId = panelPage.Id
+        },
+        new Post
+        {
+            Title = "Inspirerende gastspreker bevestigd",
+            Content = "Voor onze volgende sessie hebben we een expert op het gebied van " + panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
+            IsPublic = true,
+            CreatedAt = DateTime.UtcNow.AddDays(-14),
+            PanelPageId = panelPage.Id
+        },
+        new Post
+        {
+            Title = "Terugblik vorige sessie",
+            Content = "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
+            IsPublic = true,
+            CreatedAt = DateTime.UtcNow.AddDays(-21),
+            PanelPageId = panelPage.Id
+        }
+    };
+
+    // Add panel-specific posts
+    switch (panelPage.Panel.Name)
+    {
+        case "Duurzaamheid en Klimaat":
+            posts.Add(new Post {
+                Title = "Excursie naar duurzaam bedrijf",
+                Content = "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
+                IsPublic = true,
+                CreatedAt = DateTime.UtcNow.AddDays(-5),
+                PanelPageId = panelPage.Id
+            });
+            break;
+            
+        case "Federale Partijfinanciering":
+            posts.Add(new Post {
+                Title = "Nieuwe cijfers beschikbaar",
+                Content = "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
+                IsPublic = true,
+                CreatedAt = DateTime.UtcNow.AddDays(-2),
+                PanelPageId = panelPage.Id
+            });
+            break;
+            
+        case "Toekomst van Mobiliteit":
+            posts.Add(new Post {
+                Title = "Verkeersmetingen in uw buurt",
+                Content = "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
+                IsPublic = true,
+                CreatedAt = DateTime.UtcNow.AddDays(-4),
+                PanelPageId = panelPage.Id
+            });
+            break;
+            
+        case "Sociale Inclusie en Gemeenschap":
+            posts.Add(new Post {
+                Title = "Community activiteit gepland",
+                Content = "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
+                IsPublic = true,
+                CreatedAt = DateTime.UtcNow.AddDays(-1),
+                PanelPageId = panelPage.Id
+            });
+            break;
+            
+        case "Participatie bij Stedelijke Planning":
+            posts.Add(new Post {
+                Title = "Plattegronden nieuwe ontwikkeling",
+                Content = "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
+                IsPublic = true,
+                CreatedAt = DateTime.UtcNow,
+                PanelPageId = panelPage.Id
+            });
+            break;
+    }
+
+    context.Posts.AddRange(posts);
+}
+
+        context.SaveChanges(); // ✅ Final save
+        Console.WriteLine("✅ Posts saved.");
+        
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
@@ -196,10 +317,7 @@ public class DataSeeder
         /*
          * Database seeding
          */
-
-        context.AdminPlatform.Add(adminPlatform);
-        context.Organizations.Add(organization);
-        context.Panels.AddRange(panels);
+        
         context.Panels.Add(panel);
         
                 
@@ -267,7 +385,6 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow,

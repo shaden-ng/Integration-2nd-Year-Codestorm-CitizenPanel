@@ -14,16 +14,18 @@ public class MeetingRepository : IMeetingRepository
         _context = context;
     }
     
-    public void CreatePanelPage(PanelPage panelPage)
+    public PanelPage CreatePanelPage(PanelPage panelPage)
     {
         _context.PanelPages.Add(panelPage);
         _context.SaveChanges();
+        return panelPage;
     }
     
-    public void CreateRecommendation(Recommendation recommendation)
+    public Recommendation CreateRecommendation(Recommendation recommendation)
     {
         _context.Recommendations.Add(recommendation);
         _context.SaveChanges();
+        return recommendation;
     }
     
     public PanelPage ReadPanelPageWithRecommendationById(long id)
@@ -31,6 +33,11 @@ public class MeetingRepository : IMeetingRepository
         return _context.PanelPages
             .Include(p => p.Recommendations)
             .FirstOrDefault(p => p.Id == id);
+    }
+
+    public PanelPage ReadPanelPageById(long panelPageId)
+    {
+        return _context.PanelPages.Find(panelPageId);
     }
 
     public Recommendation ReadRecommendationById(long id)
