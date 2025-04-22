@@ -66,6 +66,8 @@ public class PanelPageController : Controller
     [HttpPost]
     public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
     {
+
+        var id = _meetingManager.GetPanelPagelById(panelPage.PanelId);
         _logger.LogInformation("Adding new panel page with recommendation");
         if (!ModelState.IsValid)
         {
@@ -73,8 +75,7 @@ public class PanelPageController : Controller
         }
         
         _logger.LogInformation($"PanelId: {panelPage.PanelId}, Title: {panelPage.Title}");
-
-        // ViewBag.PanelId = panelId;
+        
         var createdPanelPage = _meetingManager.AddPanelPage(panelPage.Title, panelPage.Description, panelPage.Status, panelPage.PanelId, new List<Recommendation>());
 
         if (panelPage.Recommendations != null)
@@ -82,8 +83,8 @@ public class PanelPageController : Controller
             foreach (var rec in panelPage.Recommendations)
             {
                 _logger.LogInformation($"Adding recommendation: {rec.Title}");
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, new List<Vote>(), createdPanelPage);
-                createdPanelPage.Recommendations.Add(recommendation);
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType);
+                _meetingManager.AddVoteOption(recommendation.Id);
             }
         }
 

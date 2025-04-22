@@ -45,41 +45,31 @@
                                 <i class="bi bi-list-check me-2"></i>Aanbevelingen
                             </h3>
 
-                        <div id="recommendations">
-                            <div class="recommendation-item card mb-3 p-3 bg-light bg-opacity-10">
-                                <div class="form-floating mb-3">
-                                    <input type="text" name="Recommendations[0].Title" class="form-control"
-                                           placeholder="Vul je titel in" required />
-                                    <label>Titel aanbeveling</label>
-                                </div>
+                            <div id="recommendations">
+                                <div class="recommendation-item card mb-3 p-3 bg-light bg-opacity-10">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="Recommendations[0].Title" class="form-control"
+                                               placeholder="Vul je titel in" required />
+                                        <label>Titel aanbeveling</label>
+                                    </div>
 
-                                <div class="form-floating mb-3">
-                                    <input type="text" name="Recommendations[0].Description" class="form-control"
-                                           placeholder="Beschrijving" required />
-                                    <label>Beschrijving</label>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="Recommendations[0].Description" class="form-control"
+                                               placeholder="Beschrijving" required />
+                                        <label>Beschrijving</label>
+                                    </div>
+
+                                    <div class="form-floating mb-3" id="majorityVoteOptions_0">
+                                        <div class="form-group mt-3">
+                                            <label>Type stemoptie</label>
+                                            <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
+                                                <option value="Majority">Meerderheid (Voor/Tegen)</option>
+                                                <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div id="majorityVoteOptions_0">
-                            <div class="form-group mt-3">
-                                <label>Standaard stem</label>
-                                <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
-                                    <option value="Majority">Meerderheid (Voor/Tegen)</option>
-                                    <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                    <div id="opinionVoteOptions_0">
-                        <div class="form-group mt-3">
-                            <label>Standaard mening</label>
-                            <select name="Recommendations[0].OpinionVoteOption" class="form-control">
-                                <option value="Agree">Eens</option>
-                                <option value="Disagree">Oneens</option>
-                                <option value="Neutral">Neutraal</option>
-                            </select>
-                        </div>
-                    </div>
 
                             <button class="btn btn-outline-primary rounded-pill mt-2" type="button" id="addRecommendationButton">
                                 <i class="bi bi-plus-circle me-1"></i>Aanbeveling toevoegen
