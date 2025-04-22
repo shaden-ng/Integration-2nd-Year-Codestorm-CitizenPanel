@@ -58,6 +58,11 @@ public class UserManager: IUserManager
         candidate.AccessCode = securityCode;
         _userRepository.UpdateCandidate(candidate, securityCode);
     }
+
+    public PanelMember GetPanelMemberById(long id)
+    {
+        return _userRepository.ReadPanelMemberById(id);
+    }
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics)
     {
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);

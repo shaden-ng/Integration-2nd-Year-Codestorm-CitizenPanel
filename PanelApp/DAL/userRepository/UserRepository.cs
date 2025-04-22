@@ -44,6 +44,11 @@ public class UserRepository : IUserRepository
         _context.SaveChanges();
     }
 
+    public PanelMember ReadPanelMemberById(long id)
+    {
+        return _context.PanelMembers.Find(id);
+    }
+
     public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics)
     {
         var query = _context.Candidates.Include(c => c.Characteristics).AsQueryable();

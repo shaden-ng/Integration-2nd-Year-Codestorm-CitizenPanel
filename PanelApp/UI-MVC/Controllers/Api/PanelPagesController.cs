@@ -1,6 +1,32 @@
+using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.meetingManager;
+using PanelApp.BL.Domain.meeting;
+using PanelApp.UI.Web.Models.Dto;
+
 namespace PanelApp.UI.Web.Controllers.Api;
 
-public class PanelPagesController
+[ApiController]
+[Route("api/votes")]
+public class PanelPagesController : ControllerBase
 {
+    private readonly IMeetingManager _meetingManager;
+
+    public PanelPagesController(IMeetingManager meetingManager)
+    {
+        _meetingManager = meetingManager;
+    }
     
+    [HttpPost]
+    public IActionResult AddVote(VoteDto voteDto)
+    {
+        var voteOption = _meetingManager.GetVoteOptionWithVotesById(voteDto.Id);
+        //TODO vote linken met voteoption
+        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDto.VoteType);
+        
+        return Ok(new VoteDto
+        {
+            VoteType = vote.VoteType,
+            Amount = vote.Amount
+        });
+    }
 }

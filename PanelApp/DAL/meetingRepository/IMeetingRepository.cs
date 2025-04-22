@@ -9,9 +9,9 @@ public interface IMeetingRepository
     Recommendation CreateRecommendation(Recommendation recommendation);
     PanelPage ReadPanelPageWithRecommendationById(long id);
     PanelPage ReadPanelPageById(long panelPageId);
-    Recommendation ReadRecommendationById(long id);
-    Recommendation ReadRecommendationWithVotes(long id);
-    Vote ReadVoteById(long id);
-    // void UpdateVotes(long votes, long totalAmount);
+    PanelPage ReadPanelPageWithRecommendationAndVotesById(long id);
+    void CreateVoteOption(VoteOption voteOption);
+    Recommendation ReadRecommendationWithVoteOptionsById(long id);
+    VoteOption ReadVoteOptionWithVotesById(long id);
     void CreateVote(Vote vote);
 }
