@@ -63,6 +63,7 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadPanelMemberById(id);
     }
+    
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics)
     {
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);
