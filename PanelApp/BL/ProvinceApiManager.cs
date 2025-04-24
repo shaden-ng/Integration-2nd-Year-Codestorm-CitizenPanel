@@ -18,6 +18,7 @@ public class ProvinceApiManager : IProvinceApiManager
         _apiKey = configuration["AntwerpApi:ApiKey"];
         _logger = logger;
     }
+    
     public async Task<string> GetCandidatesAsync()
     {
         var url = $"{_baseUrl}/users";
