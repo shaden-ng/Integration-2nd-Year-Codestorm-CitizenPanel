@@ -58,6 +58,16 @@ public class IdentitySeeder
         _userManager.CreateAsync(organizationKa, "Password1*").Wait();
         await _userManager.AddToRoleAsync(organizationKa, CustomIdentityConstants.OrganizationRole);
 
+        var organizationSa = new IdentityUser
+        {
+            Id = "organizationSaId",
+            UserName = "saidOrganization@kdg.be",
+            Email = "saidOrganization@kdg.be",
+            EmailConfirmed = true
+        };
+        _userManager.CreateAsync(organizationSa, "Password1*").Wait();
+        await _userManager.AddToRoleAsync(organizationSa, CustomIdentityConstants.OrganizationRole);
+        
         var said = new IdentityUser
         {
             Id = "saidId",

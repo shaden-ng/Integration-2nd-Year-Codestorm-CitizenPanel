@@ -9,7 +9,7 @@ public interface IPanelManager
      * Panels
      */
 
-    public Panel AddPanel(string name, int size, string logo, Organization organization);
+    public Panel AddPanel(string name,string description, int size, string logo, Organization organization);
     public void RemovePanel(long panelId);
     public Panel ChangePanel(long panelId, string name, int size, string logo);
 
@@ -18,6 +18,9 @@ public interface IPanelManager
     public Panel GetPanelByIdWithPanelPage(long panelId);
 
     public Panel GetPanelById(long panelId);
+    IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail);
+    void UpdatePanel(Panel panel);
+    
 
     /*
      * Organizations

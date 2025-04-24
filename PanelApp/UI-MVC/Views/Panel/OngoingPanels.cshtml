@@ -8,6 +8,16 @@
 <div class="container py-5">
     <h1 class="text-center mb-5 display-5 fw-bold">Lopende Panels</h1>
 
+    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+    {
+        <div class="mb-4 text-end">
+            <a asp-controller="myPanel" asp-action="Add" class="btn btn-success btn-lg rounded-circle shadow"
+               style="width: 70px; height: 60px; line-height: 45px; font-size: 28px; text-align: center;">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+        </div>
+    }
+    
     <div class="row g-4">
         @foreach (var panel in Model)
         {
@@ -15,7 +25,7 @@
                 <div class="card h-100 shadow border-dark-subtle rounded-3 overflow-hidden">
                     <div class="card-body text-center p-4 d-flex flex-column">
                         <div class="mx-auto mb-4 mt-n5 bg-white rounded-circle p-1 border border-dark-subtle shadow-sm" style="width: 150px; height: 150px;">
-                            <img src="@Url.Content("/images/" + panel.Logo)" class="img-fluid rounded-circle w-100 h-100 object-fit-cover" alt="Panel Logo">
+                            <img src="@Url.Content(panel.Logo)" class="img-fluid rounded-circle w-100 h-100 object-fit-cover" alt="Panel Logo">
                         </div>
                         <span class="d-none panelId">@panel.Id</span>
                         <h3 class="card-title text-dark mb-3">@panel.Name</h3>
@@ -33,22 +43,22 @@
                             }
                             else
                             {
-                                @if (!User.IsInRole("organization"))
+                                @if (!User.IsInRole("organization") || !User.IsInRole("admin"))
                                 {
-                                    <div class="d-flex align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
+                                    <div class="d-flex mb-1 align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
                                         <i class="fas fa-info-circle text-primary me-2 fs-4"></i>
                                         <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit panel.</p>
                                     </div>
                                 }
                             }
-                            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                            @if (User.Identity != null && User.Identity.IsAuthenticated && (User.IsInRole("organization") || User.IsInRole("admin")))
                             {
                                 @if (panel.PanelPage != null)
                                 {
                                     <!-- Render Edit Pagina button if PanelPage exists -->
                                     <a class="btn btn-warning btn-lg px-3 rounded-pill"
-                                       asp-area="" asp-controller="PanelPage" asp-action="PanelPage"
-                                       asp-route-id="@panel.PanelPage.Id">Edit Pagina <i class="fas fa-edit ms-1"></i>
+                                       asp-area="" asp-controller="Panel" asp-action="EditPanel"
+                                       asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
                                     </a>
                                 }
                                 else

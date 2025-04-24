@@ -52,15 +52,31 @@ public class DataSeeder
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
-        Organization organization = new Organization
+        Organization shadenOrganization = new Organization
         {
             Username = "shaden@kdg.be",
             Password = "Delim9%",
             AdminPlatform = adminPlatform
         };
-        context.Organizations.Add(organization);
+        
+        Organization saidOrganization = new Organization
+        {
+            Username = "saidOrganization@kdg.be",
+            Password = "Delim9%",
+            AdminPlatform = adminPlatform
+        };
+        Organization kaOrganization = new Organization
+        {
+            Username = "leung@kdg.be",
+            Password = "Delim9%",
+            AdminPlatform = adminPlatform
+        };
+        context.Organizations.Add(shadenOrganization);
+        context.Organizations.Add(saidOrganization);
+        context.Organizations.Add(kaOrganization);
         context.SaveChanges();
-        adminPlatform.Organizations.Add(organization);
+        adminPlatform.Organizations.Add(shadenOrganization);
+        adminPlatform.Organizations.Add(saidOrganization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
         {
@@ -78,45 +94,45 @@ public class DataSeeder
                 Name = "Duurzaamheid en Klimaat",
                 Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
                 Size = 156,
-                Logo = "citizenPanel2.png",
+                Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = organization
+                PanelManager = kaOrganization
             },
             new Panel
             {
                 Name = "Federale Partijfinanciering",
                 Description = "Dit panel richt zich op het analyseren en verbeteren...",
                 Size = 100,
-                Logo = "citizenPanel4.png",
+                Logo = "/images/citizenPanel4.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = organization
+                PanelManager = kaOrganization
             },
             new Panel
             {
                 Name = "Toekomst van Mobiliteit",
                 Description = "Dit panel onderzoekt innovatieve en duurzame manieren...",
                 Size = 120,
-                Logo = "citizenPanel6.jpg",
+                Logo = "/images/citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = organization
+                PanelManager = kaOrganization
             },
             new Panel
             {
                 Name = "Sociale Inclusie en Gemeenschap",
                 Description = "Het panel streeft naar meer sociale cohesie...",
                 Size = 90,
-                Logo = "citizenPanel3.jpeg",
+                Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = organization
+                PanelManager = saidOrganization
             },
             new Panel
             {
                 Name = "Participatie bij Stedelijke Planning",
                 Description = "Burgers worden uitgenodigd om deel te nemen aan stedelijke planning...",
                 Size = 150,
-                Logo = "citizenPanel5.png",
+                Logo = "/images/citizenPanel5.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = organization
+                PanelManager = saidOrganization
             }
         };
 
@@ -129,9 +145,9 @@ public class DataSeeder
             Name = "Test Panel",
             Description = "Dit is een test panel.",
             Size = 10,
-            Logo = "citizenPanel3.jpeg",
+            Logo = "/images/citizenPanel3.jpeg",
             LotteryCategory = lotteryCategory,
-            PanelManager = organization
+            PanelManager = saidOrganization
         };
         
         // 2. Create and save PanelPages
@@ -156,7 +172,7 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                Title = $"Introductie voor {panels[i].Name}",
+                Title = $"{panels[i].Name}",
                 Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,

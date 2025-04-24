@@ -59,7 +59,7 @@ public class MyPanelController : Controller
 
         
         
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Size, "/uploads/" + stringFileName, org);
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, "/uploads/" + stringFileName, org);
         //redirect to details page of the added panel
         return RedirectToAction("Details", "MyPanel", new { id = addedPanel.Id });
     }
@@ -70,6 +70,12 @@ public class MyPanelController : Controller
         if (file != null)
         {
             string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+            
+            // Ensure the uploads directory exists
+            if (!Directory.Exists(uploadDir))
+            {
+                Directory.CreateDirectory(uploadDir);
+            }
             
             string fileExtension = Path.GetExtension(file.FileName);
             fileName = Guid.NewGuid().ToString() + fileExtension; // Generate unique file name
