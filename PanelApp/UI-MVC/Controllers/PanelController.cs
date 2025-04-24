@@ -34,7 +34,7 @@ public class PanelController: Controller
         return View(allPanels);
     }
     
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization,admin")]
     [HttpGet]
     public IActionResult EditPanel(long id)
     {
@@ -56,7 +56,7 @@ public class PanelController: Controller
         return View(model);
     }
     
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization,admin")]
     [HttpPost]
     public IActionResult EditPanel(EditPanelViewModel model)
     {

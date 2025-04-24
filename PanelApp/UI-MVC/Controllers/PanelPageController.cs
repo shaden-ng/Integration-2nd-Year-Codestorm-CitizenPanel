@@ -47,7 +47,7 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization, admin")]
     [HttpGet]
     public IActionResult AddPanelPageWithRecommendation(long panelId)
     {
@@ -62,7 +62,7 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization, admin")]
     [HttpPost]
     public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
     {
@@ -91,7 +91,7 @@ public class PanelPageController : Controller
         return RedirectToAction("PanelPage", new { id = createdPanelPage.Id });
     }
     
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization,admin")]
     [HttpGet]
     public IActionResult AddPost(long panelPageId)
     {
