@@ -19,6 +19,8 @@ public interface IPanelManager
 
     public Panel GetPanelById(long panelId);
     IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail);
+    void UpdatePanel(Panel panel);
+    
 
     /*
      * Organizations

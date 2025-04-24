@@ -72,6 +72,11 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanelsWithPanelPageByOrganization(organizationEmail);
     }
 
+    public void UpdatePanel(Panel panel)
+    {   
+        _repository.UpdatePanel(panel);
+    }
+
     public Organization GetOrgByUsername(string userId)
     {
         return _repository.ReadOrgByUserName(userId);

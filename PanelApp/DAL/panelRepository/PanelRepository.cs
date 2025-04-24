@@ -58,7 +58,7 @@ public class PanelRepository: IPanelRepository
     public Panel ReadPanelById(long panelId)
     {
         return _context.Panels
-            .Single(panel => panel.Id == panelId);
+            .Find(panelId);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
