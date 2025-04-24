@@ -1,40 +1,63 @@
 ﻿@model PanelApp.BL.Domain.citizenpanel.Panel
 
 @{
-    ViewBag.Title = "Add Panel";
+    ViewBag.Title = "Panel Toevoegen";
     Layout = "_Layout";
 }
 
-<h2>Add Panel Page</h2>
-
-<form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
-    <div class="mb-3 row">
-        <label class="col-sm-2 form-label" asp-for="Name"></label>
-        <div class="col-sm-10">
-            <input class="form-control" asp-for="Name">
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h4 mb-0"><i class="fas fa-plus-circle me-2"></i>Nieuw Panel Aanmaken</h2>
         </div>
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div class="mb-3 row">
-        <label class="col-sm-2 form-label" asp-for="Description"></label>
-        <div class="col-sm-10">
-            <input class="form-control" asp-for="Description">
+        
+        <div class="card-body">
+            <form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Name">Naam</label>
+                    <div class="col-sm-9">
+                        <input class="form-control" asp-for="Name" placeholder="Voer panelnaam in">
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                </div>
+                
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Description">Beschrijving</label>
+                    <div class="col-sm-9">
+                        <textarea class="form-control" asp-for="Description" rows="3" placeholder="Korte beschrijving van het panel"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+                
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Size">Grootte</label>
+                    <div class="col-sm-9">
+                        <input type="number" class="form-control" asp-for="Size" placeholder="Voer panelgrootte in">
+                        <span asp-validation-for="Size" class="text-danger small"></span>
+                    </div>
+                </div>
+                
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Logo">Panel Logo</label>
+                    <div class="col-sm-9">
+                        <div class="input-group">
+                            <input type="file" class="form-control" asp-for="Logo" accept="image/png">
+                            <span class="input-group-text">Alleen PNG/JPG</span>
+                        </div>
+                        <div class="form-text">Upload een vierkant PNG/JPG-bestand (aanbevolen 256×256 pixels)</div>
+                        <span asp-validation-for="Logo" class="text-danger small"></span>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-sm-9 offset-sm-3">
+                        <button type="submit" class="btn btn-primary px-4 me-2">
+                            <i class="fas fa-save me-1"></i> Panel Aanmaken
+                        </button>
+                        <a href="#" class="btn btn-outline-secondary">Annuleren</a>
+                    </div>
+                </div>
+            </form>
         </div>
-        <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-    <div class="mb-3 row">
-        <label class="col-sm-2 form-label" asp-for="Size"></label>
-        <div class="col-sm-10">
-            <input class="form-control" asp-for="Size">
-        </div>
-        <span asp-validation-for="Size" class="text-danger"></span>
-    </div>
-    <div class="mb-3 row">
-        <label class="col-sm-2 form-label"></label>
-        <div class="col-sm-10">
-            <input type="file" class="form-control" asp-for="Logo" accept="image/png" >
-        </div>
-        <span asp-validation-for="Logo" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Add</button>
-</form>
+</div>
