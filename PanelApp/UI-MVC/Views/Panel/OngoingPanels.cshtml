@@ -8,7 +8,7 @@
 <div class="container py-5">
     <h1 class="text-center mb-5 display-5 fw-bold">Lopende Panels</h1>
 
-    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
     {
         <div class="mb-4 text-end">
             <a asp-controller="myPanel" asp-action="Add" class="btn btn-success btn-lg rounded-circle shadow"
