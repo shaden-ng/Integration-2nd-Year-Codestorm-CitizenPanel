@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.userManager;
@@ -51,10 +52,10 @@ public class LotteryManager : ILotteryManager
             var criteria = combo.ToDictionary(kvp => kvp.Key.ToUpper(), kvp => kvp.Value.Item1.ToUpper());
             double percentage = combo.Aggregate(1.0, (acc, kvp) => acc * kvp.Value.Item2);
             yield return (criteria, percentage);
-        }
-
-        ;
+        };
     }
+    
+    
 
     public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
         List<(Dictionary<string, string> criteria,double percentage)> groups, int totalSelect)
