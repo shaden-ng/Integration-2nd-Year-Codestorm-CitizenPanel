@@ -1,5 +1,4 @@
-﻿@using PanelApp.BL.Domain.HomePage
-@model IEnumerable<PanelApp.BL.Domain.HomePage.HomePageContent>
+﻿@model IEnumerable<PanelApp.BL.Domain.HomePage.HomePageContent>
 
 @{
     ViewData["Title"] = "Home Page";
@@ -14,7 +13,7 @@
     @* Single Edit Button for Admin - Aligned to right *@
     @if (User.IsInRole("admin"))
     {
-        <a class="btn btn-warning btn-group-sm rounded-top-circle px-4"
+        <a class="btn btn-warning btn-group-sm rounded-top-circle px-4 mt-3"
            asp-area=""
            asp-controller="HomePageAdmin"
            asp-action="Edit">
@@ -30,7 +29,7 @@
     @* Dynamic Content for "What is a Citizen Panel" *@
     @foreach (var content in Model.Where(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform"))
     {
-        <h1 class="m-3 display-5 fw-bold">@content.SectionTitle</h1>
+        <h1 class="m-4 display-5 fw-bold">@content.SectionTitle</h1>
         <input type="hidden" value="@content.SectionContent">
     }
     
