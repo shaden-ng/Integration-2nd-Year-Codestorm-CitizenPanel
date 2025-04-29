@@ -5,7 +5,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Candidate : IRole, IAccountDetails
+public class Candidate : IRole, IAccountDetails, ITenanted
 {
     public long Id { get; set; }
 
@@ -32,4 +32,6 @@ public class Candidate : IRole, IAccountDetails
         }
         return age;
     }
+
+    public string TenantId { get; set; }
 }

@@ -1,9 +1,10 @@
-using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;
@@ -18,44 +19,47 @@ using PanelApp.DAL.postRepository;
 using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
+using PanelApp.UI.Web.Identities;
+using PanelApp.UI.web.Middleware;
 using Resend;
 
+// Load environment variables
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
-/*
-// Haal de connection string op uit de environment variable
-    var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                            ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-    if (!string.IsNullOrEmpty(connectionString))
-    {
- //  //Configureer de database met PostgreSQL
-       builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-      {
-            dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-      });
- // // //
-    }
-  */
 
-if(!string.IsNullOrEmpty(connectionString))
+// Database connection
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") 
+    ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+
+// builder.Services.AddDbContext<PanelAppDbContext>(options =>
+//     options.UseNpgsql(connectionString));
+
+builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 {
- // Add services to the container.
-    builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-    {
-        dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
-    });    
-}
+    dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
+});    
 
-// builder.Services.AddScoped<UnitOfWork>();
+builder.Services
+    .AddTenantContext()
+    .AddScoped<TenantMiddleware>();
 
+builder.Services
+    .AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<PanelAppDbContext>()
+    .AddUserStore<ApplicationUserStore>()
+    .AddSignInManager<MultiTenantSigninManager>()
+    ;
+// builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
+
+// Dependency Injection
 builder.Services.AddOptions();
 builder.Services.AddHttpClient<ResendClient>();
-builder.Services.Configure<ResendClientOptions>( o =>
+builder.Services.Configure<ResendClientOptions>(options =>
 {
-    o.ApiToken = "re_iUb441fW_37JQAMwiT3AB4BoKQQj7KptR";
-} );
+    options.ApiToken = "re_iUb441fW_37JQAMwiT3AB4BoKQQj7KptR";
+});
 builder.Services.AddTransient<IResend, ResendClient>();
 
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
@@ -71,8 +75,7 @@ builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();
 builder.Services.AddScoped<IPostManager, PostManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
-// builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
-// builder.Services.AddTransient<CandidateDataSeeder>();
+
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>
@@ -80,16 +83,23 @@ builder.Services.AddControllersWithViews()
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
 
-builder.Services.AddDefaultIdentity<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<PanelAppDbContext>();
+// // Identity setup
+// builder.Services.AddDefaultIdentity<IdentityUser>()
+//     .AddRoles<IdentityRole>()
+//     .AddEntityFrameworkStores<PanelAppDbContext>();
 
-// Authorization
+
+// Authorization policies
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("TenantPolicy", policy =>
+    {
+        policy.RequireClaim("TenantId");
+    });
 });
-// authorization WebAPI: fix responses
+
+// Authorization for WebAPI responses
 builder.Services.ConfigureApplicationCookie(cfg =>
 {
     cfg.Events.OnRedirectToLogin += ctx =>
@@ -98,7 +108,6 @@ builder.Services.ConfigureApplicationCookie(cfg =>
         {
             ctx.Response.StatusCode = 401;
         }
-
         return Task.CompletedTask;
     };
 
@@ -108,51 +117,58 @@ builder.Services.ConfigureApplicationCookie(cfg =>
         {
             ctx.Response.StatusCode = 403;
         }
-
         return Task.CompletedTask;
     };
 });
 
-
 var app = builder.Build();
 
+// Database Seeding
+// In Program.cs, modify the seeding section:
 using (var scope = app.Services.CreateScope())
 {
-    var panelAppDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
-    panelAppDbContext.Database.EnsureDeleted();
-    bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
+    var dbContext = scope.ServiceProvider.GetRequiredService<PanelAppDbContext>();
+    dbContext.Database.EnsureDeleted();
+    bool isDbCreated = dbContext.Database.EnsureCreated();
+    
     if (isDbCreated)
     {
-        // identity seeding
-        var userManager = scope.ServiceProvider.GetService<UserManager<IdentityUser>>();
-        var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
-        IdentitySeeder identitySeeder = new IdentitySeeder(userManager, roleManager);
-        await identitySeeder.SeedAsync();
-        // seeding
-        DataSeeder.Seed(panelAppDbContext);
+        // Set a default tenant for seeding
+        var tenantContext = scope.ServiceProvider.GetRequiredService<TenantContext>();
+        tenantContext.Tenant = new Tenant { Id = "system" }; // or whatever default you want
         
-        // Seed candidates data
-        var candidateDataSeeder = scope.ServiceProvider.GetService<CandidateDataSeeder>();
-        // await candidateDataSeeder.SeedCandidatesAsync();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var identitySeeder = new IdentitySeeder(userManager, roleManager);
+        await identitySeeder.SeedAsync();
+
+        DataSeeder.Seed(dbContext);
     }
 }
 
-// Configure the HTTP request pipeline.
+// Configure middleware pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// using (var scope = app.Services.CreateScope())
+// {
+//     await scope.ServiceProvider.GetRequiredService<PanelAppDbContext>().Database.MigrateAsync();
+// }
+
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseRouting();
+app.UseMiddleware<TenantMiddleware>();
 
+app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// MVC routes
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

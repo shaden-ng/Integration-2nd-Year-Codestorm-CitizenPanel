@@ -1,11 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.citizenpanel;
-using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user.role;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Organization: IRole
+public class Organization: ITenanted
 {
     public long Id { get; set; }
     public string Username { get; set; }
@@ -17,4 +17,6 @@ public class Organization: IRole
     [Required]
     public AdminPlatform AdminPlatform { get; set; }
     public ICollection<Survey> Surveys { get; set; }
+    public string TenantId { get; set; }
 }
+

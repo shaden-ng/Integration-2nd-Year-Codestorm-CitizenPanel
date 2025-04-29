@@ -1,18 +1,26 @@
 using System.Diagnostics;
+using System.Linq.Expressions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Query;
+using Microsoft.EntityFrameworkCore.ValueGeneration;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;
 
 namespace PanelApp.DAL.EF;
 
-public class PanelAppDbContext: IdentityDbContext<IdentityUser>
+public class PanelAppDbContext(DbContextOptions<PanelAppDbContext> options,
+    TenantContext tenantContext) : IdentityDbContext<User>(options)
+    
 {
     public DbSet<AccessCode> AccessCodes { get; set; }
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
@@ -49,10 +57,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
-    
-    public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
-    {
-    }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -64,21 +68,32 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
     }
 
-    public bool CreateDatabase(bool dropDatabase)
-    {
-        if (dropDatabase)
-        {
-            Database.EnsureDeleted();
-        }
-
-        return Database.EnsureCreated();
-    }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         
-        // modelBuilder.Entity<OrganizationAdmin>()
+        // In your tenantedModels definition, include all related entities
+        var tenantedModels = modelBuilder.Model.GetEntityTypes()
+            .Where(entity => typeof(ITenanted).IsAssignableFrom(entity.ClrType) ||
+                             entity.ClrType == typeof(Panel) || 
+                             entity.ClrType == typeof(PanelPage) ||
+                             entity.ClrType == typeof(Post) ||
+                             entity.ClrType == typeof(Invitation));
+
+        foreach (var tenantedModel in tenantedModels)
+        {
+            modelBuilder.Entity(tenantedModel.ClrType)
+                .HasQueryFilter<ITenanted>(e => e.TenantId == TenantId)
+                .HasIndex(nameof(ITenanted.TenantId))
+                ;
+            modelBuilder.Entity(tenantedModel.ClrType)
+                .Property(nameof(ITenanted.TenantId))
+                .IsRequired()
+                .HasValueGenerator<TenantIdValueGenerator>()
+                ;
+        }
+    
+    // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("organizationId");
@@ -231,4 +246,37 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         //uitbreiden later...
     }
+    
+    public string TenantId => tenantContext.Tenant.Id;
+}
+
+public static class QueryFilterExtensions
+{
+    public static EntityTypeBuilder HasQueryFilter<TInterface>(this EntityTypeBuilder entityTypeBuilder,
+        Expression<Func<TInterface, bool>> filterExpression)
+    {
+        var param = Expression.Parameter(entityTypeBuilder.Metadata.ClrType);
+        var body = ReplacingExpressionVisitor.Replace(filterExpression.Parameters.Single(), param,
+            filterExpression.Body);
+
+        var lambdaExpression = Expression.Lambda(body, param);
+
+        return entityTypeBuilder.HasQueryFilter(lambdaExpression);
+    }
+}
+
+public class TenantIdValueGenerator : ValueGenerator<string>
+{
+    public override string Next(EntityEntry entry)
+    {
+        if (entry is { Entity: ITenanted, Context: PanelAppDbContext appDbContext })
+        {
+            return appDbContext.TenantId;
+        }
+
+        throw new InvalidOperationException("Could not generate a new TenantId");
+    }
+
+    public override bool GeneratesTemporaryValues { get; }
+        = false;
 }

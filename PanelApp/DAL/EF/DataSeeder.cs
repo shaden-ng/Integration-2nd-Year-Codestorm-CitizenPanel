@@ -8,6 +8,7 @@ namespace PanelApp.DAL.EF;
 
 public class DataSeeder
 {
+    private const string SystemTenantId = "system";
     public static void Seed(PanelAppDbContext context)
     {
         FullName fullNameKa = new FullName
@@ -39,7 +40,8 @@ public class DataSeeder
             Password = "123456",
             Username = "mark@kdg.be",
             Name = fullNameMark,
-            AdminPlatform = new AdminPlatform()
+            AdminPlatform = new AdminPlatform(),
+            TenantId = SystemTenantId
         };
 
         AdminPlatform adminPlatform = new AdminPlatform
@@ -56,20 +58,23 @@ public class DataSeeder
         {
             Username = "shaden@kdg.be",
             Password = "Delim9%",
-            AdminPlatform = adminPlatform
+            AdminPlatform = adminPlatform,
+            TenantId = SystemTenantId
         };
         
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
             Password = "Delim9%",
-            AdminPlatform = adminPlatform
+            AdminPlatform = adminPlatform,
+            TenantId = SystemTenantId
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
             Password = "Delim9%",
-            AdminPlatform = adminPlatform
+            AdminPlatform = adminPlatform,
+            TenantId = SystemTenantId
         };
         context.Organizations.Add(shadenOrganization);
         context.Organizations.Add(saidOrganization);
@@ -304,6 +309,7 @@ public class DataSeeder
             Username = "Kaleung",
             Password = "Password123",
             AccessCode = "FDSE6574",
+            TenantId = SystemTenantId
         };
         
         Candidate said = new Candidate
@@ -315,7 +321,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = "CA885EF7"
+            AccessCode = "CA885EF7",
+            TenantId = SystemTenantId
         };
         
         Candidate shaden = new Candidate
@@ -327,7 +334,8 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = "vCdE0923"
+            AccessCode = "vCdE0923",
+            TenantId = SystemTenantId
         };
 
         /*

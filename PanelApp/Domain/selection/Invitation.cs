@@ -1,11 +1,14 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.selection;
 
-public class Invitation : IValidatableObject
+public class Invitation : IValidatableObject, ITenanted
 {
     public long Id { get; set; }
     public string SecurityCode { get; set; } = Guid.NewGuid().ToString("N").Substring(0,8).ToUpper();
@@ -54,5 +57,20 @@ public class Invitation : IValidatableObject
         }
 
         return results;
+    }
+
+    public string TenantId { get; set; }
+}
+
+public class InvitationEntityTypeConfiguration : IEntityTypeConfiguration<Invitation>
+{
+    public void Configure(EntityTypeBuilder<Invitation> builder)
+    {
+        builder.HasKey(e => new { e.Id });
+
+        // builder.Property(e => e.TenantId).IsRequired()
+        //     .HasValueGenerator<TenantIdValueGenerator>()
+        //     ;
+        // builder.HasIndex(e => e.TenantId);
     }
 }

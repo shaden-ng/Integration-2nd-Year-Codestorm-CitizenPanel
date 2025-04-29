@@ -6,7 +6,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.user;
 
-public class Admin: IRole, IAccountDetails
+public class Admin: IRole, IAccountDetails, ITenanted
 {
     public string Username { get; set; }
     public string Password { get; set; }
@@ -30,4 +30,7 @@ public class Admin: IRole, IAccountDetails
             age--;
         }
         return age;
-    }}
+    }
+
+    public string TenantId { get; set; }
+}

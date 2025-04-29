@@ -1,5 +1,11 @@
 ﻿@page
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using PanelApp.BL.Domain.user
+@using PanelApp.UI.Web.Identities
 @model LoginModel
+
+@inject MultiTenantSigninManager SignInManager
+@inject UserManager<User> UserManager
 
 @{
     ViewData["Title"] = "Log in";

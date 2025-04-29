@@ -6,7 +6,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.user;
 
-public class PanelMember : IAccountDetails
+public class PanelMember : IAccountDetails, ITenanted
 {
     public long Id { get; set; }
     public string Username { get; set; }
@@ -37,4 +37,6 @@ public class PanelMember : IAccountDetails
         Municipality = municipality;
         DateOfBirth = dateOfBirth;
     }
+
+    public string TenantId { get; set; }
 }

@@ -118,8 +118,10 @@ public class PanelRepository: IPanelRepository
         return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
 
-    // public Recommendation Recommendation()
+    // public Panel ReadTenantsWithPanels(long id)
     // {
-    //     
+    //     return _context.Panels
+    //         .Include(t => t.TenantId)
+    //         .Single(t => t.Id == id);
     // }
 }

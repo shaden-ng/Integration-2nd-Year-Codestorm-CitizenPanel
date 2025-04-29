@@ -3,7 +3,7 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.user;
 
-public class PlanningGroupMember: IRole, IAccountDetails
+public class PlanningGroupMember: IRole, IAccountDetails, ITenanted
 {
     public long Id { get; set; }
     public string PlanningRole { get; set; }
@@ -24,4 +24,7 @@ public class PlanningGroupMember: IRole, IAccountDetails
             age--;
         }
         return age;
-    }}
+    }
+
+    public string TenantId { get; set; }
+}
