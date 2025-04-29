@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.userManager;
@@ -77,11 +76,17 @@ public class LotteryManager : ILotteryManager
     public IEnumerable<Candidate> DrawCandidatesFromCrossedCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
-        IEnumerable<Candidate> candidates = new List<Candidate>();
+        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates :)
+        
         foreach (var group in groups) //Create the list of candidates with the criteria.
         {
-            candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
-            
+            var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
+            foreach (var candidate in candidates)
+            {
+                matchingCandidates.Add(candidate);
+            }
         }
+
+        return matchingCandidates;
     }
 }
