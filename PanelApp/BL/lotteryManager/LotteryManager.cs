@@ -73,4 +73,15 @@ public class LotteryManager : ILotteryManager
 
         return result;
     }
+
+    public IEnumerable<Candidate> DrawCandidatesFromCrossedCriteria(
+        List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
+    {
+        IEnumerable<Candidate> candidates = new List<Candidate>();
+        foreach (var group in groups) //Create the list of candidates with the criteria.
+        {
+            candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
+            
+        }
+    }
 }

@@ -1,6 +1,4 @@
-﻿using System;
-using Google.OrTools.Sat;
-using PanelApp.BL.Domain.selection;
+﻿using Google.OrTools.Sat;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.lotteryManager;
@@ -16,9 +14,9 @@ public class LotterySolverService
     {
         var model = new CpModel(); //Declare model
         int totalCandidates = candidates.Count; //How many candidates?
-        var x = new IntVar[totalCandidates]; //Create a list to mark which candidates we select.
+        var x = new BoolVar[totalCandidates]; //Create a list to mark which candidates we select.
 
-        for (int i = 0; i < totalCandidates; i++) //Fill list wtih BoolVars for model.
+        for (int i = 0; i < totalCandidates; i++) //Fill list with BoolVars for model.
         {
             x[i] = model.NewBoolVar($"x[{i}]");
         }
@@ -50,5 +48,23 @@ public class LotterySolverService
                 model.Add(expr >= expectedCount);  //For each criteria, at least THIS amount
             }
         }
+        
+        //Solver
+        var solver = new CpSolver();
+        var status = solver.Solve(model);
+
+        if (status == CpSolverStatus.Optimal || status == CpSolverStatus.Feasible) //Once the solver finds an optimal solution, or barring that a POSSIBLE solution
+        {
+            var selected = new List<Candidate>(); //Make a list of candidates to return
+            for (int i = 0; i < totalCandidates; i++)
+            {
+                if (solver.BooleanValue(x[i]))
+                    selected.Add(candidates[i]);
+            }
+
+            return selected;
+        }
+        Console.Out.WriteLine("WARNING: Solver failed to find solution.");
+        return Enumerable.Empty<Candidate>(); //If no solution is found, return empty list.
     }
 }
