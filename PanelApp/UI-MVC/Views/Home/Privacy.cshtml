@@ -1,51 +1,93 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Privacybeleid";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-center fw-bold mb-3">@ViewData["Title"]</h1>
 
-<h2>1. Introduction</h2>
-<p>This privacy policy describes how StemConnect collects, uses, and protects personal information provided by users of the web application. We are committed to protecting and safeguarding the privacy of our users. By using Stem Connect, you consent to the collection and use of information as described in this privacy policy.</p>
-<h2>2. Collected Information</h2>
-<h3>2.1 Personally Identifiable Information</h3>
-    <p>When you use StemConnect, we may collect certain personally identifiable information, including but not limited to:
-       
-        <ul>
-            <li>Name</li>
-            <li>E-mail address</li>
-            <li>Username</li>
-            <li>Password(encrypted)</li>
-            <li>Answers to questions asked</li>
-        </ul>
-        This information is collected when you register on StemConnect, answer questions, or otherwise provide information within the application.
-    </p>
-<h3>2.2 Non-Personally Identifiable Information</h3>
-    <p>Additionally, we may automatically collect non-personally identifiable information about your computer hardware and software, including:
-       
-        <ul>
-            <li>Browser type</li>
-            <li>Application session time</li>
-            <li>Usage patterns within the application</li>
-        </ul>
-      
-    </p>
-<h2>3. Use of Collected Information</h2>
-    <p>We use the collected information for the following purposes:
-        
-        <ul>
-            <li>Personalizing your user experience</li>
-            <li>Improving our web application</li>
-        </ul>
-    </p>
-<h2>4. Protection of Collected Information</h2>
-    <p>We take appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Your account information is protected by password encryption and other security measures.</p>
-<h2>5. Sharing information with Third Parties</h2>
-    <p>We do not sell, trade, or rent personally identifiable information to third parties.</p>
-<h2>6. Cookies</h2>
-    <p>StemConnect uses "cookies" to personalize your online experience and improve content delivery. You can refuse the use of cookies by adjusting your web browser settings. However, please note that disabling cookies may affect the functionality of certain parts of the web application.</p>
-<h2>7. Chacges to This Privacy Policy</h2>
-    <p>The contents of this privacy policy may be updated or changed without prior notice. It is advisable to regularly review this statement for any updates or changes.</p>
-<h2>8. Contact Information</h2>
-    <p>If you have any questions about this privacy policy or the practices of StemConnect, you can contact us at [contact information].</p>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">1. Inleiding</h2>
+                    <p class="card-text">Dit privacybeleid beschrijft hoe StemConnect persoonlijke gegevens verzamelt, gebruikt en beschermt van gebruikers van de webapplicatie. Wij zijn toegewijd aan het beschermen van de privacy van onze gebruikers. Door StemConnect te gebruiken, gaat u akkoord met het verzamelen en gebruiken van informatie zoals beschreven in dit privacybeleid.</p>
+                </div>
+            </div>
 
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">2. Verzamelde informatie</h2>
+
+                    <div class="mb-3">
+                        <h3 class="text-success">2.1 Persoonlijk identificeerbare informatie</h3>
+                        <p>Wanneer u StemConnect gebruikt, kunnen wij bepaalde persoonlijk identificeerbare informatie verzamelen, waaronder maar niet beperkt tot:</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item">Naam</li>
+                            <li class="list-group-item">E-mailadres</li>
+                            <li class="list-group-item">Gebruikersnaam</li>
+                            <li class="list-group-item">Wachtwoord (versleuteld)</li>
+                            <li class="list-group-item">Antwoorden op gestelde vragen</li>
+                        </ul>
+                        <p>Deze informatie wordt verzameld wanneer u zich registreert bij StemConnect, vragen beantwoordt of anderszins informatie verstrekt binnen de applicatie.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-success">2.2 Niet-persoonlijk identificeerbare informatie</h3>
+                        <p>Daarnaast kunnen wij automatisch niet-persoonlijk identificeerbare informatie verzamelen over uw computerhardware en -software, waaronder:</p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Browsertype</li>
+                            <li class="list-group-item">Sessieduur in de applicatie</li>
+                            <li class="list-group-item">Gebruikspatronen binnen de applicatie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">3. Gebruik van verzamelde informatie</h2>
+                    <p>Wij gebruiken de verzamelde informatie voor de volgende doeleinden:</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Personaliseren van uw gebruikerservaring</li>
+                        <li class="list-group-item">Verbeteren van onze webapplicatie</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">4. Bescherming van verzamelde informatie</h2>
+                    <p class="card-text">Wij nemen passende beveiligingsmaatregelen om uw persoonlijke informatie te beschermen tegen onbevoegde toegang, wijziging, openbaarmaking of vernietiging. Uw accountinformatie wordt beschermd door wachtwoordversleuteling en andere beveiligingsmaatregelen.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">5. Delen van informatie met derden</h2>
+                    <p class="card-text">Wij verkopen, verhandelen of verhuren geen persoonlijk identificeerbare informatie aan derden.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">6. Cookies</h2>
+                    <p class="card-text">StemConnect gebruikt "cookies" om uw online ervaring te personaliseren en de levering van inhoud te verbeteren. U kunt het gebruik van cookies weigeren door uw webbrowserinstellingen aan te passen. Houd er echter rekening mee dat het uitschakelen van cookies de functionaliteit van bepaalde delen van de webapplicatie kan beïnvloeden.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">7. Wijzigingen aan dit privacybeleid</h2>
+                    <p class="card-text">De inhoud van dit privacybeleid kan zonder voorafgaande kennisgeving worden bijgewerkt of gewijzigd. Het is raadzaam dit beleid regelmatig te controleren op updates of wijzigingen.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">8. Contactinformatie</h2>
+                    <p class="card-text">Als u vragen heeft over dit privacybeleid of de werkwijze van StemConnect, kunt u contact met ons opnemen via [contactinformatie].</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
