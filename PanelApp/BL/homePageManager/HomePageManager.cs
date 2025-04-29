@@ -1,0 +1,40 @@
+﻿using PanelApp.BL.Domain.HomePage;
+using PanelApp.DAL.homePageRepository;
+
+namespace PanelApp.BL.homePageManager;
+
+public class HomePageManager : IHomePageManager
+{
+    
+    private readonly IHomePageRepository _homePageRepository;
+
+    public HomePageManager(IHomePageRepository homePageRepository)
+    {
+        _homePageRepository = homePageRepository;
+    }
+    
+    public IEnumerable<HomePageContent> GetAllContents()
+    {
+        return _homePageRepository.ReadAllContents().ToList();
+    }
+
+    public HomePageContent GetContentById(string sectionKey)
+    {
+        return _homePageRepository.ReadContentById(sectionKey);
+    }
+
+    public void UpdateContent(HomePageContent content)
+    {
+        var existingContent = _homePageRepository.ReadContentById(content.SectionKey);
+        if (existingContent != null)
+        {
+            existingContent.SectionTitle = content.SectionTitle;
+            existingContent.SectionContent = content.SectionContent;
+            _homePageRepository.UpdateContent(existingContent);
+        }
+        else
+        {
+            throw new KeyNotFoundException($"Content with SectionKey '{content.SectionKey}' not found.");
+        }
+    }
+}

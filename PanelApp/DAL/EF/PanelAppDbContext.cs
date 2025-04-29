@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
@@ -14,6 +15,7 @@ namespace PanelApp.DAL.EF;
 
 public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 {
+    public DbSet<HomePageContent> HomePageContents { get; set; }
     public DbSet<AccessCode> AccessCodes { get; set; }
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }

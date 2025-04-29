@@ -1,4 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
@@ -10,6 +11,37 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
+        
+        // Check if HomePageContent already exists
+        if (!context.HomePageContents.Any())
+        {
+            var homePageContents = new List<HomePageContent>
+            {
+                new HomePageContent
+                {
+                    SectionKey = "WelkomBijHetBurgerpanelPlatform",
+                    SectionTitle = "Welkom bij het Burgerpanel Platform",
+                    SectionContent = "Content"
+                },
+                new HomePageContent
+                {
+                    SectionKey = "WhatIsCitizenPanel",
+                    SectionTitle = "Wat is een burgerpanel?",
+                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken."
+                },
+                new HomePageContent
+                {
+                    SectionKey = "ParticipateNow",
+                    SectionTitle = "Doe nu mee!",
+                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!"
+                }
+            };
+
+            context.HomePageContents.AddRange(homePageContents);
+            context.SaveChanges();
+            Console.WriteLine("✅ HomePageContent saved.");
+        }
+        
         FullName fullNameKa = new FullName
         {
             FirstName = "Ka",

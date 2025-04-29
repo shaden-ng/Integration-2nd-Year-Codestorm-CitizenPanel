@@ -1,8 +1,11 @@
+using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using PanelApp.BL;
 using PanelApp.BL.emailmanager;
+using PanelApp.BL.homePageManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;
@@ -10,6 +13,7 @@ using PanelApp.BL.panelManager;
 using PanelApp.BL.postManager;
 using PanelApp.BL.userManager;
 using PanelApp.DAL.EF;
+using PanelApp.DAL.homePageRepository;
 using PanelApp.DAL.lotteryRepository;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.panelRepository;
@@ -23,20 +27,20 @@ Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
-/*
-// Haal de connection string op uit de environment variable
-    var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                            ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-    if (!string.IsNullOrEmpty(connectionString))
-    {
- //  //Configureer de database met PostgreSQL
-       builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-      {
-            dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-      });
- // // //
-    }
-  */
+
+// // Haal de connection string op uit de environment variable
+//     var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+//                             ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+//     if (!string.IsNullOrEmpty(connectionString))
+//     {
+//  //  //Configureer de database met PostgreSQL
+//        builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+//       {
+//             dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+//       });
+//  // // //
+//     }
+  
 
 if(!string.IsNullOrEmpty(connectionString))
 {
@@ -57,6 +61,8 @@ builder.Services.Configure<ResendClientOptions>( o =>
 } );
 builder.Services.AddTransient<IResend, ResendClient>();
 
+builder.Services.AddScoped<IHomePageManager, HomePageManager>();
+builder.Services.AddScoped<IHomePageRepository, HomePageRepository>();
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
