@@ -29,7 +29,7 @@
     @* Dynamic Content for "What is a Citizen Panel" *@
     @foreach (var content in Model.Where(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform"))
     {
-        <h1 class="m-4 display-5 fw-bold">@content.SectionTitle</h1>
+        <h1 class="m-4 fw-bold">@content.SectionTitle</h1>
         <input type="hidden" value="@content.SectionContent">
     }
     
