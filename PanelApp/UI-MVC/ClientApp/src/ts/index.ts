@@ -4,7 +4,6 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import './invitation.ts';
 import './participate.ts';
 import './thankYou';
-import './submitParticipation';
 import './recommendation';
 import './votes';
 
