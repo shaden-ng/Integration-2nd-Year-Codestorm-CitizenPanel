@@ -1,31 +1,41 @@
+import { dirname, resolve } from 'path';
 import { defineConfig } from 'vite';
-import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 export default defineConfig({
-  root: './src',
-  build: {
-    outDir: path.resolve(__dirname, '../wwwroot/dist'),
-    emptyOutDir: true,
-    rollupOptions: {
-      input: {
-        index: './src/ts/index.ts',
-        site: './src/ts/site.ts',
-        validation: './src/ts/validation.ts'
-      },
-      output: {
-        entryFileNames: '[name].entry.js'
-      }
-    }
-  },
-  server: {
-    port: 5097,
-    open: true,
-    https: true // Enable HTTPS
-  },
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src')
+    base: '/dist/',
+    build: {
+        sourcemap: true,
+        outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
+        emptyOutDir: true,
+        rollupOptions: {
+            input: {
+                index: resolve(__dirname, 'src/ts/index.ts'),
+                site: resolve(__dirname, 'src/ts/site.ts'),
+                validation: resolve(__dirname, 'src/ts/validation.ts')
+            },
+            output: {
+                entryFileNames: '[name].entry.js',
+                assetFileNames: (assetInfo) => {
+                    if (assetInfo.name.endsWith('.css')) {
+                        return '[name].css';
+                    }
+                    return '[name].[ext]';
+                }
+            }
+        }
     },
-    extensions: ['.ts', '.js']
-  }
+    resolve: {
+        extensions: ['.ts', '.js']
+    },
+    css: {
+        preprocessorOptions: {
+            scss: {
+                // scss options if needed
+            }
+        }
+    },
 });
