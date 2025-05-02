@@ -26,8 +26,8 @@
     "webpack-dev-server": "^5.2.0"
   },
   "scripts": {
-    "build": "webpack",
-    "watch": "webpack --watch",
-    "start": "webpack serve"
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
   }
 }
