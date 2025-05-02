@@ -21,6 +21,7 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
+using Microsoft.Extensions.FileProviders;
 
 Env.Load();
 
@@ -151,6 +152,14 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// Serve Vite-built files
+app.UseFileServer(new FileServerOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/dist")),
+    RequestPath = "",
+    EnableDefaultFiles = true
+});
 
 app.UseRouting();
 
