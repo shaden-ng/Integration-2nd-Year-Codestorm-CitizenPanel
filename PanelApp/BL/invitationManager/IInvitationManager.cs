@@ -8,7 +8,7 @@ public interface IInvitationManager
 {
     Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status);
     bool VerifyCode(string securityCode);
-    Invitation GetInvitationById(long id);
+    Invitation GetInvitation(long id);
     IEnumerable<Invitation> GetAllInvitations();
     void ChangeInvitation(Invitation invitation);
     void RemoveInvitation(long id);

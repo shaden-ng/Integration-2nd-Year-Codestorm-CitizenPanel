@@ -26,7 +26,7 @@ public class MeetingManager : IMeetingManager
     
     public PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation)
     {
-        var panel = _panelRepository.ReadPanelById(panelId);
+        var panel = _panelRepository.ReadPanel(panelId);
         PanelPage panelPage = new PanelPage
         {
             Title = title,

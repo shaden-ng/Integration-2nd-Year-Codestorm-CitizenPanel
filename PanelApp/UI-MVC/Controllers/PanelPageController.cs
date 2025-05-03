@@ -29,7 +29,7 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         ViewBag.PanelId = panelId;
-        var panel = _panelManager.GetPanelByIdWithPanelPage(panelId);
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
         if (panel == null)
         {
             return NotFound();
