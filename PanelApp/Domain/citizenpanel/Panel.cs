@@ -20,7 +20,7 @@ public class Panel
     [Required]
     public Organization PanelManager { get; set; }
     // public User PanelManager { get; set; }
-    public ICollection<PanelCriteria> PanelCriterias { get; set; } = new List<PanelCriteria>();
+    public PanelCriteria PanelCriteria { get; set; }
     
     //invitation
     public long InvitationAmount { get; set; }

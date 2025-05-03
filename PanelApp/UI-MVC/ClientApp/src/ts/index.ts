@@ -8,6 +8,7 @@ import './participate.ts'
 import './thankYou'
 import './submitParticipation'
 import './recommendation'
+import './criteria'
 
 console.log('The \'index\' bundle has been loaded!');
 

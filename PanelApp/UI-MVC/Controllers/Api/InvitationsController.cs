@@ -46,7 +46,7 @@ public class InvitationsController : ControllerBase
     
     public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
     {
-        var invitation = _invitationManager.GetInvitationById(invitationId);
+        var invitation = _invitationManager.GetInvitation(invitationId);
         if (invitation == null)
         {
             return NotFound();   

@@ -36,11 +36,7 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
                             Panels</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde
-                            Panels</a>
-                    </li>
+                    </li>   
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
                     {
                         <li class="nav-item">
@@ -53,10 +49,6 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Add">Maak
                                 Panel</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Index">Mijn
-                                Panelen</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>

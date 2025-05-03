@@ -1,5 +1,7 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
 using PanelApp.DAL.panelRepository;
 
 namespace PanelApp.BL.panelManager;
@@ -13,19 +15,20 @@ public class PanelManager: IPanelManager
         _repository = repository;
     }
 
-    public Panel AddPanel(string name, int size, string logo, Organization organization)
+    public Panel AddPanel(string name, int size, string logo, Organization organization, PanelCriteria panelCriteria)
     {
+        
         Panel panel = new Panel
             {
                 Name = name,
                 Size = size,
                 Logo = logo,
-                PanelManager = organization
+                PanelManager = organization,
+                PanelCriteria = panelCriteria
             };
             //TODO validation
 
             _repository.CreatePanel(panel);
-
         return panel;
     }
 
@@ -55,14 +58,14 @@ public class PanelManager: IPanelManager
         return _repository.ReadAllPanelsWithPanelPage();
     }
 
-    public Panel GetPanelByIdWithPanelPage(long panelId)
+    public Panel GetPanelWithPanelPage(long panelId)
     {
         return _repository.ReadPanelByIdWithPanelPage(panelId);
     }
 
-    public Panel GetPanelById(long panelId)
+    public Panel GetPanel(long panelId)
     {
-        return _repository.ReadPanelById(panelId);
+        return _repository.ReadPanel(panelId);
     }
 
     public Organization GetOrgByUsername(string userId)
@@ -89,8 +92,13 @@ public class PanelManager: IPanelManager
         return org;
     }
     
-    public AdminPlatform GetAdminPlatformById(long adminPlatformId)
+    public AdminPlatform GetAdminPlatform(long adminPlatformId)
     {
-        return _repository.ReadAdminPlatformById(adminPlatformId);
+        return _repository.ReadAdminPlatform(adminPlatformId);
+    }
+
+    public Panel GetPanelWithPanelCriteria(int id)
+    {
+        return _repository.ReadPanelWithPanelCriteria(id);
     }
 }

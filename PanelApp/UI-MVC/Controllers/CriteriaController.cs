@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.invitationManager;
+using PanelApp.BL.panelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -8,21 +9,24 @@ namespace PanelApp.UI.Web.Controllers;
 [Authorize (Roles = "organization")]
 public class CriteriaController : Controller
 {
-    private readonly ICriteriaManager _criteriaManager;
+        private readonly ICriteriaManager _criteriaManager;
+    private readonly IPanelManager _panelManager;
 
-    public CriteriaController(ICriteriaManager criteriaManager)
+    public CriteriaController(ICriteriaManager criteriaManager, IPanelManager panelManager)
     {
         _criteriaManager = criteriaManager;
+        _panelManager = panelManager;
     }
 
-    [HttpGet]
-    public IActionResult Add()
+    [HttpGet("Criteria/Add/{panelId}")]
+    public IActionResult Add(long panelId)
     {
+        ViewBag.panelId = panelId;
         return View();
     }
     
-    [HttpPost]
-    public IActionResult Add(NewPanelCriteriaViewModel newPanelCriteria)
+    [HttpPost("Criteria/Add/{panelId}")]
+    public IActionResult Add(long panelId, NewPanelCriteriaViewModel newPanelCriteria)
     {
         if (!ModelState.IsValid) //check if the object is not valid using the validation set by validation keywords and costum
         {
@@ -31,8 +35,8 @@ public class CriteriaController : Controller
 
         // var userId = _criteriaManager.GetUserId(User);
         
+        var panel = _panelManager.GetPanel(panelId);
         var addedCriteria = _criteriaManager.AddPanelCriteria(newPanelCriteria.Criterias, newPanelCriteria.Crossed/*, newPanelCriteria.Target*/);
-        //redirect to details page of the added song
-        return RedirectToAction("Details", "MyPanel");    
+        return RedirectToAction("Details", "MyPanel", new {id = panel.Id});    
     }
 }

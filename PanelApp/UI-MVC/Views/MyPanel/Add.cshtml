@@ -5,29 +5,40 @@
     Layout = "_Layout";
 }
 
-<h2>Add Panel Page</h2>
+<h2>Nieuwe Panel Aanmaken</h2>
 
 <form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
     <div class="mb-3 row">
-        <label class="col-sm-2 form-label" asp-for="Name"></label>
+        <label class="col-sm-2 form-label" asp-for="Name">Naam</label>
         <div class="col-sm-10">
             <input class="form-control" asp-for="Name">
         </div>
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="mb-3 row">
-        <label class="col-sm-2 form-label" asp-for="Size"></label>
+        <label class="col-sm-2 form-label" asp-for="Size">Max Aantal Deelnemers</label>
         <div class="col-sm-10">
             <input class="form-control" asp-for="Size">
         </div>
         <span asp-validation-for="Size" class="text-danger"></span>
     </div>
     <div class="mb-3 row">
-        <label class="col-sm-2 form-label"></label>
+        <label class="col-sm-2 form-label">Logo</label>
         <div class="col-sm-10">
             <input type="file" class="form-control" asp-for="Logo" accept="image/png" >
         </div>
         <span asp-validation-for="Logo" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Volgende</button>
+    <h3>Panel Criteria</h3>
+    <div class="mb-3 row">
+        <div id="criteriaList">
+            <!-- Dynamic items will be added here -->
+        </div>
+    </div>
+    <div class="mb-3">
+        <button id="addCriteriaBtn" type="button" class="btn btn-secondary mb-3">Nieuwe Criteria Toevoegen</button>
+    </div>
+    <div class="text-end">
+        <button type="submit" class="btn btn-primary text-end">Panel Aanmaken</button>
+    </div>
 </form>

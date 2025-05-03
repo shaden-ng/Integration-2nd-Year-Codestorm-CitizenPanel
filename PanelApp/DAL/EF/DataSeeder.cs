@@ -45,9 +45,11 @@ public class DataSeeder
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
+            Id = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
+        
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
@@ -319,8 +321,8 @@ public class DataSeeder
          * Database seeding
          */
 
-        context.AdminPlatform.Add(adminPlatform);
-        context.Organizations.Add(organization);
+        // context.AdminPlatform.Add(adminPlatform);
+        // context.Organizations.Add(organization);
         context.Panels.Add(panel);
         
                 
@@ -329,7 +331,6 @@ public class DataSeeder
         context.Candidates.Add(shaden);
         
         context.SaveChanges();
-
         /*
          *
          */
