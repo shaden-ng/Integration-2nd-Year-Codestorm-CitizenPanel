@@ -33,5 +33,6 @@ public interface IPanelRepository
      * AdminPlatforms
      */
     public AdminPlatform ReadAdminPlatformById(long adminPlatformId);
+    public Panel ReadPanelsWithRecommendations(long id);
 }
     

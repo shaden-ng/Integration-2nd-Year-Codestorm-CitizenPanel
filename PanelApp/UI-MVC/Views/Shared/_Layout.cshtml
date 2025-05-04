@@ -38,7 +38,7 @@
                     @* <li class="nav-item"> *@
                     @*     <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde Panels</a> *@
                     @* </li> *@
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Invitation" asp-action="CreateInvitation">QRCode Generator</a>
@@ -51,6 +51,9 @@
                         @* </li> *@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="ResultPanel" asp-action="ResultOverview">Result</a>
                         </li>
                     }
                     <li class="nav-item">
@@ -65,7 +68,7 @@
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Aanbeveling</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate Info</a>
                         </li>
                     }
                 </ul>

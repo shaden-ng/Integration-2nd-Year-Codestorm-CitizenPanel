@@ -9,7 +9,7 @@ public interface IMeetingManager
 {
     PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation);
     Recommendation AddRecommendation(string title, string description, Status status,
-        ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType);
+        ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType, Period period);
     PanelPage GetPanelPageWithRecommendationById(long id);
     PanelPage GetPanelPagelById(long panelPageId);
     VoteOption AddVoteOption(long recommendationId);

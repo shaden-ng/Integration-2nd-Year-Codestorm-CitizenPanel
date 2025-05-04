@@ -128,7 +128,25 @@ public class DataSeeder
                 Size = 156,
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
+                PanelPage = new PanelPage
+                {
+                    Title = "Duurzaamheid en Klimaat Panel",
+                    Description = "Dit panel richt zich op duurzaamheid en klimaat...",
+                    Status = Status.ACTIVE,
+                    InformationType = InformationType.TEXT,
+                    Recommendations = new List<Recommendation>
+                    {
+                        new Recommendation
+                        {
+                            Title = "Aanbeveling voor duurzame energie",
+                            Description = "We raden aan om meer te investeren in zonne-energie...",
+                            Status = Status.ACTIVE,
+                            SelectedVoteOptionType = "MAJORITY",
+                            VoteOptions = new List<VoteOption>()
+                        }
+                    }
+                }
             },
             new Panel
             {
@@ -181,8 +199,33 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization
         };
+
+        // PanelPage panelPage1 = new PanelPage
+        // {
+        //     Title = "Test aanbeveling",
+        //     Description = "Test aanbeveling",
+        //     Status = Status.ACTIVE,
+        //     Recommendations = new List<Recommendation>()
+        // };
+        //
+        // Recommendation recommendation1 = new Recommendation
+        // {
+        //     Title = "recommendation",
+        //     Description = "recommendation",
+        //     Status = Status.ACTIVE,
+        //     VoteOptions = new List<VoteOption>()
+        // };
         
-        // 2. Create and save PanelPages
+        // context.PanelPages.Add(panelPage1);
+        // context.Recommendations.Add(recommendation1);
+        // context.SaveChanges();
+        
+    // public long Id { get; set; }
+    // public string Title { get; set; }
+    // public string Description { get; set; }
+    // public Status Status { get; set; }
+    // public ICollection<VoteOption> VoteOptions { get; set; } 
+    
         var informationTypes = new[]
         {
             InformationType.DOCUMENT, InformationType.IMAGE,

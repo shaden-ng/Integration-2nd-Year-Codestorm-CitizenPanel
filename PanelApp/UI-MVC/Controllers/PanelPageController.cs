@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.citizenpanel;
@@ -29,7 +30,7 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         ViewBag.PanelId = panelId;
-        var panel = _panelManager.GetPanelByIdWithPanelPage(panelId);
+        var panel = _panelManager.GetPanelsWithRecommendations(panelId);
         if (panel == null)
         {
             return NotFound();
@@ -66,28 +67,43 @@ public class PanelPageController : Controller
     [HttpPost]
     public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
     {
-
-        var id = _meetingManager.GetPanelPagelById(panelPage.PanelId);
-        _logger.LogInformation("Adding new panel page with recommendation");
         if (!ModelState.IsValid)
         {
+            ViewBag.PanelId = panelPage.PanelId;
             return View(panelPage);
         }
         
-        _logger.LogInformation($"PanelId: {panelPage.PanelId}, Title: {panelPage.Title}");
-        
         var createdPanelPage = _meetingManager.AddPanelPage(panelPage.Title, panelPage.Description, panelPage.Status, panelPage.PanelId, new List<Recommendation>());
-
-        if (panelPage.Recommendations != null)
+        
+        try
         {
-            foreach (var rec in panelPage.Recommendations)
+            if (panelPage.Recommendations != null)
             {
-                _logger.LogInformation($"Adding recommendation: {rec.Title}");
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType);
-                _meetingManager.AddVoteOption(recommendation.Id);
+                foreach (var rec in panelPage.Recommendations)
+                {
+
+                    var period = new Period
+                    {
+                        StartDate = rec.Period.StartDate,
+                        EndDate = rec.Period.EndDate
+                    };
+
+                    _logger.LogInformation($"Adding recommendation: {rec.Title}");
+                    var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
+                        new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType, period);
+                    _meetingManager.AddVoteOption(recommendation.Id);
+                }
+            } 
+        }         
+        catch (ValidationException ex)
+        {
+            var errorMessages = ex.Message.Split('|');
+            foreach (var errorMessage in errorMessages)
+            {
+                ModelState.AddModelError("", errorMessage);
+                return View(panelPage);
             }
         }
-
         return RedirectToAction("PanelPage", new { id = createdPanelPage.Id });
     }
     

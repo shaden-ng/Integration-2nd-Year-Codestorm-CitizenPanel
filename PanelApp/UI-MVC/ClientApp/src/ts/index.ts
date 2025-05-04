@@ -9,6 +9,8 @@ import './thankYou'
 import './submitParticipation'
 import './recommendation'
 import './votes'
+import  './countdown'
+import './resultChart'
 
 console.log('The \'index\' bundle has been loaded!');
 

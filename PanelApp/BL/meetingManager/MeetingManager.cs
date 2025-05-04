@@ -1,4 +1,5 @@
 using System.Collections;
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
@@ -36,13 +37,13 @@ public class MeetingManager : IMeetingManager
             Panel = panel,
             Recommendations = recommendation
         };
-        //TODO validation
+        
         _meetingRepository.CreatePanelPage(panelPage);
         
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType)
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType, Period period)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -51,9 +52,22 @@ public class MeetingManager : IMeetingManager
             Status = status,
             VoteOptions = voteOption,
             PanelPage = panelPage,
-            SelectedVoteOptionType = selectedVoteOptionType
+            SelectedVoteOptionType = selectedVoteOptionType,
+            Period = period
         };
-        //TODO validation
+ 
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors,
+            validateAllProperties: true);
+
+        if (!isValid)
+        {
+            IEnumerable<string> errorMessages = errors.Select(error => error.ErrorMessage); 
+            string errorMessageCombined = string.Join("|", errorMessages);
+
+            throw new ValidationException(errorMessageCombined);
+        }
+        
         _meetingRepository.CreateRecommendation(recommendation);
         
         return recommendation;

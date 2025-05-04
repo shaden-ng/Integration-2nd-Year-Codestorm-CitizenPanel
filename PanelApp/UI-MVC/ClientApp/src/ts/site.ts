@@ -5,6 +5,7 @@ import 'bootstrap/dist/css/bootstrap.css';
 
 // Custom CSS imports
 import '../scss/site.scss';
+import '../scss/resultChart.scss'
 
 console.log('The \'site\' bundle has been loaded!');
 

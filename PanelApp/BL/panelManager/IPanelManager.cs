@@ -33,5 +33,5 @@ public interface IPanelManager
      * Admin Platform
      */
     public AdminPlatform GetAdminPlatformById(long adminPlatformId);
-
+    public Panel GetPanelsWithRecommendations(long id);
 }

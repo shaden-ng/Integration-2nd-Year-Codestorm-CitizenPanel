@@ -48,6 +48,20 @@
                                             <span>@recommendation.Description</span>
                                         </div>
 
+                                        <div class="mb-2">
+                                            @if (recommendation.IsActive())
+                                            {
+                                                <span class="badge bg-success countdown-badge"
+                                                      data-enddate="@recommendation.Period.EndDate.ToString("o")">
+                                                    @recommendation.TimeRemaining
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">Closed</span>
+                                            }
+                                        </div>
+                                        
                                         @foreach (var voteOption in recommendation.VoteOptions)
                                         {
                                             @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)

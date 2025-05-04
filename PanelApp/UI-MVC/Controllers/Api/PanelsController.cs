@@ -23,5 +23,4 @@ public class PanelsController : ControllerBase
             .Select(panel => new { panel.Id, panel.Name });
         return Ok(panels);
     }
-    
 }

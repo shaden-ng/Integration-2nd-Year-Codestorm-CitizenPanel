@@ -1,7 +1,6 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.panelRepository;
-using SQLitePCL;
 
 namespace PanelApp.BL.panelManager;
 
@@ -104,5 +103,10 @@ public class PanelManager: IPanelManager
     public AdminPlatform GetAdminPlatformById(long adminPlatformId)
     {
         return _repository.ReadAdminPlatformById(adminPlatformId);
+    }
+
+    public Panel GetPanelsWithRecommendations(long id)
+    {
+        return _repository.ReadPanelsWithRecommendations(id);
     }
 }

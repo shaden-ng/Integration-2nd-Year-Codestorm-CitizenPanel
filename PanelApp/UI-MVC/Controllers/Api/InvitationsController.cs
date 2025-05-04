@@ -21,7 +21,7 @@ public class InvitationsController : ControllerBase
         _emailManager = emailManager;
     }
     
-    [Authorize(Roles = "admin")]
+    [Authorize(Roles = "organization")]
     [HttpPost]
     public async Task<IActionResult> CreateInvitation(NewInvitationDto newInvitationDto)
     {
