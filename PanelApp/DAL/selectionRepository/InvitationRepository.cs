@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.DAL.selectionRepository;
@@ -9,12 +8,10 @@ using EF;
 public class InvitationRepository : IInvitationRepository
 {
     private readonly PanelAppDbContext _context;
-    private readonly ILogger<InvitationRepository> _logger;
-    
-    public InvitationRepository(PanelAppDbContext context, ILogger<InvitationRepository> logger)
+
+    public InvitationRepository(PanelAppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
     public void CreateInvitation(Invitation invitation)
     {
@@ -46,9 +43,8 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        _logger.LogInformation("Retrieving invitation with security code: {SecurityCode}", securityCode);
         return _context.Invitations
-            .Include(i => i.Candidate)
+            .Include(i=> i.Candidate)
             .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 

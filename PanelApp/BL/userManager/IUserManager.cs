@@ -1,4 +1,3 @@
-using System.Collections;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.userManager;

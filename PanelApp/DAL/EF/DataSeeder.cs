@@ -1,5 +1,4 @@
 using PanelApp.BL.Domain.citizenpanel;
-using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
@@ -233,6 +232,12 @@ public class DataSeeder
             PanelPageId = panelPage.Id
         }
     };
+        
+        //Criteria seeding
+        Criteria male = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "MALE" };
+        Criteria female = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "FEMALE" };
+        Criteria driver = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "CAR" };
+        Criteria biker = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "BIKE" };
 
     // Add panel-specific posts
     switch (panelPage.Panel.Name)
@@ -303,7 +308,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = "FDSE6574",
+            AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, driver}
         };
         
         Candidate said = new Candidate
@@ -315,7 +321,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = "CA885EF7"
+            AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, driver}
         };
         
         Candidate shaden = new Candidate
@@ -327,19 +334,42 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = "vCdE0923"
+            AccessCode = new AccessCode(),
+            Criteria = new List<Criteria>{male, biker}
         };
 
         /*
          * Database seeding
          */
-        
+
+        context.AdminPlatform.Add(adminPlatform);
+        context.Organizations.Add(organization);
         context.Panels.Add(panel);
-        
+
+        context.Criteria.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
+        
+        //Seeding to test lottery
+        context.AddRange(
+            new Candidate
+            {
+                Criteria = new List<Criteria> { female, biker }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { female, driver }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { male, biker }
+            },
+            new Candidate
+            {
+                Criteria = new List<Criteria> { male, driver }
+            });
         
         context.SaveChanges();
 
@@ -357,8 +387,7 @@ public class DataSeeder
                     {
                         FirstName = "John",
                         LastName = "Doe"
-                    },
-                    Gender = Gender.MALE
+                    }
                 },
                 new Candidate
                 {
@@ -366,8 +395,7 @@ public class DataSeeder
                     {
                         FirstName = "Jane",
                         LastName = "Smith"
-                    },
-                    Gender = Gender.FEMALE
+                    }
                 }
             );
         }
@@ -401,6 +429,7 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
+                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow,

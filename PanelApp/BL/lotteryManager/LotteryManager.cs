@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.userManager;

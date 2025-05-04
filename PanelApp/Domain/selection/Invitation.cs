@@ -32,7 +32,7 @@ public class Invitation : IValidatableObject
             if (Period.StartDate < DateTime.Today)
             {
                 results.Add(new ValidationResult("Start date cannot be in the past.",
-                    [nameof(Period.StartDate)]));
+                    [nameof(Period.StartDate)]));   
             }
 
             if (Period.EndDate < DateTime.Today)
