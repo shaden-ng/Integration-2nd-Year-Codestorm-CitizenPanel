@@ -6,12 +6,12 @@
     <title>@ViewData["Title"] - BurgerPanel</title>
 
     <link rel="stylesheet" href="~/dist/site.css"/>
-    <script type="module" src="~/dist/index.entry.js" defer></script>
+    <script src="~/dist/index.entry.js" type="module"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-5 fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
 
@@ -81,7 +81,7 @@
 </header>
 
 
-<div class="container">
+<div class="container mt-5">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>

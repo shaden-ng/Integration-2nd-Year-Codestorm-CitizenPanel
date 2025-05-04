@@ -21,25 +21,26 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
+using Microsoft.Extensions.FileProviders;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-// // Haal de connection string op uit de environment variable
-//     var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                             ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//     if (!string.IsNullOrEmpty(connectionString))
-//     {
-//  //  //Configureer de database met PostgreSQL
-//        builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+// // // Haal de connection string op uit de environment variable
+//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+//                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+//       if (!string.IsNullOrEmpty(connectionString))
 //       {
-//             dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//       });
-//  // // //
-//     }
-  
+// // //  //  //Configureer de database met PostgreSQL
+//          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+//        {
+//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+//         });
+// // //  // // //
+//       }
+//   
 
 if(!string.IsNullOrEmpty(connectionString))
 {
@@ -151,6 +152,14 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// Serve Vite-built files
+app.UseFileServer(new FileServerOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/dist")),
+    RequestPath = "",
+    EnableDefaultFiles = true
+});
 
 app.UseRouting();
 
