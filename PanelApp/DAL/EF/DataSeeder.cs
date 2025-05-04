@@ -68,7 +68,7 @@ public class DataSeeder
         
         Admin admin = new Admin
         {
-            Id = 456,
+            // Id = 456,
             Password = "Delim9%",
             Username = "shaden@kdg.be",
             Name = fullNameShaden,
@@ -77,7 +77,7 @@ public class DataSeeder
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
-            Id = 1,
+            // Id = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
@@ -85,9 +85,9 @@ public class DataSeeder
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
-        Organization shadenOrganization = new Organization
+        Organization markOrganization = new Organization
         {
-            Id = 1,
+            // Id = 1,
             Username = "mark@kdg.be",
             Password = "Password123*",
             OrganizationName = "CodeStorm",
@@ -106,11 +106,11 @@ public class DataSeeder
             Password = "Delim9%",
             AdminPlatform = adminPlatform
         };
-        context.Organizations.Add(shadenOrganization);
+        context.Organizations.Add(markOrganization);
         context.Organizations.Add(saidOrganization);
         context.Organizations.Add(kaOrganization);
         context.SaveChanges();
-        adminPlatform.Organizations.Add(shadenOrganization);
+        adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
@@ -207,8 +207,8 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                Title = $"{panels[i].Name}",
-                Description = content,
+                // Title = $"{panels[i].Name}",
+                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),

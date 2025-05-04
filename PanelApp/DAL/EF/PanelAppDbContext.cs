@@ -95,8 +95,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Panel>()
             .HasOne(p => p.PanelPage)
-            .WithOne(pp => pp.Panel)   // PanelPage has one Panel
-            .HasForeignKey<PanelPage>(pp => pp.PanelId);
+            .WithOne(pp => pp.Panel)  // PanelPage has one Panel
+            .HasForeignKey<PanelPage>("PanelId");
         
         modelBuilder.Entity<PanelPage>()
             .Property(pp => pp.Status)

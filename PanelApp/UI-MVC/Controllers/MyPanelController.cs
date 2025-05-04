@@ -57,9 +57,8 @@ public class MyPanelController : Controller
         var org = _manager.GetOrgByUsername(userEmail);
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(panel.Criterias, true); //TODO default waarde veranderen adhv hoe de gebruiker het wilt (crossed of niet)
         
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, "/uploads/" + stringFileName, org, addedPanelCriteria);
-        //redirect to details page of the added panel
-        return RedirectToAction("Details", "MyPanel", new { id = addedPanel.Id });
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
+        return RedirectToAction("AddPanelPageWithRecommendation", "PanelPage", new {panelId = addedPanel.Id});
     }
 
     private string UploadFile(IFormFile file)

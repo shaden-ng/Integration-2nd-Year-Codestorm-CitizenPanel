@@ -15,6 +15,7 @@ public class PanelPageController : Controller
     private readonly IMeetingManager _meetingManager;
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
+    
     private ILogger<PanelPageController> _logger;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager, ILogger<PanelPageController> logger)
@@ -51,14 +52,15 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult AddPanelPageWithRecommendation(long panelId)
     {
-        ViewBag.PanelId = panelId;
-        return View(new NewPanelPageViewModel { PanelId = panelId });
+        // ViewBag.PanelId = panelId;
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
+        return View(new NewPanelPageViewModel { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
     }
     
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationById(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanel(id);
         return View(panelPage);
     }
 
@@ -67,16 +69,15 @@ public class PanelPageController : Controller
     public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
     {
 
-        var id = _meetingManager.GetPanelPagelById(panelPage.PanelId);
+        // var id = _meetingManager.GetPanelPage(panelPage.PanelId);
+        var panel = _panelManager.GetPanel(panelPage.PanelId);
         _logger.LogInformation("Adding new panel page with recommendation");
         if (!ModelState.IsValid)
         {
             return View(panelPage);
         }
         
-        _logger.LogInformation($"PanelId: {panelPage.PanelId}, Title: {panelPage.Title}");
-        
-        var createdPanelPage = _meetingManager.AddPanelPage(panelPage.Title, panelPage.Description, panelPage.Status, panelPage.PanelId, new List<Recommendation>());
+        var createdPanelPage = _meetingManager.AddPanelPage(panelPage.PanelId, panelPage.Status, new List<Recommendation>());
 
         if (panelPage.Recommendations != null)
         {
@@ -117,13 +118,13 @@ public class PanelPageController : Controller
         _postManager.AddPost(post);
         
         // Go back to panelPage op basis van panelPageId
-        var panelPage = _meetingManager.GetPanelPagelById(postModel.PanelPageId);
+        var panelPage = _meetingManager.GetPanelPage(postModel.PanelPageId);
         if (panelPage == null)
         {
             return NotFound();
         }
     
-        return RedirectToAction("Index", new { panelId = panelPage.PanelId });
+        return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
     
     [Authorize(Roles = "organization")]

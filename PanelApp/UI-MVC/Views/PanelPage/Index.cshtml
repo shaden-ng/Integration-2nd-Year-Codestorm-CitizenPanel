@@ -13,7 +13,7 @@
             <!-- Header Section -->
             <div class="text-center mb-5">
                 <h1 class="display-5 fw-bold text-primary mb-3">Voorbereidende Informatie</h1>
-                <h2 class="h3 text-muted">@Model.Title</h2>
+                <h2 class="h3 text-muted">@Model.Panel.Name</h2>
                 <div class="d-flex justify-content-center">
                     <div class="border-bottom border-primary border-2" style="width: 100px;"></div>
                 </div>
@@ -31,7 +31,7 @@
                     {
                         <div class="bg-light p-4 rounded-3 mb-4">
                             <p class="lead mb-0 text-dark">
-                                @Model.Description
+                                @Model.Panel.Description
                             </p>
                         </div>
                     }
@@ -42,7 +42,7 @@
                             <p class="text-muted mb-4">
                                 Download het document hieronder voor meer informatie:
                             </p>
-                            <a href="@Model.Description" target="_blank"
+                            <a href="@Model.Panel.Description" target="_blank"
                                class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
                                 <i class="bi bi-download me-2"></i>Document Downloaden
                             </a>
@@ -56,7 +56,7 @@
                                 Bekijk deze video ter voorbereiding:
                             </p>
                             <div class="ratio ratio-16x9 rounded-3 shadow">
-                                <iframe src="@Model.Description" title="Panel Video" allowfullscreen></iframe>
+                                <iframe src="@Model.Panel.Description" title="Panel Video" allowfullscreen></iframe>
                             </div>
                         </div>
                     }
@@ -67,7 +67,7 @@
                                 <i class="bi bi-image text-primary me-2"></i>
                                 Bekijk onderstaande afbeelding:
                             </p>
-                            <img src="@Model.Description" alt="@Model.Title"
+                            <img src="@Model.Panel.Description" alt="@Model.Panel.Name"
                                  class="img-fluid rounded-3 shadow-lg border border-4 border-light">
                         </div>
                     }

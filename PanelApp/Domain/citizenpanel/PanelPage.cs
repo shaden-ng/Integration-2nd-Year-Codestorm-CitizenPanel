@@ -8,8 +8,8 @@ public class PanelPage
 {
     public long Id { get; set; }
     public InformationType InformationType { get; set; }
-    public string Title { get; set; }
-    public string Description { get; set; }
+    // public string Title { get; set; }
+    // public string Description { get; set; }
     public Status Status { get; set; }
     public ICollection<Recommendation> Recommendations { get; set; }
     // public ICollection<Report> Report { get; set; }
@@ -17,6 +17,5 @@ public class PanelPage
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
-    // Foreign key
-    public long PanelId { get; set; }
+
 }
