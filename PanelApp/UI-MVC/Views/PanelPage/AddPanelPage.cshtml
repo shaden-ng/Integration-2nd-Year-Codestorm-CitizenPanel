@@ -12,36 +12,34 @@
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-primary text-white py-3">
                     <h2 class="h5 mb-0 text-center">
-                        <i class="bi bi-file-earmark-plus me-2"></i>Panelpagina aanmaken
+                        <i class="bi bi-file-earmark-plus me-2">Panelpagina aanmaken</i>
                     </h2>
                 </div>
                 <div class="card-body p-4">
-                    <form asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" method="post">
-                        <input asp-for="PanelId" type="hidden" name="panelId" value="@ViewBag.PanelId" />
+                    <form asp-controller="PanelPage" asp-action="AddPanelPage" method="post">
+                        <input asp-for="PanelId" name="panelId" value="@Model.PanelId" type="hidden"/>
                         
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">
-                                <i class="bi bi-info-circle me-2"></i>Basisinformatie
+                                <i class="bi bi-info-circle me-2">Basisinformatie</i>
                             </h3>
 
                             <div class="form-floating mb-3">
-                                <input type="text" id="TitlePanelPage" asp-for="Title" class="form-control"
-                                       placeholder="Vul je titel in"/>
-                                <label for="TitlePanelPage" asp-for="Title">Titel</label>
-                                <span asp-validation-for="Title" class="text-danger"></span>
+                                <input type="text" id="TitlePanelPage" name="Title" class="form-control" value="@Model.PanelName" disabled/>
+                                <label for="TitlePanelPage">Panel Naam</label>
                             </div>
 
                             <div class="form-floating mb-3">
-                                <input type="text" id="DescriptionPanelPage" asp-for="Description" class="form-control"
-                                       placeholder="Beschrijving"/>
-                                <label for="DescriptionPanelPage" name="Description">Beschrijving</label>
-                                <span asp-validation-for="Description" class="text-danger"></span>
+                                <div class="form-floating mb-3">
+                                    <textarea id="DescriptionPanelPage" name="Description" class="form-control" style="height: 120px" disabled>@Model.PanelDescription</textarea>
+                                    <label for="DescriptionPanelPage">Panel Beschrijving</label>
+                                </div>
                             </div>
                         </section>
 
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">
-                                <i class="bi bi-list-check me-2"></i>Aanbevelingen
+                                <i class="bi bi-list-check me-2">Aanbevelingen</i>
                             </h3>
 
                             <div id="recommendations">
@@ -87,13 +85,13 @@
                             </div>
 
                             <button class="btn btn-outline-primary rounded-pill mt-2" type="button" id="addRecommendationButton">
-                                <i class="bi bi-plus-circle me-1"></i>Aanbeveling toevoegen
+                                <i class="bi bi-plus-circle me-1">Aanbeveling toevoegen</i>
                             </button>
                         </section>
                         
                         <div class="d-flex justify-content-end mt-4 pt-3 border-top">
                             <button type="submit" class="btn btn-primary rounded-pill px-4">
-                                <i class="bi bi-check-circle me-1"></i>Aanmaken
+                                <i class="bi bi-check-circle me-1">Aanmaken</i>
                             </button>
                         </div>
                     </form>

@@ -7,12 +7,12 @@ namespace PanelApp.BL.meetingManager;
 
 public interface IMeetingManager
 {
-    PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation);
+    PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
     Recommendation AddRecommendation(string title, string description, Status status,
         ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType, Period period);
-    PanelPage GetPanelPageWithRecommendationById(long id);
-    PanelPage GetPanelPagelById(long panelPageId);
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id);
+    PanelPage GetPanelPage(long panelPageId);
     VoteOption AddVoteOption(long recommendationId);
-    VoteOption GetVoteOptionWithVotesById(long id);
+    VoteOption GetVoteOptionWithVotes(long id);
     Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, string voteType);
 }

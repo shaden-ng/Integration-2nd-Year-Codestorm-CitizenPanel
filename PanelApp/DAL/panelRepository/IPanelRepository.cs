@@ -15,7 +15,7 @@ public interface IPanelRepository
     public Panel ReadPanelWithPanelManager(long panelId);
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage();
     public Panel ReadPanelByIdWithPanelPage(long panelId);
-    public Panel ReadPanelById(long panelId);
+    public Panel ReadPanel(long panelId);
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
 
     /*
@@ -32,7 +32,6 @@ public interface IPanelRepository
     /*
      * AdminPlatforms
      */
-    public AdminPlatform ReadAdminPlatformById(long adminPlatformId);
-    public Panel ReadPanelsWithRecommendations(long id);
+    public AdminPlatform ReadAdminPlatform(long adminPlatformId);
+    public Panel ReadPanelWithPanelCriteria(int id);
 }
-    

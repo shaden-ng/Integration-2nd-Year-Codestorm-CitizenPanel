@@ -30,22 +30,18 @@ public class MeetingRepository : IMeetingRepository
         return recommendation;
     }
     
-    public PanelPage ReadPanelPageWithRecommendationById(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
         return _context.PanelPages
-            .Include(p => p.Recommendations)
-            .FirstOrDefault(p => p.Id == id);
-    }
-    
-    public PanelPage ReadPanelPageWithRecommendationAndVotesById(long id)
-    {
-        return _context.PanelPages
+            .Include(p => p.Panel)
+            .Include(po => po.Posts)
             .Include(p => p.Recommendations)
             .ThenInclude(r => r.VoteOptions)
-            .FirstOrDefault(p => p.Id == id);
+            .ThenInclude(vo => vo.Votes)
+            .SingleOrDefault(p => p.Id == id);
     }
 
-    public PanelPage ReadPanelPageById(long panelPageId)
+    public PanelPage ReadPanelPage(long panelPageId)
     {
         return _context.PanelPages.Find(panelPageId);
     }

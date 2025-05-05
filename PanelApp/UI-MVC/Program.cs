@@ -11,6 +11,7 @@ using PanelApp.BL.meetingManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.postManager;
 using PanelApp.BL.userManager;
+using PanelApp.DAL.criteriaRepository;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.homePageRepository;
 using PanelApp.DAL.lotteryRepository;
@@ -22,6 +23,7 @@ using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
 using Microsoft.Extensions.FileProviders;
+using PanelApp.BL.invitationManager;
 
 Env.Load();
 
@@ -71,6 +73,8 @@ builder.Services.AddScoped<ILotteryRepository, LotteryRepository>();
 builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddScoped<ICriteriaManager, CriteriaManager>();
+builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
 builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();

@@ -48,6 +48,9 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
     </ItemGroup>
     
     <ItemGroup>
@@ -60,7 +63,6 @@
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
-      <Folder Include="wwwroot\assets\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
@@ -68,7 +70,6 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Folder Include="Models\Dto\" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
     </ItemGroup>
     

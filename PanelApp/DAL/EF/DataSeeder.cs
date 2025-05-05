@@ -68,26 +68,29 @@ public class DataSeeder
         
         Admin admin = new Admin
         {
-            Password = "123456",
-            Username = "mark@kdg.be",
-            Name = fullNameMark,
+            // Id = 456,
+            Password = "Delim9%",
+            Username = "shaden@kdg.be",
+            Name = fullNameShaden,
             AdminPlatform = new AdminPlatform()
         };
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
+            // Id = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
-        context.AdminPlatform.Add(adminPlatform);
-        context.SaveChanges();
+        
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
-        Organization shadenOrganization = new Organization
+        Organization markOrganization = new Organization
         {
-            Username = "shaden@kdg.be",
-            Password = "Delim9%",
+            // Id = 1,
+            Username = "mark@kdg.be",
+            Password = "Password123*",
+            OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
         
@@ -103,11 +106,11 @@ public class DataSeeder
             Password = "Delim9%",
             AdminPlatform = adminPlatform
         };
-        context.Organizations.Add(shadenOrganization);
+        context.Organizations.Add(markOrganization);
         context.Organizations.Add(saidOrganization);
         context.Organizations.Add(kaOrganization);
         context.SaveChanges();
-        adminPlatform.Organizations.Add(shadenOrganization);
+        adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
@@ -131,8 +134,6 @@ public class DataSeeder
                 PanelManager = kaOrganization,
                 PanelPage = new PanelPage
                 {
-                    Title = "Duurzaamheid en Klimaat Panel",
-                    Description = "Dit panel richt zich op duurzaamheid en klimaat...",
                     Status = Status.ACTIVE,
                     InformationType = InformationType.TEXT,
                     Recommendations = new List<Recommendation>
@@ -247,8 +248,8 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                Title = $"{panels[i].Name}",
-                Description = content,
+                // Title = $"{panels[i].Name}",
+                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
@@ -408,7 +409,9 @@ public class DataSeeder
         /*
          * Database seeding
          */
-        
+
+        // context.AdminPlatform.Add(adminPlatform);
+        // context.Organizations.Add(organization);
         context.Panels.Add(panel);
         
                 
@@ -417,7 +420,6 @@ public class DataSeeder
         context.Candidates.Add(shaden);
         
         context.SaveChanges();
-
         /*
          *
          */

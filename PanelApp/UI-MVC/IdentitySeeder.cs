@@ -106,7 +106,7 @@ public class IdentitySeeder
             EmailConfirmed = true,
         };
         _userManager.CreateAsync(markAdmin, "Password123*").Wait();
-        await _userManager.AddToRoleAsync(markAdmin, CustomIdentityConstants.AdminRole);
+        await _userManager.AddToRoleAsync(markAdmin, CustomIdentityConstants.OrganizationRole);
     }
     
     // private async Task AddAdminToTable(IdentityUser identityUser)

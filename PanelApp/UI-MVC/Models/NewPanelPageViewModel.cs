@@ -7,8 +7,10 @@ namespace PanelApp.UI.Web.Models;
 public class NewPanelPageViewModel : IValidatableObject
 {
     public long PanelId { get; set; }
-    public string Title { get; set; }
-    public string Description { get; set; }
+    public string PanelName { get; set; }
+    public string PanelDescription { get; set; }
+    // public string Title { get; set; }
+    // public string Description { get; set; }
     public Status Status { get; set; }
     public List<Recommendation> Recommendations { get; set; }
     public Period Period { get; set; }

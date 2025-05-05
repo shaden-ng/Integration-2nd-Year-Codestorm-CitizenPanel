@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.panelManager;
 
@@ -23,7 +22,7 @@ public class ResultPanelController : Controller
     [HttpGet]
     public IActionResult Result(long id)
     {
-        var panel = _panelManager.GetPanelsWithRecommendations(id);
+        var panel = _panelManager.GetPanelWithPanelPage(id);
         return View(panel);
     }
 }

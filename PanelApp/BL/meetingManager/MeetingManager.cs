@@ -25,16 +25,13 @@ public class MeetingManager : IMeetingManager
         _panelRepository = panelRepository;
     }
     
-    public PanelPage AddPanelPage(string title, string description, Status status, long panelId, ICollection<Recommendation> recommendation)
+    public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation)
     {
-        var panel = _panelRepository.ReadPanelById(panelId);
+        var panel = _panelRepository.ReadPanel(panelId);
         PanelPage panelPage = new PanelPage
         {
-            Title = title,
-            Description = description,
-            Status = status,
-            PanelId = panelId,
             Panel = panel,
+            Status = status,
             Recommendations = recommendation
         };
         
@@ -104,7 +101,7 @@ public class MeetingManager : IMeetingManager
         return voteOption;
     }
 
-    public VoteOption GetVoteOptionWithVotesById(long id)
+    public VoteOption GetVoteOptionWithVotes(long id)
     {
         return _meetingRepository.ReadVoteOptionWithVotesById(id); 
     }
@@ -118,18 +115,17 @@ public class MeetingManager : IMeetingManager
             Amount = amount,
             VoteType = voteType
         };
-        //TODO validation
         _meetingRepository.CreateVote(vote);
         return vote;
     }
 
-    public PanelPage GetPanelPageWithRecommendationById(long id)
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
-        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesById(id);
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
     }
 
-    public PanelPage GetPanelPagelById(long panelPageId)
+    public PanelPage GetPanelPage(long panelPageId)
     {
-        return _meetingRepository.ReadPanelPageById(panelPageId);
+        return _meetingRepository.ReadPanelPage(panelPageId);
     }
 }

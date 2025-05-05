@@ -38,7 +38,7 @@ public class PanelController: Controller
     [HttpGet]
     public IActionResult EditPanel(long id)
     {
-        var panel = _panelManager.GetPanelById(id);
+        var panel = _panelManager.GetPanel(id);
         if (panel == null)
         {
             return NotFound();
@@ -66,7 +66,7 @@ public class PanelController: Controller
         }
 
         // Fetch the panel to update
-        var panel = _panelManager.GetPanelById(model.Id);
+        var panel = _panelManager.GetPanel(model.Id);
         if (panel == null)
         {
             return NotFound(); // Panel not found
@@ -104,12 +104,6 @@ public class PanelController: Controller
     
     [HttpGet]
     public IActionResult Participate()
-    {
-        return View();
-    }
-    
-    [HttpGet]
-    public IActionResult EndedPanels()
     {
         return View();
     }

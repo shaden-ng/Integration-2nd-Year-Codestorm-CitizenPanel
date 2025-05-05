@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
-    base: '/dist/',
+    base: './',
     build: {
         sourcemap: true,
         outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
