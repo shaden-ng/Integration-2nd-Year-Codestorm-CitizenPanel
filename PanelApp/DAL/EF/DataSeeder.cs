@@ -1,4 +1,6 @@
+using System.Reflection.PortableExecutable;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
@@ -232,12 +234,6 @@ public class DataSeeder
             PanelPageId = panelPage.Id
         }
     };
-        
-        //Criteria seeding
-        Criteria male = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "MALE" };
-        Criteria female = new Criteria { CriteriaKey = "GENDER", CriteriaValue = "FEMALE" };
-        Criteria driver = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "CAR" };
-        Criteria biker = new Criteria { CriteriaKey = "TRANSPORT", CriteriaValue = "BIKE" };
 
     // Add panel-specific posts
     switch (panelPage.Panel.Name)
@@ -298,6 +294,12 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
+                
+        //Characteristic seeding
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
         
         Candidate ka = new Candidate
         {
@@ -309,7 +311,7 @@ public class DataSeeder
             Username = "Kaleung",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Criteria = new List<Criteria>{male, driver}
+            Characteristics = new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate said = new Candidate
@@ -322,7 +324,7 @@ public class DataSeeder
             Username = "said",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Criteria = new List<Criteria>{male, driver}
+            Characteristics= new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate shaden = new Candidate
@@ -335,40 +337,37 @@ public class DataSeeder
             Username = "shaden",
             Password = "Password123",
             AccessCode = new AccessCode(),
-            Criteria = new List<Criteria>{male, biker}
+            Characteristics = new List<CitizenCharacteristic>{male, biker}
         };
 
         /*
          * Database seeding
          */
-
-        context.AdminPlatform.Add(adminPlatform);
-        context.Organizations.Add(organization);
         context.Panels.Add(panel);
 
-        context.Criteria.AddRange(male, female, driver, biker);
+        context.Characteristics.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
         
         //Seeding to test lottery
-        context.AddRange(
+        context.Candidates.AddRange(
             new Candidate
             {
-                Criteria = new List<Criteria> { female, biker }
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
             },
             new Candidate
             {
-                Criteria = new List<Criteria> { female, driver }
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
             },
             new Candidate
             {
-                Criteria = new List<Criteria> { male, biker }
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
             },
             new Candidate
             {
-                Criteria = new List<Criteria> { male, driver }
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
             });
         
         context.SaveChanges();

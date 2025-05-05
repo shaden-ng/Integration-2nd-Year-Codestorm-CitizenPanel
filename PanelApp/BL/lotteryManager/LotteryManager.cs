@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.userManager;
@@ -10,11 +10,13 @@ public class LotteryManager : ILotteryManager
 {
     private readonly ILotteryRepository _lotteryRepository;
     private readonly IUserManager _userManager;
+    private readonly LotterySolverService _lotterySolverService;
 
-    public LotteryManager(ILotteryRepository lotteryRepository, IUserManager userManager)
+    public LotteryManager(ILotteryRepository lotteryRepository, IUserManager userManager, LotterySolverService lotterySolverService)
     {
         _lotteryRepository = lotteryRepository;
         _userManager = userManager;
+        _lotterySolverService = lotterySolverService;
     }
     
     public IEnumerable<Lottery> GetAllLotteries()
@@ -73,7 +75,7 @@ public class LotteryManager : ILotteryManager
         return result;
     }
 
-    public IEnumerable<Candidate> DrawCandidatesFromCrossedCriteria(
+    public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
         var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates :)
@@ -86,7 +88,7 @@ public class LotteryManager : ILotteryManager
                 matchingCandidates.Add(candidate);
             }
         }
-
-        return matchingCandidates;
+        //return matchingCandidates;
+        return _lotterySolverService.SolveLotteryWithIndependentCriteria(matchingCandidates.ToList(), groups, totalSelect);
     }
 }

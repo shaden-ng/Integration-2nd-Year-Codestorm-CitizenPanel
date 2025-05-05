@@ -19,4 +19,5 @@ public class PanelPage
     public Panel Panel { get; set; }
     // Foreign key
     public long PanelId { get; set; }
+    public Timeline Timeline { get; set; }
 }

@@ -35,7 +35,7 @@ public class UserManager: IUserManager
             DateOfBirth = candidate.DateOfBirth,
             Gender = candidate.Gender,
             Municipality = candidate.Municipality,
-            Criteria = criteria
+            //Characteristics = 
             
         };
 
@@ -55,7 +55,7 @@ public class UserManager: IUserManager
 
     public void UpdateCandidate(Candidate candidate, string securityCode)
     {
-        candidate.AccessCode = securityCode;
+        candidate.AccessCode.Url = securityCode;
         _userRepository.UpdateCandidate(candidate, securityCode);
     }
 

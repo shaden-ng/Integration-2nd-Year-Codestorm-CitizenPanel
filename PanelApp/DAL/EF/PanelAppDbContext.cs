@@ -47,7 +47,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
-    
+    public DbSet<PanelPage> PanelPages { get; set; }
+    public DbSet<Post> Posts { get; set; }
+    public DbSet<CitizenCharacteristic> Characteristics { get; set; }
+
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
@@ -150,10 +153,14 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .Property(i => i.Status)
             .HasConversion<string>();
 
+        modelBuilder.Entity<CitizenCharacteristic>()
+            .HasMany(ch => ch.Candidates)
+            .WithMany(c => c.Characteristics);
+
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);
         // modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
-        
+
         //uitbreiden later...
     }
 }

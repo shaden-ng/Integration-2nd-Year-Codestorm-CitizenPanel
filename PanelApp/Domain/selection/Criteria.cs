@@ -3,9 +3,9 @@ using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.selection;
 
-public class Criteria<T>
+public class Criteria
 {
-    public T Type { get; set; }
+    public long Id { get; set; }
     public CitizenCharacteristic CitizenCharacteristic { get; set; }
     public bool AskPanellist { get; set; } = false;
     public int Target { get; set; }
