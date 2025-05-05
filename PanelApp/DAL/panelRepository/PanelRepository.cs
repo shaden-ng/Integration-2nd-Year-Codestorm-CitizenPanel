@@ -97,8 +97,9 @@ public class PanelRepository: IPanelRepository
     public Panel ReadPanelByIdWithPanelPage(long panelId)
     {
         return _context.Panels
+            .Include(pp => pp.PanelPage.Posts)
             .Include(p => p.PanelPage)
-            .ThenInclude(p => p.Recommendations)
+            .ThenInclude(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .ThenInclude(vo => vo.Votes)
             .Single(panel => panel.Id == panelId);

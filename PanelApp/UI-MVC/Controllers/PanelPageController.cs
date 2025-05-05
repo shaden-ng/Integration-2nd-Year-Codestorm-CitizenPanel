@@ -40,7 +40,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult AddPanelPage(long panelId)
     {
-        // ViewBag.PanelId = panelId;
+        ViewBag.PanelId = panelId;
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });

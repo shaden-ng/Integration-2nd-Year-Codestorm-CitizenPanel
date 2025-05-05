@@ -132,22 +132,6 @@ public class DataSeeder
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                PanelPage = new PanelPage
-                {
-                    Status = Status.ACTIVE,
-                    InformationType = InformationType.TEXT,
-                    Recommendations = new List<Recommendation>
-                    {
-                        new Recommendation
-                        {
-                            Title = "Aanbeveling voor duurzame energie",
-                            Description = "We raden aan om meer te investeren in zonne-energie...",
-                            Status = Status.ACTIVE,
-                            SelectedVoteOptionType = "MAJORITY",
-                            VoteOptions = new List<VoteOption>()
-                        }
-                    }
-                }
             },
             new Panel
             {
