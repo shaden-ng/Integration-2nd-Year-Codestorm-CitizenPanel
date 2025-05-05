@@ -6,6 +6,7 @@ import './participate.ts';
 import './thankYou';
 import './recommendation';
 import './votes';
+import './submitAnswers'
 
 console.log('The \"index\" bundle has been loaded!');
 

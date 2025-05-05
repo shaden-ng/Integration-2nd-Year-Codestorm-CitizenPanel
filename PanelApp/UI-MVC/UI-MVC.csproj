@@ -68,7 +68,6 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Folder Include="Models\Dto\" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
     </ItemGroup>
     

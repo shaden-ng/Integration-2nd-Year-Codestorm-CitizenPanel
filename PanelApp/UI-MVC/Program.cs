@@ -21,26 +21,27 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
-using Microsoft.Extensions.FileProviders;
+using PanelApp.BL.QuizManager;
+using PanelApp.DAL.QuizRepository;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-// // // Haal de connection string op uit de environment variable
-//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//       if (!string.IsNullOrEmpty(connectionString))
-//       {
-// // //  //  //Configureer de database met PostgreSQL
-//          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+// // Haal de connection string op uit de environment variable
+//      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+//                              ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+//      if (!string.IsNullOrEmpty(connectionString))
+//      {
+// //  //  //Configureer de database met PostgreSQL
+//         builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 //        {
-//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//         });
-// // //  // // //
-//       }
-//   
+//              dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+//        });
+// //  // // //
+//      }
+   
 
 if(!string.IsNullOrEmpty(connectionString))
 {
@@ -75,6 +76,8 @@ builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();
 builder.Services.AddScoped<IPostManager, PostManager>();
+builder.Services.AddScoped<IQuizRepository, QuizRepository>();
+builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
@@ -84,6 +87,10 @@ builder.Services.AddControllersWithViews()
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
+builder.Services.AddControllersWithViews()
+    .AddSessionStateTempDataProvider(); // Use session for TempData
+
+builder.Services.AddSession(); // Enable session
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -152,15 +159,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
-// Serve Vite-built files
-app.UseFileServer(new FileServerOptions
-{
-    FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/dist")),
-    RequestPath = "",
-    EnableDefaultFiles = true
-});
-
+app.UseSession();
 app.UseRouting();
 
 app.UseAuthentication();
