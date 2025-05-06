@@ -58,7 +58,7 @@ public class LotteryManager : ILotteryManager
     
     
 
-    public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
+    /*public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
         List<(Dictionary<string, string> criteria,double percentage)> groups, int totalSelect)
     {
         var result = new List<Candidate>();
@@ -73,7 +73,7 @@ public class LotteryManager : ILotteryManager
         }
 
         return result;
-    }
+    }*/
 
     public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
