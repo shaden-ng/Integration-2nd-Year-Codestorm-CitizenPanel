@@ -37,13 +37,17 @@ public class LotterySolverService
                 matchingCandidates = matchingCandidates.Where(c =>
                     c.Characteristics.Any(c => c.CharacteristicKey == key && c.CharacteristicValue == value));
             }
-            var relevantIndices = matchingCandidates //Grab the index of everyone in the list.
-                .Select((c, i) => new { Candidate = c, Index = i })
-                .ToList();
+
+            var relevantIndices = new List<int>();
+            foreach (var candidate in matchingCandidates)
+            {
+                int index = candidates.IndexOf(candidate);
+                relevantIndices.Add(index);
+            }
 
             int expectedCount = (int)Math.Round(totalToSelect * percentage);
 
-            var expr = LinearExpr.Sum(relevantIndices.Select(i => x[i.Index]));
+            var expr = LinearExpr.Sum(relevantIndices.Select(i => x[i]));
             model.Add(expr == expectedCount);  //For each criteria, at least THIS amount
         }
         
