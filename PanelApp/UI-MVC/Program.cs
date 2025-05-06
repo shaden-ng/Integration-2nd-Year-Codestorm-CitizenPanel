@@ -4,6 +4,7 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using StackExchange.Redis;
 using PanelApp.BL.emailmanager;
 using PanelApp.BL.homePageManager;
 using PanelApp.BL.InvitationManager;
@@ -28,23 +29,26 @@ using PanelApp.BL.invitationManager;
 
 Env.Load();
 
+var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // // // Haal de connection string op uit de environment variable
-//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//       if (!string.IsNullOrEmpty(connectionString))
-//       {
+      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+       if (!string.IsNullOrEmpty(connectionString))
+      {
 // // //  //  //Configureer de database met PostgreSQL
-//          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//        {
-//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//         });
+          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+        {
+              dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+        });
 // // //  // // //
-//       }
+      }
 //   
-
+/*
 if(!string.IsNullOrEmpty(connectionString))
 {
  // Add services to the container.
@@ -53,7 +57,7 @@ if(!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -98,6 +102,20 @@ builder.Services.AddDefaultIdentity<IdentityUser>()
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
+});
+// Redis Cache
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = redisConnection;
+});
+
+// Session configureren met Redis
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = ".BurgerPanel.Session";
+    options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
 });
 // authorization WebAPI: fix responses
 builder.Services.ConfigureApplicationCookie(cfg =>
@@ -167,6 +185,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
