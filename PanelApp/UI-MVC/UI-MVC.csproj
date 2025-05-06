@@ -48,6 +48,9 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
     </ItemGroup>
     
     <ItemGroup>

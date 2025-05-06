@@ -10,7 +10,7 @@
             <h2 class="mb-0">Quiz Questions</h2>
         </div>
         <div class="card-body">
-            <form id="quiz-form">
+            <form id="quiz-form-id">
                 @foreach (var question in Model)
                 {
                     <div class="mb-4 p-3 border rounded bg-light">
@@ -31,9 +31,18 @@
                     </div>
                 }
                 <div class="text-center mt-4">
-                    <button type="submit" class="btn btn-primary btn-lg px-5">Submit Answers</button>
+                    <a href="#" class="btn btn-outline-secondary" onclick="history.back()">
+                        <i class="fas fa-arrow-left mr-2"></i>Terug naar home 
+                    </a>
+                    <button type="submit" class="btn btn-primary btn">Submit Answers</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+
+@section Scripts
+{
+    <script type="module" src="/js/submitAnswers.js"></script>
+}

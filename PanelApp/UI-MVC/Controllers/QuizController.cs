@@ -33,8 +33,8 @@ public class QuizController : Controller
         var answerIds = dto.AnswerIds.Values.ToList();
 
         var answers = _quizManager.GetAnswerOptions(answerIds);
-        var totalWeight = answers.Sum(a => a.Weight);
-        var suggestion = _quizManager.GetSuggestionByWeight(totalWeight);
+        var avgWeight = answers.Average(a => a.Weight);
+        var suggestion = _quizManager.GetSuggestionByMinAverageWeight(avgWeight);
 
         var viewModel = new QuizResultViewModel
         {
