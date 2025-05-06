@@ -11,7 +11,6 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
-        
         // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
@@ -401,7 +400,23 @@ public class DataSeeder
             },
             new Candidate
             {
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
                 Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, driver}
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, biker}
             });
         
         context.SaveChanges();

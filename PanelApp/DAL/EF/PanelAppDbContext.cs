@@ -87,11 +87,11 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("organizationId");
 
-        // modelBuilder.Entity<Timeline>()
-        //     .HasOne(timeline => timeline.PanelPage)
-        //     .WithOne(panelpage => panelpage.Timeline)
-        //     .HasForeignKey<Timeline>(timeline => timeline.Id)
-        //     .IsRequired();
+         modelBuilder.Entity<Timeline>()
+             .HasOne(timeline => timeline.PanelPage)
+             .WithOne(panelpage => panelpage.Timeline)
+             .HasForeignKey<Timeline>(timeline => timeline.Id)
+             .IsRequired();
 
         modelBuilder.Entity<Panel>()
             .HasOne(p => p.PanelPage)

@@ -29,24 +29,22 @@ public class LotterySolverService
         //Constraint 2: For each criteria we want at least percentage% of the total selected.
         foreach (var (criteriaDict, percentage) in criteriaPercentages)
         {
-            foreach (var kvp in criteriaDict)
+            var matchingCandidates = candidates.AsQueryable();
+            foreach (var kvp in criteriaDict)   //Create a list of every candidate with every criteria.
             {
                 string key = kvp.Key.ToUpper();
                 string value = kvp.Value.ToUpper();
-
-                var relevantIndices = candidates //Select everyone with this criteria and grab the index.
-                    .Select((c, i) => new { Candidate = c, Index = i })
-                    .Where(c => c.Candidate.Characteristics
-                        .Any(ch => ch.CharacteristicKey.ToUpper() == key
-                                   && ch.CharacteristicValue == value))
-                    .Select(c => c.Index)
-                    .ToList();
-
-                int expectedCount = (int)Math.Round(totalToSelect * percentage);
-
-                var expr = LinearExpr.Sum(relevantIndices.Select(i => x[i]));
-                model.Add(expr >= expectedCount);  //For each criteria, at least THIS amount
+                matchingCandidates = matchingCandidates.Where(c =>
+                    c.Characteristics.Any(c => c.CharacteristicKey == key && c.CharacteristicValue == value));
             }
+            var relevantIndices = matchingCandidates //Grab the index of everyone in the list.
+                .Select((c, i) => new { Candidate = c, Index = i })
+                .ToList();
+
+            int expectedCount = (int)Math.Round(totalToSelect * percentage);
+
+            var expr = LinearExpr.Sum(relevantIndices.Select(i => x[i.Index]));
+            model.Add(expr == expectedCount);  //For each criteria, at least THIS amount
         }
         
         //Solver

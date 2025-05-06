@@ -108,11 +108,11 @@ public class PanelController: Controller
         return View();
     }
     
-    [HttpGet]
+    /*[HttpGet]
     public IActionResult EndedPanels()
     {
         return View();
-    }
+    }*/
     
     private string ProcessLogoUpload(IFormFile logoFile, string existingLogoPath)
     {

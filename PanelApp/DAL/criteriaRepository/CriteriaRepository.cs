@@ -14,7 +14,7 @@ public class CriteriaRepository : ICriteriaRepository
 
     public void CreatePanelCriteria(PanelCriteria panelCriteria)
     {
-        _context.PanelCriterias.Add(panelCriteria);
+        _context.PanelCriteria.Add(panelCriteria);
         _context.SaveChanges();
     }
 }
