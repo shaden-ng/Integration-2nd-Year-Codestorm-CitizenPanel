@@ -12,25 +12,25 @@
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-primary text-white py-3">
                     <h2 class="h4 mb-0">
-                        <i class="bi bi-file-earmark-text me-2"></i>@Model.Title
+                        <i class="bi bi-file-earmark-text me-2">@Model.Panel.Name</i>
                     </h2>
                 </div>
                 <div class="card-body p-4">
                     <section class="mb-4">
                         <div class="d-flex align-items-start mb-3">
-                            <span class="fw-bold text-primary me-3">Titel:</span>
-                            <span>@Model.Title</span>
+                            <span class="fw-bold text-primary me-3">Panel Naam:</span>
+                            <span>@Model.Panel.Name</span>
                         </div>
                         <div class="d-flex align-items-start mb-3">
-                            <span class="fw-bold text-primary me-3">Beschrijving:</span>
-                            <span>@Model.Description</span>
+                            <span class="fw-bold text-primary me-3">Panel Beschrijving:</span>
+                            <span>@Model.Panel.Description</span>
                         </div>
                     </section>
 
                     <!-- Recommendations Section -->
                     <section class="mt-4">
                         <h3 class="h5 text-primary border-bottom pb-2 mb-4">
-                            <i class="bi bi-list-check me-2"></i>Aanbevelingen
+                            <i class="bi bi-list-check me-2">Aanbevelingen</i>
                         </h3>
 
                         @if (Model.Recommendations != null && Model.Recommendations.Any())
@@ -110,17 +110,17 @@
                         else
                         {
                             <div class="alert alert-info">
-                                <i class="bi bi-info-circle me-2"></i>Er zijn nog geen aanbevelingen voor dit panel.
+                                <i class="bi bi-info-circle me-2">Er zijn nog geen aanbevelingen voor dit panel.</i>
                             </div>
                         }
                     </section>
 
                     <div class="mt-4 pt-3 border-top">
                         <a href="#" class="btn btn-outline-primary rounded-pill">
-                            <i class="bi bi-arrow-left me-1"></i>Terug
+                            <i class="bi bi-arrow-left me-1">Terug</i>
                         </a>
                         <a asp-controller="Panel" asp-action="OngoingPanels" class="btn btn-primary rounded-pill">
-                            <i class="bi bi-collection me-1"></i>Naar Lopende Pagina's
+                            <i class="bi bi-collection me-1">Naar Lopende Pagina's</i>
                         </a>
                     </div>
                 </div>

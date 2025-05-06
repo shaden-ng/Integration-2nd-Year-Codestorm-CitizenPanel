@@ -1,4 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.panelManager;
@@ -9,15 +10,15 @@ public interface IPanelManager
      * Panels
      */
 
-    public Panel AddPanel(string name,string description, int size, string logo, Organization organization);
+    public Panel AddPanel(string name,string description, int size, string logo, Organization organization, PanelCriteria panelCriteria);
     public void RemovePanel(long panelId);
     public Panel ChangePanel(long panelId, string name, int size, string logo);
 
     public IEnumerable<Panel> GetAllPanelsWithPanelPage();
 
-    public Panel GetPanelByIdWithPanelPage(long panelId);
+    public Panel GetPanelWithPanelPage(long panelId);
 
-    public Panel GetPanelById(long panelId);
+    public Panel GetPanel(long panelId);
     IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail);
     void UpdatePanel(Panel panel);
     
@@ -32,6 +33,7 @@ public interface IPanelManager
     /*
      * Admin Platform
      */
-    public AdminPlatform GetAdminPlatformById(long adminPlatformId);
+    public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
+    public Panel GetPanelWithPanelCriteria(int id);
 }

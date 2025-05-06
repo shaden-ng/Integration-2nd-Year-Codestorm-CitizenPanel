@@ -6,7 +6,7 @@ namespace PanelApp.DAL.selectionRepository;
 public interface IInvitationRepository
 {
     void CreateInvitation(Invitation invitation);
-    Invitation ReadInvitationWithPeriodById(long id);
+    Invitation ReadInvitationWithPeriod(long id);
     IEnumerable<Invitation> ReadAllInvitations();
     void UpdateInvitation(Invitation invitation);
     void DeleteInvitation(long id);

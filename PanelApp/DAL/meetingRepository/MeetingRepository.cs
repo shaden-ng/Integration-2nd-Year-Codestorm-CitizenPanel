@@ -37,15 +37,15 @@ public class MeetingRepository : IMeetingRepository
             .FirstOrDefault(p => p.Id == id);
     }
     
-    public PanelPage ReadPanelPageWithRecommendationAndVotesById(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanel(long id)
     {
         return _context.PanelPages
             .Include(p => p.Recommendations)
-            .ThenInclude(r => r.VoteOptions)
-            .FirstOrDefault(p => p.Id == id);
+            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .SingleOrDefault(p => p.Id == id);
     }
 
-    public PanelPage ReadPanelPageById(long panelPageId)
+    public PanelPage ReadPanelPage(long panelPageId)
     {
         return _context.PanelPages.Find(panelPageId);
     }

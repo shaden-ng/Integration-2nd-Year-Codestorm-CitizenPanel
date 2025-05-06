@@ -18,6 +18,7 @@ public class Panel
     [Required]
     public Organization PanelManager { get; set; }
     // public User PanelManager { get; set; }
+    public PanelCriteria PanelCriteria { get; set; }
     
     //invitation
     public long InvitationAmount { get; set; }

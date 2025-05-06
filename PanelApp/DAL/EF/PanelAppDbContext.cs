@@ -40,10 +40,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<CitizenCharacteristic> Selections { get; set; }
+    public DbSet<Criteria> Criterias { get; set; }
+    public DbSet<PanelCriteria> PanelCriterias { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
-    public DbSet<Quiz> Quizs { get; set; }
+    public DbSet<Quiz> Quizzes { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
@@ -93,8 +95,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Panel>()
             .HasOne(p => p.PanelPage)
-            .WithOne(pp => pp.Panel)   // PanelPage has one Panel
-            .HasForeignKey<PanelPage>(pp => pp.PanelId);
+            .WithOne(pp => pp.Panel)  // PanelPage has one Panel
+            .HasForeignKey<PanelPage>("PanelId");
         
         modelBuilder.Entity<PanelPage>()
             .Property(pp => pp.Status)

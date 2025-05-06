@@ -10,33 +10,35 @@
         <div class="card-header bg-primary text-white">
             <h2 class="h4 mb-0"><i class="fas fa-plus-circle me-2"></i>Nieuw Panel Aanmaken</h2>
         </div>
-        
+
         <div class="card-body">
             <form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
                 <div class="mb-4 row">
                     <label class="col-sm-3 col-form-label fw-bold" asp-for="Name">Naam</label>
                     <div class="col-sm-9">
-                        <input class="form-control" asp-for="Name" placeholder="Voer panelnaam in">
+                        <input class="form-control" asp-for="Name" placeholder="Voer Panelnaam in">
                         <span asp-validation-for="Name" class="text-danger small"></span>
                     </div>
                 </div>
-                
+
                 <div class="mb-4 row">
                     <label class="col-sm-3 col-form-label fw-bold" asp-for="Description">Beschrijving</label>
                     <div class="col-sm-9">
-                        <textarea class="form-control" asp-for="Description" rows="3" placeholder="Korte beschrijving van het panel"></textarea>
+                        <textarea class="form-control" asp-for="Description" rows="3"
+                                  placeholder="Korte beschrijving van het panel"></textarea>
                         <span asp-validation-for="Description" class="text-danger small"></span>
                     </div>
                 </div>
-                
+
                 <div class="mb-4 row">
-                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Size">Grootte</label>
+                    <label class="col-sm-3 col-form-label fw-bold" asp-for="Size">Max Aantal deelnemers</label>
                     <div class="col-sm-9">
-                        <input type="number" class="form-control" asp-for="Size" placeholder="Voer panelgrootte in">
+                        <input type="number" class="form-control" asp-for="Size"
+                               placeholder="Voer aantal deelnemers in">
                         <span asp-validation-for="Size" class="text-danger small"></span>
                     </div>
                 </div>
-                
+
                 <div class="mb-4 row">
                     <label class="col-sm-3 col-form-label fw-bold" asp-for="Logo">Panel Logo</label>
                     <div class="col-sm-9">
@@ -48,13 +50,29 @@
                         <span asp-validation-for="Logo" class="text-danger small"></span>
                     </div>
                 </div>
-                
-                <div class="row mt-4">
+
+                <h3>Panel Criteria</h3>
+
+                <div class="mb-3 row">
+                    <div id="criteriaList">
+                        <!-- Dynamic items will be added here -->
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <button id="addCriteriaBtn" type="button" class="btn btn-secondary mb-3">Nieuwe Criteria Toevoegen
+                    </button>
+                </div>
+
+                <div class="text-end row mt-4">
                     <div class="col-sm-9 offset-sm-3">
                         <button type="submit" class="btn btn-primary px-4 me-2">
-                            <i class="fas fa-save me-1"></i> Panel Aanmaken
+                            <i class="fas fa-save me-1">Panel Aanmaken</i>
                         </button>
-                        <a asp-area="" asp-controller="Panel" asp-action="OngoingPanels" class="btn btn-outline-secondary">Annuleren</a>
+                        <a asp-controller="Panel" asp-action="OngoingPanels"
+                           class=" btn btn-outline-secondary">
+                            <i class="fas fa-save me-1">Annuleren</i>
+                        </a>
                     </div>
                 </div>
             </form>
