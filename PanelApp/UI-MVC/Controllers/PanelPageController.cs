@@ -31,7 +31,8 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult Index(long panelId)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(panelId);
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(panel.PanelPage.Id);
 
         return View(panelPage);
     }
@@ -40,7 +41,6 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult AddPanelPage(long panelId)
     {
-        ViewBag.PanelId = panelId;
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
@@ -104,11 +104,12 @@ public class PanelPageController : Controller
         return View(new NewPostViewModel { PanelPageId = panelPageId });
     }
 
-    [Authorize(Roles = "organization")]
     [HttpPost]
+    [Authorize(Roles = "organization")]
     public IActionResult AddPost(NewPostViewModel postModel)
     {
-        if (!ModelState.IsValid) return View(postModel);
+        if (!ModelState.IsValid)
+            return View(postModel);
 
         var post = new Post
         {
@@ -121,14 +122,13 @@ public class PanelPageController : Controller
 
         _postManager.AddPost(post);
 
-        // Go back to panelPage op basis van panelPageId
-        var panelPage = _meetingManager.GetPanelPage(postModel.PanelPageId);
-        if (panelPage == null)
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(postModel.PanelPageId);
+        if (panelPage == null || panelPage.Panel == null)
         {
-            return NotFound();
+            return NotFound("Panel of PanelPage niet gevonden.");
         }
 
-        return RedirectToAction("Index", new { panelId = panelPage.Id });
+        return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
 
     [Authorize(Roles = "organization")]
@@ -174,7 +174,7 @@ public class PanelPageController : Controller
 
         _postManager.UpdatePost(post);
 
-        return RedirectToAction("Index", new { panelId = post.PanelPageId });
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
     
     [Authorize(Roles = "organization")]
@@ -189,6 +189,6 @@ public class PanelPageController : Controller
 
         _postManager.RemovePost(post);
 
-        return RedirectToAction("Index", new { panelId = panelPageId });
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
 }

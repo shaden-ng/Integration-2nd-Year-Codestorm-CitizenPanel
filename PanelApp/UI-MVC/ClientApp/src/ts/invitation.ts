@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 console.error('One or more form fields are missing.');
                 return;
             }
-            
+
             const invitation = {
                 CandidateId: parseInt(candidateId),
                 PanelId: parseInt(panelId),
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 },
                 Status: "ACTIVE"  // Ensure this matches one of the valid enum values
             };
-            
+
             console.log(invitation);
 
             try {

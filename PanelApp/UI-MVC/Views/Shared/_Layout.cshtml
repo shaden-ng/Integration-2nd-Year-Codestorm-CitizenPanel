@@ -37,7 +37,7 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
                             Panels</a>
                     </li>   
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Invitation"

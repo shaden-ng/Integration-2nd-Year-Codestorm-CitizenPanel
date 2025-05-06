@@ -33,11 +33,11 @@ public class MeetingRepository : IMeetingRepository
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
         return _context.PanelPages
-            .Include(po => po.Posts)
             .Include(p => p.Panel)
             .Include(p => p.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .ThenInclude(vo => vo.Votes)
+            .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
     }
 
