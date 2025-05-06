@@ -16,5 +16,4 @@ public class PanelPage
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
-
 }

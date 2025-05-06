@@ -35,4 +35,3 @@ public interface IPanelRepository
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public Panel ReadPanelWithPanelCriteria(int id);
 }
-    

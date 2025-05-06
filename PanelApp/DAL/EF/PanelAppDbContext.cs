@@ -53,6 +53,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
+    public DbSet<Period> Periods { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
@@ -204,6 +205,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                 .WithOne(org => org.AdminPlatform)
             // .HasForeignKey("adminId")  
             .IsRequired();
+            
 
             // modelBuilder.Entity<Chart>()
             //     .HasOne(c => c.Recommendation)
@@ -220,7 +222,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Admin>()
             .HasOne(a => a.AdminPlatform)
             .WithMany(ap => ap.Admins);
-
+        
+        modelBuilder.Entity<Recommendation>()
+            .OwnsOne(r => r.Period);
+        
         modelBuilder.Entity<AccessCode>()
             .OwnsOne(ac => ac.Period);
         

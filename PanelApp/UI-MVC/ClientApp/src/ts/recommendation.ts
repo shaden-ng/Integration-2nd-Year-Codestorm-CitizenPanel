@@ -21,12 +21,14 @@ function addRecommendation(): void {
         <input type="text" name="Recommendations[${recommendationIndex}].Title" class="form-control"
                placeholder="Vul je titel in" required />
         <label>Titel aanbeveling</label>
+            <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Title" data-valmsg-replace="true"></span>
     </div>
 
     <div class="form-floating mb-3">
         <input type="text" name="Recommendations[${recommendationIndex}].Description" class="form-control"
                placeholder="Beschrijving" required />
         <label>Beschrijving</label>
+            <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Description" data-valmsg-replace="true"></span>
     </div>
 
     <div class="form-floating mb-3">
@@ -36,9 +38,21 @@ function addRecommendation(): void {
         </select>
         <label>Type stemoptie</label>
     </div>
-    </div>
-  </div>
-`;
+   <div class="form-floating mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Startdatum</label>
+                <input type="date" name="Recommendations[${recommendationIndex}].Period.StartDate" class="form-control"/>
+                    <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Period.StartDate" data-valmsg-replace="true"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Einddatum</label>
+                <input type="date" name="Recommendations[${recommendationIndex}].Period.EndDate" class="form-control"/>
+                    <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Period.EndDate" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+   </div>
+    `;
+    
     container.appendChild(newItem);
     recommendationIndex++;
 }

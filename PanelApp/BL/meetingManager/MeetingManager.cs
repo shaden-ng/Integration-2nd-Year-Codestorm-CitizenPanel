@@ -1,7 +1,10 @@
+using System.Collections;
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.panelManager;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.DAL.panelRepository;
@@ -27,19 +30,17 @@ public class MeetingManager : IMeetingManager
         var panel = _panelRepository.ReadPanel(panelId);
         PanelPage panelPage = new PanelPage
         {
-            // Title = panel.Name,
-            // Description = panel.Description,
             Panel = panel,
             Status = status,
             Recommendations = recommendation
         };
-        //TODO validation
+        
         _meetingRepository.CreatePanelPage(panelPage);
         
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType)
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType, Period period)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -48,9 +49,22 @@ public class MeetingManager : IMeetingManager
             Status = status,
             VoteOptions = voteOption,
             PanelPage = panelPage,
-            SelectedVoteOptionType = selectedVoteOptionType
+            SelectedVoteOptionType = selectedVoteOptionType,
+            Period = period
         };
-        //TODO validation
+ 
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors,
+            validateAllProperties: true);
+
+        if (!isValid)
+        {
+            IEnumerable<string> errorMessages = errors.Select(error => error.ErrorMessage); 
+            string errorMessageCombined = string.Join("|", errorMessages);
+
+            throw new ValidationException(errorMessageCombined);
+        }
+        
         _meetingRepository.CreateRecommendation(recommendation);
         
         return recommendation;
@@ -87,7 +101,7 @@ public class MeetingManager : IMeetingManager
         return voteOption;
     }
 
-    public VoteOption GetVoteOptionWithVotesById(long id)
+    public VoteOption GetVoteOptionWithVotes(long id)
     {
         return _meetingRepository.ReadVoteOptionWithVotesById(id); 
     }
@@ -101,14 +115,13 @@ public class MeetingManager : IMeetingManager
             Amount = amount,
             VoteType = voteType
         };
-        //TODO validation
         _meetingRepository.CreateVote(vote);
         return vote;
     }
 
-    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id)
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
-        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanel(id);
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
     }
 
     public PanelPage GetPanelPage(long panelPageId)

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - BurgerPanel</title>
 
-    <link rel="stylesheet" href="~/dist/site.css"/>
+    <link href="~/dist/site.css" rel="stylesheet" />
     <script src="~/dist/index.entry.js" type="module"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
@@ -37,7 +37,7 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
                             Panels</a>
                     </li>   
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Invitation"
@@ -47,7 +47,10 @@
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate Info</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="ResultPanel" asp-action="ResultOverview">Result</a>
                         </li>
                     }
                     <li class="nav-item">
@@ -59,12 +62,6 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     </li>
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
-                    {
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Aanbeveling</a>
-                        </li>
-                    }
                 </ul>
                 <div class="ms-auto d-flex align-items-center">
                     <partial name="_LoginPartial"/>

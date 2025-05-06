@@ -1,22 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const voteButtons = document.querySelectorAll<HTMLButtonElement>('.vote-btn');
+    const voteButtons: NodeListOf<HTMLButtonElement> = document.querySelectorAll('.vote-btn');
 
-    voteButtons.forEach(button => {
+    voteButtons.forEach((button: HTMLButtonElement) => {
         button.addEventListener('click', () => {
-            const voteOptionId = button.getAttribute('data-voteoptionid');
-            const voteType = button.getAttribute('data-votetype');
+            const recommendationItem: HTMLElement | null = button.closest('.list-group-item');
+            const isActive: boolean = recommendationItem?.querySelector('.badge.bg-success') !== null;
 
-            if (!voteOptionId || !voteType) return;
-            
-            const voteContainer = button.closest('.vote-buttons');
-            if (voteContainer) {
-                const allButtons = voteContainer.querySelectorAll('.vote-btn');
-                allButtons.forEach(btn => (btn as HTMLElement).style.display = 'none');
+            if (!isActive) {
+                alert('Deze aanbeveling is niet meer actief. Stemmen is gesloten.');
+                return;
             }
-            
-            const resultDiv = document.getElementById(`vote-result-${voteOptionId}`);
+
+            const voteOptionId: string | null = button.getAttribute('data-voteoptionid');
+            const voteType: string | null = button.getAttribute('data-votetype');
+
+            if (!voteOptionId || !voteType) {
+                console.error('Missing vote option ID or vote type');
+                return;
+            }
+
+            // Hide all buttons in the same container
+            const voteContainer: HTMLElement | null = button.closest('.vote-buttons');
+            if (voteContainer) {
+                const allButtons: NodeListOf<HTMLButtonElement> = voteContainer.querySelectorAll('.vote-btn');
+                allButtons.forEach((btn: HTMLButtonElement) => {
+                    btn.style.display = 'none';
+                });
+            }
+
+            // Show vote result message
+            const resultDiv: HTMLElement | null = document.getElementById(`vote-result-${voteOptionId}`);
             if (resultDiv) {
-                let message = '';
+                let message: string = '';
                 switch (voteType) {
                     case 'AGREE':
                         message = 'Je hebt gestemd: Eens';
@@ -33,30 +48,51 @@ document.addEventListener('DOMContentLoaded', () => {
                     case 'OPPOSITION':
                         message = 'Je bent een tegenstander van deze aanbeveling';
                         break;
+                    default:
+                        console.warn(`Unknown vote type: ${voteType}`);
+                        return;
                 }
                 resultDiv.textContent = message;
                 resultDiv.style.display = 'block';
             }
+
+            // Send vote to server
             fetch('/api/votes', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    voteOptionId: voteOptionId,
-                    voteType: voteType
+                    id: voteOptionId,
+                    voteType: voteType,
+                    amount: 1
                 })
             })
-                .then(response => response.json())
-                .then(data => {
-                    const badge = document.getElementById(`${voteType?.toLowerCase()}-${voteOptionId}`);
+                .then((response: Response) => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then((data: { amount: number }) => {
+                    const badge: HTMLElement | null = document.getElementById(`${voteType.toLowerCase()}-${voteOptionId}`);
                     if (badge) {
-                        badge.textContent = data.totalVotes;
+                        badge.textContent = data.amount.toString();
                     }
                 })
-                .catch(error => {
+                .catch((error: Error) => {
                     console.error('Error:', error);
+                    // Re-enable buttons if the request failed
+                    if (voteContainer) {
+                        const allButtons: NodeListOf<HTMLButtonElement> = voteContainer.querySelectorAll('.vote-btn');
+                        allButtons.forEach((btn: HTMLButtonElement) => {
+                            btn.style.display = '';
+                        });
+                    }
+                    if (resultDiv) {
+                        resultDiv.style.display = 'none';
+                    }
                 });
         });
     });
-}); 
+});

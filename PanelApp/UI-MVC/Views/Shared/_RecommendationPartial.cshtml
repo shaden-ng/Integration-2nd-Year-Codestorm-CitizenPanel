@@ -1,0 +1,109 @@
+@using PanelApp.BL.Domain.util
+@using PanelApp.UI.Web
+@model PanelApp.BL.Domain.citizenpanel.PanelPage
+@{
+    Layout = null;
+}
+
+<section class="recommendation-section">
+    <h3 class="h5">
+        <i class="bi bi-list-check me-2"></i>Aanbevelingen
+    </h3>
+
+    @if (Model.Recommendations != null && Model.Recommendations.Any())
+    {
+        <div class="list-group scrollable-list">
+            @foreach (var recommendation in Model.Recommendations)
+            {
+                <div class="list-group-item recommendation-item">
+                    <div class="recommendation-meta">
+                        <span class="label">Titel:</span>
+                        <span>@recommendation.Title</span>
+                    </div>
+                    <div class="recommendation-meta">
+                        <span class="label">Beschrijving:</span>
+                        <span>@recommendation.Description</span>
+                    </div>
+
+                    <div class="mb-2">
+                        @if (recommendation.IsActive())
+                        {
+                            <span class="badge bg-success countdown-badge"
+                                  data-enddate="@recommendation.Period.EndDate.ToString("o")">
+                                @recommendation.TimeRemaining
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Gesloten</span>
+                        }
+                    </div>
+
+                    @foreach (var voteOption in recommendation.VoteOptions)
+                    {
+                        <p class="mt-2">Stemoptie: <strong>@(voteOption.VoteOptionType == VoteOptionType.MAJORITY ? "Meerderheid" : "Mening")</strong></p>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("panelmember") && recommendation.IsActive())
+                        {
+                            <div class="vote-buttons">
+                                @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
+                                {
+                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="SUPPORTER">
+                                        Voorstander <span class="badge bg-light text-dark vote-count" id="supporter-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="OPPOSITION">
+                                        Tegenstander <span class="badge bg-light text-dark vote-count" id="opposition-@voteOption.Id"></span>
+                                    </button>
+                                }
+                                else if (voteOption.VoteOptionType == VoteOptionType.OPINION)
+                                {
+                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="AGREE">
+                                        Eens <span class="badge bg-light text-dark vote-count" id="agree-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-warning vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="NEUTRAL">
+                                        Neutraal <span class="badge bg-light text-dark vote-count" id="neutral-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="DISAGREE">
+                                        Oneens <span class="badge bg-light text-dark vote-count" id="disagree-@voteOption.Id"></span>
+                                    </button>
+                                }
+                            </div>
+                            <div class="vote-result" id="vote-result-@voteOption.Id"></div>
+                        }
+                        else if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") || User.IsInRole("admin") && recommendation.IsActive())
+                        {
+                            <div class="vote-totals mt-2">
+                                <p class="text-muted mb-1">Totaal aantal stemmen:</p>
+                                @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
+                                {
+                                    <ul class="list-unstyled">
+                                        <li>Voorstanders: <strong>@voteOption.Votes.Count(v => v.VoteType == "SUPPORTER")</strong></li>
+                                        <li>Tegenstanders: <strong>@voteOption.Votes.Count(v => v.VoteType == "OPPOSITION")</strong></li>
+                                    </ul>
+                                }
+                                else if (voteOption.VoteOptionType == VoteOptionType.OPINION)
+                                {
+                                    <ul class="list-unstyled">
+                                        <li>Eens: <strong>@voteOption.Votes.Count(v => v.VoteType == "AGREE")</strong></li>
+                                        <li>Neutraal: <strong>@voteOption.Votes.Count(v => v.VoteType == "NEUTRAL")</strong></li>
+                                        <li>Oneens: <strong>@voteOption.Votes.Count(v => v.VoteType == "DISAGREE")</strong></li>
+                                    </ul>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted fst-italic">Je kunt deze aanbeveling niet stemmen.</div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>Er zijn nog geen aanbevelingen voor dit panel.
+        </div>
+    }
+</section>

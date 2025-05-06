@@ -1,3 +1,5 @@
+using System.Collections;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.citizenpanel;
@@ -15,96 +17,99 @@ public class PanelPageController : Controller
     private readonly IMeetingManager _meetingManager;
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
-    
     private ILogger<PanelPageController> _logger;
 
-    public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager, ILogger<PanelPageController> logger)
+    public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
+        ILogger<PanelPageController> logger)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
     }
-    
+
     [HttpGet]
     public IActionResult Index(long panelId)
     {
-        ViewBag.PanelId = panelId;
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        if (panel == null)
-        {
-            return NotFound();
-        }
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(panel.PanelPage.Id);
 
-        var panelPage = panel.PanelPage;
-        if (panelPage == null)
-        {
-            return NotFound();
-        }
-        
-        // Ensure Posts are loaded
-        panelPage.Posts = _postManager.GetPostsByPanelPageId(panelPage.Id).ToList();
-        
         return View(panelPage);
     }
 
     [Authorize(Roles = "organization, admin")]
     [HttpGet]
-    public IActionResult AddPanelPageWithRecommendation(long panelId)
+    public IActionResult AddPanelPage(long panelId)
     {
-        // ViewBag.PanelId = panelId;
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        return View(new NewPanelPageViewModel { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
-    }
-    
-    [HttpGet]
-    public IActionResult PanelPage(long id)
-    {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanel(id);
-        return View(panelPage);
+        return View(new NewPanelPageViewModel
+            { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
     }
 
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
-    public IActionResult AddPanelPageWithRecommendation(NewPanelPageViewModel panelPage)
+    public IActionResult AddPanelPage(NewPanelPageViewModel panelPage)
     {
-
-        // var id = _meetingManager.GetPanelPage(panelPage.PanelId);
-        var panel = _panelManager.GetPanel(panelPage.PanelId);
-        _logger.LogInformation("Adding new panel page with recommendation");
         if (!ModelState.IsValid)
         {
+            var panel = _panelManager.GetPanelWithPanelPage(panelPage.PanelId);
+            if (panel != null)
+            {
+                panelPage.PanelName = panel.Name;
+                panelPage.PanelDescription = panel.Description;
+            }
             return View(panelPage);
         }
         
-        var createdPanelPage = _meetingManager.AddPanelPage(panelPage.PanelId, panelPage.Status, new List<Recommendation>());
+        var createdPanelPage =
+            _meetingManager.AddPanelPage(panelPage.PanelId, panelPage.Status, new List<Recommendation>());
 
-        if (panelPage.Recommendations != null)
+        try
         {
-            foreach (var rec in panelPage.Recommendations)
+            if (panelPage.Recommendations != null)
             {
-                _logger.LogInformation($"Adding recommendation: {rec.Title}");
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType);
-                _meetingManager.AddVoteOption(recommendation.Id);
+                foreach (var rec in panelPage.Recommendations)
+                {
+
+                    var period = new Period
+                    {
+                        StartDate = rec.Period.StartDate,
+                        EndDate = rec.Period.EndDate
+                    };
+
+                    var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
+                        new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType, period);
+                    _meetingManager.AddVoteOption(recommendation.Id);
+                }
             }
         }
-
-        return RedirectToAction("PanelPage", new { id = createdPanelPage.Id });
+        catch (ValidationException ex)
+        {
+            var errorMessages = ex.Message.Split('|');
+            foreach (var errorMessage in errorMessages)
+            {
+                ModelState.AddModelError("", errorMessage);
+                return View(panelPage);
+            }
+        }
+        return RedirectToAction("Index", new { panelId = panelPage.PanelId });
     }
-    
-    [Authorize(Roles = "organization,admin")]
-    [HttpGet]
+
+
+    [Authorize(Roles = "organization,admin")] 
+    [HttpGet] 
     public IActionResult AddPost(long panelPageId)
     {
         ViewBag.PanelPageId = panelPageId;
         return View(new NewPostViewModel { PanelPageId = panelPageId });
     }
-    
-    [Authorize(Roles = "organization")]
+
     [HttpPost]
+    [Authorize(Roles = "organization")]
     public IActionResult AddPost(NewPostViewModel postModel)
     {
-        if (!ModelState.IsValid) return View(postModel);
+        if (!ModelState.IsValid)
+            return View(postModel);
 
         var post = new Post
         {
@@ -116,17 +121,16 @@ public class PanelPageController : Controller
         };
 
         _postManager.AddPost(post);
-        
-        // Go back to panelPage op basis van panelPageId
-        var panelPage = _meetingManager.GetPanelPage(postModel.PanelPageId);
-        if (panelPage == null)
+
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(postModel.PanelPageId);
+        if (panelPage == null || panelPage.Panel == null)
         {
-            return NotFound();
+            return NotFound("Panel of PanelPage niet gevonden.");
         }
-    
+
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
-    
+
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult EditPost(long postId)
@@ -170,7 +174,7 @@ public class PanelPageController : Controller
 
         _postManager.UpdatePost(post);
 
-        return RedirectToAction("Index", new { panelId = post.PanelPageId });
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
     
     [Authorize(Roles = "organization")]
@@ -185,6 +189,6 @@ public class PanelPageController : Controller
 
         _postManager.RemovePost(post);
 
-        return RedirectToAction("Index", new { panelId = panelPageId });
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
 }
