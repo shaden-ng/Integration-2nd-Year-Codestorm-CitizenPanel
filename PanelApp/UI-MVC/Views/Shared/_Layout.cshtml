@@ -1,17 +1,17 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - BurgerPanel</title>
 
     <link rel="stylesheet" href="~/dist/site.css"/>
-    <script type="module" src="~/dist/index.entry.js" defer></script>
+    <script src="~/dist/index.entry.js" type="module"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-5 fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
 
@@ -30,25 +30,22 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="Participate">Deelnemen</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over Burgerpanels</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over
+                            Burgerpanels</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende Panels</a>
-                    </li>
-                    @* <li class="nav-item"> *@
-                    @*     <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde Panels</a> *@
-                    @* </li> *@
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
+                            Panels</a>
+                    </li>   
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
                     {
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Invitation" asp-action="CreateInvitation">QRCode Generator</a>
-                    </li>
-                        @* <li class="nav-item"> *@
-                        @*     <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Index">Mijn Panelen</a> *@
-                        @* </li> *@
-                        @* <li class="nav-item"> *@
-                        @*     <a class="nav-link text-dark" asp-area="" asp-controller="myPanel" asp-action="Add">Maak Panel</a> *@
-                        @* </li> *@
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Invitation"
+                               asp-action="CreateInvitation">QRCode Generator</a>
+                        </li>
+                    }
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    {
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate</a>
                         </li>
@@ -78,7 +75,7 @@
 </header>
 
 
-<div class="container">
+<div class="container mt-5">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
@@ -88,13 +85,16 @@
     <div class="mx-3">
         <div class="row">
             <div class=" logo col-md-3 text-center text-md-start">
-                <img src="/images/codestorm.png" alt="CodeStorm" class="img-fluid mb-2 border border-dark rounded-circle">
+                <img src="/images/codestorm.png" alt="CodeStorm"
+                     class="img-fluid mb-2 border border-dark rounded-circle">
             </div>
             <div class="col-md-3 text-end">
                 <h6 class="fw-bold">CodeStorm</h6>
                 <ul class="list-unstyled">
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over burgerpanels</a></li>
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="TestPanel">Is een burgerpanel iets voor jou?</a></li>
+                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel"
+                           asp-action="AboutPanels">Over burgerpanels</a></li>
+                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel"
+                           asp-action="TestPanel">Is een burgerpanel iets voor jou?</a></li>
                 </ul>
             </div>
             <div class="col-md-3 text-end">
@@ -108,9 +108,12 @@
             <div class="col-md-3 text-end">
                 <h6 class="fw-bold">Info & Support</h6>
                 <ul class="list-unstyled">
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a></li>
-                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home"
+                           asp-action="Privacy">Privacy</a></li>
+                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home"
+                           asp-action="Faq">FAQ</a></li>
+                    <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Home"
+                           asp-action="Contact">Contact</a></li>
                 </ul>
             </div>
         </div>

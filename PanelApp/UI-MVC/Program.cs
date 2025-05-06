@@ -4,13 +4,16 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using PanelApp.BL.homePageManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.meetingManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.postManager;
 using PanelApp.BL.userManager;
+using PanelApp.DAL.criteriaRepository;
 using PanelApp.DAL.EF;
+using PanelApp.DAL.homePageRepository;
 using PanelApp.DAL.lotteryRepository;
 using PanelApp.DAL.meetingRepository;
 using PanelApp.DAL.panelRepository;
@@ -19,25 +22,27 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
+using Microsoft.Extensions.FileProviders;
+using PanelApp.BL.invitationManager;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-// Haal de connection string op uit de environment variable
- //   var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
- //                           ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
- //   if (!string.IsNullOrEmpty(connectionString))
- //   {
- //  //Configureer de database met PostgreSQL
- //      builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
- //     {
- //           dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
- //      });
- // // //
- //   }
-  
+// // // Haal de connection string op uit de environment variable
+//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+//                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+//       if (!string.IsNullOrEmpty(connectionString))
+//       {
+// // //  //  //Configureer de database met PostgreSQL
+//          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+//        {
+//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+//         });
+// // //  // // //
+//       }
+//   
 
 if(!string.IsNullOrEmpty(connectionString))
 {
@@ -58,6 +63,8 @@ builder.Services.Configure<ResendClientOptions>( o =>
 } );
 builder.Services.AddTransient<IResend, ResendClient>();
 
+builder.Services.AddScoped<IHomePageManager, HomePageManager>();
+builder.Services.AddScoped<IHomePageRepository, HomePageRepository>();
 builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
@@ -67,6 +74,8 @@ builder.Services.AddScoped<LotterySolverService>();
 builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
+builder.Services.AddScoped<ICriteriaManager, CriteriaManager>();
+builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
 builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();
@@ -148,6 +157,14 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// Serve Vite-built files
+app.UseFileServer(new FileServerOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/dist")),
+    RequestPath = "",
+    EnableDefaultFiles = true
+});
 
 app.UseRouting();
 

@@ -22,6 +22,7 @@
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
+      <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="8.0.0" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
         <PrivateAssets>all</PrivateAssets>
@@ -51,14 +52,15 @@
     
     <ItemGroup>
         <!-- Don't publish the MPA source files, but do show them in the project files list -->
-        <Content Remove="$(MpaRoot)**"/>
-        <None Remove="$(MpaRoot)**"/>
-        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
+        <Content Remove="$(MpaRoot)**" />
+        <None Remove="$(MpaRoot)**" />
+        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
     </ItemGroup>
     
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
+      <Folder Include="wwwroot\assets\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
@@ -66,32 +68,31 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Folder Include="Models\Dto\" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
     </ItemGroup>
     
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
         <!-- Ensure Node.js is installed -->
         <Exec Command="node --version" ContinueOnError="true">
-            <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
+            <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
         </Exec>
-        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE."/>
-        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..."/>
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
+        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
     </Target>
     
     <Target Name="NpmRunBuild" BeforeTargets="Build" DependsOnTargets="NpmInstall">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
     </Target>
     
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
         <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
     
         <!-- Include the newly-built files in the publish output -->
         <ItemGroup>
-            <DistFiles Include="$(WWWRoot)dist\**"/>
+            <DistFiles Include="$(WWWRoot)dist\**" />
             <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
                 <RelativePath>%(DistFiles.Identity)</RelativePath>
                 <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -101,7 +102,7 @@
     </Target>
     
     <Target Name="NpmClean" BeforeTargets="Clean">
-        <RemoveDir Directories="$(WWWRoot)dist"/>
-        <RemoveDir Directories="$(MpaRoot)node_modules"/>
+        <RemoveDir Directories="$(WWWRoot)dist" />
+        <RemoveDir Directories="$(MpaRoot)node_modules" />
     </Target>
 </Project>

@@ -55,10 +55,9 @@ public class PanelRepository: IPanelRepository
      * Users
      */
 
-    public Panel ReadPanelById(long panelId)
+    public Panel ReadPanel(long panelId)
     {
-        return _context.Panels
-            .Find(panelId);
+        return _context.Panels.Single(panel => panel.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
@@ -113,11 +112,15 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public AdminPlatform ReadAdminPlatformById(long adminPlatformId)
+    public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
         return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
-
+    
+    public Panel ReadPanelWithPanelCriteria(int id)
+    {
+        return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Single(panel => panel.Id == id);
+    }
     // public Recommendation Recommendation()
     // {
     //     

@@ -1,4 +1,6 @@
-﻿@{
+﻿@model IEnumerable<PanelApp.BL.Domain.HomePage.HomePageContent>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -7,9 +9,30 @@
     <script src="~/dist/index.entry.js" defer></script>
 }
 
-<div class="text-center">
-    <h1 class="m-5 display-5 fw-bold">Welkom bij het Burgerpanel Platform</h1>
+<div class="d-flex justify-content-end mb-2">
+    @* Single Edit Button for Admin - Aligned to right *@
+    @if (User.IsInRole("admin"))
+    {
+        <a class="btn btn-warning btn-group-sm rounded-top-circle px-4 mt-3"
+           asp-area=""
+           asp-controller="HomePageAdmin"
+           asp-action="Edit">
+            <i class="bi bi-pencil me-1"></i>
+            Bewerk Inhoud
+        </a>
+        
+    }
+</div>
 
+
+<div class="text-center">
+    @* Dynamic Content for "What is a Citizen Panel" *@
+    @foreach (var content in Model.Where(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform"))
+    {
+        <h1 class="m-4 fw-bold">@content.SectionTitle</h1>
+        <input type="hidden" value="@content.SectionContent">
+    }
+    
     <div id="carouselSliders" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel" data-bs-interval="5000">
         <ol class="carousel-indicators">
             <button data-bs-target="#carouselSliders" data-bs-slide-to="0" class="active"></button>
@@ -38,19 +61,19 @@
     </div>
 
     <div class="row">
+        <!-- First Section -->
         <div class="col-lg-6 col-sm-12">
             <img src="/images/citizenPanel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
         </div>
         <div class="col-lg-6 col-sm-12 m-auto text-center">
-            <h2 class="lead">Wat is een burgerpanel?</h2>
-            <p>
-                Een burgerpanel is een groep burgers die samenkomt om mee te denken,
-                advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's.
-                Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen.
-                Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken.
-            </p>
+            @* Dynamic Content for "What is a Citizen Panel" *@
+            @foreach (var content in Model.Where(c => c.SectionKey == "WhatIsCitizenPanel"))
+            {
+                <h2 class="lead">@content.SectionTitle</h2>
+                <p>@content.SectionContent</p>
+            }
             <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="Panel" asp-action="AboutPanels">
-               Meer informatie
+                Meer informatie
             </a>
         </div>
     </div>
@@ -60,12 +83,12 @@
             <img src="/images/citizenPanelCarousel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
         </div>
         <div class="col-lg-6 col-sm-12 order-lg-1 m-auto text-center">
-            <h2 class="lead">Doe nu mee!</h2>
-            <p>
-                Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening!
-                Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen.
-                Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!
-            </p>
+            @* Dynamic Content for "Participate Now" *@
+            @foreach (var content in Model.Where(c => c.SectionKey == "ParticipateNow"))
+            {
+                <h2 class="lead">@content.SectionTitle</h2>
+                <p>@content.SectionContent</p>
+            }
             <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="Panel" asp-action="TestPanel">
                 Doe de test
             </a>

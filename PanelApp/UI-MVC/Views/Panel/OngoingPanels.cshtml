@@ -5,15 +5,16 @@
     Layout = "_Layout";
 }
 
-<div class="container py-5">
-    <h1 class="text-center mb-5 display-5 fw-bold">Lopende Panels</h1>
+<div class="container m-4">
+    <h1 class="text-center mb-3 fw-bold">Lopende Panels</h1>
 
     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
     {
         <div class="mb-4 text-end">
-            <a asp-controller="myPanel" asp-action="Add" class="btn btn-success btn-lg rounded-circle shadow"
-               style="width: 70px; height: 60px; line-height: 45px; font-size: 28px; text-align: center;">
-                <i class="bi bi-plus-lg"></i>
+            <a asp-controller="myPanel" asp-action="Add" 
+               class="btn btn-success btn-lg rounded-circle shadow"
+               style="font-size: 36px; text-align: center;">
+                +
             </a>
         </div>
     }
@@ -61,14 +62,14 @@
                                        asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
                                     </a>
                                 }
-                                else
-                                {
-                                    <!-- Render Maak Pagina button if PanelPage does not exist -->
-                                    <a class="btn btn-success btn-lg px-3 rounded-pill"
-                                       asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation"
-                                       asp-route-panelId="@panel.Id">Maak Pagina <i class="fas fa-plus ms-1"></i>
-                                    </a>
-                                }
+                                @* else *@
+                                @* { *@
+                                @*     <!-- Render Maak Pagina button if PanelPage does not exist --> *@
+                                @*     <a class="btn btn-success btn-lg px-3 rounded-pill" *@
+                                @*        asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" *@
+                                @*        asp-route-panelId="@panel.Id">Maak Pagina <i class="fas fa-plus ms-1"></i> *@
+                                @*     </a> *@
+                                @* } *@
                             }
                         </div>
                     </div>

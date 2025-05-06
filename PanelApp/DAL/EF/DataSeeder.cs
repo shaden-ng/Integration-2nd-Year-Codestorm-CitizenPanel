@@ -1,5 +1,5 @@
-using System.Reflection.PortableExecutable;
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.util;
@@ -11,6 +11,37 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
+        
+        // Check if HomePageContent already exists
+        if (!context.HomePageContents.Any())
+        {
+            var homePageContents = new List<HomePageContent>
+            {
+                new HomePageContent
+                {
+                    SectionKey = "WelkomBijHetBurgerpanelPlatform",
+                    SectionTitle = "Welkom bij het Burgerpanel Platform",
+                    SectionContent = "Content"
+                },
+                new HomePageContent
+                {
+                    SectionKey = "WhatIsCitizenPanel",
+                    SectionTitle = "Wat is een burgerpanel?",
+                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken."
+                },
+                new HomePageContent
+                {
+                    SectionKey = "ParticipateNow",
+                    SectionTitle = "Doe nu mee!",
+                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!"
+                }
+            };
+
+            context.HomePageContents.AddRange(homePageContents);
+            context.SaveChanges();
+            Console.WriteLine("✅ HomePageContent saved.");
+        }
+        
         FullName fullNameKa = new FullName
         {
             FirstName = "Ka",
@@ -53,10 +84,12 @@ public class DataSeeder
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
-        Organization shadenOrganization = new Organization
+        Organization markOrganization = new Organization
         {
-            Username = "shaden@kdg.be",
-            Password = "Delim9%",
+            // Id = 1,
+            Username = "mark@kdg.be",
+            Password = "Password123*",
+            OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
         
@@ -72,11 +105,11 @@ public class DataSeeder
             Password = "Delim9%",
             AdminPlatform = adminPlatform
         };
-        context.Organizations.Add(shadenOrganization);
+        context.Organizations.Add(markOrganization);
         context.Organizations.Add(saidOrganization);
         context.Organizations.Add(kaOrganization);
         context.SaveChanges();
-        adminPlatform.Organizations.Add(shadenOrganization);
+        adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
 
         LotteryCategory lotteryCategory = new LotteryCategory
@@ -173,8 +206,8 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                Title = $"{panels[i].Name}",
-                Description = content,
+                // Title = $"{panels[i].Name}",
+                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
@@ -343,6 +376,7 @@ public class DataSeeder
         /*
          * Database seeding
          */
+        
         context.Panels.Add(panel);
 
         context.Characteristics.AddRange(male, female, driver, biker);
@@ -386,7 +420,8 @@ public class DataSeeder
                     {
                         FirstName = "John",
                         LastName = "Doe"
-                    }
+                    },
+                    Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -394,7 +429,8 @@ public class DataSeeder
                     {
                         FirstName = "Jane",
                         LastName = "Smith"
-                    }
+                    },
+                    Gender = Gender.FEMALE
                 }
             );
         }
@@ -428,7 +464,6 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow,

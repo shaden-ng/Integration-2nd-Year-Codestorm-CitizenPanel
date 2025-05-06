@@ -18,7 +18,7 @@ public class InvitationRepository : IInvitationRepository
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
-    public Invitation ReadInvitationWithPeriodById(long id)
+    public Invitation ReadInvitationWithPeriod(long id)
     {
         return _context.Invitations.Include(i => i.Period).Single(i => i.Id == id);
     }

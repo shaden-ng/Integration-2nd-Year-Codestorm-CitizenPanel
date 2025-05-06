@@ -1,4 +1,6 @@
-dist/
+wwwroot/assets/
+wwwroot/dist/
+/uploads
 
 # test
 

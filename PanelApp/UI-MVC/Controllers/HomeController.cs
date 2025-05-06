@@ -1,24 +1,28 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
+using PanelApp.BL.homePageManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
 
 public class HomeController : Controller
 {
+    private readonly IHomePageManager _homePageManager;
     private readonly ILogger<HomeController> _logger;
     private readonly IEmailManager _emailManager;
     
-    public HomeController(ILogger<HomeController> logger, IEmailManager emailManager)
+    public HomeController(IHomePageManager homePageManager, ILogger<HomeController> logger, IEmailManager emailManager)
     {
+        _homePageManager = homePageManager;
         _logger = logger;
-       _emailManager = emailManager;
+        _emailManager = emailManager;
     }
 
     public IActionResult Index()
     {
-        return View();
+        var content = _homePageManager.GetAllContents();
+        return View(content);
     }
 
     public IActionResult Privacy()
