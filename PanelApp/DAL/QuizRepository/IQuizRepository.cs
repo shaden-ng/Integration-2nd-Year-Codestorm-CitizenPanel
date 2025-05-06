@@ -7,6 +7,6 @@ public interface IQuizRepository
 {
     IEnumerable<Question> ReadAllQuestions();
     IEnumerable<AnswerOption> ReadAllAnswerOptions(IEnumerable<long> answerIds);
-    Suggestion ReadSuggestionByWeight(int totalWeight);
+    Suggestion ReadSuggestionByWeight(double avgWeight);
     
 }

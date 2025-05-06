@@ -23,8 +23,10 @@ public class QuizManager : IQuizManager
         return _quizRepository.ReadAllAnswerOptions(answerIds);
     }
 
-    public Suggestion GetSuggestionByWeight(int totalWeight)
+    public Suggestion GetSuggestionByMinAverageWeight(double avgWight)
     {
-        return _quizRepository.ReadSuggestionByWeight(totalWeight);
+        // Get the suggestion with the Min Average Weight
+        
+        return _quizRepository.ReadSuggestionByWeight(avgWight);
     }
 }

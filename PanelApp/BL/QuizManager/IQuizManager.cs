@@ -7,5 +7,5 @@ public interface IQuizManager
 {
     IEnumerable<Question> GetAllQuestions();
     IEnumerable<AnswerOption> GetAnswerOptions(IEnumerable<long> answerIds);
-    Suggestion GetSuggestionByWeight(int totalWeight);
+    Suggestion GetSuggestionByMinAverageWeight(double avgWeight);
 }

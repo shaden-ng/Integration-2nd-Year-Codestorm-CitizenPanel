@@ -22,13 +22,11 @@ public class QuizRepository : IQuizRepository
     {
         return _context.AnswerOptions.Where(a => answerIds.Contains(a.Id)).ToList();
     }
-
-    public Suggestion ReadSuggestionByWeight(int totalWeight)
+    public Suggestion ReadSuggestionByWeight(double avgWeight)
     {
         return _context.Suggestions
-            .Where(s => s.Budget <= totalWeight)
-            .AsEnumerable()
-            .OrderByDescending(s => s.Budget)
+            .Where(s => s.MinAverageWeight <= avgWeight)
+            .OrderByDescending(s => s.MinAverageWeight)
             .FirstOrDefault();
     }
 }
