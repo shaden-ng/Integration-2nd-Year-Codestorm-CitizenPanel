@@ -29,8 +29,8 @@ using PanelApp.BL.invitationManager;
 
 Env.Load();
 
-var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
-                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+//var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+  //                    ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 
 var builder = WebApplication.CreateBuilder(args);
 //var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
@@ -103,20 +103,20 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
 });
-// Redis Cache
-builder.Services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = redisConnection;
-});
+// Redis Cache 
+//builder.Services.AddStackExchangeRedisCache(options =>
+//{
+  //  options.Configuration = redisConnection;
+//});
 
 // Session configureren met Redis
-builder.Services.AddSession(options =>
-{
-    options.Cookie.Name = ".BurgerPanel.Session";
-    options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
+//builder.Services.AddSession(options =>
+//{
+  //  options.Cookie.Name = ".BurgerPanel.Session";
+    //options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
+    //options.Cookie.HttpOnly = true;
+    //options.Cookie.IsEssential = true;
+//});
 // authorization WebAPI: fix responses
 builder.Services.ConfigureApplicationCookie(cfg =>
 {
@@ -185,7 +185,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
-app.UseSession();
+//app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
