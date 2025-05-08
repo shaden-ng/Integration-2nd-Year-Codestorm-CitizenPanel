@@ -46,6 +46,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<Quiz> Quizzes { get; set; }
+    public DbSet<AnswerOption> AnswerOptions { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
@@ -205,7 +206,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                 .WithOne(org => org.AdminPlatform)
             // .HasForeignKey("adminId")  
             .IsRequired();
-            
 
             // modelBuilder.Entity<Chart>()
             //     .HasOne(c => c.Recommendation)

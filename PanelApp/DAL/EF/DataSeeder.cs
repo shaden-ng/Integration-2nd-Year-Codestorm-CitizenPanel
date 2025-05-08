@@ -2,6 +2,7 @@ using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
 
@@ -489,5 +490,82 @@ public class DataSeeder
         }
 
         context.SaveChanges();
+
+        // Add Questions, AnswerOptions, and Quiz
+        if (!context.Questions.Any())
+        {
+            var answerOptions1 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "Option 1", Weight = 10 },
+                new AnswerOption { Description = "Option 2", Weight = 20 },
+                new AnswerOption { Description = "Option 3", Weight = 30 }
+            };
+
+            var answerOptions2 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "Option A", Weight = 15 },
+                new AnswerOption { Description = "Option B", Weight = 25 },
+                new AnswerOption { Description = "Option C", Weight = 35 }
+            };
+
+            var questions = new List<Question>
+            {
+                new Question { Description = "What is your preferred approach?", Options = answerOptions1 },
+                new Question { Description = "What is your budget range?", Options = answerOptions2 }
+            };
+
+            context.Questions.AddRange(questions);
+            context.SaveChanges();
+            Console.WriteLine("✅ Questions and AnswerOptions saved.");
+        }
+
+        if (!context.Suggestions.Any())
+        {
+            var suggestions = new List<Suggestion>
+            {
+                new Suggestion
+                {
+                    Links = "https://participatiewijzer.vng.nl/methoden/online-enquete",
+                    SuggestedPolicy = "Online consultatie of enquête",
+                    SuggestedProcess = "Licht participatietraject via enquête of poll",
+                    Budget = 1500,
+                    MinAverageWeight = 0
+                },
+                new Suggestion
+                {
+                    Links = "https://participatiekompas.nl/tools/burgerpanel",
+                    SuggestedPolicy = "Burgerpanel",
+                    SuggestedProcess = "Standaard participatietraject met meerdere feedbackmomenten",
+                    Budget = 2500,
+                    MinAverageWeight = 5
+                },
+                new Suggestion
+                {
+                    Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
+                    SuggestedPolicy = "Co-creatieproces met stakeholders",
+                    SuggestedProcess = "Diepgaand traject met workshops en iteraties",
+                    Budget = 3500,
+                    MinAverageWeight = 15
+                }
+            };
+
+            context.Suggestions.AddRange(suggestions);
+            context.SaveChanges();
+            Console.WriteLine("✅ Suggestions saved.");
+        }
+
+        if (!context.Quizzes.Any())
+        {
+            var quiz = new Quiz
+            {
+                TotalWeight = 0,
+                Questions = context.Questions.ToList(),
+                Suggestion = context.Suggestions.First()
+            };
+
+            context.Quizzes.Add(quiz);
+            context.SaveChanges();
+            Console.WriteLine("✅ Quiz saved.");
+        }
     }
 }
