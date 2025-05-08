@@ -9,7 +9,6 @@
     <script src="~/dist/index.entry.js" type="module"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
-<body>
 <header>
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-5 fixed-top">
         <div class="container-fluid">
@@ -36,7 +35,7 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
                             Panels</a>
-                    </li>   
+                    </li>
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
@@ -70,13 +69,14 @@
         </div>
     </nav>
 </header>
+<body>
 
-
-<div class="container mt-5">
+<div class="container">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
 </div>
+</body>
 
 <footer class="bg-light border-top py-4">
     <div class="mx-3">
@@ -124,5 +124,4 @@
         </div>
     </div>
 </footer>
-</body>
 </html>
