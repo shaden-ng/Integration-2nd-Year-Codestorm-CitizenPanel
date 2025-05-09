@@ -118,7 +118,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-
+        
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -129,7 +129,8 @@ public class DataSeeder
                 Size = 156,
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
+                Meetings = new List<Meeting>()  
             },
             new Panel
             {
@@ -170,8 +171,17 @@ public class DataSeeder
         };
 
         context.Panels.AddRange(panels);
+        
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
+
+        //Creating & saving a meeting
+        Meeting meeting1 = new Meeting
+        {
+            Panel = panels[0]
+        };
+        context.Meetings.Add(meeting1);
+        context.SaveChanges();
 
         Panel panel = new Panel
         {

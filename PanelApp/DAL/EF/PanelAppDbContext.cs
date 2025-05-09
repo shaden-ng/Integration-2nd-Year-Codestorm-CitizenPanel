@@ -149,28 +149,21 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             });
         });
         
-        modelBuilder.Entity<Meeting>()
+        /*modelBuilder.Entity<Meeting>()
             .HasOne(meeting => meeting.Report)
             .WithOne(report => report.Meeting)
             .HasForeignKey<Meeting>(meeting => meeting.Id)
-        .IsRequired();
+        .IsRequired();*/
 
-        modelBuilder.Entity<Timeline>()
+        modelBuilder.Entity<Meeting>()
+            .HasOne(meeting => meeting.Panel)
+            .WithMany(panel => panel.Meetings);
+
+        /*modelBuilder.Entity<Timeline>()
             .HasOne(timeline => timeline.Meeting)
             .WithOne(meeting => meeting.Timeline)
             .HasForeignKey<Timeline>(timeline => timeline.Id)
-        .IsRequired();
-            // modelBuilder.Entity<Meeting>()
-            //     .HasOne(meeting => meeting.Report)
-            //     .WithOne(report => report.Meeting)
-            //     .HasForeignKey<Meeting>(meeting => meeting.Id)
-            // .IsRequired();
-            
-            modelBuilder.Entity<Timeline>()
-                .HasOne(timeline => timeline.Meeting)
-                .WithOne(meeting => meeting.Timeline)
-                .HasForeignKey<Timeline>(timeline => timeline.Id)
-            .IsRequired();
+        .IsRequired();*/
 
             modelBuilder.Entity<Invitation>()
                 .HasOne(invitation => invitation.Candidate)
