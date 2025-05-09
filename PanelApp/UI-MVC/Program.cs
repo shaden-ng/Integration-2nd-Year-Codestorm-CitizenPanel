@@ -100,6 +100,7 @@ builder.Services.AddControllersWithViews()
 //builder.Services.AddSession(); // Enable session
 
 // Redis connection uit environment
+
 var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                       ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 
