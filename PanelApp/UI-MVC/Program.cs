@@ -32,22 +32,22 @@ using PanelApp.BL.invitationManager;
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // // Haal de connection string op uit de environment variable
-//      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                              ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//      if (!string.IsNullOrEmpty(connectionString))
-//      {
+      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                              ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+      if (!string.IsNullOrEmpty(connectionString))
+      {
 // //  //  //Configureer de database met PostgreSQL
-//         builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//        {
-//              dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//        });
+         builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+        {
+              dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+        });
 // //  // // //
-//      }
+      }
    
-
+/*
 if(!string.IsNullOrEmpty(connectionString))
 {
  // Add services to the container.
@@ -56,7 +56,7 @@ if(!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -97,7 +97,28 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddControllersWithViews()
     .AddSessionStateTempDataProvider(); // Use session for TempData
 
-builder.Services.AddSession(); // Enable session
+//builder.Services.AddSession(); // Enable session
+
+// Redis connection uit environment
+var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+
+// Redis cache gebruiken voor sessie-opslag
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = redisConnection;
+});
+
+// Sessies correct configureren met Redis
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = ".BurgerPanel.Session";
+    options.IdleTimeout = TimeSpan.FromHours(1);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -108,20 +129,7 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
 });
-// Redis Cache 
-//builder.Services.AddStackExchangeRedisCache(options =>
-//{
-  //  options.Configuration = redisConnection;
-//});
 
-// Session configureren met Redis
-//builder.Services.AddSession(options =>
-//{
-  //  options.Cookie.Name = ".BurgerPanel.Session";
-    //options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
-    //options.Cookie.HttpOnly = true;
-    //options.Cookie.IsEssential = true;
-//});
 // authorization WebAPI: fix responses
 builder.Services.ConfigureApplicationCookie(cfg =>
 {
