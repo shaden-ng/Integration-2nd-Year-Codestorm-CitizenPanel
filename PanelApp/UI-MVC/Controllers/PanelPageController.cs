@@ -179,7 +179,7 @@ public class PanelPageController : Controller
     
     [Authorize(Roles = "organization")]
     [HttpGet]
-    public IActionResult DeletePost(long postId, long panelPageId)
+    public IActionResult DeletePost(long postId)
     {
         var post = _postManager.GetPostById(postId);
         if (post == null)

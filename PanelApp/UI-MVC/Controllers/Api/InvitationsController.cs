@@ -29,7 +29,7 @@ public class InvitationsController : ControllerBase
         var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateId,
             newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
             
-        string recipientEmail1 = "partybeast690@gmail.com";
+        // string recipientEmail1 = "partybeast690@gmail.com";
         string recipientEmail2 = "ka.leung@student.kdg.be";
         await _emailManager.SendEmail(recipientEmail2, createdInvitation);
 
