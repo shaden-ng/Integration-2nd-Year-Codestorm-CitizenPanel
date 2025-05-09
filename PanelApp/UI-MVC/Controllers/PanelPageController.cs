@@ -60,7 +60,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanel(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
         return View(panelPage);
     }
 
