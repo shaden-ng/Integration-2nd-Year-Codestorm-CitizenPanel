@@ -154,6 +154,10 @@ builder.Services.ConfigureApplicationCookie(cfg =>
     };
 });
 
+builder.Services.Configure<CookiePolicyOptions>(options =>
+{
+    options.Secure = CookieSecurePolicy.Always;
+});
 
 var app = builder.Build();
 
@@ -187,6 +191,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCookiePolicy();
+
 app.UseStaticFiles();
 
 // Serve Vite-built files
