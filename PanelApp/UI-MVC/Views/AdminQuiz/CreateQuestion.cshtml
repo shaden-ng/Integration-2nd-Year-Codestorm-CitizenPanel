@@ -1,0 +1,84 @@
+@model PanelApp.UI.Web.Models.QuestionAdminViewModel
+
+@{
+    ViewData["Title"] = "Create New Question";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Create New Question</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateQuestion" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        @await Html.PartialAsync("_QuestionForm", Model)
+                        
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Create Question
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        function addAnswerOption() {
+            const container = document.getElementById('answerOptionsContainer');
+            const index = container.children.length;
+
+            const template = `
+                <div class="answer-option border rounded p-3 mb-3">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeAnswerOption(this)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" name="Options[${index}].Id" value="0" />
+                    <div class="form-group mb-2">
+                        <label class="form-label">Option Description</label>
+                        <input name="Options[${index}].Description" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Weight (0-100)</label>
+                        <input name="Options[${index}].Weight" class="form-control" type="number" min="0" max="100" value="0" required />
+                    </div>
+                </div>`;
+
+            container.insertAdjacentHTML('beforeend', template);
+        }
+
+        function removeAnswerOption(button) {
+            button.closest('.answer-option').remove();
+            renumberOptions();
+        }
+
+        function renumberOptions() {
+            const container = document.getElementById('answerOptionsContainer');
+            const options = container.getElementsByClassName('answer-option');
+
+            Array.from(options).forEach((option, index) => {
+                const inputs = option.getElementsByTagName('input');
+                Array.from(inputs).forEach(input => {
+                    const name = input.getAttribute('name');
+                    if (name) {
+                        input.setAttribute('name', name.replace(/\[\d+]/, `[${index}]`));
+                    }
+                });
+            });
+        }
+    </script>
+}
