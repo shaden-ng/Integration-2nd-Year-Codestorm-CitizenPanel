@@ -4,6 +4,7 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
+using Microsoft.AspNetCore.DataProtection;
 using StackExchange.Redis;
 using PanelApp.BL.emailmanager;
 using PanelApp.BL.homePageManager;
@@ -103,6 +104,14 @@ builder.Services.AddControllersWithViews()
 
 var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                       ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+
+var redis = ConnectionMultiplexer.Connect(redisConnection);
+
+
+// 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
+builder.Services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
+    .SetApplicationName("BurgerPanelApp");
 
 // Redis cache gebruiken voor sessie-opslag
 builder.Services.AddStackExchangeRedisCache(options =>
