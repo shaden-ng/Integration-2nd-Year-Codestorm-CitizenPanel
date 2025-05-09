@@ -129,8 +129,7 @@ public class DataSeeder
                 Size = 156,
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization,
-                Meetings = new List<Meeting>()  
+                PanelManager = kaOrganization
             },
             new Panel
             {

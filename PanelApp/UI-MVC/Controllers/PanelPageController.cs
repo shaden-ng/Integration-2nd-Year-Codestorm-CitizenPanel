@@ -31,20 +31,7 @@ public class PanelPageController : Controller
     {
         ViewBag.PanelId = panelId;
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        if (panel == null)
-        {
-            return NotFound();
-        }
-
-        var panelPage = panel.PanelPage;
-        if (panelPage == null)
-        {
-            return NotFound();
-        }
-        
-        // Ensure Posts are loaded
-        panelPage.Posts = _postManager.GetPostsByPanelPageId(panelPage.Id).ToList();
-        
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panel.PanelPage.Id);
         return View(panelPage);
     }
 

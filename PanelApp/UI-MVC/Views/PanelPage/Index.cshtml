@@ -94,7 +94,7 @@
             </div>
             <!-- Meeting Section -->
             <div class="mb-5">
-                <h2 class="h4">Meetings</h2> /
+                <h2 class="h4">Meetings</h2>
                 
                 @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
                 {
@@ -102,7 +102,7 @@
                     //TODO: Make this not look terrible.
                     foreach (var meeting in Model.Panel.Meetings)
                     {
-                        <div>MEETING.</div>
+                        <div>MEETING</div>
                         <form action="/uploads" method="post" enctype="multipart/form-data">
                             <label for="fileUpload">Upload your reports:</label>
                             <input type="file" id="fileUpload" name="files" multiple accent=".txt, .doc">

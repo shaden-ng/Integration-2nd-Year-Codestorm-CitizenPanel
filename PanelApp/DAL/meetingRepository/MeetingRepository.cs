@@ -49,8 +49,8 @@ public class MeetingRepository : IMeetingRepository
         return _context.PanelPages
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
-            .ThenInclude(p => p.Meetings)
-            .SingleOrDefault(p => p.Id == id);
+            .Include(pp=> pp.Panel.Meetings)
+            .SingleOrDefault(pp => pp.Id == id);
     }
 
     public PanelPage ReadPanelPage(long panelPageId)
