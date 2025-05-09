@@ -496,22 +496,22 @@ public class DataSeeder
         {
             var answerOptions1 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "Option 1", Weight = 10 },
-                new AnswerOption { Description = "Option 2", Weight = 20 },
-                new AnswerOption { Description = "Option 3", Weight = 30 }
+                new AnswerOption { Description = "Burgerpanel", Weight = 10 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 30 }
             };
 
             var answerOptions2 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "Option A", Weight = 15 },
-                new AnswerOption { Description = "Option B", Weight = 25 },
-                new AnswerOption { Description = "Option C", Weight = 35 }
+                new AnswerOption { Description = "2500 of minder", Weight = 15 },
+                new AnswerOption { Description = "tussen 3500 en 4500", Weight = 25 },
+                new AnswerOption { Description = "meer dan 4500", Weight = 35 }
             };
 
             var questions = new List<Question>
             {
-                new Question { Description = "What is your preferred approach?", Options = answerOptions1 },
-                new Question { Description = "What is your budget range?", Options = answerOptions2 }
+                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptions1 },
+                new Question { Description = "Wat is je budget?", Options = answerOptions2 }
             };
 
             context.Questions.AddRange(questions);
@@ -542,7 +542,7 @@ public class DataSeeder
                 new Suggestion
                 {
                     Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
-                    SuggestedPolicy = "Co-creatieproces met stakeholders",
+                        SuggestedPolicy = "Co-creatieproces met stakeholders",
                     SuggestedProcess = "Diepgaand traject met workshops en iteraties",
                     Budget = 3500,
                     MinAverageWeight = 15
