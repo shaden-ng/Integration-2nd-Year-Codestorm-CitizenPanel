@@ -1,4 +1,5 @@
 using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 
@@ -36,4 +37,6 @@ public interface IPanelManager
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
     public Panel GetPanelWithPanelCriteria(int id);
+    public IEnumerable<Meeting> GetPanelMeetings(int id);
+
 }

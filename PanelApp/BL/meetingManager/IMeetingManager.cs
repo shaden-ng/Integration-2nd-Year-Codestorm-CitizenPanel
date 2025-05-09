@@ -10,7 +10,9 @@ public interface IMeetingManager
     PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
     Recommendation AddRecommendation(string title, string description, Status status,
         ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType);
-    PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id);
+    PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
+    PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
+
     PanelPage GetPanelPage(long panelPageId);
     VoteOption AddVoteOption(long recommendationId);
     VoteOption GetVoteOptionWithVotesById(long id);

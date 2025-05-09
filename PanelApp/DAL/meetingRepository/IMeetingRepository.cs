@@ -14,4 +14,5 @@ public interface IMeetingRepository
     Recommendation ReadRecommendationWithVoteOptionsById(long id);
     VoteOption ReadVoteOptionWithVotesById(long id);
     void CreateVote(Vote vote);
+    PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id);
 }

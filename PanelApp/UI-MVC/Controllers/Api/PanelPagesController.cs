@@ -29,4 +29,5 @@ public class PanelPagesController : ControllerBase
             Amount = vote.Amount
         });
     }
+
 }

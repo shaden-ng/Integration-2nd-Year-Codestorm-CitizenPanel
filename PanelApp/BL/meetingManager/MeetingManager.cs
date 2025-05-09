@@ -115,6 +115,11 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanel(id);
     }
 
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+    }
+
     public PanelPage GetPanelPage(long panelPageId)
     {
         return _meetingRepository.ReadPanelPage(panelPageId);
@@ -122,6 +127,8 @@ public class MeetingManager : IMeetingManager
     
     public async Task SummarizeTextFilesWithAi(List<string> filePaths)
     {
+        var apiKey =
+            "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";
         using var client = new HttpClient();
         client.DefaultRequestHeaders.Add("Authorization",$"Bearer {apiKey}");
         var combinedContent = new StringBuilder();

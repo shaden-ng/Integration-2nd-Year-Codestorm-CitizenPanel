@@ -44,6 +44,14 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
             .SingleOrDefault(p => p.Id == id);
     }
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    {
+        return _context.PanelPages
+            .Include(pp => pp.Recommendations)
+            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .ThenInclude(p => p.Meetings)
+            .SingleOrDefault(p => p.Id == id);
+    }
 
     public PanelPage ReadPanelPage(long panelPageId)
     {
@@ -75,4 +83,7 @@ public class MeetingRepository : IMeetingRepository
         _context.Votes.Add(vote);
         _context.SaveChanges();
     }
+
+
+
 }

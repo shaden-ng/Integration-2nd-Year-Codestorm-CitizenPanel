@@ -121,6 +121,13 @@ public class PanelRepository: IPanelRepository
     {
         return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Single(panel => panel.Id == id);
     }
+
+    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    {
+        return _context.Meetings
+            .Where(m => m.Panel == ReadPanel(id));
+    }
+
     // public Recommendation Recommendation()
     // {
     //     
