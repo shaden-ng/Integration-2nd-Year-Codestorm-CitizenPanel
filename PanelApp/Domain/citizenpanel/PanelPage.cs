@@ -1,3 +1,4 @@
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;

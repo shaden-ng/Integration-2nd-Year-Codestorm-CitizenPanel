@@ -78,8 +78,9 @@ public class LotteryManager : ILotteryManager
     public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
-        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates :)
         
+        var allCandidates = _userManager.GetAllCandidates();
+        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
         foreach (var group in groups) //Create the list of candidates with the criteria.
         {
             var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
@@ -89,6 +90,6 @@ public class LotteryManager : ILotteryManager
             }
         }
         //return matchingCandidates;
-        return _lotterySolverService.SolveLotteryWithIndependentCriteria(matchingCandidates.ToList(), groups, totalSelect);
+        return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
     }
 }

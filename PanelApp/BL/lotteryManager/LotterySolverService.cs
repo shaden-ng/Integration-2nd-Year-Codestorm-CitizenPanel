@@ -48,7 +48,7 @@ public class LotterySolverService
             int expectedCount = (int)Math.Round(totalToSelect * percentage);
 
             var expr = LinearExpr.Sum(relevantIndices.Select(i => x[i]));
-            model.Add(expr == expectedCount);  //For each criteria, at least THIS amount
+            model.Add(expr >= expectedCount);  //For each criteria, at least THIS amount
         }
         
         //Solver

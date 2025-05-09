@@ -95,13 +95,13 @@ public class DataSeeder
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         context.Organizations.Add(markOrganization);
