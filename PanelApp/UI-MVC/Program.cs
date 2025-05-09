@@ -24,30 +24,29 @@ using PanelApp.DAL.selectionRepository;
 using PanelApp.DAL.userRepository;
 using PanelApp.UI.Web;
 using Resend;
+using PanelApp.BL.QuizManager;
+using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
 using PanelApp.BL.invitationManager;
 
 Env.Load();
 
-// var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
-//                       ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
-
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
-// // // // Haal de connection string op uit de environment variable
-//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                                ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//        if (!string.IsNullOrEmpty(connectionString))
-//       {
-// // // //  //  //Configureer de database met PostgreSQL
-//           builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//         {
-//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//         });
-// // // //  // // //
-//       }
-// //   
+// // Haal de connection string op uit de environment variable
+//      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+//                              ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+//      if (!string.IsNullOrEmpty(connectionString))
+//      {
+// //  //  //Configureer de database met PostgreSQL
+//         builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+//        {
+//              dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+//        });
+// //  // // //
+//      }
+   
 
 if(!string.IsNullOrEmpty(connectionString))
 {
@@ -84,6 +83,8 @@ builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();
 builder.Services.AddScoped<IPostManager, PostManager>();
+builder.Services.AddScoped<IQuizRepository, QuizRepository>();
+builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
@@ -93,6 +94,10 @@ builder.Services.AddControllersWithViews()
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
+builder.Services.AddControllersWithViews()
+    .AddSessionStateTempDataProvider(); // Use session for TempData
+
+builder.Services.AddSession(); // Enable session
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -103,20 +108,20 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
 });
-// Redis Cache
-// builder.Services.AddStackExchangeRedisCache(options =>
-// {
-//     options.Configuration = redisConnection;
-// });
+// Redis Cache 
+//builder.Services.AddStackExchangeRedisCache(options =>
+//{
+  //  options.Configuration = redisConnection;
+//});
 
 // Session configureren met Redis
-builder.Services.AddSession(options =>
-{
-    options.Cookie.Name = ".BurgerPanel.Session";
-    options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
+//builder.Services.AddSession(options =>
+//{
+  //  options.Cookie.Name = ".BurgerPanel.Session";
+    //options.IdleTimeout = TimeSpan.FromHours(1); // Pas aan indien nodig
+    //options.Cookie.HttpOnly = true;
+    //options.Cookie.IsEssential = true;
+//});
 // authorization WebAPI: fix responses
 builder.Services.ConfigureApplicationCookie(cfg =>
 {
@@ -185,7 +190,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
-// app.UseSession();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -16,6 +16,7 @@ public class Question
 
     public Question()
     {
+        Options = new List<AnswerOption>();
     }
     
     public Question(int id, Panel panel, Admin admin, Quiz quiz)
@@ -24,5 +25,6 @@ public class Question
         Panel = panel;
         Admin = admin;
         Quiz = quiz;
+        Options = new List<AnswerOption>();
     }
 }
