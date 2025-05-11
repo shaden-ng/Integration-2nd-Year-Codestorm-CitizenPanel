@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
@@ -88,7 +88,6 @@ public class DataSeeder
         
         Organization markOrganization = new Organization
         {
-            // Id = 1,
             Username = "mark@kdg.be",
             Password = "Password123*",
             OrganizationName = "CodeStorm",

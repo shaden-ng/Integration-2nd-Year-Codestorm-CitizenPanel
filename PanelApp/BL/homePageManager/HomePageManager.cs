@@ -1,7 +1,7 @@
 ﻿using PanelApp.BL.Domain.HomePage;
-using PanelApp.DAL.homePageRepository;
+using PanelApp.DAL.HomePageRepository;
 
-namespace PanelApp.BL.homePageManager;
+namespace PanelApp.BL.HomePageManager;
 
 public class HomePageManager : IHomePageManager
 {

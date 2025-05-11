@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 
 namespace PanelApp.UI.Web.Controllers;
 

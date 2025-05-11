@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PanelApp.BL.Domain.util;
+namespace PanelApp.BL.Domain.suggestion;
 
 public class AnswerOption
 {

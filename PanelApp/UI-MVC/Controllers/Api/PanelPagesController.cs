@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.meetingManager;
+using PanelApp.BL.MeetingManager;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -19,16 +19,15 @@ public class PanelPagesController : ControllerBase
     
     [Authorize(Roles = "panelmember")]
     [HttpPost]
-    public IActionResult AddVote(VoteDto voteDto)
+    public IActionResult AddVote([FromBody] VoteDto voteDto)
     {
         var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
-        //TODO vote linken met voteoption
-        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDto.VoteType);
-        
-        return Ok(new VoteDto
-        {
-            VoteType = vote.VoteType,
-            Amount = vote.Amount
+
+        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDto.VoteDetailType);
+        return Ok(new VoteDto {
+            VoteOption = vote.VoteOption,
+            Amount = vote.Amount,
+            VoteDetailType = vote.VoteDetailType
         });
     }
 }

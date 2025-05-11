@@ -1,13 +1,11 @@
-using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.meetingManager;
-using PanelApp.BL.panelManager;
-using PanelApp.BL.postManager;
+using PanelApp.BL.MeetingManager;
+using PanelApp.BL.PanelManager;
+using PanelApp.BL.PostManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -63,7 +61,7 @@ public class PanelPageController : Controller
         
         var createdPanelPage =
             _meetingManager.AddPanelPage(panelPage.PanelId, panelPage.Status, new List<Recommendation>());
-
+        
         try
         {
             if (panelPage.Recommendations != null)
@@ -110,24 +108,13 @@ public class PanelPageController : Controller
     {
         if (!ModelState.IsValid)
             return View(postModel);
-
-        var post = new Post
-        {
-            Title = postModel.Title,
-            Content = postModel.Content,
-            IsPublic = postModel.IsPublic,
-            CreatedAt = DateTime.UtcNow,
-            PanelPageId = postModel.PanelPageId
-        };
-
-        _postManager.AddPost(post);
+        _postManager.AddPost(postModel.PanelPageId, postModel.Title, postModel.Content, postModel.IsPublic);
 
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(postModel.PanelPageId);
         if (panelPage == null || panelPage.Panel == null)
         {
             return NotFound("Panel of PanelPage niet gevonden.");
         }
-
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
 
@@ -135,7 +122,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult EditPost(long postId)
     {
-        var post = _postManager.GetPostById(postId);
+        var post = _postManager.GetPost(postId);
         if (post == null)
         {
             return NotFound();
@@ -146,8 +133,7 @@ public class PanelPageController : Controller
             Id = post.Id,
             Title = post.Title,
             Content = post.Content,
-            IsPublic = post.IsPublic,
-            PanelPageId = post.PanelPageId
+            IsPublic = post.IsPublic
         };
 
         return View(editPostModel);
@@ -162,17 +148,13 @@ public class PanelPageController : Controller
             return View(model);
         }
 
-        var post = _postManager.GetPostById(model.Id);
+        var post = _postManager.GetPost(model.Id);
         if (post == null)
         {
             return NotFound();
         }
 
-        post.Title = model.Title;
-        post.Content = model.Content;
-        post.IsPublic = model.IsPublic;
-
-        _postManager.UpdatePost(post);
+        _postManager.UpdatePost(model.Id, model.Title, model.Content, model.IsPublic);
 
         return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
@@ -181,7 +163,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult DeletePost(long postId)
     {
-        var post = _postManager.GetPostById(postId);
+        var post = _postManager.GetPost(postId);
         if (post == null)
         {
             return NotFound();

@@ -5,8 +5,7 @@ namespace PanelApp.DAL.QuizRepository;
 
 public interface IQuizRepository
 {
-    IEnumerable<Question> ReadAllQuestions();
-    IEnumerable<AnswerOption> ReadAllAnswerOptions(IEnumerable<long> answerIds);
-    Suggestion ReadSuggestionByWeight(double avgWeight);
-    
+    public IEnumerable<Question> ReadAllQuestions();
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions(IEnumerable<long> answerIds);
+    public Suggestion ReadSuggestionByWeight(double avgWeight);
 }

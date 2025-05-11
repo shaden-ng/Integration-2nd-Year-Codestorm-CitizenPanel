@@ -1,8 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL;
-using PanelApp.BL.emailmanager;
-using PanelApp.BL.homePageManager;
+using PanelApp.BL.Emailmanager;
+using PanelApp.BL.HomePageManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;

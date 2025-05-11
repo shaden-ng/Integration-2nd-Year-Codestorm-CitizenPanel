@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.userManager;
+using PanelApp.BL.UserManager;
+using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
@@ -17,12 +18,17 @@ public class CandidatesController: ControllerBase
     [HttpGet]
     public IActionResult GetCandidates()
     {
-        var candidates = _userManager.GetAllCandidates()
-            .Select(candidate => new
-            {
-                candidate.Id, 
-                Name = candidate.Name.ToString()
-            });
-        return Ok(candidates);
+        var candidates = _userManager.GetAllCandidates().ToList();
+        
+        if (!candidates.Any())
+        {
+            return NoContent();
+        }
+    
+        return Ok(candidates.Select(c => new CandidateDto
+        {
+            Id = c.Id,
+            Name = c.Name
+        }));
     }
 }

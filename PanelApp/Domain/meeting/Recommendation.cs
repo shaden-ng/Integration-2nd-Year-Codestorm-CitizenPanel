@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.meeting;
@@ -18,8 +18,7 @@ public class Recommendation
     public PanelPage PanelPage { get; set; }
     public Meeting Meeting { get; set; }
     public Period Period { get; set; }
-    // public Chart Chart { get; set; }
-    public string SelectedVoteOptionType { get; set; }
+    public VoteOptionType SelectedVoteOptionType { get; set; }
     
     public bool IsActive()
     {

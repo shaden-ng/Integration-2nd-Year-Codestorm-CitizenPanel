@@ -1,6 +1,6 @@
 ﻿using PanelApp.BL.Domain.selection;
 
-namespace PanelApp.DAL.lotteryRepository;
+namespace PanelApp.DAL.LotteryRepository;
 
 public interface ILotteryRepository
 {

@@ -1,6 +1,6 @@
 using PanelApp.BL.Domain.meeting;
 
-namespace PanelApp.BL.Domain.citizenpanel;
+namespace PanelApp.BL.Domain.citizenPanel;
 
 public class Timeline
 {

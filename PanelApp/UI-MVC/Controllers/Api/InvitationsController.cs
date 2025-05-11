@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.emailmanager;
+using PanelApp.BL.Emailmanager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -44,6 +44,7 @@ public class InvitationsController : ControllerBase
             });
     }
     
+    [HttpGet]
     public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
     {
         var invitation = _invitationManager.GetInvitation(invitationId);

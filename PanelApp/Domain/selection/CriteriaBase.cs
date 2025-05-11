@@ -1,4 +1,4 @@
-﻿using PanelApp.BL.Domain.util;
+﻿using PanelApp.BL.Domain.suggestion;
 
 namespace PanelApp.BL.Domain.selection;
 

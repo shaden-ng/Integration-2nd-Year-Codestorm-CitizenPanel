@@ -1,15 +1,13 @@
-using System.Collections;
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.panelManager;
-using PanelApp.DAL.meetingRepository;
-using PanelApp.DAL.userRepository;
-using PanelApp.DAL.panelRepository;
+using PanelApp.DAL.MeetingRepository;
+using PanelApp.DAL.UserRepository;
+using PanelApp.DAL.PanelRepository;
 
-namespace PanelApp.BL.meetingManager;
+namespace PanelApp.BL.MeetingManager;
 
 public class MeetingManager : IMeetingManager
 {
@@ -40,7 +38,7 @@ public class MeetingManager : IMeetingManager
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, string selectedVoteOptionType, Period period)
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -72,11 +70,11 @@ public class MeetingManager : IMeetingManager
     
     public VoteOption AddVoteOption(long recommendationId)
     {
-        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptionsById(recommendationId);
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(recommendationId);
 
         VoteOption voteOption;
-
-        if (recommendation.SelectedVoteOptionType == "Majority")
+        
+        if (recommendation.SelectedVoteOptionType == VoteOptionType.MAJORITY)
         {
             voteOption = new VoteOption
             {
@@ -84,7 +82,7 @@ public class MeetingManager : IMeetingManager
                 Recommendation = recommendation
             };
         }
-        else if (recommendation.SelectedVoteOptionType == "Opinion")
+        else if (recommendation.SelectedVoteOptionType == VoteOptionType.OPINION)
         {
             voteOption = new VoteOption
             {
@@ -103,21 +101,42 @@ public class MeetingManager : IMeetingManager
 
     public VoteOption GetVoteOptionWithVotes(long id)
     {
-        return _meetingRepository.ReadVoteOptionWithVotesById(id); 
+        return _meetingRepository.ReadVoteOptionWithVotes(id); 
     }
     
-    public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, string voteType)
+    public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
     {
-        Vote vote = new Vote
+        var vote = new Vote
         {
             PanelMember = panelMember,
             VoteOption = voteOption,
             Amount = amount,
-            VoteType = voteType
+            VoteDetailType = voteDetailType
         };
+
+        switch (voteOption.VoteOptionType)
+        {
+            case VoteOptionType.MAJORITY:
+                if (voteDetailType == VoteDetailType.SUPPORTER)
+                    voteOption.SupporterCount += amount;
+                else if (voteDetailType == VoteDetailType.OPPOSITION)
+                    voteOption.OppositionCount += amount;
+                break;
+
+            case VoteOptionType.OPINION:
+                if (voteDetailType == VoteDetailType.AGREE)
+                    voteOption.AgreeCount += amount;
+                else if (voteDetailType == VoteDetailType.NEUTRAL)
+                    voteOption.NeutralCount += amount;
+                else if (voteDetailType == VoteDetailType.DISAGREE)
+                    voteOption.DisagreeCount += amount;
+                break;
+        }
+
         _meetingRepository.CreateVote(vote);
         return vote;
     }
+
 
     public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
