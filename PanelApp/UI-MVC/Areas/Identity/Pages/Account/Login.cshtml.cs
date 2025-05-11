@@ -115,7 +115,12 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
+                    HttpContext.Session.SetString("IsLoggedIn", "true");
+
+
                     return LocalRedirect(returnUrl);
+                    
+
                 }
                 if (result.RequiresTwoFactor)
                 {
