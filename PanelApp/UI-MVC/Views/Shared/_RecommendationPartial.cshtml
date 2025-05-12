@@ -45,14 +45,24 @@
                             <div class="vote-buttons">
                                 @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
                                 {
-                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="SUPPORTER">Voorstander</button>
-                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="OPPOSITION">Tegenstander</button>
+                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="SUPPORTER">
+                                        Voorstander <span class="badge bg-light text-dark vote-count" id="supporter-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="OPPOSITION">
+                                        Tegenstander <span class="badge bg-light text-dark vote-count" id="opposition-@voteOption.Id"></span>
+                                    </button>
                                 }
                                 else if (voteOption.VoteOptionType == VoteOptionType.OPINION)
                                 {
-                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="AGREE">Eens</button>
-                                    <button type="button" class="btn btn-warning vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="NEUTRAL">Neutraal</button>
-                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="DISAGREE">Oneens</button>
+                                    <button type="button" class="btn btn-success vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="AGREE">
+                                        Eens <span class="badge bg-light text-dark vote-count" id="agree-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-warning vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="NEUTRAL">
+                                        Neutraal <span class="badge bg-light text-dark vote-count" id="neutral-@voteOption.Id"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-danger vote-btn" data-voteoptionid="@voteOption.Id" data-votetype="DISAGREE">
+                                        Oneens <span class="badge bg-light text-dark vote-count" id="disagree-@voteOption.Id"></span>
+                                    </button>
                                 }
                             </div>
 
