@@ -112,7 +112,7 @@
                             <label for="fileUpload">Upload your reports:</label>
                             <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
                             <button type="submit">Upload</button>
-                            <input type="hidden" id="panelId" name="panelId" value="@Model.PanelId"/>
+                            <input type="hidden" id="panelId" name="panelId" value="@Model.Panel.Id"/>
                         </form>
                         <p>@meeting.Summary</p>
                     }

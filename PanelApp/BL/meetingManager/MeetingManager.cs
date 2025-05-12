@@ -28,7 +28,7 @@ public class MeetingManager : IMeetingManager
         _userRepository = userRepository;
         _panelRepository = panelRepository;
         _apiKey = configuration["OpenAI:ApiKey"];
-    }
+    }   
     
     public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation)
     {
