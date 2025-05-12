@@ -5,14 +5,10 @@ using PanelApp.BL.Domain.util;
 namespace PanelApp.UI.Web.Models;
 
 public class QuestionAdminViewModel
-{
-    public long Id { get; set; }
+{    public long Id { get; set; }
     
     [Required(ErrorMessage = "Description is required")]
     public string Description { get; set; }
-    
-    [Required(ErrorMessage = "Correct answer is required")]
-    public string CorrectAnswer { get; set; }
     
     public List<AnswerOptionViewModel> Options { get; set; } = new();
 }

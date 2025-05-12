@@ -19,7 +19,7 @@
                         @await Html.PartialAsync("_QuestionForm", Model)
                         
                         <div id="answerOptionsContainer"></div>
-                        <button type="button" class="btn btn-outline-success mb-3" onclick="addAnswerOption()">
+                        <button type="button" class="btn btn-outline-success mb-3" onclick="window.questionForm.addAnswerOption()">
                             <i class="fas fa-plus"></i> Add Option
                         </button>
                         
@@ -40,51 +40,4 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-
-    <script>
-        function addAnswerOption() {
-            const container = document.getElementById('answerOptionsContainer');
-            const index = container.children.length;
-
-            const template = `
-                <div class="answer-option border rounded p-3 mb-3">
-                    <div class="d-flex justify-content-end mb-2">
-                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeAnswerOption(this)">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-                    <input type="hidden" name="Options[${index}].Id" value="0" />
-                    <div class="form-group mb-2">
-                        <label class="form-label">Option Description</label>
-                        <input name="Options[${index}].Description" class="form-control" required />
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Weight (0-100)</label>
-                        <input name="Options[${index}].Weight" class="form-control" type="number" min="0" max="100" value="0" required />
-                    </div>
-                </div>`;
-
-            container.insertAdjacentHTML('beforeend', template);
-        }
-
-        function removeAnswerOption(button) {
-            button.closest('.answer-option').remove();
-            renumberOptions();
-        }
-
-        function renumberOptions() {
-            const container = document.getElementById('answerOptionsContainer');
-            const options = container.getElementsByClassName('answer-option');
-
-            Array.from(options).forEach((option, index) => {
-                const inputs = option.getElementsByTagName('input');
-                Array.from(inputs).forEach(input => {
-                    const name = input.getAttribute('name');
-                    if (name) {
-                        input.setAttribute('name', name.replace(/\[\d+]/, `[${index}]`));
-                    }
-                });
-            });
-        }
-    </script>
 }

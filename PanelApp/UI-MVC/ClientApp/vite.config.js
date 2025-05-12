@@ -11,11 +11,11 @@ export default defineConfig({
         sourcemap: true,
         outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
         emptyOutDir: true,
-        rollupOptions: {
-            input: {
+        rollupOptions: {            input: {
                 index: resolve(__dirname, 'src/ts/index.ts'),
                 site: resolve(__dirname, 'src/ts/site.ts'),
-                validation: resolve(__dirname, 'src/ts/validation.ts')
+                validation: resolve(__dirname, 'src/ts/validation.ts'),
+                // quiz: resolve(__dirname, 'src/ts/quiz/index.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

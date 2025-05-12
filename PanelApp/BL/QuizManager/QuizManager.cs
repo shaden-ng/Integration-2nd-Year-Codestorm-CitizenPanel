@@ -150,14 +150,9 @@ public class QuizManager : IQuizManager
         if (string.IsNullOrWhiteSpace(question.Description))
         {
             throw new ArgumentException("Question description cannot be empty.");
-        }
-        if (question.Options == null || !question.Options.Any())
+        }        if (question.Options == null || !question.Options.Any())
         {
             throw new ArgumentException("Question must have at least one answer option.");
-        }
-        if (string.IsNullOrWhiteSpace(question.CorrectAnswer))
-        {
-            throw new ArgumentException("Question must have a correct answer specified.");
         }
     }
 

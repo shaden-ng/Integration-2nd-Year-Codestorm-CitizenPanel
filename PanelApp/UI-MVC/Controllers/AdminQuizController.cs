@@ -44,11 +44,9 @@ public class AdminQuizController : Controller
         }
 
         try
-        {
-            var question = new Question
+        {            var question = new Question
             {
                 Description = model.Description,
-                CorrectAnswer = model.CorrectAnswer,
                 Options = model.Options.Select(o => new AnswerOption
                 {
                     Description = o.Description,
@@ -74,20 +72,17 @@ public class AdminQuizController : Controller
         if (question == null)
         {
             return NotFound();
-        }
-
-        var viewModel = new QuestionAdminViewModel
-        {
-            Id = question.Id,
-            Description = question.Description,
-            CorrectAnswer = question.CorrectAnswer,
-            Options = question.Options.Select(o => new AnswerOptionViewModel
+        }            var viewModel = new QuestionAdminViewModel
             {
-                Id = o.Id,
-                Description = o.Description,
-                Weight = o.Weight
-            }).ToList()
-        };
+                Id = question.Id,
+                Description = question.Description,
+                Options = question.Options.Select(o => new AnswerOptionViewModel
+                {
+                    Id = o.Id,
+                    Description = o.Description,
+                    Weight = o.Weight
+                }).ToList()
+            };
 
         return View(viewModel);
     }
@@ -106,11 +101,8 @@ public class AdminQuizController : Controller
             if (question == null)
             {
                 return NotFound();
-            }
-
-            // Update the existing question's properties
+            }            // Update the existing question's properties
             question.Description = model.Description;
-            question.CorrectAnswer = model.CorrectAnswer;
 
             // Handle answer options
             var existingOptionIds = question.Options.Select(o => o.Id).ToList();

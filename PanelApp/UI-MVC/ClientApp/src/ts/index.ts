@@ -11,6 +11,7 @@ import './criteria'
 import './votes'
 import  './countdown'
 import './resultChart'
+import './quiz/index'
 
 console.log('The \"index\" bundle has been loaded!');
 
