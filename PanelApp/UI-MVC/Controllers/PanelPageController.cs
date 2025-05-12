@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.citizenpanel;
@@ -173,5 +174,30 @@ public class PanelPageController : Controller
         _postManager.RemovePost(post);
 
         return RedirectToAction("Index", new { panelId = panelPageId });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Upload(List<IFormFile> files, long panelId)
+    {
+        var combinedContent = new StringBuilder();
+        var i = 0;
+        foreach (var file in files)
+        {
+            if (file.Length > 0)
+            {
+                i++;
+                using var reader = new StreamReader(file.OpenReadStream());
+                string content = await reader.ReadToEndAsync();
+                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
+                combinedContent.AppendLine(content + "\n\n");
+            }
+        }
+
+        var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        var panel = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panelId);
+        _meetingManager.UpdateMeetingSummary(panel.Panel.Meetings.First().Id,summary);
+        Console.WriteLine(combinedContent.ToString());
+
+        return RedirectToAction("Index", new {panelId});
     }
 }

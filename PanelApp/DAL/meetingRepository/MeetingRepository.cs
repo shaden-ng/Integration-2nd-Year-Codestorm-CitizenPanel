@@ -84,6 +84,18 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
+    public void UpdateMeeting(Meeting meeting)
+    {
+        _context.Meetings.Update(meeting);
+        _context.SaveChanges();
+    }
+
+    public Meeting ReadMeeting(long id)
+    {
+        return _context.Meetings.FirstOrDefault(m => m.Id == id);
+    }
+
+
 
 
 }

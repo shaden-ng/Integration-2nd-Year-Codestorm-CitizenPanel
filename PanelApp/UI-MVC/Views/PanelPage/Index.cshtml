@@ -103,11 +103,13 @@
                     foreach (var meeting in Model.Panel.Meetings)
                     {
                         <div>MEETING</div>
-                        <form action="/uploads" method="post" enctype="multipart/form-data">
+                        <form action="PanelPage/Upload" method="post" enctype="multipart/form-data">
                             <label for="fileUpload">Upload your reports:</label>
-                            <input type="file" id="fileUpload" name="files" multiple accent=".txt, .doc">
+                            <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
                             <button type="submit">Upload</button>
+                            <input type="hidden" id="panelId" name="panelId" value="@Model.PanelId"/>
                         </form>
+                        <p>@meeting.Summary</p>
                     }
                 }
             </div>

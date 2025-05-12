@@ -15,4 +15,7 @@ public interface IMeetingRepository
     VoteOption ReadVoteOptionWithVotesById(long id);
     void CreateVote(Vote vote);
     PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id);
+    void UpdateMeeting(Meeting meeting);
+    Meeting ReadMeeting(long id);
+
 }

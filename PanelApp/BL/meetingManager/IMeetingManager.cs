@@ -17,4 +17,6 @@ public interface IMeetingManager
     VoteOption AddVoteOption(long recommendationId);
     VoteOption GetVoteOptionWithVotesById(long id);
     Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, string voteType);
+    void UpdateMeetingSummary(long meetingId, string summary);
+    public Task<String> SummarizeTextFilesWithAi(string textToSummarize);
 }

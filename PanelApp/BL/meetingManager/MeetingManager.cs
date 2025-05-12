@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Text;
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
@@ -18,12 +19,14 @@ public class MeetingManager : IMeetingManager
     private readonly IMeetingRepository _meetingRepository;
     private readonly IUserRepository _userRepository;
     private readonly IPanelRepository _panelRepository;
+    private readonly string _apiKey;
     
-    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository)
+    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository, IConfiguration configuration)
     {
         _meetingRepository = meetingRepository;
         _userRepository = userRepository;
         _panelRepository = panelRepository;
+        _apiKey = configuration["OpenAI:ApiKey"];
     }
     
     public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation)
@@ -124,30 +127,26 @@ public class MeetingManager : IMeetingManager
     {
         return _meetingRepository.ReadPanelPage(panelPageId);
     }
-    
-    public async Task SummarizeTextFilesWithAi(List<string> filePaths)
+
+    public void UpdateMeetingSummary(long meetingId, string summary)
     {
-        var apiKey =
-            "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";
+        var meeting = _meetingRepository.ReadMeeting(meetingId);
+        meeting.Summary = summary;
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    
+    public async Task<String> SummarizeTextFilesWithAi(string textToSummarize)
+    {
         using var client = new HttpClient();
-        client.DefaultRequestHeaders.Add("Authorization",$"Bearer {apiKey}");
-        var combinedContent = new StringBuilder();
-        int i = 1;
-        foreach (var file in filePaths)
-        {
-            string content = await File.ReadAllTextAsync(file);
-            combinedContent.AppendLine($"--- Content from File {i} ---\n");
-            combinedContent.AppendLine($"{content}\n\n");
-            i++;
-        }
+        client.DefaultRequestHeaders.Add("Authorization",$"Bearer {_apiKey}");
 
         var body = new
         {
-            model = "gpt-o4-mini",
+            model = "gpt-4o-mini",
             messages = new[]
             {
-                new { role = "system", content = "You are a helpful assistant." },
-                new { role = "user", content = $"Summarize the following documents, briefly: \n\n{combinedContent}" }
+                new { role = "system", content = "U bent een nuttige assistent." },
+                new { role = "user", content = $"Som de inhoud van de volgende rapporten samen in één overzichtelijke samenvatting: \n\n{textToSummarize}" }
             }
         };
         var json = JsonSerializer.Serialize(body);
@@ -159,8 +158,6 @@ public class MeetingManager : IMeetingManager
             .GetProperty("choices")[0]
             .GetProperty("message")
             .GetProperty("content");
-        Console.WriteLine(message);
-        //Change this code to return message.
-        
+        return message.ToString();
     }
 }
