@@ -1,3 +1,4 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model NewPanelPageViewModel
 
 @{
@@ -15,7 +16,7 @@
                     </h2>
                 </div>
                 <div class="card-body p-4">
-                    <form asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" method="post">
+                    <form asp-controller="PanelPage" asp-action="AddPanelPage" method="post">
                         <input asp-for="PanelId" name="panelId" value="@Model.PanelId" type="hidden"/>
                         
                         <section class="mb-4">
@@ -33,7 +34,6 @@
                                     <textarea id="DescriptionPanelPage" name="Description" class="form-control" style="height: 120px" disabled>@Model.PanelDescription</textarea>
                                     <label for="DescriptionPanelPage">Panel Beschrijving</label>
                                 </div>
-                                @* <label for="DescriptionPanelPage">Panel Beschrijving</label> *@
                             </div>
                         </section>
 
@@ -45,15 +45,17 @@
                             <div id="recommendations">
                                 <div class="recommendation-item card mb-3 p-3 bg-light bg-opacity-10">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="Recommendations[0].Title" class="form-control"
-                                               placeholder="Vul je titel in" required />
+                                        <input type="text" asp-for="Recommendations[0].Title" class="form-control"
+                                               placeholder="Vul je titel in" />
                                         <label>Titel aanbeveling</label>
+                                        <span asp-validation-for="Recommendations[0].Title" class="text-danger"></span>
                                     </div>
 
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="Recommendations[0].Description" class="form-control"
-                                               placeholder="Beschrijving" required />
+                                        <input type="text" asp-for="Recommendations[0].Description" class="form-control"
+                                               placeholder="Beschrijving" />
                                         <label>Beschrijving</label>
+                                        <span asp-validation-for="Recommendations[0].Description" class="text-danger"></span>
                                     </div>
 
                                     <div class="form-floating mb-3" id="majorityVoteOptions_0">
@@ -64,6 +66,20 @@
                                                 <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
                                             </select>
                                         </div>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <div class="col-md-6">
+                                            <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label>
+                                            <input type="date" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
+                                        </div>
+                                        <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <div class="col-md-6">
+                                            <label asp-for="Recommendations[0].Period.EndDate" class="form-label">Einddatum</label>
+                                            <input type="date" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
+                                        </div>
+                                        <span asp-validation-for="Recommendations[0].Period.EndDate" class="text-danger"></span>
                                     </div>
                                 </div>
                             </div>

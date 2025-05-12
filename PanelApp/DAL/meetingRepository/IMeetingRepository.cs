@@ -7,9 +7,8 @@ public interface IMeetingRepository
 {
     PanelPage CreatePanelPage(PanelPage panelPage);
     Recommendation CreateRecommendation(Recommendation recommendation);
-    PanelPage ReadPanelPageWithRecommendationById(long id);
     PanelPage ReadPanelPage(long panelPageId);
-    PanelPage ReadPanelPageWithRecommendationAndVotesAndPanel(long id);
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id);
     void CreateVoteOption(VoteOption voteOption);
     Recommendation ReadRecommendationWithVoteOptionsById(long id);
     VoteOption ReadVoteOptionWithVotesById(long id);

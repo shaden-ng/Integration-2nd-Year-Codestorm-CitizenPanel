@@ -2,6 +2,9 @@ $button-bg-color: #1b6ec2;
 
 // More styling here
 
+body{
+  padding-top: 70px;
+}
 .btn-primary {
   color: #fff;
   background-color: $button-bg-color;
@@ -32,3 +35,4 @@ $button-bg-color: #1b6ec2;
   max-width: 80px; 
   height: auto;
 }
+

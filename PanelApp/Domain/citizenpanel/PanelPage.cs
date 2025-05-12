@@ -19,6 +19,4 @@ public class PanelPage
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
     // Foreign key
-    public long PanelId { get; set; }
-    public Timeline Timeline { get; set; }
 }

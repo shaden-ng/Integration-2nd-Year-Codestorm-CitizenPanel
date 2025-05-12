@@ -1,5 +1,3 @@
-using PanelApp.BL.Domain.citizenpanel;
-
 namespace PanelApp.BL.Domain.meeting;
 
 public class Report

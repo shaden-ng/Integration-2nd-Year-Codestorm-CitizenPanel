@@ -28,9 +28,11 @@
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
+      <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.2" />
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
       <PackageReference Include="ScottPlot" Version="5.0.55" />
+      <PackageReference Include="StackExchange.Redis" Version="2.8.31" />
     </ItemGroup>
 
     <ItemGroup>
@@ -48,6 +50,9 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
       <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
     </ItemGroup>
     
     <ItemGroup>
@@ -60,7 +65,6 @@
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
-      <Folder Include="wwwroot\assets\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />

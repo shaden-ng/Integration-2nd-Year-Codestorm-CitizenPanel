@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL;
+using PanelApp.BL.emailmanager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.UI.Web.Models.Dto;
 
@@ -21,7 +21,7 @@ public class InvitationsController : ControllerBase
         _emailManager = emailManager;
     }
     
-    [Authorize(Roles = "admin")]
+    [Authorize(Roles = "organization")]
     [HttpPost]
     public async Task<IActionResult> CreateInvitation(NewInvitationDto newInvitationDto)
     {

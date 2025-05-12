@@ -45,6 +45,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<Quiz> Quizzes { get; set; }
+    public DbSet<AnswerOption> AnswerOptions { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
@@ -54,6 +55,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<User> Users { get; set; }
     public DbSet<CitizenCharacteristic> Characteristics { get; set; }
 
+    public DbSet<Period> Periods { get; set; }
+    
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
@@ -197,6 +200,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
                 .WithOne(org => org.AdminPlatform)
             // .HasForeignKey("adminId")  
             .IsRequired();
+
+            // modelBuilder.Entity<Chart>()
+            //     .HasOne(c => c.Recommendation)
+            //     .WithOne(r => r.Chart)
+            //     .HasForeignKey<Chart>(chart => chart.Id)
+            //     .IsRequired();
             
         // modelBuilder.Entity<AdminPlatform>()
         //     .HasMany(ap => ap.Admins) 
@@ -207,7 +216,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Admin>()
             .HasOne(a => a.AdminPlatform)
             .WithMany(ap => ap.Admins);
-
+        
+        modelBuilder.Entity<Recommendation>()
+            .OwnsOne(r => r.Period);
+        
         modelBuilder.Entity<AccessCode>()
             .OwnsOne(ac => ac.Period);
         

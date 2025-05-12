@@ -1,4 +1,5 @@
-﻿using PanelApp.BL.Domain.citizenpanel;
+﻿using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.postRepository;
@@ -35,7 +36,10 @@ public class PostRepository : IPostRepository
 
     public Post ReadPostById(long postId)
     {
-        return _context.Posts.Find(postId);
+        return _context.Posts
+            .Include(p => p.PanelPage)
+            .ThenInclude(pp => pp.Panel)
+            .FirstOrDefault(p => p.Id == postId);
     }
 
     public void DeletePost(Post post)

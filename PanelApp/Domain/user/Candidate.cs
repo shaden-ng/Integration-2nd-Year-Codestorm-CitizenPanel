@@ -1,4 +1,3 @@
-using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;
