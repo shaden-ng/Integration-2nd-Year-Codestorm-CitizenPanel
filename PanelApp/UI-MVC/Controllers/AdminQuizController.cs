@@ -151,6 +151,7 @@ public class AdminQuizController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult DeleteQuestion(long id)
     {
         try
@@ -163,5 +164,15 @@ public class AdminQuizController : Controller
             TempData["ErrorMessage"] = ex.Message;
         }
         return RedirectToAction(nameof(Index));
+    }
+    
+    public IActionResult DeleteConfirmation(long id)
+    {
+        var question = _quizManager.GetQuestionById(id);
+        if (question == null)
+        {
+            return NotFound();
+        }
+        return View(question);
     }
 }

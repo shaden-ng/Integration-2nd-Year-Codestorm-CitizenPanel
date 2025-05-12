@@ -9,7 +9,7 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="mb-0">Edit Question</h2>
+                    <h2 class="mb-0">Vraag Bewerken</h2>
                 </div>
                 <div class="card-body">
                     <form asp-action="EditQuestion" method="post">
@@ -20,15 +20,15 @@
                         
                         <div id="answerOptionsContainer"></div>
                         <button type="button" class="btn btn-outline-success mb-3" onclick="window.questionForm.addAnswerOption()">
-                            <i class="fas fa-plus"></i> Add Option
+                            <i class="fas fa-plus"></i> Voeg Antwoordoptie Toe
                         </button>
                         
                         <div class="d-flex justify-content-between">
                             <a asp-action="Index" class="btn btn-outline-secondary">
-                                <i class="fas fa-arrow-left"></i> Back to List
+                                <i class="fas fa-arrow-left"></i> Terug naar Lijst
                             </a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save"></i> Save Changes
+                                <i class="fas fa-save"></i> opslaan
                             </button>
                         </div>
                     </form>
@@ -40,4 +40,5 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script type="module" src="~/dist/question.entry.js"></script>
 }

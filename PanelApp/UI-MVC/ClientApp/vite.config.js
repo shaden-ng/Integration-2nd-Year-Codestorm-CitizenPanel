@@ -6,16 +6,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
-    base: './',
-    build: {
+    base: './',    build: {
         sourcemap: true,
         outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
         emptyOutDir: true,
-        rollupOptions: {            input: {
+        rollupOptions: {           
+            input: {
                 index: resolve(__dirname, 'src/ts/index.ts'),
                 site: resolve(__dirname, 'src/ts/site.ts'),
                 validation: resolve(__dirname, 'src/ts/validation.ts'),
-                // quiz: resolve(__dirname, 'src/ts/quiz/index.ts')
+                invitation: resolve(__dirname, 'src/ts/invitation.ts'),
+                participate: resolve(__dirname, 'src/ts/participate.ts'),
+                thankYou: resolve(__dirname, 'src/ts/thankYou.ts'),
+                recommendation: resolve(__dirname, 'src/ts/recommendation.ts'),
+                votes: resolve(__dirname, 'src/ts/votes.ts'),
+                submitAnswers: resolve(__dirname, 'src/ts/submitAnswers.ts'),
+                criteria: resolve(__dirname, 'src/ts/criteria.ts'),
+                countdown: resolve(__dirname, 'src/ts/countdown.ts'),
+                resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
+                question: resolve(__dirname, 'src/ts/quiz/question.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',
