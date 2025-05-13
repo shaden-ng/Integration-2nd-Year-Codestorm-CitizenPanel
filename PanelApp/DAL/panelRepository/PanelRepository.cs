@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
@@ -100,10 +101,8 @@ public class PanelRepository: IPanelRepository
     {
         return _context.Panels
             .Include(p => p.PanelPage)
-            .ThenInclude(pp => pp.Recommendations)
-            .ThenInclude(r => r.VoteOptions)
-            .ThenInclude(vo => vo.Votes)
-            .SingleOrDefault(panel => panel.Id == id);
+            .Single(panel => panel.Id == id);
+
     }
 
     public Organization ReadOrgByUserName(string userId)
@@ -131,4 +130,15 @@ public class PanelRepository: IPanelRepository
             .ThenInclude(c => c.AnswerOptions)
             .Single(panel => panel.Id == id);
     }
+
+    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    {
+        return _context.Meetings
+            .Where(m => m.Panel == ReadPanel(id));
+    }
+
+    // public Recommendation Recommendation()
+    // {
+    //     
+    // }
 }

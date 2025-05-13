@@ -1,3 +1,5 @@
+using System.Collections;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
@@ -108,5 +110,10 @@ public class PanelManager: IPanelManager
     public Panel GetPanelWithPanelCriteria(int id)
     {
         return _repository.ReadPanelWithPanelCriteria(id);
+    }
+
+    public IEnumerable<Meeting> GetPanelMeetings(int id)
+    {
+        return _repository.ReadPanelMeetings(id);
     }
 }

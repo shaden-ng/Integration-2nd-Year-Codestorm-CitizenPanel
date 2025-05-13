@@ -1,0 +1,44 @@
+@model PanelApp.UI.Web.Models.QuestionAdminViewModel
+
+@{
+    ViewData["Title"] = "Edit Question";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Vraag Bewerken</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditQuestion" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <input type="hidden" asp-for="Id" />
+                        @await Html.PartialAsync("_QuestionForm", Model)
+                        
+                        <div id="answerOptionsContainer"></div>
+                        <button type="button" class="btn btn-outline-success mb-3" onclick="window.questionForm.addAnswerOption()">
+                            <i class="fas fa-plus"></i> Voeg Antwoordoptie Toe
+                        </button>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Terug naar Lijst
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> opslaan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script type="module" src="~/dist/question.entry.js"></script>
+}

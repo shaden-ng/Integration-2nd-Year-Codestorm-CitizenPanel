@@ -1,3 +1,6 @@
+
+using System.Text;
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,13 +28,12 @@ public class PanelPageController : Controller
         _postManager = postManager;
         _logger = logger;
     }
-
+    
     [HttpGet]
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(panel.PanelPage.Id);
-
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panel.PanelPage.Id);
         return View(panelPage);
     }
 
@@ -42,6 +44,14 @@ public class PanelPageController : Controller
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
+        return View(new NewPanelPageViewModel { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
+    }
+    
+    [HttpGet]
+    public IActionResult PanelPage(long id)
+    {
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+        return View(panelPage);
     }
     
     [Authorize(Roles = "organization, admin")]
@@ -299,6 +309,31 @@ public class PanelPageController : Controller
 
         _postManager.RemovePost(post);
 
-        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
+        return RedirectToAction("Index", new { panelId = post.PanelPageId});
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Upload(List<IFormFile> files, long panelId)
+    {
+        var combinedContent = new StringBuilder();
+        var i = 0;
+        foreach (var file in files)
+        {
+            if (file.Length > 0)
+            {
+                i++;
+                using var reader = new StreamReader(file.OpenReadStream());
+                string content = await reader.ReadToEndAsync();
+                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
+                combinedContent.AppendLine(content + "\n\n");
+            }
+        }
+
+        var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        var panel = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panelId);
+        _meetingManager.UpdateMeetingSummary(panel.Panel.Meetings.First().Id,summary);
+        Console.WriteLine(combinedContent.ToString());
+
+        return RedirectToAction("Index", new {panelId});
     }
 }
