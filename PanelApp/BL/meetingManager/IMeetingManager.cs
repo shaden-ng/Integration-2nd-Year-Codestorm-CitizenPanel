@@ -7,12 +7,17 @@ namespace PanelApp.BL.MeetingManager;
 
 public interface IMeetingManager
 {
-    public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
-    public Recommendation AddRecommendation(string title, string description, Status status,
+    Recommendation AddRecommendation(string title, string description, Status status,
         ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period);
+    //PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
+    PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
+
     public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id);
-    public PanelPage GetPanelPage(long panelPageId);
-    public VoteOption AddVoteOption(long recommendationId);
-    public VoteOption GetVoteOptionWithVotes(long id);
-    public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType);
+    PanelPage GetPanelPage(long panelPageId);
+    VoteOption AddVoteOption(long recommendationId);
+    VoteOption GetVoteOptionWithVotes(long id);
+    Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteType);
+    void UpdateMeetingSummary(long meetingId, string summary);
+    public Task<String> SummarizeTextFilesWithAi(string textToSummarize);
+    public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
 }

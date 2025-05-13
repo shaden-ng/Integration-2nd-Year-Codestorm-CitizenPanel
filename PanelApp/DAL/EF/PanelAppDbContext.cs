@@ -39,9 +39,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     // public DbSet<Selection> Selections { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
-    public DbSet<CitizenCharacteristic> Selections { get; set; }
-    public DbSet<Criteria> Criterias { get; set; }
-    public DbSet<PanelCriteria> PanelCriterias { get; set; }
+    public DbSet<Criteria> Criteria { get; set; }
+    public DbSet<PanelCriteria> PanelCriteria { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
     // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
@@ -54,6 +53,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
+    public DbSet<CitizenCharacteristic> Characteristics { get; set; }
+
     public DbSet<Period> Periods { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
@@ -89,11 +90,11 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("organizationId");
 
-        // modelBuilder.Entity<Timeline>()
-        //     .HasOne(timeline => timeline.PanelPage)
-        //     .WithOne(panelpage => panelpage.Timeline)
-        //     .HasForeignKey<Timeline>(timeline => timeline.Id)
-        //     .IsRequired();
+         /*modelBuilder.Entity<Timeline>()
+             .HasOne(timeline => timeline.PanelPage)
+             .WithOne(panelpage => panelpage.Timeline)
+             .HasForeignKey<Timeline>(timeline => timeline.Id)
+             .IsRequired();*/
 
         modelBuilder.Entity<Panel>()
             .HasOne(p => p.PanelPage)
@@ -151,29 +152,34 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         //     });
         // });
         
-        modelBuilder.Entity<Meeting>()
+        /*modelBuilder.Entity<Meeting>()
             .HasOne(meeting => meeting.Report)
             .WithOne(report => report.Meeting)
             .HasForeignKey<Meeting>(meeting => meeting.Id)
-        .IsRequired();
+        .IsRequired();*/
 
-        modelBuilder.Entity<Timeline>()
+        modelBuilder.Entity<Meeting>()
+            .HasOne(meeting => meeting.Panel)
+            .WithMany(panel => panel.Meetings);
+
+        /*modelBuilder.Entity<Timeline>()
             .HasOne(timeline => timeline.Meeting)
             .WithOne(meeting => meeting.Timeline)
             .HasForeignKey<Timeline>(timeline => timeline.Id)
-        .IsRequired();
+
+        .IsRequired();*/
         
-            modelBuilder.Entity<Timeline>()
+            /*modelBuilder.Entity<Timeline>()
                 .HasOne(timeline => timeline.Meeting)
                 .WithOne(meeting => meeting.Timeline)
                 .HasForeignKey<Timeline>(timeline => timeline.Id)
-            .IsRequired();
+            .IsRequired();*/
 
-        modelBuilder.Entity<Invitation>()
-            .HasOne(invitation => invitation.Candidate)
-            .WithMany(candidate => candidate.Invitations)
-        // .HasForeignKey(invitation => invitation.CandidateId)
-        .IsRequired();
+            modelBuilder.Entity<Invitation>()
+                .HasOne(invitation => invitation.Candidate)
+                .WithMany(candidate => candidate.Invitations)
+            // .HasForeignKey(invitation => invitation.CandidateId)
+            .IsRequired();
         
         modelBuilder.Entity<Invitation>()
             .HasOne(invitation => invitation.Panel)
@@ -240,6 +246,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Invitation>()
             .Property(i => i.Status)
             .HasConversion<string>();
+
+        modelBuilder.Entity<CitizenCharacteristic>()
+            .HasMany(ch => ch.Candidates)
+            .WithMany(c => c.Characteristics);
 
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);

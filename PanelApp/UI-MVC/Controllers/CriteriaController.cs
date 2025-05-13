@@ -18,7 +18,7 @@ public class CriteriaController : Controller
         _panelManager = panelManager;
     }
 
-    [HttpGet("Criteria/Add/{panelId}")]
+    /*[HttpGet("Criteria/Add/{panelId}")]
     public IActionResult Add(long panelId)
     {
         ViewBag.panelId = panelId;
@@ -36,7 +36,7 @@ public class CriteriaController : Controller
         // var userId = _criteriaManager.GetUserId(User);
         
         var panel = _panelManager.GetPanel(panelId);
-        var addedCriteria = _criteriaManager.AddPanelCriteria(newPanelCriteria.Criterias, newPanelCriteria.Crossed/*, newPanelCriteria.Target*/);
+        var addedCriteria = _criteriaManager.AddPanelCriteria(newPanelCriteria.Criterias, newPanelCriteria.Crossed/*, newPanelCriteria.Target);
         return RedirectToAction("Details", "MyPanel", new {id = panel.Id});    
-    }
+    }*/
 }
