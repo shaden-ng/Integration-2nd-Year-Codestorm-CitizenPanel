@@ -183,26 +183,41 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = post.PanelPageId});
     }
-
+    //[Authorize(Roles = "organization,panelmember")]
     [HttpPost]
     public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
     {
         var combinedContent = new StringBuilder();
         var i = 0;
+        Meeting meeting = _meetingManager.GetMeeting(meetingId);
+        if (meeting.FilePaths == null)
+        {
+            meeting.FilePaths = new List<string>();
+        }
         foreach (var file in files)
         {
             if (file.Length > 0)
             {
+                Console.WriteLine(file.FileName);
                 i++;
                 using var reader = new StreamReader(file.OpenReadStream());
                 string content = await reader.ReadToEndAsync();
                 combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
                 combinedContent.AppendLine(content + "\n\n");
+                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+                if (!Directory.Exists(uploadDir))
+                {
+                    Directory.CreateDirectory(uploadDir);
+                }
+                string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                string filePath = Path.Combine(uploadDir, fileName);
+                await using var fileStream = new FileStream(filePath, FileMode.Create);
+                await file.CopyToAsync(fileStream);
+                meeting.FilePaths.Add("/uploads/" + fileName);
             }
         }
-
         //var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
-        //_meetingManager.UpdateMeetingSummary(meetingId,summary);
+        _meetingManager.UpdateMeeting(meeting);
         var panel = _meetingManager.GetPanelFromMeeting(meetingId);
         return RedirectToAction("Index", new {panelId = panel.Id});
     }

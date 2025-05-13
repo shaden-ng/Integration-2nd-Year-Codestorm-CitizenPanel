@@ -158,10 +158,14 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadPanelPage(panelPageId);
     }
 
-    public void UpdateMeetingSummary(long meetingId, string summary)
+    /*public void UpdateMeetingSummary(long meetingId, string summary)
     {
         var meeting = _meetingRepository.ReadMeeting(meetingId);
         meeting.Summary = summary;
+        _meetingRepository.UpdateMeeting(meeting);
+    }*/
+    public void UpdateMeeting(Meeting meeting)
+    {
         _meetingRepository.UpdateMeeting(meeting);
     }
     
@@ -194,10 +198,12 @@ public class MeetingManager : IMeetingManager
     public Panel GetPanelFromMeeting(long meetingId)
     {
         var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
-        Console.WriteLine("-- TEST VALUES --");
-        Console.WriteLine(meetingId);
-        Console.WriteLine(meeting.Panel.Id);
         return _panelRepository.ReadPanel(meeting.Panel.Id);
+    }
+
+    public Meeting GetMeeting(long meetingId)
+    {
+        return _meetingRepository.ReadMeeting(meetingId);
     }
 
 }
