@@ -1,7 +1,8 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.Domain.user;
 
@@ -11,7 +12,6 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
-        
         // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
@@ -68,26 +68,24 @@ public class DataSeeder
         
         Admin admin = new Admin
         {
-            // Id = 456,
-            Password = "Delim9%",
-            Username = "shaden@kdg.be",
-            Name = fullNameShaden,
+            Password = "123456",
+            Username = "mark@kdg.be",
+            Name = fullNameMark,
             AdminPlatform = new AdminPlatform()
         };
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
-            // Id = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
-        
+        context.AdminPlatform.Add(adminPlatform);
+        context.SaveChanges();
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
         Organization markOrganization = new Organization
         {
-            // Id = 1,
             Username = "mark@kdg.be",
             Password = "Password123*",
             OrganizationName = "CodeStorm",
@@ -97,13 +95,13 @@ public class DataSeeder
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         context.Organizations.Add(markOrganization);
@@ -120,7 +118,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-
+        
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -131,7 +129,7 @@ public class DataSeeder
                 Size = 156,
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
             },
             new Panel
             {
@@ -172,8 +170,17 @@ public class DataSeeder
         };
 
         context.Panels.AddRange(panels);
+        
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
+
+        //Creating & saving a meeting
+        Meeting meeting1 = new Meeting
+        {
+            Panel = panels[0]
+        };
+        context.Meetings.Add(meeting1);
+        context.SaveChanges();
 
         Panel panel = new Panel
         {
@@ -185,7 +192,32 @@ public class DataSeeder
             PanelManager = saidOrganization
         };
         
-        // 2. Create and save PanelPages
+        Recommendation recommendation1 = new Recommendation
+        {
+            Title = "Aanbeveling voor duurzame energie",
+            Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
+            Status = Status.ACTIVE,
+            SelectedVoteOptionType = VoteOptionType.OPINION, 
+            Period = new Period
+            {
+                StartDate = DateTime.UtcNow,
+                EndDate = DateTime.UtcNow.AddDays(7)
+            },
+            VoteOptions = new List<VoteOption>
+            {
+                new VoteOption
+                {
+                    VoteOptionType = VoteOptionType.OPINION,
+                    AgreeCount = 0,
+                    DisagreeCount = 0,
+                    NeutralCount = 0
+                }
+            }
+        };
+        
+        context.Recommendations.Add(recommendation1);
+        context.SaveChanges();
+
         var informationTypes = new[]
         {
             InformationType.DOCUMENT, InformationType.IMAGE,
@@ -207,16 +239,16 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                // Title = $"{panels[i].Name}",
-                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
-                Panel = panels[i] // ✅ EF will auto-bind by FK
+                Panel = panels[i]
             };
 
             panelPages.Add(panelPage);
         }
+
+        panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
         context.SaveChanges(); // ✅ Save to get PanelPage IDs
@@ -328,6 +360,12 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
+                
+        //Characteristic seeding
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
         
         Candidate ka = new Candidate
         {
@@ -338,7 +376,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = "FDSE6574",
+            AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate said = new Candidate
@@ -350,7 +389,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = "CA885EF7"
+            AccessCode = new AccessCode(),
+            Characteristics= new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate shaden = new Candidate
@@ -362,23 +402,59 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = "vCdE0923"
+            AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic>{male, biker}
         };
 
         /*
          * Database seeding
          */
-
-        // context.AdminPlatform.Add(adminPlatform);
-        // context.Organizations.Add(organization);
-        context.Panels.Add(panel);
         
+        context.Panels.Add(panel);
+
+        context.Characteristics.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
         
+        //Seeding to test lottery
+        context.Candidates.AddRange(
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, driver}
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, biker}
+            });
+        
         context.SaveChanges();
+
         /*
          *
          */
@@ -464,5 +540,82 @@ public class DataSeeder
         }
 
         context.SaveChanges();
+
+        // Add Questions, AnswerOptions, and Quiz
+        if (!context.Questions.Any())
+        {
+            var answerOptions1 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "Burgerpanel", Weight = 10 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 30 }
+            };
+
+            var answerOptions2 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "2500 of minder", Weight = 15 },
+                new AnswerOption { Description = "tussen 3500 en 4500", Weight = 25 },
+                new AnswerOption { Description = "meer dan 4500", Weight = 35 }
+            };
+
+            var questions = new List<Question>
+            {
+                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptions1 },
+                new Question { Description = "Wat is je budget?", Options = answerOptions2 }
+            };
+
+            context.Questions.AddRange(questions);
+            context.SaveChanges();
+            Console.WriteLine("✅ Questions and AnswerOptions saved.");
+        }
+
+        if (!context.Suggestions.Any())
+        {
+            var suggestions = new List<Suggestion>
+            {
+                new Suggestion
+                {
+                    Links = "https://participatiewijzer.vng.nl/methoden/online-enquete",
+                    SuggestedPolicy = "Online consultatie of enquête",
+                    SuggestedProcess = "Licht participatietraject via enquête of poll",
+                    Budget = 1500,
+                    MinAverageWeight = 0
+                },
+                new Suggestion
+                {
+                    Links = "https://participatiekompas.nl/tools/burgerpanel",
+                    SuggestedPolicy = "Burgerpanel",
+                    SuggestedProcess = "Standaard participatietraject met meerdere feedbackmomenten",
+                    Budget = 2500,
+                    MinAverageWeight = 5
+                },
+                new Suggestion
+                {
+                    Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
+                        SuggestedPolicy = "Co-creatieproces met stakeholders",
+                    SuggestedProcess = "Diepgaand traject met workshops en iteraties",
+                    Budget = 3500,
+                    MinAverageWeight = 15
+                }
+            };
+
+            context.Suggestions.AddRange(suggestions);
+            context.SaveChanges();
+            Console.WriteLine("✅ Suggestions saved.");
+        }
+
+        if (!context.Quizzes.Any())
+        {
+            var quiz = new Quiz
+            {
+                TotalWeight = 0,
+                Questions = context.Questions.ToList(),
+                Suggestion = context.Suggestions.First()
+            };
+
+            context.Quizzes.Add(quiz);
+            context.SaveChanges();
+            Console.WriteLine("✅ Quiz saved.");
+        }
     }
 }

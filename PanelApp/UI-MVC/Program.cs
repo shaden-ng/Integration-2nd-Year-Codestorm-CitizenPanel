@@ -1,58 +1,63 @@
-using System.Configuration;
 using System.Text.Json.Serialization;
 using DotNetEnv;
+using Google.Cloud.Storage.V1;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
-using PanelApp.BL.homePageManager;
+using Microsoft.AspNetCore.DataProtection;
+using StackExchange.Redis;
 using PanelApp.BL.InvitationManager;
-using PanelApp.BL.lotteryManager;
-using PanelApp.BL.meetingManager;
-using PanelApp.BL.panelManager;
-using PanelApp.BL.postManager;
-using PanelApp.BL.userManager;
-using PanelApp.DAL.criteriaRepository;
+using PanelApp.BL.LotteryManager;
+using PanelApp.BL.MeetingManager;
+using PanelApp.BL.PanelManager;
+using PanelApp.BL.PostManager;
+using PanelApp.BL.UserManager;
+using PanelApp.DAL.CriteriaRepository;
 using PanelApp.DAL.EF;
-using PanelApp.DAL.homePageRepository;
-using PanelApp.DAL.lotteryRepository;
-using PanelApp.DAL.meetingRepository;
-using PanelApp.DAL.panelRepository;
-using PanelApp.DAL.postRepository;
-using PanelApp.DAL.selectionRepository;
-using PanelApp.DAL.userRepository;
+using PanelApp.DAL.HomePageRepository;
+using PanelApp.DAL.LotteryRepository;
+using PanelApp.DAL.MeetingRepository;
+using PanelApp.DAL.PanelRepository;
+using PanelApp.DAL.PostRepository;
+using PanelApp.DAL.SelectionRepository;
+using PanelApp.DAL.UserRepository;
 using PanelApp.UI.Web;
 using Resend;
+using PanelApp.BL.QuizManager;
+using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
-using PanelApp.BL.invitationManager;
+using PanelApp.BL.Emailmanager;
+using PanelApp.BL.HomePageManager;
+using PanelApp.BL.lotteryManager;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // // // Haal de connection string op uit de environment variable
-//       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                               ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//       if (!string.IsNullOrEmpty(connectionString))
-//       {
+        var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                                ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+ if (!string.IsNullOrEmpty(connectionString))
+       {
 // // //  //  //Configureer de database met PostgreSQL
-//          builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//        {
-//               dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//         });
+           builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+         {
+                dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+          });
 // // //  // // //
-//       }
-//   
-
-if(!string.IsNullOrEmpty(connectionString))
-{
+       }
+   
+/*
+ if(!string.IsNullOrEmpty(connectionString))
+ {
  // Add services to the container.
     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     {
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
-}
-
+// }
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -70,6 +75,7 @@ builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
 builder.Services.AddScoped<ILotteryRepository, LotteryRepository>();
+builder.Services.AddScoped<LotterySolverService>();
 builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserManager, UserManager>();
@@ -79,6 +85,8 @@ builder.Services.AddScoped<IMeetingRepository, MeetingRepository>();
 builder.Services.AddScoped<IMeetingManager, MeetingManager>();
 builder.Services.AddScoped<IPostRepository, PostRepository>();
 builder.Services.AddScoped<IPostManager, PostManager>();
+builder.Services.AddScoped<IQuizRepository, QuizRepository>();
+builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
@@ -88,6 +96,40 @@ builder.Services.AddControllersWithViews()
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
+builder.Services.AddControllersWithViews()
+     .AddSessionStateTempDataProvider(); // Use session for TempData
+
+//builder.Services.AddSession(); // Enable session
+
+// // Redis connection uit environment
+//
+  var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                        ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+//
+  var redis = ConnectionMultiplexer.Connect(redisConnection);
+//
+//
+// // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
+  builder.Services.AddDataProtection()
+      .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
+      .SetApplicationName("BurgerPanelApp");
+//
+// // Redis cache gebruiken voor sessie-opslag
+  builder.Services.AddStackExchangeRedisCache(options =>
+  {
+      options.Configuration = redisConnection;
+  });
+
+// Sessies correct configureren met Redis
+ builder.Services.AddSession(options =>
+ {
+     options.Cookie.Name = ".BurgerPanel.Session";
+     options.IdleTimeout = TimeSpan.FromHours(1);
+     options.Cookie.HttpOnly = true;
+     options.Cookie.IsEssential = true;
+ });
+
+
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -98,6 +140,7 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Administrator", policy => policy.RequireRole("Admin"));
 });
+
 // authorization WebAPI: fix responses
 builder.Services.ConfigureApplicationCookie(cfg =>
 {
@@ -122,6 +165,10 @@ builder.Services.ConfigureApplicationCookie(cfg =>
     };
 });
 
+builder.Services.Configure<CookiePolicyOptions>(options =>
+{
+    options.Secure = CookieSecurePolicy.Always;
+});
 
 var app = builder.Build();
 
@@ -153,8 +200,11 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+var client = StorageClient.Create(); // gebruikt automatisch de JSON key
 
 app.UseHttpsRedirection();
+app.UseCookiePolicy();
+
 app.UseStaticFiles();
 
 // Serve Vite-built files
@@ -166,6 +216,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
+ app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

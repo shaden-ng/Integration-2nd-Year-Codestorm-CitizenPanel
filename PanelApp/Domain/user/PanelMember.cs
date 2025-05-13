@@ -1,7 +1,5 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.user;

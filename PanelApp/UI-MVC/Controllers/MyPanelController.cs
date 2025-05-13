@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
 using PanelApp.BL.Domain.selection;
-using PanelApp.BL.invitationManager;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.InvitationManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -69,7 +69,7 @@ public class MyPanelController : Controller
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
         
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
-        return RedirectToAction("AddPanelPageWithRecommendation", "PanelPage", new {panelId = addedPanel.Id});
+        return RedirectToAction("AddPanelPage", "PanelPage", new {panelId = addedPanel.Id});
     }
 
     private string UploadFile(IFormFile file)

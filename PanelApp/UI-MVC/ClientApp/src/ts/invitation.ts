@@ -9,15 +9,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fetch and populate dropdowns
     const populateDropdown = async (url: string, dropdownId: string): Promise<void> => {
         const response = await fetch(url);
-        const data: { id: number; name: string }[] = await response.json();
-        console.log(`Data for ${dropdownId}:`, data); // Add logging to verify data
+        const data = await response.json();
         const dropdown = document.getElementById(dropdownId) as HTMLSelectElement | null;
 
         if (dropdown) {
-            data.forEach((item: { id: number; name: string }) => {
+            data.forEach((item: any) => {
                 const option = document.createElement('option');
                 option.value = item.id.toString();
-                option.textContent = item.name;
+                
+                if (item.name && item.name.firstName) {
+                    option.textContent = `${item.name.firstName} ${item.name.lastName}`;
+                }
+                else {
+                    option.textContent = item.name || `Item ${item.id}`;
+                }
+
                 dropdown.appendChild(option);
             });
         }
@@ -50,7 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 console.error('One or more form fields are missing.');
                 return;
             }
-            
+
             const invitation = {
                 CandidateId: parseInt(candidateId),
                 PanelId: parseInt(panelId),
@@ -61,7 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 },
                 Status: "ACTIVE"  // Ensure this matches one of the valid enum values
             };
-            
+
             console.log(invitation);
 
             try {

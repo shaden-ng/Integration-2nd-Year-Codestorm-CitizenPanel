@@ -1,11 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.meetingRepository;
+namespace PanelApp.DAL.MeetingRepository;
 
 public class MeetingRepository : IMeetingRepository
 {
@@ -16,33 +14,48 @@ public class MeetingRepository : IMeetingRepository
         _context = context;
     }
     
-    public PanelPage CreatePanelPage(PanelPage panelPage)
+    public void CreatePanelPage(PanelPage panelPage)
     {
         _context.PanelPages.Add(panelPage);
         _context.SaveChanges();
-        return panelPage;
     }
     
-    public Recommendation CreateRecommendation(Recommendation recommendation)
+    public void CreateRecommendation(Recommendation recommendation)
     {
         _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+    }
+
+    public void DeleteRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Remove(recommendation);
+        _context.SaveChanges();
+    }
+    
+    public Recommendation UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
         _context.SaveChanges();
         return recommendation;
     }
     
-    public PanelPage ReadPanelPageWithRecommendationById(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id)
     {
         return _context.PanelPages
+            .Include(p => p.Panel)
             .Include(p => p.Recommendations)
-            .FirstOrDefault(p => p.Id == id);
-    }
-    
-    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanel(long id)
-    {
-        return _context.PanelPages
-            .Include(p => p.Recommendations)
-            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .ThenInclude(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
+    }
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    {
+        return _context.PanelPages
+            .Include(pp => pp.Recommendations)
+            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .Include(pp=> pp.Panel.Meetings)
+            .SingleOrDefault(pp => pp.Id == id);
     }
 
     public PanelPage ReadPanelPage(long panelPageId)
@@ -56,14 +69,14 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
     
-    public Recommendation ReadRecommendationWithVoteOptionsById(long id)
+    public Recommendation ReadRecommendationWithVoteOptions(long id)
     {
         return _context.Recommendations
             .Include(r => r.VoteOptions)
             .FirstOrDefault(r => r.Id == id);
     }
 
-    public VoteOption ReadVoteOptionWithVotesById(long id)
+    public VoteOption ReadVoteOptionWithVotes(long id)
     {
         return _context.VoteOptions
             .Include(v => v.Votes)
@@ -75,4 +88,35 @@ public class MeetingRepository : IMeetingRepository
         _context.Votes.Add(vote);
         _context.SaveChanges();
     }
+
+    public Recommendation ReadRecommendationByPanelAndPanelPage(long id)
+    {
+        return _context.Recommendations
+            .Include(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .Include(r => r.PanelPage)
+            .ThenInclude(p => p.Panel)
+            .FirstOrDefault(r => r.Id == id);
+    }
+    
+    public void DeleteVoteOption(VoteOption voteOption)
+    {
+        _context.VoteOptions.Remove(voteOption);
+        _context.SaveChanges();
+    }
+
+    public void UpdateMeeting(Meeting meeting)
+    {
+        _context.Meetings.Update(meeting);
+        _context.SaveChanges();
+    }
+
+    public Meeting ReadMeeting(long id)
+    {
+        return _context.Meetings.FirstOrDefault(m => m.Id == id);
+    }
+
+
+
+
 }

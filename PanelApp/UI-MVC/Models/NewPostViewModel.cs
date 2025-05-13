@@ -10,6 +10,5 @@ public class NewPostViewModel
     [Required(ErrorMessage = "Inhoud is verplicht")]
     public string Content { get; set; }
     public bool IsPublic { get; set; }
-    
     public long PanelPageId { get; set; }
 }

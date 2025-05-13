@@ -1,12 +1,10 @@
 ﻿using PanelApp.BL.Domain.HomePage;
 
-namespace PanelApp.DAL.homePageRepository;
+namespace PanelApp.DAL.HomePageRepository;
 
 public interface IHomePageRepository
 {
-    IEnumerable<HomePageContent> ReadAllContents();
-
-    HomePageContent ReadContentById(string sectionKey);
-
-    void UpdateContent(HomePageContent content);
+    public IEnumerable<HomePageContent> ReadAllContents();
+    public HomePageContent ReadContentById(string sectionKey);
+    public void UpdateContent(HomePageContent content);
 }

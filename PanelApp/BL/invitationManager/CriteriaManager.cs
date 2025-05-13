@@ -1,7 +1,8 @@
 ﻿using PanelApp.BL.Domain.selection;
-using PanelApp.DAL.criteriaRepository;
+using PanelApp.BL.InvitationManager;
+using PanelApp.DAL.CriteriaRepository;
 
-namespace PanelApp.BL.invitationManager;
+namespace PanelApp.BL.InvitationManager;
 
 public class CriteriaManager : ICriteriaManager
 {

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Emailmanager;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
@@ -36,7 +37,7 @@ public class InvitationsController : ControllerBase
         var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.PanelMemberAmount
             ,newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status/*,dictionary*/);
             
-        string recipientEmail1 = "partybeast690@gmail.com";
+        // string recipientEmail1 = "partybeast690@gmail.com";
         string recipientEmail2 = "ka.leung@student.kdg.be";
         await _emailManager.SendEmail(recipientEmail2, createdInvitation);
 
@@ -51,6 +52,7 @@ public class InvitationsController : ControllerBase
             });
     }
     
+    [HttpGet] //TODO CHECK IF NEEDED [HTTPGET]
     public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
     {
         var invitation = _invitationManager.GetInvitation(invitationId);

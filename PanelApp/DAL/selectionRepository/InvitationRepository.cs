@@ -1,30 +1,31 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.selection;
+using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.selectionRepository;
-using BL.Domain.selection;
-using EF;
+namespace PanelApp.DAL.SelectionRepository;
 
 public class InvitationRepository : IInvitationRepository
 {
     private readonly PanelAppDbContext _context;
-    private readonly ILogger<InvitationRepository> _logger;
-    
-    public InvitationRepository(PanelAppDbContext context, ILogger<InvitationRepository> logger)
+
+    public InvitationRepository(PanelAppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
     public void CreateInvitation(Invitation invitation)
     {
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
+    
     public Invitation ReadInvitationWithPeriod(long id)
     {
-        return _context.Invitations.Include(i => i.Period).Single(i => i.Id == id);
+        return _context.Invitations
+            .Include(i => i.Period)
+            .Single(i => i.Id == id);
     }
+    
     public IEnumerable<Invitation> ReadAllInvitations()
     {
         return _context.Invitations.ToList();
@@ -46,9 +47,8 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
     {
-        _logger.LogInformation("Retrieving invitation with security code: {SecurityCode}", securityCode);
         return _context.Invitations
-            .Include(i => i.Candidate)
+            .Include(i=> i.Candidate)
             .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
@@ -59,7 +59,8 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationByCandidate(Candidate candidate)
     {
-        return _context.Invitations.SingleOrDefault(i => i.Candidate == candidate);
+        return _context.Invitations
+            .SingleOrDefault(i => i.Candidate == candidate);
     }
 
     public Candidate ReadCandidateById(long candidateId)

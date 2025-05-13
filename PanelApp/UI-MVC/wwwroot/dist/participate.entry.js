@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",function(){const t=document.getElementById("btnJa"),e=document.getElementById("btnNee"),n=document.getElementById("detailsForm"),o=document.getElementById("submitBtn");document.getElementById("thankYouModal"),t&&e&&n&&o&&(t.addEventListener("click",function(){n.style.display="block",o.style.display="block"}),e.addEventListener("click",function(){new bootstrap.Modal(document.getElementById("thankYouModal")).show()}))});
+//# sourceMappingURL=participate.entry.js.map

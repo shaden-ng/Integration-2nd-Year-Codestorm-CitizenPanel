@@ -1,13 +1,12 @@
-﻿using PanelApp.BL.Domain.citizenpanel;
+﻿using PanelApp.BL.Domain.citizenPanel;
 
-namespace PanelApp.BL.postManager;
+namespace PanelApp.BL.PostManager;
 
 public interface IPostManager
 {
-    Post GetPostById(long postId);
-    void RemovePost(Post post);
-    Post AddPost(Post post);
-    IEnumerable<Post> GetPostsByPanelPageId(long panelPageId);
-    void UpdatePost(Post post);
-    
+    public Post GetPost(long postId);
+    public void RemovePost(Post post);
+    public Post AddPost(long id, string title, string content, bool isPublic);
+    public IEnumerable<Post> GetPostsByPanelPage(long panelPageId);
+    public Post UpdatePost(long id, string title, string content, bool isPublic);
 }

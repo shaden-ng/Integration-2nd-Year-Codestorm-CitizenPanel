@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 
@@ -32,7 +32,7 @@ public class Invitation : IValidatableObject
             if (Period.StartDate < DateTime.Today)
             {
                 results.Add(new ValidationResult("Start date cannot be in the past.",
-                    [nameof(Period.StartDate)]));
+                    [nameof(Period.StartDate)]));   
             }
 
             if (Period.EndDate < DateTime.Today)

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -55,7 +55,7 @@ public class PanelController: Controller
 
         return View(model);
     }
-    
+
     [Authorize(Roles = "organization,admin")]
     [HttpPost]
     public IActionResult EditPanel(EditPanelViewModel model)
@@ -65,22 +65,15 @@ public class PanelController: Controller
             return View(model);
         }
 
-        // Fetch the panel to update
         var panel = _panelManager.GetPanel(model.Id);
         if (panel == null)
         {
-            return NotFound(); // Panel not found
+            return NotFound(); 
         }
 
-        // Handle logo upload and get the updated path
         string logoPath = ProcessLogoUpload(model.Logo, panel.Logo);
-
-        // Update the panel properties
-        panel.Name = model.Name;
-        panel.Description = model.Description;
-        panel.Size = model.Size;
-        panel.Logo = logoPath;
-        _panelManager.UpdatePanel(panel);
+        
+        _panelManager.UpdatePanel(model.Id, model.Name, model.Description, model.Size, logoPath);
 
         return RedirectToAction("OngoingPanels");
     }
@@ -107,18 +100,11 @@ public class PanelController: Controller
     {
         return View();
     }
-    
-    [HttpGet]
-    public IActionResult EndedPanels()
-    {
-        return View();
-    }
-    
     private string ProcessLogoUpload(IFormFile logoFile, string existingLogoPath)
     {
         if (logoFile == null)
         {
-            return existingLogoPath; // Keep the existing logo path if no new file is provided
+            return existingLogoPath;
         }
 
         string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
@@ -127,14 +113,14 @@ public class PanelController: Controller
             Directory.CreateDirectory(uploadDir);
         }
 
-        string fileName = Guid.NewGuid().ToString() + Path.GetExtension(logoFile.FileName);
+        string fileName = Guid.NewGuid() + Path.GetExtension(logoFile.FileName);
         string filePath = Path.Combine(uploadDir, fileName);
         using (var fileStream = new FileStream(filePath, FileMode.Create))
         {
             logoFile.CopyTo(fileStream);
         }
 
-        return "/uploads/" + fileName; // Return the new logo path
+        return "/uploads/" + fileName;
     }
 }
 

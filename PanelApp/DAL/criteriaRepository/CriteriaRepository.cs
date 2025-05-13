@@ -1,7 +1,7 @@
 ﻿using PanelApp.BL.Domain.selection;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.criteriaRepository;
+namespace PanelApp.DAL.CriteriaRepository;
 
 public class CriteriaRepository : ICriteriaRepository
 {
@@ -14,7 +14,7 @@ public class CriteriaRepository : ICriteriaRepository
 
     public void CreatePanelCriteria(PanelCriteria panelCriteria)
     {
-        _context.PanelCriterias.Add(panelCriteria);
+        _context.PanelCriteria.Add(panelCriteria);
         _context.SaveChanges();
     }
 

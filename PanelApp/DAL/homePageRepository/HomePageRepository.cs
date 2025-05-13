@@ -1,7 +1,7 @@
 ﻿using PanelApp.BL.Domain.HomePage;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.homePageRepository;
+namespace PanelApp.DAL.HomePageRepository;
 
 public class HomePageRepository : IHomePageRepository
 {
@@ -18,7 +18,8 @@ public class HomePageRepository : IHomePageRepository
 
     public HomePageContent ReadContentById(string sectionKey)
     {
-        return _dbContext.HomePageContents.FirstOrDefault(c => c.SectionKey == sectionKey);
+        return _dbContext.HomePageContents
+            .FirstOrDefault(c => c.SectionKey == sectionKey);
     }
 
     public void UpdateContent(HomePageContent content)

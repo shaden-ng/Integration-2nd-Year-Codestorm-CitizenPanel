@@ -1,16 +1,16 @@
 ﻿using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 
-namespace PanelApp.DAL.selectionRepository;
+namespace PanelApp.DAL.SelectionRepository;
 
 public interface IInvitationRepository
 {
-    void CreateInvitation(Invitation invitation);
-    Invitation ReadInvitationWithPeriod(long id);
-    IEnumerable<Invitation> ReadAllInvitations();
-    void UpdateInvitation(Invitation invitation);
-    void DeleteInvitation(long id);
-    Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode);
-    Invitation ReadInvitationByCandidate(Candidate candidate);
-    Candidate ReadCandidateById(long candidateId);
+    public void CreateInvitation(Invitation invitation);
+    public Invitation ReadInvitationWithPeriod(long id);
+    public IEnumerable<Invitation> ReadAllInvitations();
+    public void UpdateInvitation(Invitation invitation);
+    public void DeleteInvitation(long id);
+    public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode);
+    public Invitation ReadInvitationByCandidate(Candidate candidate);
+    public Candidate ReadCandidateById(long candidateId);
 }

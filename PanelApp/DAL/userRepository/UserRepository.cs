@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.userRepository;
+namespace PanelApp.DAL.UserRepository;
 
 public class UserRepository : IUserRepository
 {
@@ -18,7 +17,7 @@ public class UserRepository : IUserRepository
     {
         return _context.Candidates
             .Include(c => c.Name)
-            .FirstOrDefault(c => c.Id == id);
+            .Single(c => c.Id == id);
     }
     
     public Candidate CreateCandidate(Candidate candidate)
@@ -63,5 +62,15 @@ public class UserRepository : IUserRepository
         }
 
         return query.ToList();
+    }
+    
+    public User ReadUserByUserName(string userName)
+    {
+        return _context.Users.SingleOrDefault(u => u.Name == userName);
+    }
+
+    public PanelMember ReadPanelMemberByUserId(long userId)
+    {
+        return _context.PanelMembers.SingleOrDefault(pm => pm.Id == userId);
     }
 }

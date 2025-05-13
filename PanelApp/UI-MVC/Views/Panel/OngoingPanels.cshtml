@@ -1,4 +1,4 @@
-@model IEnumerable<PanelApp.BL.Domain.citizenpanel.Panel>
+@model IEnumerable<PanelApp.BL.Domain.citizenPanel.Panel>
 
 @{
     ViewBag.Title = "Lopende Panels";
@@ -12,8 +12,7 @@
     {
         <div class="mb-4 text-end">
             <a asp-controller="myPanel" asp-action="Add" 
-               class="btn btn-success btn-lg rounded-circle shadow"
-               style="font-size: 36px; text-align: center;">
+               class="btn btn-success btn-lg rounded-circle shadow">
                 +
             </a>
         </div>
@@ -56,20 +55,11 @@
                             {
                                 @if (panel.PanelPage != null)
                                 {
-                                    <!-- Render Edit Pagina button if PanelPage exists -->
                                     <a class="btn btn-warning btn-lg px-3 rounded-pill"
                                        asp-area="" asp-controller="Panel" asp-action="EditPanel"
                                        asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
                                     </a>
                                 }
-                                @* else *@
-                                @* { *@
-                                @*     <!-- Render Maak Pagina button if PanelPage does not exist --> *@
-                                @*     <a class="btn btn-success btn-lg px-3 rounded-pill" *@
-                                @*        asp-area="" asp-controller="PanelPage" asp-action="AddPanelPageWithRecommendation" *@
-                                @*        asp-route-panelId="@panel.Id">Maak Pagina <i class="fas fa-plus ms-1"></i> *@
-                                @*     </a> *@
-                                @* } *@
                             }
                         </div>
                     </div>

@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.PanelManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.panelManager;
 using PanelApp.BL.userManager;
@@ -10,9 +11,6 @@ namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
 using System;
 using System.Collections.Generic;
-
-using QRCoder;
-using DAL.selectionRepository;
 
 public class InvitationManager : IInvitationManager
     {
@@ -26,24 +24,22 @@ public class InvitationManager : IInvitationManager
             _lotteryManager = lotteryManager;
         }
 
-        public Invitation AddInvitation(long panelMembersAmount, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status/*, Dictionary<string, string> criterias*/)
+        public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
         {
-            // IEnumerable<Candidate> candidates = _lotteryManager.DrawCandidatesFromCriteria();//todo dictionary
-            Candidate candidate = new Candidate(); //TODO vewijderen
-            
+            Candidate candidate =  GetCandidateById(candidateId);
             Panel panel = _panelManager.GetPanelWithPanelPage(panelId);
             Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
             Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
             
-            // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-            string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
-            // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
-            invitation.QrCode = GenerateQrCode(invitationUrl);
-            invitation.Url = invitationUrl;
+        // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
+        string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
+        // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
+        invitation.QrCode = GenerateQrCode(invitationUrl);
+        invitation.Url = invitationUrl;
             
-            _invitationRepository.CreateInvitation(invitation);
-            return invitation;
-        }
+        _invitationRepository.CreateInvitation(invitation);
+        return invitation;
+    }
 
         private Candidate GetCandidateById(long candidateId)
         {
@@ -90,11 +86,11 @@ public class InvitationManager : IInvitationManager
                     return false;
                 }
                 
-                if (!invitation.IsValid()) return false;
-                _invitationRepository.UpdateInvitation(invitation);
-                return true;
+        if (!invitation.IsValid()) return false;
+        _invitationRepository.UpdateInvitation(invitation);
+        return true;
                 
-            }
+    }
 
         public Invitation GetInvitation(long id)
         {
@@ -110,18 +106,18 @@ public class InvitationManager : IInvitationManager
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-            if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
-            _invitationRepository.UpdateInvitation(invitation);
-        }
+        _invitationRepository.UpdateInvitation(invitation);
+    }
 
         public void RemoveInvitation(long id)
         {
             var invitation = _invitationRepository.ReadInvitationWithPeriod(id);
             if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
 
-            _invitationRepository.DeleteInvitation(id);
-        }
+        _invitationRepository.DeleteInvitation(id);
+    }
 
         public Invitation GetInvitationByCandidate(Candidate candidate)
         {
@@ -132,18 +128,16 @@ public class InvitationManager : IInvitationManager
         {
             if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-            if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
-            invitation.Status = Status.USED;
+        invitation.Status = Status.USED;
 
-            _invitationRepository.UpdateInvitation(invitation);
+        _invitationRepository.UpdateInvitation(invitation);
 
-            if (_invitationRepository.ReadInvitationWithPeriod(invitation.Id).Status == Status.USED)
-            {
-                return true;
-            }
-            else return false;
+        if (_invitationRepository.ReadInvitationWithPeriod(invitation.Id).Status == Status.USED)
+        {
+            return true;
         }
-        
-        
+        else return false;
     }
+}

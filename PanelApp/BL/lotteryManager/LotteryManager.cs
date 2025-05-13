@@ -1,20 +1,22 @@
-﻿using System.Collections;
-using PanelApp.BL.Domain.selection;
+﻿using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.userManager;
-using PanelApp.DAL.lotteryRepository;
+using PanelApp.BL.lotteryManager;
+using PanelApp.BL.UserManager;
+using PanelApp.DAL.LotteryRepository;
 
-namespace PanelApp.BL.lotteryManager;
+namespace PanelApp.BL.LotteryManager;
 
 public class LotteryManager : ILotteryManager
 {
     private readonly ILotteryRepository _lotteryRepository;
     private readonly IUserManager _userManager;
+    private readonly LotterySolverService _lotterySolverService;
 
-    public LotteryManager(ILotteryRepository lotteryRepository, IUserManager userManager)
+    public LotteryManager(ILotteryRepository lotteryRepository, IUserManager userManager, LotterySolverService lotterySolverService)
     {
         _lotteryRepository = lotteryRepository;
         _userManager = userManager;
+        _lotterySolverService = lotterySolverService;
     }
     
     public IEnumerable<Lottery> GetAllLotteries()
@@ -51,12 +53,12 @@ public class LotteryManager : ILotteryManager
             var criteria = combo.ToDictionary(kvp => kvp.Key.ToUpper(), kvp => kvp.Value.Item1.ToUpper());
             double percentage = combo.Aggregate(1.0, (acc, kvp) => acc * kvp.Value.Item2);
             yield return (criteria, percentage);
-        }
-
-        ;
+        };
     }
+    
+    
 
-    public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
+    /*public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
         List<(Dictionary<string, string> criteria,double percentage)> groups, int totalSelect)
     {
         var result = new List<Candidate>();
@@ -71,5 +73,23 @@ public class LotteryManager : ILotteryManager
         }
 
         return result;
+    }*/
+
+    public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
+        List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
+    {
+        
+        var allCandidates = _userManager.GetAllCandidates();
+        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
+        foreach (var group in groups) //Create the list of candidates with the criteria.
+        {
+            var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
+            foreach (var candidate in candidates)
+            {
+                matchingCandidates.Add(candidate);
+            }
+        }
+        //return matchingCandidates;
+        return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
@@ -23,5 +23,4 @@ public class PanelsController : ControllerBase
             .Select(panel => new { panel.Id, panel.Name });
         return Ok(panels);
     }
-    
 }

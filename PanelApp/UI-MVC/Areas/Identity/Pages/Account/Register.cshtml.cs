@@ -19,7 +19,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 
 namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
 {

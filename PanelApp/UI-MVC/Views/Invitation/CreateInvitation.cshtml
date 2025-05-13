@@ -1,0 +1,78 @@
+﻿@model PanelApp.UI.Web.Models.Dto.NewInvitationDto
+
+@{
+    ViewBag.Title = "Create Invitation";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2>Create Invitation</h2>
+
+    <form id="invitationForm" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="candidateId" class="form-label">Candidate:</label>
+            <select class="form-control" id="candidateId" name="candidateId" required>
+                <option value="">Select a candidate</option>
+            </select>
+            <div class="invalid-feedback">
+                Please select a valid Candidate.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="panelId" class="form-label">Panel:</label>
+            <select class="form-control" id="panelId" name="panelId" required>
+                <option value="">Select a panel</option>
+            </select>
+            <div class="invalid-feedback">
+                Please select a valid Panel.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="lotteryId" class="form-label">Lottery:</label>
+            <select class="form-control" id="lotteryId" name="lotteryId" required>
+                <option value="">Select a lottery</option>
+            </select>
+            <div class="invalid-feedback">
+                Please select a valid Lottery.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="startDate" class="form-label">Start Date:</label>
+            <input type="date" class="form-control" id="startDate" name="startDate" required>
+            <div class="invalid-feedback">
+                Please provide a valid Start Date.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="endDate" class="form-label">End Date:</label>
+            <input type="date" class="form-control" id="endDate" name="endDate" required>
+            <div class="invalid-feedback">
+                Please provide a valid End Date.
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate QR Code</button>
+    </form>
+
+    <div id="qrCodeContainer" class="row mt-4">
+        <div id="qrCodeWrapper" class="col-6" style="display: none;">
+            <h2>Generated QR Code:</h2>
+            <img id="qrCodeImage" src="" alt="QR Code will appear here" class="img-fluid">
+        </div>
+        <div id="urlAndSecurityCodeWrapper" class="col-6" style="display:none;">
+            <div class="row" id="urlWrapper">
+                <h2>Invitation URL:</h2>
+                <a id="invitationUrl" href="#" target="_blank" class="d-block mb-3">Invitation URL will appear here</a>
+            </div>
+            <h2>Security Code:</h2>
+            <div class="alert alert-info p-3 col-6" role="alert">
+                <p id="securityCode" class="display-4 text-center">Security code will appear here</p>
+            </div>
+        </div>
+
+    </div>
+</div>

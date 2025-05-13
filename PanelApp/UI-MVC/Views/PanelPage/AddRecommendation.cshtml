@@ -1,0 +1,51 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model NewPanelPageViewModel
+
+@{
+    ViewBag.Title = "Aanbeveling toevoegen";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h5 mb-0 text-center">
+                        <i class="bi bi-file-earmark-plus me-2"></i>Aanbeveling toevoegen
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="PanelPage" asp-action="AddRecommendation" method="post">
+                        <input type="hidden" asp-for="PanelId" />
+                        <input type="hidden" asp-for="PanelPageId" />
+
+                        <section class="mb-4">
+                            <h3 class="h5 text-primary mb-3 border-bottom pb-2">
+                                <i class="bi bi-info-circle me-2"></i>Basisinformatie
+                            </h3>
+
+                            <div class="form-floating mb-3">
+                                <input type="text" id="TitlePanelPage" class="form-control" value="@Model.PanelName" disabled/>
+                                <label for="TitlePanelPage">Panel Naam</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <textarea id="DescriptionPanelPage" class="form-control" disabled>@Model.PanelDescription</textarea>
+                                <label for="DescriptionPanelPage">Panel Beschrijving</label>
+                            </div>
+                        </section>
+
+                        <partial name="_CreateRecommendationPartial" model="Model"/>
+
+                        <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                            <button type="submit" class="btn btn-primary rounded-pill px-4">
+                                <i class="bi bi-check-circle me-1"></i>Aanmaken
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

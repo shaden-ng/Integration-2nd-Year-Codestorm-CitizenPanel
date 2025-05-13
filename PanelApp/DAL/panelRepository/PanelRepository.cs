@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.panelRepository;
+namespace PanelApp.DAL.PanelRepository;
 
 public class PanelRepository: IPanelRepository
 {
@@ -94,7 +94,7 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanelByIdWithPanelPage(long panelId)
+    public Panel ReadPanelWithPanelPage(long panelId)
     {
         return _context.Panels
             .Include(p => p.PanelPage)
@@ -121,5 +121,10 @@ public class PanelRepository: IPanelRepository
     {
         return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Include(p => p.CitizenCharacteristic).SingleOrDefault(panel => panel.Id == id);
     }
-
+    
+    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    {
+        return _context.Meetings
+            .Where(m => m.Panel == ReadPanel(id));
+    }
 }
