@@ -1,7 +1,7 @@
-﻿using PanelApp.BL.Domain.citizenpanel;
-using PanelApp.DAL.postRepository;
+﻿using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.DAL.PostRepository;
 
-namespace PanelApp.BL.postManager;
+namespace PanelApp.BL.PostManager;
 
 public class PostManager : IPostManager
 {
@@ -12,9 +12,9 @@ public class PostManager : IPostManager
         _postRepository = postRepository;
     }
 
-    public Post GetPostById(long postId)
+    public Post GetPost(long postId)
     {
-        return _postRepository.ReadPostById(postId);
+        return _postRepository.ReadPost(postId);
     }
 
     public void RemovePost(Post post)
@@ -22,18 +22,34 @@ public class PostManager : IPostManager
         _postRepository.DeletePost(post);
     }
 
-    public Post AddPost(Post post)
+    public Post AddPost(long id, string title, string content, bool isPublic)
     {
-        return _postRepository.CreatePost(post);
+        Post post = new Post
+        {
+            PanelPageId = id,
+            Title = title,
+            Content = content,
+            IsPublic = isPublic,
+            CreatedAt = DateTime.UtcNow
+        };
+        _postRepository.CreatePost(post);
+        return post;
     }
 
-    public IEnumerable<Post> GetPostsByPanelPageId(long panelPageId)
+    public IEnumerable<Post> GetPostsByPanelPage(long panelPageId)
     {
-        return _postRepository.ReadPostsByPanelPageId(panelPageId);
+        return _postRepository.ReadPostsByPanelPage(panelPageId);
     }
 
-    public void UpdatePost(Post post)
+    public Post UpdatePost(long id, string title, string content, bool isPublic)
     {
-        _postRepository.UpdatePost(post);
+        var editPost = _postRepository.ReadPost(id);
+        
+        editPost.Title = title;
+        editPost.Content = content;
+        editPost.IsPublic = isPublic;
+
+        _postRepository.UpdatePost(editPost);
+        return editPost;
     }
 }

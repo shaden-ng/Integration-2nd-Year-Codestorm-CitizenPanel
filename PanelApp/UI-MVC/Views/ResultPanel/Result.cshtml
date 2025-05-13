@@ -1,5 +1,4 @@
-@model PanelApp.BL.Domain.citizenpanel.Panel
-@using System.Text.Json
+@model PanelApp.BL.Domain.citizenPanel.Panel
 
 @{
     ViewBag.Title = "Resultaten van panel";
@@ -9,7 +8,7 @@
 <div class="container py-4">
     <h2 class="mb-4">@Model.Name</h2>
 
-    @if (Model.PanelPage?.Recommendations != null && Model.PanelPage.Recommendations.Any())
+    @if (Model.PanelPage.Recommendations != null && Model.PanelPage.Recommendations.Any())
     {
         <div class="row">
             @foreach (var recommendation in Model.PanelPage.Recommendations)
@@ -19,51 +18,21 @@
                         <div class="card-body">
                             <h5 class="card-title">@recommendation.Title</h5>
                             <p class="card-text">@recommendation.Description</p>
-
-                            @{
-                                int neutralCount = 0, agreeCount = 0, disagreeCount = 0;
-                                int supporterCount = 0, oppositionCount = 0;
-
-                                foreach (var option in recommendation.VoteOptions)
-                                {
-                                    foreach (var vote in option.Votes)
-                                    {
-                                        if (recommendation.SelectedVoteOptionType == "Opinion")
-                                        {
-                                            switch (vote.VoteType.ToUpper())
-                                            {
-                                                case "NEUTRAL": neutralCount += (int)vote.Amount; break;
-                                                case "AGREE": agreeCount += (int)vote.Amount; break;
-                                                case "DISAGREE": disagreeCount += (int)vote.Amount; break;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            switch (vote.VoteType.ToUpper())
-                                            {
-                                                case "SUPPORTER": supporterCount += (int)vote.Amount; break;
-                                                case "OPPOSITION": oppositionCount += (int)vote.Amount; break;
-                                            }
-                                        }
-                                    }
-                                }
-
-                                var chartId = "chart-" + recommendation.Id;
-                                string voteType = recommendation.SelectedVoteOptionType == "Opinion" ? "Opinion" : "Majority";
-
-                                var chartData = voteType == "Opinion"
-                                    ? new { values = new[] { neutralCount, agreeCount, disagreeCount } }
-                                    : new { values = new[] { supporterCount, oppositionCount } };
-
-                                var chartDataJson = JsonSerializer.Serialize(chartData);
+                            
+                            @foreach (var voteOption in recommendation.VoteOptions)
+                            {
+                                <div class="chart-container">
+                                    <canvas id="chart-@recommendation.Id-@voteOption.Id"
+                                            class="chart-canvas"
+                                            data-votetype="@voteOption.VoteOptionType.ToString()"
+                                            data-agree="@voteOption.AgreeCount"
+                                            data-neutral="@voteOption.NeutralCount"
+                                            data-disagree="@voteOption.DisagreeCount"
+                                            data-supporter="@voteOption.SupporterCount"
+                                            data-opposition="@voteOption.OppositionCount">
+                                    </canvas>
+                                </div>
                             }
-
-                            <div class="chart-container">
-                                <canvas id="@chartId"
-                                        class="chart-canvas"
-                                        data-votetype="@voteType"
-                                        data-chartdata='@Html.Raw(chartDataJson)'></canvas>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -77,4 +46,4 @@
 
     <a class="btn btn-secondary mt-4" asp-controller="ResultPanel" asp-action="ResultOverview">Terug naar overzicht</a>
 </div>
-}
+

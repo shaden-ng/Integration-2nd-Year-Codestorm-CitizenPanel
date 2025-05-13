@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user.role;
 
 namespace PanelApp.BL.Domain.user;

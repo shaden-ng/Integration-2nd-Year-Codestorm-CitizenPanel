@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.postRepository;
+namespace PanelApp.DAL.PostRepository;
 
 public class PostRepository : IPostRepository
 {
@@ -21,10 +21,10 @@ public class PostRepository : IPostRepository
         return post;
     }
 
-    public IEnumerable<Post> ReadPostsByPanelPageId(long panelPageId)
+    public IEnumerable<Post> ReadPostsByPanelPage(long id)
     {
         return _context.Posts
-            .Where(p => p.PanelPageId == panelPageId)
+            .Where(p => p.Id == id)
             .ToList();
     }
 
@@ -34,12 +34,12 @@ public class PostRepository : IPostRepository
         _context.SaveChanges();
     }
 
-    public Post ReadPostById(long postId)
+    public Post ReadPost(long id)
     {
         return _context.Posts
             .Include(p => p.PanelPage)
             .ThenInclude(pp => pp.Panel)
-            .FirstOrDefault(p => p.Id == postId);
+            .Single(p => p.Id == id);
     }
 
     public void DeletePost(Post post)

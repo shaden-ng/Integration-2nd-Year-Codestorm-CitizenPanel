@@ -1,9 +1,5 @@
 @using PanelApp.BL.Domain.util
-@using PanelApp.UI.Web
-@model PanelApp.BL.Domain.citizenpanel.PanelPage
-@{
-    Layout = null;
-}
+@model PanelApp.BL.Domain.citizenPanel.PanelPage
 
 <section class="recommendation-section">
     <h3 class="h5">
@@ -28,7 +24,7 @@
                     <div class="mb-2">
                         @if (recommendation.IsActive())
                         {
-                            <span class="badge bg-success countdown-badge"
+                            <span class="badge bg-success countdown-badge" 
                                   data-enddate="@recommendation.Period.EndDate.ToString("o")">
                                 @recommendation.TimeRemaining
                             </span>
@@ -41,8 +37,9 @@
 
                     @foreach (var voteOption in recommendation.VoteOptions)
                     {
-                        <p class="mt-2">Stemoptie: <strong>@(voteOption.VoteOptionType == VoteOptionType.MAJORITY ? "Meerderheid" : "Mening")</strong></p>
-
+                        <p class="mt-2">
+                            Stemoptie: <strong>@(voteOption.VoteOptionType == VoteOptionType.MAJORITY ? "Meerderheid" : "Mening")</strong>
+                        </p>
                         @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("panelmember") && recommendation.IsActive())
                         {
                             <div class="vote-buttons">
@@ -68,7 +65,8 @@
                                     </button>
                                 }
                             </div>
-                            <div class="vote-result" id="vote-result-@voteOption.Id"></div>
+
+                    <div class="vote-result" id="vote-result-@voteOption.Id"></div>
                         }
                         else if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") || User.IsInRole("admin") && recommendation.IsActive())
                         {
@@ -77,16 +75,16 @@
                                 @if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
                                 {
                                     <ul class="list-unstyled">
-                                        <li>Voorstanders: <strong>@voteOption.Votes.Count(v => v.VoteType == "SUPPORTER")</strong></li>
-                                        <li>Tegenstanders: <strong>@voteOption.Votes.Count(v => v.VoteType == "OPPOSITION")</strong></li>
+                                        <li>Voorstanders: <strong id="supporter-@voteOption.Id">@voteOption.SupporterCount</strong></li>
+                                        <li>Tegenstanders: <strong id="opposition-@voteOption.Id">@voteOption.OppositionCount</strong></li>
                                     </ul>
                                 }
                                 else if (voteOption.VoteOptionType == VoteOptionType.OPINION)
                                 {
                                     <ul class="list-unstyled">
-                                        <li>Eens: <strong>@voteOption.Votes.Count(v => v.VoteType == "AGREE")</strong></li>
-                                        <li>Neutraal: <strong>@voteOption.Votes.Count(v => v.VoteType == "NEUTRAL")</strong></li>
-                                        <li>Oneens: <strong>@voteOption.Votes.Count(v => v.VoteType == "DISAGREE")</strong></li>
+                                        <li>Eens: <strong id="agree-@voteOption.Id">@voteOption.AgreeCount</strong></li>
+                                        <li>Neutraal: <strong id="neutral-@voteOption.Id">@voteOption.NeutralCount</strong></li>
+                                        <li>Oneens: <strong id="disagree-@voteOption.Id">@voteOption.DisagreeCount</strong></li>
                                     </ul>
                                 }
                             </div>

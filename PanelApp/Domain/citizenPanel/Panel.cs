@@ -5,7 +5,7 @@ using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 
-namespace PanelApp.BL.Domain.citizenpanel;
+namespace PanelApp.BL.Domain.citizenPanel;
 
 public class Panel
 {

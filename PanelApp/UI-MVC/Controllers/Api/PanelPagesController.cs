@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.meetingManager;
-using PanelApp.BL.Domain.meeting;
+using Microsoft.CodeAnalysis.Elfie.Diagnostics;
+using PanelApp.BL.Domain.util;
+using PanelApp.BL.MeetingManager;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
@@ -10,26 +11,26 @@ namespace PanelApp.UI.Web.Controllers.Api;
 [Route("api/votes")]
 public class PanelPagesController : ControllerBase
 {
+    private readonly ILogger<PanelPagesController> _logger;
     private readonly IMeetingManager _meetingManager;
 
-    public PanelPagesController(IMeetingManager meetingManager)
+    public PanelPagesController(ILogger<PanelPagesController> logger, IMeetingManager meetingManager)
     {
+        _logger = logger;
         _meetingManager = meetingManager;
     }
     
-    [Authorize(Roles = "panelmember")]
     [HttpPost]
     public IActionResult AddVote(VoteDto voteDto)
     {
-        var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
-        //TODO vote linken met voteoption
-        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDto.VoteType);
-        
-        return Ok(new VoteDto
+        if (!Enum.TryParse(voteDto.VoteType, out VoteDetailType voteDetailType))
         {
-            VoteType = vote.VoteType,
-            Amount = vote.Amount
-        });
+            return BadRequest("Ongeldig stemtype");
+        }
+    
+        var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
+        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDetailType);
+        return Ok(new VoteDto { VoteType = vote.VoteDetailType.ToString(), Amount = vote.Amount });
     }
 
 }

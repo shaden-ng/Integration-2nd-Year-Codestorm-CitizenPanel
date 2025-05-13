@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.panelRepository;
+namespace PanelApp.DAL.PanelRepository;
 
 public class PanelRepository: IPanelRepository
 {
@@ -42,7 +42,9 @@ public class PanelRepository: IPanelRepository
 
     public Panel ReadPanelWithPanelManager(long panelId)
     {
-        return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
+        return _context.Panels
+            .Include(p => p.PanelManager)
+            .Single(p => p.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage()
@@ -55,9 +57,10 @@ public class PanelRepository: IPanelRepository
      * Users
      */
 
-    public Panel ReadPanel(long panelId)
+    public Panel ReadPanel(long id)
     {
-        return _context.Panels.Single(panel => panel.Id == panelId);
+        return _context.Panels
+            .Single(panel => panel.Id == id);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
@@ -94,16 +97,18 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanelByIdWithPanelPage(long panelId)
+    public Panel ReadPanelWithPanelPage(long id)
     {
         return _context.Panels
             .Include(p => p.PanelPage)
-            .Single(panel => panel.Id == panelId);
+            .Single(panel => panel.Id == id);
+
     }
 
     public Organization ReadOrgByUserName(string userId)
     {
-        return _context.Organizations.SingleOrDefault(org => org.Username == userId);
+        return _context.Organizations
+            .SingleOrDefault(org => org.Username == userId);
     }
 
     public void CreateOrg(Organization organization)
@@ -114,12 +119,16 @@ public class PanelRepository: IPanelRepository
 
     public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
-        return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
+        return _context.AdminPlatform
+            .Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
     
-    public Panel ReadPanelWithPanelCriteria(int id)
+    public Panel ReadPanelWithPanelCriteria(long id)
     {
-        return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Single(panel => panel.Id == id);
+        return _context.Panels.Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.AnswerOptions)
+            .Single(panel => panel.Id == id);
     }
 
     public IEnumerable<Meeting> ReadPanelMeetings(int id)

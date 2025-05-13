@@ -1,11 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.meetingRepository;
+namespace PanelApp.DAL.MeetingRepository;
 
 public class MeetingRepository : IMeetingRepository
 {
@@ -60,14 +58,14 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
     
-    public Recommendation ReadRecommendationWithVoteOptionsById(long id)
+    public Recommendation ReadRecommendationWithVoteOptions(long id)
     {
         return _context.Recommendations
             .Include(r => r.VoteOptions)
             .FirstOrDefault(r => r.Id == id);
     }
 
-    public VoteOption ReadVoteOptionWithVotesById(long id)
+    public VoteOption ReadVoteOptionWithVotes(long id)
     {
         return _context.VoteOptions
             .Include(v => v.Votes)

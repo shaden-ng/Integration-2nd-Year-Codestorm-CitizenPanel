@@ -79,10 +79,8 @@ export function initializeCountdownTimers(): void {
     });
 }
 
-// Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', initializeCountdownTimers);
 
-// Export for unit tests
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         initializeCountdownTimers,

@@ -1,4 +1,4 @@
-﻿namespace PanelApp.BL.Domain.citizenpanel;
+﻿namespace PanelApp.BL.Domain.citizenPanel;
 
 public class Post
 {

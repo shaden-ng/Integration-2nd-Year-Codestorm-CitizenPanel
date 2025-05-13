@@ -1,6 +1,6 @@
 ﻿using PanelApp.BL.Domain.selection;
 
-namespace PanelApp.DAL.criteriaRepository;
+namespace PanelApp.DAL.CriteriaRepository;
 
 public interface ICriteriaRepository
 {

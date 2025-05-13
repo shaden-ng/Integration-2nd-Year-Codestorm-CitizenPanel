@@ -1,12 +1,12 @@
-﻿using PanelApp.BL.Domain.citizenpanel;
+﻿using PanelApp.BL.Domain.citizenPanel;
 
-namespace PanelApp.DAL.postRepository;
+namespace PanelApp.DAL.PostRepository;
 
 public interface IPostRepository
 {
-    Post CreatePost(Post post);
-    IEnumerable<Post>ReadPostsByPanelPageId(long panelPageId);
-    void UpdatePost(Post post);
-    Post ReadPostById(long postId);
-    void DeletePost(Post post);
+    public Post CreatePost(Post post);
+    public IEnumerable<Post> ReadPostsByPanelPage(long id);
+    public void UpdatePost(Post post);
+    public Post ReadPost(long id);
+    public void DeletePost(Post post);
 }

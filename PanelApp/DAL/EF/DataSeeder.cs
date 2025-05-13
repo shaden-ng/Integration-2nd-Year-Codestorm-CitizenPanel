@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
@@ -86,7 +86,6 @@ public class DataSeeder
         
         Organization markOrganization = new Organization
         {
-            // Id = 1,
             Username = "mark@kdg.be",
             Password = "Password123*",
             OrganizationName = "CodeStorm",
@@ -192,33 +191,33 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization
         };
+        
+        Recommendation recommendation1 = new Recommendation
+        {
+            Title = "Aanbeveling voor duurzame energie",
+            Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
+            Status = Status.ACTIVE,
+            SelectedVoteOptionType = VoteOptionType.OPINION, 
+            Period = new Period
+            {
+                StartDate = DateTime.UtcNow,
+                EndDate = DateTime.UtcNow.AddDays(7)
+            },
+            VoteOptions = new List<VoteOption>
+            {
+                new VoteOption
+                {
+                    VoteOptionType = VoteOptionType.OPINION,
+                    AgreeCount = 0,
+                    DisagreeCount = 0,
+                    NeutralCount = 0
+                }
+            }
+        };
+        
+        context.Recommendations.Add(recommendation1);
+        context.SaveChanges();
 
-        // PanelPage panelPage1 = new PanelPage
-        // {
-        //     Title = "Test aanbeveling",
-        //     Description = "Test aanbeveling",
-        //     Status = Status.ACTIVE,
-        //     Recommendations = new List<Recommendation>()
-        // };
-        //
-        // Recommendation recommendation1 = new Recommendation
-        // {
-        //     Title = "recommendation",
-        //     Description = "recommendation",
-        //     Status = Status.ACTIVE,
-        //     VoteOptions = new List<VoteOption>()
-        // };
-        
-        // context.PanelPages.Add(panelPage1);
-        // context.Recommendations.Add(recommendation1);
-        // context.SaveChanges();
-        
-    // public long Id { get; set; }
-    // public string Title { get; set; }
-    // public string Description { get; set; }
-    // public Status Status { get; set; }
-    // public ICollection<VoteOption> VoteOptions { get; set; } 
-    
         var informationTypes = new[]
         {
             InformationType.DOCUMENT, InformationType.IMAGE,
@@ -240,16 +239,16 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                // Title = $"{panels[i].Name}",
-                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
-                Panel = panels[i] // ✅ EF will auto-bind by FK
+                Panel = panels[i]
             };
 
             panelPages.Add(panelPage);
         }
+
+        panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
         context.SaveChanges(); // ✅ Save to get PanelPage IDs
@@ -547,22 +546,22 @@ public class DataSeeder
         {
             var answerOptions1 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "Option 1", Weight = 10 },
-                new AnswerOption { Description = "Option 2", Weight = 20 },
-                new AnswerOption { Description = "Option 3", Weight = 30 }
+                new AnswerOption { Description = "Burgerpanel", Weight = 10 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 30 }
             };
 
             var answerOptions2 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "Option A", Weight = 15 },
-                new AnswerOption { Description = "Option B", Weight = 25 },
-                new AnswerOption { Description = "Option C", Weight = 35 }
+                new AnswerOption { Description = "2500 of minder", Weight = 15 },
+                new AnswerOption { Description = "tussen 3500 en 4500", Weight = 25 },
+                new AnswerOption { Description = "meer dan 4500", Weight = 35 }
             };
 
             var questions = new List<Question>
             {
-                new Question { Description = "What is your preferred approach?", Options = answerOptions1 },
-                new Question { Description = "What is your budget range?", Options = answerOptions2 }
+                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptions1 },
+                new Question { Description = "Wat is je budget?", Options = answerOptions2 }
             };
 
             context.Questions.AddRange(questions);
@@ -593,7 +592,7 @@ public class DataSeeder
                 new Suggestion
                 {
                     Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
-                    SuggestedPolicy = "Co-creatieproces met stakeholders",
+                        SuggestedPolicy = "Co-creatieproces met stakeholders",
                     SuggestedProcess = "Diepgaand traject met workshops en iteraties",
                     Budget = 3500,
                     MinAverageWeight = 15
