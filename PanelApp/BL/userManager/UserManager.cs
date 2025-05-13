@@ -1,8 +1,8 @@
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
-using PanelApp.DAL.userRepository;
+using PanelApp.DAL.UserRepository;
 
-namespace PanelApp.BL.userManager;
+namespace PanelApp.BL.UserManager;
 
 public class UserManager: IUserManager
 {
@@ -15,14 +15,14 @@ public class UserManager: IUserManager
 
     public Candidate GetCandidateById(long id)
     {
-        return _userRepository.ReadCandidateById(id);
+        return _userRepository.ReadCandidate(id);
     }
     
     public Candidate AddCandidate(long id)
     {
-        var candidate = _userRepository.ReadCandidateById(id);
+        var candidate = _userRepository.ReadCandidate(id);
         
-        var criteria = Enum.GetName(typeof(SurveyType), candidate.Id) ?? "Onbekend";
+        var criteria = Enum.GetName(typeof(SurveyType), candidate.Id);
 
         var cand = new Candidate
         {
@@ -59,13 +59,23 @@ public class UserManager: IUserManager
         _userRepository.UpdateCandidate(candidate, securityCode);
     }
 
-    public PanelMember GetPanelMemberById(long id)
+    public PanelMember GetPanelMember(long id)
     {
-        return _userRepository.ReadPanelMemberById(id);
+        return _userRepository.ReadPanelMember(id);
     }
     
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics)
     {
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);
+    }
+    
+    public PanelMember GetPanelMemberByUserName(string userName)
+    {
+        if (string.IsNullOrEmpty(userName)) return null;
+
+        var user = _userRepository.ReadUserByUserName(userName);
+        if (user == null) return null;
+
+        return _userRepository.ReadPanelMemberByUserId(user.Id);
     }
 }

@@ -1,6 +1,5 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
 
 namespace PanelApp.BL.Domain.suggestion;
 

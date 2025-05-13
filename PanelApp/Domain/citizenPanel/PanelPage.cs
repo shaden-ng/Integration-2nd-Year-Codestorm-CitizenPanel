@@ -1,14 +1,12 @@
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 
-namespace PanelApp.BL.Domain.citizenpanel;
+namespace PanelApp.BL.Domain.citizenPanel;
 
 public class PanelPage
 {
     public long Id { get; set; }
     public InformationType InformationType { get; set; }
-    // public string Title { get; set; }
-    // public string Description { get; set; }
     public Status Status { get; set; }
     public ICollection<Recommendation> Recommendations { get; set; }
     // public ICollection<Report> Report { get; set; }

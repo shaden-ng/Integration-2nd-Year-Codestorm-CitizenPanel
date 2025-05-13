@@ -1,6 +1,6 @@
 using PanelApp.BL.Domain.selection;
 
-namespace PanelApp.BL.emailmanager;
+namespace PanelApp.BL.Emailmanager;
 
 public interface IEmailManager
 {

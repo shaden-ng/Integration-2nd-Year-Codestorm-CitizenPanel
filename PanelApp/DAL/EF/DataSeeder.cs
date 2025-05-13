@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
@@ -88,7 +88,6 @@ public class DataSeeder
         
         Organization markOrganization = new Organization
         {
-            // Id = 1,
             Username = "mark@kdg.be",
             Password = "Password123*",
             OrganizationName = "CodeStorm",
@@ -185,33 +184,33 @@ public class DataSeeder
             LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization
         };
+        
+        Recommendation recommendation1 = new Recommendation
+        {
+            Title = "Aanbeveling voor duurzame energie",
+            Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
+            Status = Status.ACTIVE,
+            SelectedVoteOptionType = VoteOptionType.OPINION, 
+            Period = new Period
+            {
+                StartDate = DateTime.UtcNow,
+                EndDate = DateTime.UtcNow.AddDays(7)
+            },
+            VoteOptions = new List<VoteOption>
+            {
+                new VoteOption
+                {
+                    VoteOptionType = VoteOptionType.OPINION,
+                    AgreeCount = 0,
+                    DisagreeCount = 0,
+                    NeutralCount = 0
+                }
+            }
+        };
+        
+        context.Recommendations.Add(recommendation1);
+        context.SaveChanges();
 
-        // PanelPage panelPage1 = new PanelPage
-        // {
-        //     Title = "Test aanbeveling",
-        //     Description = "Test aanbeveling",
-        //     Status = Status.ACTIVE,
-        //     Recommendations = new List<Recommendation>()
-        // };
-        //
-        // Recommendation recommendation1 = new Recommendation
-        // {
-        //     Title = "recommendation",
-        //     Description = "recommendation",
-        //     Status = Status.ACTIVE,
-        //     VoteOptions = new List<VoteOption>()
-        // };
-        
-        // context.PanelPages.Add(panelPage1);
-        // context.Recommendations.Add(recommendation1);
-        // context.SaveChanges();
-        
-    // public long Id { get; set; }
-    // public string Title { get; set; }
-    // public string Description { get; set; }
-    // public Status Status { get; set; }
-    // public ICollection<VoteOption> VoteOptions { get; set; } 
-    
         var informationTypes = new[]
         {
             InformationType.DOCUMENT, InformationType.IMAGE,
@@ -233,16 +232,16 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                // Title = $"{panels[i].Name}",
-                // Description = content,
                 InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
-                Panel = panels[i] // ✅ EF will auto-bind by FK
+                Panel = panels[i]
             };
 
             panelPages.Add(panelPage);
         }
+
+        panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
         context.SaveChanges(); // ✅ Save to get PanelPage IDs

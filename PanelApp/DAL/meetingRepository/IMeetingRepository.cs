@@ -1,16 +1,16 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 
-namespace PanelApp.DAL.meetingRepository;
+namespace PanelApp.DAL.MeetingRepository;
 
 public interface IMeetingRepository
 {
-    PanelPage CreatePanelPage(PanelPage panelPage);
-    Recommendation CreateRecommendation(Recommendation recommendation);
-    PanelPage ReadPanelPage(long panelPageId);
+    public PanelPage CreatePanelPage(PanelPage panelPage);
+    public Recommendation CreateRecommendation(Recommendation recommendation);
+    public PanelPage ReadPanelPage(long panelPageId);
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id);
-    void CreateVoteOption(VoteOption voteOption);
-    Recommendation ReadRecommendationWithVoteOptionsById(long id);
-    VoteOption ReadVoteOptionWithVotesById(long id);
-    void CreateVote(Vote vote);
+    public void CreateVoteOption(VoteOption voteOption);
+    public Recommendation ReadRecommendationWithVoteOptions(long id);
+    public VoteOption ReadVoteOptionWithVotes(long id);
+    public void CreateVote(Vote vote);
 }

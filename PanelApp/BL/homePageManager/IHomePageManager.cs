@@ -1,12 +1,10 @@
 ﻿using PanelApp.BL.Domain.HomePage;
 
-namespace PanelApp.BL.homePageManager;
+namespace PanelApp.BL.HomePageManager;
 
 public interface IHomePageManager
 {
-    IEnumerable<HomePageContent> GetAllContents();
-
-    HomePageContent GetContentById(string sectionKey);
-
-    void UpdateContent(HomePageContent content);
+    public IEnumerable<HomePageContent> GetAllContents();
+    public HomePageContent GetContentById(string sectionKey);
+    public void UpdateContent(HomePageContent content);
 }

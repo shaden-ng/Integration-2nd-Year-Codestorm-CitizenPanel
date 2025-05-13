@@ -1,11 +1,11 @@
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
-using PanelApp.DAL.panelRepository;
+using PanelApp.DAL.PanelRepository;
 using SQLitePCL;
 
-namespace PanelApp.BL.panelManager;
+namespace PanelApp.BL.PanelManager;
 
 public class PanelManager: IPanelManager
 {
@@ -38,15 +38,17 @@ public class PanelManager: IPanelManager
         _repository.DeletePanel(panelId);
     }
 
-    public Panel ChangePanel(long panelId, string name, int size, string logo)
+    public Panel UpdatePanel(long id, string name, string description, int size, string logo)
     {
-        Panel outdatedPanel = GetPanelWithPanelManager(panelId);
-        outdatedPanel.Name = name;
-        outdatedPanel.Size = size;
-        outdatedPanel.Logo = logo;
+        var editPanel = GetPanelWithPanelManager(id);
+
+        editPanel.Name = name;
+        editPanel.Description = description;
+        editPanel.Size = size;
+        editPanel.Logo = logo;
         
-        //TODO validate
-        return _repository.UpdatePanel(outdatedPanel);
+        _repository.UpdatePanel(editPanel);
+        return editPanel;
     }
 
     private Panel GetPanelWithPanelManager(long panelId)
@@ -61,7 +63,7 @@ public class PanelManager: IPanelManager
 
     public Panel GetPanelWithPanelPage(long panelId)
     {
-        return _repository.ReadPanelByIdWithPanelPage(panelId);
+        return _repository.ReadPanelWithPanelPage(panelId);
     }
 
     public Panel GetPanel(long panelId)
@@ -72,11 +74,6 @@ public class PanelManager: IPanelManager
     public IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail)
     {
         return _repository.ReadPanelsWithPanelPageByOrganization(organizationEmail);
-    }
-
-    public void UpdatePanel(Panel panel)
-    {   
-        _repository.UpdatePanel(panel);
     }
     
     public Organization GetOrgByUsername(string userId)

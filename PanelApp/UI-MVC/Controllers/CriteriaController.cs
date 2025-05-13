@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.invitationManager;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.InvitationManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;

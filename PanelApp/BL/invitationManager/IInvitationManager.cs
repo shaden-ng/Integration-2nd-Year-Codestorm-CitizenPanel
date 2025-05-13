@@ -5,15 +5,14 @@ namespace PanelApp.BL.InvitationManager;
 
 public interface IInvitationManager
 {
-    Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status);
-    bool VerifyCode(string securityCode);
-    Invitation GetInvitation(long id);
-    IEnumerable<Invitation> GetAllInvitations();
-    void ChangeInvitation(Invitation invitation);
-    void RemoveInvitation(long id);
-    byte[] GenerateQrCode(string url);
-    
-    Invitation GetInvitationWithCandidateBySecurityCode(string securityCode);
-    Invitation GetInvitationByCandidate(Candidate candidate);
-    bool CloseInvitation(Invitation invitation);
+    public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status);
+    public bool VerifyCode(string securityCode);
+    public Invitation GetInvitation(long id);
+    public IEnumerable<Invitation> GetAllInvitations();
+    public void ChangeInvitation(Invitation invitation);
+    public void RemoveInvitation(long id);
+    public byte[] GenerateQrCode(string url);
+    public Invitation GetInvitationWithCandidateBySecurityCode(string securityCode);
+    public Invitation GetInvitationByCandidate(Candidate candidate);
+    public bool CloseInvitation(Invitation invitation);
 }

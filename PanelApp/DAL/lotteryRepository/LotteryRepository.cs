@@ -1,7 +1,7 @@
 ﻿using PanelApp.BL.Domain.selection;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.lotteryRepository;
+namespace PanelApp.DAL.LotteryRepository;
 
 public class LotteryRepository : ILotteryRepository
 {

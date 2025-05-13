@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.lotteryManager;
+using PanelApp.BL.LotteryManager;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 

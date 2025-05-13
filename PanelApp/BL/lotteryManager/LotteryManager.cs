@@ -1,9 +1,9 @@
 ﻿using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
-using PanelApp.BL.userManager;
-using PanelApp.DAL.lotteryRepository;
+using PanelApp.BL.UserManager;
+using PanelApp.DAL.LotteryRepository;
 
-namespace PanelApp.BL.lotteryManager;
+namespace PanelApp.BL.LotteryManager;
 
 public class LotteryManager : ILotteryManager
 {

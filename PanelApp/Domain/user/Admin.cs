@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user.role;
 using PanelApp.BL.Domain.util;

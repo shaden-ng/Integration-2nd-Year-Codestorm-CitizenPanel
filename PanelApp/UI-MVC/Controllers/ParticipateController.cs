@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.BL.InvitationManager;
-using PanelApp.BL.userManager;
+using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
@@ -71,49 +71,31 @@ public class ParticipateController : Controller
     public IActionResult VerifySecurityCode(string securityCode)
     {
         if (string.IsNullOrWhiteSpace(securityCode))
-        {
-            ModelState.AddModelError("", "Please enter a security code.");
-            return View("SecurityCheck");
-        }
+            return Error("Please enter a security code.");
 
-        // Get the invitation first to check specific conditions
         var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(securityCode);
-    
-        if (invitation == null)
-        {
-            ModelState.AddModelError("", "Invalid security code. Please check and try again.");
-            return View("SecurityCheck");
-        }
+        if (invitation == null || !_invitationManager.VerifyCode(securityCode))
+            return Error("Invalid security code. Please check and try again.");
 
-        // Check specific conditions and return appropriate messages
         if (invitation.Status == Status.USED)
-        {
-            ModelState.AddModelError("", "This invitation has already been used.");
-            return View("SecurityCheck");
-        }
+            return Error("This invitation has already been used.");
 
         var now = DateTime.UtcNow;
         if (now < invitation.Period.StartDate)
-        {
-            ModelState.AddModelError("", $"This invitation is not yet valid. It will be active from {invitation.Period.StartDate.ToString("dd/MM/yyyy")}.");
-            return View("SecurityCheck");
-        }
+            return Error($"This invitation is not yet valid. It will be active from {invitation.Period.StartDate:dd/MM/yyyy}.");
 
         if (now > invitation.Period.EndDate)
-        {
-            ModelState.AddModelError("", $"This invitation has expired since {invitation.Period.EndDate.ToString("dd/MM/yyyy")}.");
-            return View("SecurityCheck");
-        }
-
-        if (!_invitationManager.VerifyCode(securityCode))
-        {
-            ModelState.AddModelError("", "Invalid security code. Please check and try again.");
-            return View("SecurityCheck");
-        }
+            return Error($"This invitation has expired since {invitation.Period.EndDate:dd/MM/yyyy}.");
 
         return RedirectToAction("Index", new { code = securityCode });
-    }
 
+        IActionResult Error(string message)
+        {
+            ModelState.AddModelError("", message);
+            return View("SecurityCheck");
+        }
+    }
+    
     [HttpGet]
     public IActionResult Index(string code)
     {

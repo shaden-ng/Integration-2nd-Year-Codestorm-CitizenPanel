@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.selection;
+using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.selectionRepository;
-using BL.Domain.selection;
-using EF;
+namespace PanelApp.DAL.SelectionRepository;
 
 public class InvitationRepository : IInvitationRepository
 {
@@ -21,10 +21,14 @@ public class InvitationRepository : IInvitationRepository
         _context.Invitations.Add(invitation);
         _context.SaveChanges();
     }
+    
     public Invitation ReadInvitationWithPeriod(long id)
     {
-        return _context.Invitations.Include(i => i.Period).Single(i => i.Id == id);
+        return _context.Invitations
+            .Include(i => i.Period)
+            .Single(i => i.Id == id);
     }
+    
     public IEnumerable<Invitation> ReadAllInvitations()
     {
         return _context.Invitations.ToList();
@@ -59,7 +63,8 @@ public class InvitationRepository : IInvitationRepository
 
     public Invitation ReadInvitationByCandidate(Candidate candidate)
     {
-        return _context.Invitations.SingleOrDefault(i => i.Candidate == candidate);
+        return _context.Invitations
+            .SingleOrDefault(i => i.Candidate == candidate);
     }
 
     public Candidate ReadCandidateById(long candidateId)

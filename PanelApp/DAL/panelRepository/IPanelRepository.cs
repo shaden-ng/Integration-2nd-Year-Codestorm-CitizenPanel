@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
-using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 
-namespace PanelApp.DAL.panelRepository;
+namespace PanelApp.DAL.PanelRepository;
 
 public interface IPanelRepository
 {
@@ -12,9 +12,9 @@ public interface IPanelRepository
     public Panel UpdatePanel(Panel panel);
     void DeletePanel(long panelId);
     public void CreatePanel(Panel panel);
-    public Panel ReadPanelWithPanelManager(long panelId);
+    public Panel ReadPanelWithPanelManager(long id);
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage();
-    public Panel ReadPanelByIdWithPanelPage(long panelId);
+    public Panel ReadPanelWithPanelPage(long id);
     public Panel ReadPanel(long panelId);
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
 
@@ -33,5 +33,5 @@ public interface IPanelRepository
      * AdminPlatforms
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
-    public Panel ReadPanelWithPanelCriteria(int id);
+    public Panel ReadPanelWithPanelCriteria(long id);
 }
