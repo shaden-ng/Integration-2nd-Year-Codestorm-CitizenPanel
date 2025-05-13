@@ -112,7 +112,7 @@
                     foreach (var meeting in Model.Panel.Meetings)
                     {
                         <div class="card shadow-lg rounded-4 border-0 mb-5">
-                            <p>Meeting</p>
+                            <h3 class="h5 text-primary">Meeting</h3>
                             <form asp-action="Upload" method="post" enctype="multipart/form-data">
                                 <label for="fileUpload">Upload your reports:</label>
                                 <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
@@ -124,15 +124,17 @@
                             @if (!meeting.Files.IsNullOrEmpty())
                             {
                                 <p>Beschikbare reports</p>
-                                foreach (var file in meeting.Files)
-                                {
-                                    <div>
-                                        <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
-                                        <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name">
+                                <div class = "d-flex justify-content-center p-4">
+                                    @foreach (var file in meeting.Files)
+                                    {
+                                    
+                                        <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name" class="d-flex flex-column align-items-center text-center p-2 bg-dark-subtle rounded">
+                                            <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
                                             Download @file.Name
                                         </a>
-                                    </div>
-                                }
+                                    }
+                                </div>
+                                <h4 class="h5">Summary</h4>
                                 <p>@meeting.Summary</p>
                             }
                         </div>

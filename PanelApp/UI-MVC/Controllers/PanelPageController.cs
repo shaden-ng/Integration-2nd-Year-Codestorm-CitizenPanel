@@ -218,6 +218,7 @@ public class PanelPageController : Controller
                 string filePath = Path.Combine(uploadDir, fileName);
                 await using var fileStream = new FileStream(filePath, FileMode.Create);
                 await file.CopyToAsync(fileStream);
+                //Adding files to Meeting
                 File uploadedFile = new File
                 {
                     Name = file.FileName,
@@ -227,14 +228,14 @@ public class PanelPageController : Controller
             }
         }
         //DISABLE THE SUMMARIZE WHEN TESTING.
-        meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
+        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
         _meetingManager.UpdateMeeting(meeting);
         var panel = _meetingManager.GetPanelFromMeeting(meetingId);
         return RedirectToAction("Index", new {panelId = panel.Id});
     }
 
     [Authorize (Roles = "organization, panelmember")]
-    [HttpGet()]
+    [HttpGet]
     public IActionResult Download(string filePath, string fileName)
     {
         var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
