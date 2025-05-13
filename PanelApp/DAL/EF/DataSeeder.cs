@@ -12,7 +12,6 @@ public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
     {
-        
         // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
@@ -69,20 +68,19 @@ public class DataSeeder
         
         Admin admin = new Admin
         {
-            // Id = 456,
-            Password = "Delim9%",
-            Username = "shaden@kdg.be",
-            Name = fullNameShaden,
+            Password = "123456",
+            Username = "mark@kdg.be",
+            Name = fullNameMark,
             AdminPlatform = new AdminPlatform()
         };
 
         AdminPlatform adminPlatform = new AdminPlatform
         {
-            // Id = 1,
             Admins = new List<Admin>(),
             Organizations = new List<Organization>()
         };
-        
+        context.AdminPlatform.Add(adminPlatform);
+        context.SaveChanges();
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
         
@@ -97,13 +95,13 @@ public class DataSeeder
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
-            Password = "Delim9%",
+            Password = "Password123*",
             AdminPlatform = adminPlatform
         };
         context.Organizations.Add(markOrganization);
@@ -120,7 +118,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-
+        
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -172,8 +170,17 @@ public class DataSeeder
         };
 
         context.Panels.AddRange(panels);
+        
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
+
+        //Creating & saving a meeting
+        Meeting meeting1 = new Meeting
+        {
+            Panel = panels[0]
+        };
+        context.Meetings.Add(meeting1);
+        context.SaveChanges();
 
         Panel panel = new Panel
         {
@@ -353,6 +360,12 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
+                
+        //Characteristic seeding
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
         
         Candidate ka = new Candidate
         {
@@ -363,7 +376,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = "FDSE6574",
+            AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate said = new Candidate
@@ -375,7 +389,8 @@ public class DataSeeder
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = "CA885EF7"
+            AccessCode = new AccessCode(),
+            Characteristics= new List<CitizenCharacteristic>{male, driver}
         };
         
         Candidate shaden = new Candidate
@@ -387,23 +402,59 @@ public class DataSeeder
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = "vCdE0923"
+            AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic>{male, biker}
         };
 
         /*
          * Database seeding
          */
-
-        // context.AdminPlatform.Add(adminPlatform);
-        // context.Organizations.Add(organization);
-        context.Panels.Add(panel);
         
+        context.Panels.Add(panel);
+
+        context.Characteristics.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
         
+        //Seeding to test lottery
+        context.Candidates.AddRange(
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, driver}
+            },
+            new Candidate
+            {
+                Characteristics = new List<CitizenCharacteristic>{female, biker}
+            });
+        
         context.SaveChanges();
+
         /*
          *
          */

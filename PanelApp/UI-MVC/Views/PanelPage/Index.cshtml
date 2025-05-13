@@ -26,7 +26,7 @@
             <div class="card shadow-lg rounded-4 border-0 mb-5">
                 <div class="card-header bg-primary bg-opacity-10 py-3 border-0">
                     <h3 class="card-title text-center text-dark mb-0">
-                        <i class="bi bi-tools me-2"></i>Hulpmiddelen voor jouw bijdrage
+                        <i class="bi bi-tools me-2"></i>"Hulpmiddelen voor jouw bijdrage"
                     </h3>
                 </div>
                 <div class="card-body p-4 p-md-5">
@@ -97,7 +97,28 @@
                     </div>
                 </div>
             </div>
-            
+            <!-- Meeting Section -->
+            <div class="mb-5">
+                <h2 class="h4">Meetings</h2>
+                
+                @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
+                {
+                    //TODO: Organizations can add meetings.
+                    //TODO: Make this not look terrible.
+                    foreach (var meeting in Model.Panel.Meetings)
+                    {
+                        <div>MEETING</div>
+                        <form action="PanelPage/Upload" method="post" enctype="multipart/form-data">
+                            <label for="fileUpload">Upload your reports:</label>
+                            <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
+                            <button type="submit">Upload</button>
+                            <input type="hidden" id="panelId" name="panelId" value="@Model.Panel.Id"/>
+                        </form>
+                        <p>@meeting.Summary</p>
+                    }
+                }
+            </div>
+
             <!-- Discussion Forum Section -->
             <div class="mb-5">
                 <h2 class="h4 text-primary mb-4 border-bottom pb-2">Discussieforum</h2>

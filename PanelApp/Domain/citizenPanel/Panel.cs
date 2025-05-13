@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
@@ -29,6 +30,7 @@ public class Panel
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public PanelPage PanelPage { get; set; }
+    public ICollection<Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
     public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }

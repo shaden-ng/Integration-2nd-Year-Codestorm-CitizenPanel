@@ -1,3 +1,5 @@
+using System.Collections;
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 
@@ -14,4 +16,5 @@ public class PanelPage
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
+    // Foreign key
 }

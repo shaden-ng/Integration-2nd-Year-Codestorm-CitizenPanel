@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
+using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
-
 namespace PanelApp.DAL.PanelRepository;
 
 public interface IPanelRepository
@@ -33,5 +33,7 @@ public interface IPanelRepository
      * AdminPlatforms
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
+    public IEnumerable<Meeting> ReadPanelMeetings(int id);
+    
     public Panel ReadPanelWithPanelCriteria(long id);
 }

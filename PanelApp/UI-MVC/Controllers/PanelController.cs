@@ -100,7 +100,6 @@ public class PanelController: Controller
     {
         return View();
     }
-    
     private string ProcessLogoUpload(IFormFile logoFile, string existingLogoPath)
     {
         if (logoFile == null)

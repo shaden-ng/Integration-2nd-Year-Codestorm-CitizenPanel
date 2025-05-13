@@ -32,4 +32,5 @@ public class PanelPagesController : ControllerBase
         var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDetailType);
         return Ok(new VoteDto { VoteType = vote.VoteDetailType.ToString(), Amount = vote.Amount });
     }
+
 }
