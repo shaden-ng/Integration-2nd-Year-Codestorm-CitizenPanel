@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.invitationManager;
 using PanelApp.BL.panelManager;
 using PanelApp.UI.Web.Models;
@@ -32,30 +33,40 @@ public class MyPanelController : Controller
         return View();
     }
 
-    [HttpGet]
-    public IActionResult Details(int id)
+    [HttpGet] //todo VERWIJDEREN
+    public IActionResult Details(long panelId)
     {
-        var panel = _manager.GetPanelWithPanelCriteria(id);
+        var panel = _manager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
         return View(panel);
     }
     
     [HttpPost]
     public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
-        if (!ModelState
-                .IsValid) //check if the object is not valid using the validation set by validation keywords and costum
+        if (!ModelState.IsValid) //check if the object is not valid using the validation set by validation keywords and costun
         {
             return View();
         }
 
         string stringFileName = UploadFile(panel.Logo);
-        
-        // TODO replace username var with this when identity user implemented "userName = _userManager.GetUserName(User);"
         var user = await _userManager.GetUserAsync(User);
         var userEmail = await _userManager.GetEmailAsync(user);
 
         var org = _manager.GetOrgByUsername(userEmail);
-        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(panel.Criterias, true); //TODO default waarde veranderen adhv hoe de gebruiker het wilt (crossed of niet)
+        
+        var criterias = new List<Criteria>();
+        foreach (var c in panel.Criterias)
+        {
+            criterias.Add(new Criteria
+            {
+                AskCandidate = c.AskCandidate,
+                CitizenCharacteristic = c.CitizenCharacteristic,
+                AnswerOptions = c.AnswerOptions
+            });
+        }
+        
+        //TODO add key value to criteria.characteristic map for each
+        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
         
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
         return RedirectToAction("AddPanelPageWithRecommendation", "PanelPage", new {panelId = addedPanel.Id});

@@ -33,7 +33,7 @@ public class ParticipateController : Controller
     public IActionResult AcceptedByUser(long id, string securityCode)
     {
         ViewBag.Code = securityCode;
-        var panelMember = _userManager.GetCandidateById(id);
+        var panelMember = _userManager.GetCandidate(id);
         return View(panelMember);   
     }
     
@@ -49,7 +49,7 @@ public class ParticipateController : Controller
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetCandidateById(invitation.Candidate.Id); //TODO kan zn null
+            var panelMember = _userManager.GetCandidate(invitation.Candidate.Id); //TODO kan zn null
             
             return RedirectToAction("AcceptedByUser", new { id = panelMember.Id, securityCode = model.SecurityCode });
         }

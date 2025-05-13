@@ -35,5 +35,5 @@ public interface IPanelManager
      */
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
-    public Panel GetPanelWithPanelCriteria(int id);
+    public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
 }

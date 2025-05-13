@@ -117,12 +117,9 @@ public class PanelRepository: IPanelRepository
         return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
     
-    public Panel ReadPanelWithPanelCriteria(int id)
+    public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)
     {
-        return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Single(panel => panel.Id == id);
+        return _context.Panels.Include(p => p.PanelCriteria).ThenInclude(pc => pc.Criterias).ThenInclude(c => c.AnswerOptions).Include(p => p.CitizenCharacteristic).SingleOrDefault(panel => panel.Id == id);
     }
-    // public Recommendation Recommendation()
-    // {
-    //     
-    // }
+
 }

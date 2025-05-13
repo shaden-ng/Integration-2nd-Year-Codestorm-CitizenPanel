@@ -5,5 +5,5 @@ namespace PanelApp.BL.invitationManager;
 
 public interface ICriteriaManager
 {
-    public PanelCriteria AddPanelCriteria(ICollection<Criteria> criterias, bool crossed);
+    public PanelCriteria AddPanelCriteria(List<Criteria> criterias, bool crossed);
 }

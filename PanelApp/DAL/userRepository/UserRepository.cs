@@ -14,7 +14,7 @@ public class UserRepository : IUserRepository
         _context = context;
     }
     
-    public Candidate ReadCandidateById(long id)
+    public Candidate ReadCandidate(long id)
     {
         return _context.Candidates
             .Include(c => c.Name)
@@ -44,7 +44,7 @@ public class UserRepository : IUserRepository
         _context.SaveChanges();
     }
 
-    public PanelMember ReadPanelMemberById(long id)
+    public PanelMember ReadPanelMember(long id)
     {
         return _context.PanelMembers.Find(id);
     }
@@ -64,5 +64,4 @@ public class UserRepository : IUserRepository
 
         return query.ToList();
     }
-
 }

@@ -1,4 +1,5 @@
-﻿using PanelApp.BL.Domain.selection;
+﻿using PanelApp.BL.Domain.citizenpanel;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 
@@ -6,7 +7,7 @@ namespace PanelApp.BL.InvitationManager;
 
 public interface IInvitationManager
 {
-    Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status);
+    Invitation AddInvitation(long panelMembersAmount, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status/*, Dictionary<string, string> characteristics*/);
     bool VerifyCode(string securityCode);
     Invitation GetInvitation(long id);
     IEnumerable<Invitation> GetAllInvitations();

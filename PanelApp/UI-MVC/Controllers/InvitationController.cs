@@ -12,7 +12,7 @@ public class InvitationController : Controller
     }
     
     [HttpGet]
-    public IActionResult CreateInvitation()
+    public IActionResult AddInvitation(long panelId)
     {
         return View();
     }

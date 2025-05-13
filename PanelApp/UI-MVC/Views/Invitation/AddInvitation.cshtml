@@ -1,0 +1,82 @@
+﻿@model PanelApp.UI.Web.Models.Dto.NewInvitationDto
+
+@{
+    ViewBag.Title = "Create Invitation";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2>Create Invitation</h2>
+
+    <form asp-controller="Invitation" asp-action="AddInvitation">
+        <div class="mb-3">
+            <label asp-for="PanelMemberAmount" class="form-label">Aantal PanelMembers</label>
+            @* <select class="form-control" id="candidateId" name="candidateId" required> *@
+            @*     <option value="">Amount of PanelMembers</option> *@
+            @* </select> *@
+            <div>
+                <input type="number" class="form-control" asp-for="PanelMemberAmount">
+                <span asp-validation-for="PanelMemberAmount" class="text-danger small"></span>
+            </div>
+        </div>
+
+        @* <div class="mb-3"> *@
+        @*     <label for="panelId" class="form-label">Panel:</label> *@
+        @*     <select class="form-control" id="panelId" name="panelId" required> *@
+        @*         <option value="">Select a panel</option> *@
+        @*     </select> *@
+        @*     <div class="invalid-feedback"> *@
+        @*         Please select a valid Panel. *@
+        @*     </div> *@
+        @* </div> *@
+
+        @* <div class="mb-3"> *@
+        @*     <label for="lotteryId" class="form-label">Lottery:</label> *@
+        @*     <select class="form-control" id="lotteryId" name="lotteryId" required> *@
+        @*         <option value="">Select a lottery</option> *@
+        @*     </select> *@
+        @*     <div class="invalid-feedback"> *@
+        @*         Please select a valid Lottery. *@
+        @*     </div> *@
+        @* </div> *@
+
+        <div class="mb-3">
+            <label asp-for="Period.StartDate" class="form-label">Start Datum:</label>
+            <input type="date" class="form-control" asp-for="Period.StartDate" required>
+            <div class="invalid-feedback">
+                Please provide a valid Start Date.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Period.EndDate" class="form-label">Eind Datum:</label>
+            @* <div class="invalid-feedback"> *@
+            @*     Please provide a valid End Date. *@
+            @* </div> *@
+            <div>
+                <input type="date" class="form-control" asp-for="Period.EndDate" required>
+                <span asp-validation-for="Period.EndDate" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate QR Code</button>
+    </form>
+
+    <div id="qrCodeContainer" class="row mt-4">
+        <div id="qrCodeWrapper" class="col-6" style="display: none;">
+            <h2>Generated QR Code:</h2>
+            <img id="qrCodeImage" src="" alt="QR Code will appear here" class="img-fluid">
+        </div>
+        <div id="urlAndSecurityCodeWrapper" class="col-6" style="display:none;">
+            <div class="row" id="urlWrapper">
+                <h2>Invitation URL:</h2>
+                <a id="invitationUrl" href="#" target="_blank" class="d-block mb-3">Invitation URL will appear here</a>
+            </div>
+            <h2>Security Code:</h2>
+            <div class="alert alert-info p-3 col-6" role="alert">
+                <p id="securityCode" class="display-4 text-center">Security code will appear here</p>
+            </div>
+        </div>
+        
+    </div>
+</div>

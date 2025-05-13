@@ -1,4 +1,5 @@
 using System.Collections;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.userManager;
@@ -6,11 +7,11 @@ namespace PanelApp.BL.userManager;
 
 public interface IUserManager
 {
-    public Candidate GetCandidateById(long id);
+    public Candidate GetCandidate(long id);
     public Candidate AddCandidate(long id);
     public IEnumerable<Candidate> GetAllCandidates();
     public IEnumerable<Candidate> GetAllCandidatesWithName();
     public void UpdateCandidate(Candidate candidate, string securityCode);
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics);
-    public PanelMember GetPanelMemberById(long id);
+    public PanelMember GetPanelMember(long id);
 }

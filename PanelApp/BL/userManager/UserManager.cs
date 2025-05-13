@@ -1,3 +1,4 @@
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.userRepository;
@@ -13,14 +14,14 @@ public class UserManager: IUserManager
         _userRepository = userRepository;
     }
 
-    public Candidate GetCandidateById(long id)
+    public Candidate GetCandidate(long id)
     {
-        return _userRepository.ReadCandidateById(id);
+        return _userRepository.ReadCandidate(id);
     }
     
     public Candidate AddCandidate(long id)
     {
-        var candidate = _userRepository.ReadCandidateById(id);
+        var candidate = _userRepository.ReadCandidate(id);
         
         var criteria = Enum.GetName(typeof(SurveyType), candidate.Id) ?? "Onbekend";
 
@@ -59,11 +60,11 @@ public class UserManager: IUserManager
         _userRepository.UpdateCandidate(candidate, securityCode);
     }
 
-    public PanelMember GetPanelMemberById(long id)
+    public PanelMember GetPanelMember(long id)
     {
-        return _userRepository.ReadPanelMemberById(id);
+        return _userRepository.ReadPanelMember(id);
     }
-    
+
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics)
     {
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);

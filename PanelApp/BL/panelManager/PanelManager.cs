@@ -18,6 +18,7 @@ public class PanelManager: IPanelManager
 
     public Panel AddPanel(string name, string description, int size, string logo, Organization organization, PanelCriteria panelCriteria)
     {
+        
         Panel panel = new Panel
             {
                 Name = name,
@@ -108,8 +109,8 @@ public class PanelManager: IPanelManager
         return _repository.ReadAdminPlatform(adminPlatformId);
     }
 
-    public Panel GetPanelWithPanelCriteria(int id)
+    public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)
     {
-        return _repository.ReadPanelWithPanelCriteria(id);
+        return _repository.ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(id);
     }
 }

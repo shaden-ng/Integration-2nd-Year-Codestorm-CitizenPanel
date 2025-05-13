@@ -1,33 +1,40 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.panelManager;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
 [Route("/api/[controller]")]
 [ApiController]
+[Authorize(Roles = "organization")]
 public class InvitationsController : ControllerBase
 {
     private readonly IInvitationManager _invitationManager;
-    private readonly ILogger<InvitationsController> _logger;
     private readonly IEmailManager _emailManager;
-
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger, IEmailManager emailManager)
+    private readonly IPanelManager _panelManager;
+    
+    public InvitationsController(IInvitationManager invitationManager, IEmailManager emailManager, IPanelManager panelManager)
     {
         _invitationManager = invitationManager;
-        _logger = logger;
         _emailManager = emailManager;
     }
     
-    [Authorize(Roles = "admin")]
     [HttpPost]
-    public async Task<IActionResult> CreateInvitation(NewInvitationDto newInvitationDto)
+    public async Task<IActionResult> AddNewInvitation(NewInvitationDto newInvitationDto)
     {
-        // Add new Invitation using data from body
-        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateId,
-            newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest();
+        }
+        
+        // var panel = _panelManager.GetPanel(newInvitationDto.PanelId); 
+        
+        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.PanelMemberAmount
+            ,newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status/*,dictionary*/);
             
         string recipientEmail1 = "partybeast690@gmail.com";
         string recipientEmail2 = "ka.leung@student.kdg.be";
@@ -51,7 +58,6 @@ public class InvitationsController : ControllerBase
         {
             return NotFound();   
         }
-        // Map to a PerformanceDto object
         return Ok(new InvitationDto
         {
             Id = invitation.Id,

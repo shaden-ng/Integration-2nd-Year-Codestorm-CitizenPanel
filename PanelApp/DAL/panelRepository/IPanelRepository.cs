@@ -33,6 +33,6 @@ public interface IPanelRepository
      * AdminPlatforms
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
-    public Panel ReadPanelWithPanelCriteria(int id);
+    public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
 }
     

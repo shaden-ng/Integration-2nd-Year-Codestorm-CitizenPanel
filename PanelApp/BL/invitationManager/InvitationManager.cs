@@ -2,7 +2,9 @@
 using PanelApp.BL.Domain.citizenpanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using PanelApp.BL.lotteryManager;
 using PanelApp.BL.panelManager;
+using PanelApp.BL.userManager;
 
 namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
@@ -16,18 +18,19 @@ public class InvitationManager : IInvitationManager
     {
         private readonly IInvitationRepository _invitationRepository;
         private readonly IPanelManager _panelManager;
-        private readonly ILogger<InvitationManager> _logger;
-        
-        public InvitationManager(IInvitationRepository invitationRepository, ILogger<InvitationManager> logger, IPanelManager panelManager)
+        private readonly ILotteryManager _lotteryManager;
+        public InvitationManager(IInvitationRepository invitationRepository, ILotteryManager lotteryManager, IPanelManager panelManager)
         {
             _invitationRepository = invitationRepository;
-            _logger = logger;
             _panelManager = panelManager;
+            _lotteryManager = lotteryManager;
         }
 
-        public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
+        public Invitation AddInvitation(long panelMembersAmount, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status/*, Dictionary<string, string> criterias*/)
         {
-            Candidate candidate =  GetCandidateById(candidateId);
+            // IEnumerable<Candidate> candidates = _lotteryManager.DrawCandidatesFromCriteria();//todo dictionary
+            Candidate candidate = new Candidate(); //TODO vewijderen
+            
             Panel panel = _panelManager.GetPanelWithPanelPage(panelId);
             Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
             Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
@@ -62,19 +65,16 @@ public class InvitationManager : IInvitationManager
 
         public bool VerifyCode(string securityCode)
         {
-            _logger.LogInformation($"Checking security code: {securityCode}");
             var invitation = _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
 
                 if (invitation == null)
                 {
-                    _logger.LogWarning($"No invitation found for security code: {securityCode}");
                     return false;
                 }
                 
                 // Controleer of de uitnodiging al is gebruikt
                 if (invitation.Status == Status.USED)
                 {
-                    _logger.LogWarning($"Invitation {invitation.Id} has already been used");
                     return false;
                 }
                 
@@ -82,13 +82,11 @@ public class InvitationManager : IInvitationManager
                 var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
                 if (now < invitation.Period.StartDate)
                 {
-                    _logger.LogWarning($"Invitation {invitation.Id} is not yet valid (starts at {invitation.Period.StartDate})");
                     return false;
                 }
 
                 if (now > invitation.Period.EndDate)
                 {
-                    _logger.LogWarning($"Invitation {invitation.Id} has expired (ended at {invitation.Period.EndDate})");
                     return false;
                 }
                 
