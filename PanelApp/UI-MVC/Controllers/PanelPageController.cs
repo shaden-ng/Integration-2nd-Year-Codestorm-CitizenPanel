@@ -10,6 +10,7 @@ using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
 using PanelApp.UI.Web.Models;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -190,9 +191,9 @@ public class PanelPageController : Controller
         var combinedContent = new StringBuilder();
         var i = 0;
         Meeting meeting = _meetingManager.GetMeeting(meetingId);
-        if (meeting.FilePaths == null)
+        if (meeting.Files == null)
         {
-            meeting.FilePaths = new List<string>();
+            meeting.Files = new List<File>();
         }
         foreach (var file in files)
         {
@@ -213,7 +214,12 @@ public class PanelPageController : Controller
                 string filePath = Path.Combine(uploadDir, fileName);
                 await using var fileStream = new FileStream(filePath, FileMode.Create);
                 await file.CopyToAsync(fileStream);
-                meeting.FilePaths.Add("/uploads/" + fileName);
+                File uploadedFile = new File
+                {
+                    Name = file.FileName,
+                    Path = "/uploads/" + fileName
+                };
+                meeting.Files.Add(uploadedFile);
             }
         }
         //var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());

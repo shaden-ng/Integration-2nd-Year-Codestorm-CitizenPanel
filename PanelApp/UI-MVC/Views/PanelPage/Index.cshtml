@@ -108,12 +108,22 @@
                     foreach (var meeting in Model.Panel.Meetings)
                     {
                         <div>MEETING</div>
-                        <form action="PanelPage/Upload" method="post" enctype="multipart/form-data">
+                        <form asp-action="Upload" method="post" enctype="multipart/form-data">
                             <label for="fileUpload">Upload your reports:</label>
                             <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
                             <button type="submit">Upload</button>
                             <input type="hidden" id="meetingId" name="meetingId" value="@meeting.Id"/>
                         </form>
+                        foreach (var file in meeting.Files)
+                        {
+                            <div>
+                                <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                                <form method="get" action="/download">
+                                    <input type="hidden" name="filePath" value="@file.Path"/>
+                                    <button type="submit">Download @file.Name</button>
+                                </form>
+                            </div>
+                        }
                         <p>@meeting.Summary</p>
                     }
                 }

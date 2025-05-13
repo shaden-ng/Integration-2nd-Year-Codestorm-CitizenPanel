@@ -14,7 +14,6 @@ public class Meeting
     public String Summary { get; set; } = "Summary has not yet been made.";
     //public long ReportId { get; set; }
     public Panel Panel { get; set; }
-    [NotMapped]
-    public ICollection<string> FilePaths { get; set; }
+    public ICollection<File> Files { get; set; } = new List<File>();
 
 }
