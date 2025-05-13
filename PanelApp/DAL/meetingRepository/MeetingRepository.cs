@@ -88,6 +88,14 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);
     }
+    
+    public Meeting ReadMeetingWithPanelAndPanelPage(long id)
+    {
+        return _context.Meetings
+            .Include(m => m.Panel)
+            .ThenInclude(p => p.PanelPage).
+            FirstOrDefault(m => m.Id == id);
+    }
 
 
 

@@ -185,7 +185,7 @@ public class PanelPageController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Upload(List<IFormFile> files, long panelId)
+    public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
     {
         var combinedContent = new StringBuilder();
         var i = 0;
@@ -201,11 +201,9 @@ public class PanelPageController : Controller
             }
         }
 
-        var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
-        var panel = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panelId);
-        _meetingManager.UpdateMeetingSummary(panel.Panel.Meetings.First().Id,summary);
-        Console.WriteLine(combinedContent.ToString());
-
-        return RedirectToAction("Index", new {panelId});
+        //var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        //_meetingManager.UpdateMeetingSummary(meetingId,summary);
+        var panelPage = _meetingManager.GetPanelPageFromMeeting(meetingId);
+        return RedirectToAction("Index", new {panelPage.Id});
     }
 }

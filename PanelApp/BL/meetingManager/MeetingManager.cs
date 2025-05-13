@@ -190,4 +190,11 @@ public class MeetingManager : IMeetingManager
             .GetProperty("content");
         return message.ToString();
     }
+
+    public PanelPage GetPanelPageFromMeeting(long meetingId)
+    {
+        var meeting = _meetingRepository.ReadMeetingWithPanelAndPanelPage(meetingId);
+        return _meetingRepository.ReadPanelPage(meeting.Panel.PanelPage.Id);
+    }
+
 }
