@@ -184,7 +184,7 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = post.PanelPageId});
     }
-    //[Authorize(Roles = "organization,panelmember")]
+    [Authorize(Roles = "organization,panelmember")]
     [HttpPost]
     public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
     {
@@ -203,9 +203,13 @@ public class PanelPageController : Controller
                 i++;
                 using var reader = new StreamReader(file.OpenReadStream());
                 string content = await reader.ReadToEndAsync();
+                
+                //Turning files into strings for summarizing
                 combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
                 combinedContent.AppendLine(content + "\n\n");
-                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+                
+                //Saving files to a reports directory
+                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
                 if (!Directory.Exists(uploadDir))
                 {
                     Directory.CreateDirectory(uploadDir);
@@ -217,14 +221,30 @@ public class PanelPageController : Controller
                 File uploadedFile = new File
                 {
                     Name = file.FileName,
-                    Path = "/uploads/" + fileName
+                    Path = "uploads/reports/" + fileName
                 };
                 meeting.Files.Add(uploadedFile);
             }
         }
-        //var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        //DISABLE THE SUMMARIZE WHEN TESTING.
+        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
         _meetingManager.UpdateMeeting(meeting);
         var panel = _meetingManager.GetPanelFromMeeting(meetingId);
         return RedirectToAction("Index", new {panelId = panel.Id});
+    }
+
+    [Authorize (Roles = "organization, panelmember")]
+    [HttpGet()]
+    public IActionResult Download(string filePath, string fileName)
+    {
+        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        var fullPath = Path.Combine(root, filePath);
+
+        if (!System.IO.File.Exists(fullPath))
+            return NotFound();
+
+        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
+        var contentType = "application/octet-stream";
+        return File(fileBytes, contentType, fileName);
     }
 }

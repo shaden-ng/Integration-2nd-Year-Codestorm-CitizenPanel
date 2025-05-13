@@ -1,4 +1,6 @@
 ﻿@using PanelApp.BL.Domain.util
+@using PanelApp.BL.Domain.meeting
+@using Microsoft.IdentityModel.Tokens
 @model PanelApp.BL.Domain.citizenPanel.PanelPage
 
 @{
@@ -104,7 +106,9 @@
                 @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
                 {
                     //TODO: Organizations can add meetings.
-                    //TODO: Make this not look terrible.
+                    //TODO: Styling.
+                    //TODO: Upload security.
+                    //TODO: Uploaded files get automatically deleted when the Meeting is closed.
                     foreach (var meeting in Model.Panel.Meetings)
                     {
                         <div>MEETING</div>
@@ -114,17 +118,21 @@
                             <button type="submit">Upload</button>
                             <input type="hidden" id="meetingId" name="meetingId" value="@meeting.Id"/>
                         </form>
-                        foreach (var file in meeting.Files)
+                        if (!meeting.Files.IsNullOrEmpty())
                         {
-                            <div>
-                                <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
-                                <form method="get" action="/download">
-                                    <input type="hidden" name="filePath" value="@file.Path"/>
-                                    <button type="submit">Download @file.Name</button>
-                                </form>
-                            </div>
+                            <p>Beschikbare reports</p>
+                            foreach (var file in meeting.Files)
+                            {
+                                <div>
+                                    <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                                    <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name">
+                                        Download @file.Name
+                                    </a>
+                                </div>
+                            }
+                            <p>@meeting.Summary</p>
                         }
-                        <p>@meeting.Summary</p>
+                        
                     }
                 }
             </div>
