@@ -13,20 +13,90 @@ public class QuizRepository : IQuizRepository
     {
         _context = context;
     }
+
+    // Question CRUD
     public IEnumerable<Question> ReadAllQuestions()
     {
         return _context.Questions.Include(q => q.Options).ToList();
     }
 
-    public IEnumerable<AnswerOption> ReadAllAnswerOptions(IEnumerable<long> answerIds)
+    public Question ReadQuestionById(long id)
     {
-        return _context.AnswerOptions.Where(a => answerIds.Contains(a.Id)).ToList();
+        return _context.Questions
+            .Include(q => q.Options)
+            .FirstOrDefault(q => q.Id == id);
     }
-    public Suggestion ReadSuggestionByWeight(double avgWeight)
+
+    public Question CreateQuestion(Question entity)
     {
-        return _context.Suggestions
-            .Where(s => s.MinAverageWeight <= avgWeight)
-            .OrderByDescending(s => s.MinAverageWeight)
-            .FirstOrDefault();
+        _context.Questions.Add(entity);
+        _context.SaveChanges();
+        return entity;
+    }
+
+    public void UpdateQuestion(Question entity)
+    {
+        _context.Entry(entity).State = EntityState.Modified;
+        _context.SaveChanges();
+    }
+
+    public void DeleteQuestion(long id)
+    {
+        var entity = _context.Questions.Find(id);
+        if (entity != null)
+        {
+            _context.Questions.Remove(entity);
+            _context.SaveChanges();
+        }
+    }
+
+    // AnswerOption CRUD
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions()
+    {
+        return _context.AnswerOptions.ToList();
+    }
+
+    public AnswerOption ReadAnswerOptionById(long id)
+    {
+        return _context.AnswerOptions.Find(id);
+    }
+
+    public IEnumerable<AnswerOption> ReadAnswerOptionsByIds(IEnumerable<long> ids)
+    {
+        return _context.AnswerOptions.Where(a => ids.Contains(a.Id)).ToList();
+    }
+
+    public AnswerOption CreateAnswerOption(AnswerOption option)
+    {
+        _context.AnswerOptions.Add(option);
+        _context.SaveChanges();
+        return option;
+    }
+
+    public void UpdateAnswerOption(AnswerOption option)
+    {
+        _context.Entry(option).State = EntityState.Modified;
+        _context.SaveChanges();
+    }
+
+    public void DeleteAnswerOption(long id)
+    {
+        var entity = _context.AnswerOptions.Find(id);
+        if (entity != null)
+        {
+            _context.AnswerOptions.Remove(entity);
+            _context.SaveChanges();
+        }
+    }
+
+    // Suggestion operations
+    public IEnumerable<Suggestion> ReadAllSuggestions()
+    {
+        return _context.Suggestions.ToList();
+    }
+
+    public Suggestion ReadSuggestionById(long id)
+    {
+        return _context.Suggestions.Find(id);
     }
 }
