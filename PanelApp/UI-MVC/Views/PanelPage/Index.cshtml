@@ -101,7 +101,7 @@
             </div>
             <!-- Meeting Section -->
             <div class="mb-5">
-                <h2 class="h4">Meetings</h2>
+                <h2 class="h4 text-primary mb-4 border-bottom pb-2">Meetings</h2>
                 
                 @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
                 {
@@ -111,27 +111,32 @@
                     //TODO: Uploaded files get automatically deleted when the Meeting is closed (NTH).
                     foreach (var meeting in Model.Panel.Meetings)
                     {
-                        <div>MEETING</div>
-                        <form asp-action="Upload" method="post" enctype="multipart/form-data">
-                            <label for="fileUpload">Upload your reports:</label>
-                            <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
-                            <button type="submit">Upload</button>
-                            <input type="hidden" id="meetingId" name="meetingId" value="@meeting.Id"/>
-                        </form>
-                        if (!meeting.Files.IsNullOrEmpty())
-                        {
-                            <p>Beschikbare reports</p>
-                            foreach (var file in meeting.Files)
+                        <div class="card shadow-lg rounded-4 border-0 mb-5">
+                            <p>Meeting</p>
+                            <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                                <label for="fileUpload">Upload your reports:</label>
+                                <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
+                                <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit">
+                                    <i class="bi bi-upload me-2">Upload</i>
+                                </button>
+                                <input type="hidden" id="meetingId" name="meetingId" value="@meeting.Id"/>
+                            </form>
+                            @if (!meeting.Files.IsNullOrEmpty())
                             {
-                                <div>
-                                    <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
-                                    <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name">
-                                        Download @file.Name
-                                    </a>
-                                </div>
+                                <p>Beschikbare reports</p>
+                                foreach (var file in meeting.Files)
+                                {
+                                    <div>
+                                        <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                                        <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name">
+                                            Download @file.Name
+                                        </a>
+                                    </div>
+                                }
+                                <p>@meeting.Summary</p>
                             }
-                            <p>@meeting.Summary</p>
-                        }
+                        </div>
+
                         
                     }
                 }
