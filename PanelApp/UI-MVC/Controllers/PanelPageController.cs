@@ -203,7 +203,7 @@ public class PanelPageController : Controller
 
         //var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
         //_meetingManager.UpdateMeetingSummary(meetingId,summary);
-        var panelPage = _meetingManager.GetPanelPageFromMeeting(meetingId);
-        return RedirectToAction("Index", new {panelPage.Id});
+        var panel = _meetingManager.GetPanelFromMeeting(meetingId);
+        return RedirectToAction("Index", new {panelId = panel.Id});
     }
 }

@@ -20,5 +20,5 @@ public interface IMeetingManager
     void UpdateMeetingSummary(long meetingId, string summary);
     public Task<String> SummarizeTextFilesWithAi(string textToSummarize);
     public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
-    public PanelPage GetPanelPageFromMeeting(long meetingId);
+    public Panel GetPanelFromMeeting(long meetingId);
 }

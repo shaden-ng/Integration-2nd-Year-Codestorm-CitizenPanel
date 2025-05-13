@@ -17,5 +17,5 @@ public interface IMeetingRepository
     Meeting ReadMeeting(long id);
     public Recommendation ReadRecommendationWithVoteOptions(long id);
     public VoteOption ReadVoteOptionWithVotes(long id);
-    public Meeting ReadMeetingWithPanelAndPanelPage(long id);
+    public Meeting ReadMeetingWithPanel(long id);
 }

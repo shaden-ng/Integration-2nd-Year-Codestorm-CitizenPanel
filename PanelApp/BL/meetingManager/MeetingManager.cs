@@ -191,10 +191,13 @@ public class MeetingManager : IMeetingManager
         return message.ToString();
     }
 
-    public PanelPage GetPanelPageFromMeeting(long meetingId)
+    public Panel GetPanelFromMeeting(long meetingId)
     {
-        var meeting = _meetingRepository.ReadMeetingWithPanelAndPanelPage(meetingId);
-        return _meetingRepository.ReadPanelPage(meeting.Panel.PanelPage.Id);
+        var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
+        Console.WriteLine("-- TEST VALUES --");
+        Console.WriteLine(meetingId);
+        Console.WriteLine(meeting.Panel.Id);
+        return _panelRepository.ReadPanel(meeting.Panel.Id);
     }
 
 }
