@@ -38,14 +38,24 @@ public class MeetingRepository : IMeetingRepository
             .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
     }
-    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    /*public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
     {
         return _context.PanelPages
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
             .Include(pp=> pp.Panel.Meetings)
             .SingleOrDefault(pp => pp.Id == id);
+    }*/
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id)
+    {
+        return _context.PanelPages
+            .Include(pp => pp.Recommendations)
+            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .Include(pp=> pp.Panel.Meetings)
+            .ThenInclude(m=> m.Files)
+            .SingleOrDefault(pp => pp.Id == id);
     }
+
 
     public PanelPage ReadPanelPage(long panelPageId)
     {

@@ -148,9 +148,13 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
     }
 
-    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    /*public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
     {
         return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+    }*/
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
     }
 
     public PanelPage GetPanelPage(long panelPageId)

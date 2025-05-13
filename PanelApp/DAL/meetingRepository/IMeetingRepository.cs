@@ -12,10 +12,11 @@ public interface IMeetingRepository
 
     void CreateVoteOption(VoteOption voteOption);
     void CreateVote(Vote vote);
-    PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id);
+    //PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id);
     void UpdateMeeting(Meeting meeting);
     Meeting ReadMeeting(long id);
     public Recommendation ReadRecommendationWithVoteOptions(long id);
     public VoteOption ReadVoteOptionWithVotes(long id);
     public Meeting ReadMeetingWithPanel(long id);
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id);
 }
