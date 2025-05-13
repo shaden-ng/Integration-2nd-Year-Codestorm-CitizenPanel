@@ -1,0 +1,216 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using PanelApp.BL.Domain.suggestion;
+using PanelApp.UI.Web.Models.Dto;
+using PanelApp.BL.suggestionManager;
+using PanelApp.BL.UserManager;
+
+namespace PanelApp.UI.Web.Controllers;
+
+[Authorize(Roles = "admin")]
+public class PolicyController : Controller
+{
+    private readonly IPolicyManager _policyManager;
+    private readonly IUserManager _userManager;
+
+    public PolicyController(IPolicyManager policyManager, IUserManager userManager)
+    {
+        _policyManager = policyManager;
+        _userManager = userManager;
+    }
+
+    // GET: Policy
+    public IActionResult Index()
+    {
+        var policies = _policyManager.GetAllPolicies();
+        var policyDtos = policies.Select(p => new PolicyDto
+        {
+            Id = p.Id,
+            Name = p.Name,
+            Description = p.Description,
+            IsActive = p.IsActive,
+            CreatedAt = p.CreatedAt,
+            ModifiedAt = p.ModifiedAt,
+            SuggestionId = p.SuggestionId
+        }).ToList();
+
+        return View(policyDtos);
+    }
+
+    // GET: Policy/Details/5
+    public IActionResult Details(long id)
+    {
+        var policy = _policyManager.GetPolicyById(id);
+        if (policy == null)
+        {
+            return NotFound();
+        }
+
+        var policyDto = new PolicyDto
+        {
+            Id = policy.Id,
+            Name = policy.Name,
+            Description = policy.Description,
+            IsActive = policy.IsActive,
+            CreatedAt = policy.CreatedAt,
+            ModifiedAt = policy.ModifiedAt,
+            SuggestionId = policy.SuggestionId
+        };
+
+        return View(policyDto);
+    }
+
+    // GET: Policy/Create
+    public IActionResult Create()
+    {
+        var suggestions = _policyManager.GetAllSuggestions();
+        if (suggestions == null || !suggestions.Any())
+        {
+            TempData["Error"] = "No suggestions available to create policies for. Please create suggestions first.";
+            return RedirectToAction("Index");
+        }
+
+        // Populate suggestions dropdown
+        ViewBag.Suggestions = new SelectList(
+            suggestions,
+            "Id",
+            "SuggestedProcess"
+        );
+        
+        return View(new PolicyDto());
+    }
+
+    // POST: Policy/Create
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(PolicyDto policyDto)
+    {
+        // Get suggestions for dropdown in case we need to return to the view
+        ViewBag.Suggestions = new SelectList(
+            _policyManager.GetAllSuggestions(),
+            "Id",
+            "SuggestedProcess",
+            policyDto.SuggestionId
+        );
+
+        if (!ModelState.IsValid)
+        {
+            return View(policyDto);
+        }
+
+        var suggestion = _policyManager.GetSuggestionById(policyDto.SuggestionId);
+        if (suggestion == null)
+        {
+            ModelState.AddModelError("SuggestionId", "The selected suggestion is not valid.");
+            return View(policyDto);
+        }
+
+        try
+        {
+            var policy = new Policy
+            {
+                Name = policyDto.Name,
+                Description = policyDto.Description,
+                IsActive = policyDto.IsActive,
+                CreatedAt = DateTime.UtcNow,
+                SuggestionId = policyDto.SuggestionId,
+                Suggestion = suggestion
+            };
+
+            _policyManager.AddPolicy(policy);
+            TempData["SuccessMessage"] = "Policy created successfully!";
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError("", $"An unexpected error occurred while saving the policy: {ex.Message}");
+            return View(policyDto);
+        }
+    }
+
+    // GET: Policy/Edit/5
+    public IActionResult Edit(long id)
+    {
+        var policy = _policyManager.GetPolicyById(id);
+        if (policy == null)
+        {
+            return NotFound();
+        }
+
+        var policyDto = new PolicyDto
+        {
+            Id = policy.Id,
+            Name = policy.Name,
+            Description = policy.Description,
+            IsActive = policy.IsActive,
+            CreatedAt = policy.CreatedAt,
+            ModifiedAt = policy.ModifiedAt,
+            SuggestionId = policy.SuggestionId,
+            SuggestionName = policy.Suggestion?.SuggestedProcess
+        };
+
+        return View(policyDto);
+    }
+
+    // POST: Policy/Edit/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Edit(long id, PolicyDto policyDto)
+    {
+        if (id != policyDto.Id)
+        {
+            return NotFound();
+        }
+
+        if (ModelState.IsValid)
+        {
+            var existingPolicy = _policyManager.GetPolicyById(id);
+            if (existingPolicy == null)
+            {
+                return NotFound();
+            }
+
+            existingPolicy.Name = policyDto.Name;
+            existingPolicy.Description = policyDto.Description;
+            existingPolicy.IsActive = policyDto.IsActive;
+            existingPolicy.ModifiedAt = DateTime.Now;
+
+            _policyManager.UpdatePolicy(existingPolicy);
+            return RedirectToAction(nameof(Index));
+        }
+        return View(policyDto);
+    }
+
+    // GET: Policy/Delete/5
+    public IActionResult Delete(long id)
+    {
+        var policy = _policyManager.GetPolicyById(id);
+        if (policy == null)
+        {
+            return NotFound();
+        }
+
+        var policyDto = new PolicyDto
+        {
+            Id = policy.Id,
+            Name = policy.Name,
+            Description = policy.Description,
+            IsActive = policy.IsActive,
+            CreatedAt = policy.CreatedAt,
+            ModifiedAt = policy.ModifiedAt,
+            SuggestionId = policy.SuggestionId
+        };
+
+        return View(policyDto);
+    }
+
+    // POST: Policy/Delete/5
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(long id)
+    {
+        _policyManager.DeletePolicy(id);
+        return RedirectToAction(nameof(Index));
+    }
+}

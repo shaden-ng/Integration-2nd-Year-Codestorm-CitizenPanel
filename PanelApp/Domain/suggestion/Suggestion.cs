@@ -1,4 +1,5 @@
 using PanelApp.BL.Domain.user;
+using System.Collections.Generic;
 
 namespace PanelApp.BL.Domain.suggestion;
 
@@ -12,6 +13,7 @@ public class Suggestion
     public string SuggestedPolicy { get; set; }
     public double MinAverageWeight { get; set; }
     public decimal Budget { get; set; }
+    public ICollection<Policy> Policies { get; set; } = new List<Policy>();
 
     public Suggestion()
     {
@@ -25,5 +27,6 @@ public class Suggestion
         Quiz = quiz;
         SuggestedProcess = suggestedProcess;
         Budget = budget;
+        Policies = new List<Policy>();
     }
 }

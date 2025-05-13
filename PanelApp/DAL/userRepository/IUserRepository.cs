@@ -13,5 +13,6 @@ public interface IUserRepository
     public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
     User ReadUserByUserName(string userName);
     PanelMember ReadPanelMemberByUserId(long userId);
+    Admin ReadCurrentAdmin(string userId);
 
 }

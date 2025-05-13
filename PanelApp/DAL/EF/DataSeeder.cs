@@ -60,6 +60,13 @@ public class DataSeeder
             LastName = "Ng"
         };
         
+        Admin admin2 = new Admin
+        {
+            Password = "Ng2004*",
+            Username = "shaden@kdg.be",
+            Name = fullNameShaden
+        };
+        
         FullName fullNameMark = new FullName
         {
             FirstName = "Mark",
@@ -70,20 +77,33 @@ public class DataSeeder
         {
             Password = "123456",
             Username = "mark@kdg.be",
-            Name = fullNameMark,
-            AdminPlatform = new AdminPlatform()
+            Name = fullNameMark
         };
 
-        AdminPlatform adminPlatform = new AdminPlatform
+        AdminPlatform adminPlatform = null;
+        if (!context.AdminPlatform.Any())
         {
-            Admins = new List<Admin>(),
-            Organizations = new List<Organization>()
-        };
-        context.AdminPlatform.Add(adminPlatform);
-        context.SaveChanges();
-        admin.AdminPlatform = adminPlatform;
-        adminPlatform.Admins.Add(admin);
+            adminPlatform = new AdminPlatform
+            {
+                Admins = new List<Admin>(),
+                Organizations = new List<Organization>()
+            };
+            context.AdminPlatform.Add(adminPlatform);
+        }
+        else
+        {
+            adminPlatform = context.AdminPlatform.First();
+        }
         
+        if (adminPlatform == null)
+        {
+            adminPlatform = new AdminPlatform { Admins = new List<Admin>(), Organizations = new List<Organization>()};
+            context.AdminPlatform.Add(adminPlatform);
+        }
+
+        admin.AdminPlatform = adminPlatform;
+        admin2.AdminPlatform = adminPlatform;
+
         Organization markOrganization = new Organization
         {
             Username = "mark@kdg.be",
@@ -256,107 +276,107 @@ public class DataSeeder
 
         // 3. Create and save Posts linked to PanelPages
         foreach (var panelPage in panelPages)
-{
-    var posts = new List<Post>
-    {
-        new Post
         {
-            Title = "Kick-off bijeenkomst succesvol verlopen",
-            Content = "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-3),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Belangrijke documenten beschikbaar",
-            Content = "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-7),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Tussenstand: eerste aanbevelingen",
-            Content = "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
-            IsPublic = false,
-            CreatedAt = DateTime.UtcNow.AddDays(-10),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Inspirerende gastspreker bevestigd",
-            Content = "Voor onze volgende sessie hebben we een expert op het gebied van " + panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-14),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Terugblik vorige sessie",
-            Content = "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-21),
-            PanelPageId = panelPage.Id
+            var posts = new List<Post>
+            {
+                new Post
+                {
+                    Title = "Kick-off bijeenkomst succesvol verlopen",
+                    Content = "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-3),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Belangrijke documenten beschikbaar",
+                    Content = "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-7),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Tussenstand: eerste aanbevelingen",
+                    Content = "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
+                    IsPublic = false,
+                    CreatedAt = DateTime.UtcNow.AddDays(-10),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Inspirerende gastspreker bevestigd",
+                    Content = "Voor onze volgende sessie hebben we een expert op het gebied van " + panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-14),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Terugblik vorige sessie",
+                    Content = "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-21),
+                    PanelPageId = panelPage.Id
+                }
+            };
+
+            // Add panel-specific posts
+            switch (panelPage.Panel.Name)
+            {
+                case "Duurzaamheid en Klimaat":
+                    posts.Add(new Post {
+                        Title = "Excursie naar duurzaam bedrijf",
+                        Content = "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-5),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+                    
+                case "Federale Partijfinanciering":
+                    posts.Add(new Post {
+                        Title = "Nieuwe cijfers beschikbaar",
+                        Content = "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-2),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+                    
+                case "Toekomst van Mobiliteit":
+                    posts.Add(new Post {
+                        Title = "Verkeersmetingen in uw buurt",
+                        Content = "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-4),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+                    
+                case "Sociale Inclusie en Gemeenschap":
+                    posts.Add(new Post {
+                        Title = "Community activiteit gepland",
+                        Content = "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-1),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+                    
+                case "Participatie bij Stedelijke Planning":
+                    posts.Add(new Post {
+                        Title = "Plattegronden nieuwe ontwikkeling",
+                        Content = "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow,
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+            }
+
+            context.Posts.AddRange(posts);
         }
-    };
-
-    // Add panel-specific posts
-    switch (panelPage.Panel.Name)
-    {
-        case "Duurzaamheid en Klimaat":
-            posts.Add(new Post {
-                Title = "Excursie naar duurzaam bedrijf",
-                Content = "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-5),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Federale Partijfinanciering":
-            posts.Add(new Post {
-                Title = "Nieuwe cijfers beschikbaar",
-                Content = "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-2),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Toekomst van Mobiliteit":
-            posts.Add(new Post {
-                Title = "Verkeersmetingen in uw buurt",
-                Content = "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-4),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Sociale Inclusie en Gemeenschap":
-            posts.Add(new Post {
-                Title = "Community activiteit gepland",
-                Content = "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-1),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Participatie bij Stedelijke Planning":
-            posts.Add(new Post {
-                Title = "Plattegronden nieuwe ontwikkeling",
-                Content = "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow,
-                PanelPageId = panelPage.Id
-            });
-            break;
-    }
-
-    context.Posts.AddRange(posts);
-}
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
