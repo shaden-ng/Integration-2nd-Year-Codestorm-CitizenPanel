@@ -227,7 +227,7 @@ public class PanelPageController : Controller
             }
         }
         //DISABLE THE SUMMARIZE WHEN TESTING.
-        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
+        meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
         _meetingManager.UpdateMeeting(meeting);
         var panel = _meetingManager.GetPanelFromMeeting(meetingId);
         return RedirectToAction("Index", new {panelId = panel.Id});
