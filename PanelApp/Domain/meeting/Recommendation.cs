@@ -19,6 +19,7 @@ public class Recommendation
     public Meeting Meeting { get; set; }
     public Period Period { get; set; }
     public VoteOptionType SelectedVoteOptionType { get; set; }
+    public bool IsPublic { get; set; }
     
     public bool IsActive()
     {
