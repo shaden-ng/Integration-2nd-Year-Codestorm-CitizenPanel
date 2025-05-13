@@ -43,6 +43,14 @@
                                asp-action="CreateInvitation">QRCode Generator</a>
                         </li>
                     }
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="AdminQuiz" asp-action="Index">
+                                <i class="bi bi-gear-fill"></i> Quiz Beheer
+                            </a>
+                        </li>
+                    }
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">

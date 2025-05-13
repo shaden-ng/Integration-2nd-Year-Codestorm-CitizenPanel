@@ -10,7 +10,7 @@
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "@tsconfig/recommended": "^1.0.5",
-    "bootstrap": "^5.3.5",
+    "bootstrap": "^5.3.6",
     "bootstrap-icons": "^1.12.1",
     "chart.js": "^4.4.9",
     "jquery": "^3.7.1",
