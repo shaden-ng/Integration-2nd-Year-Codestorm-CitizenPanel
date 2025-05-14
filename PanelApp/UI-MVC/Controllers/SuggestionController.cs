@@ -26,7 +26,6 @@ namespace PanelApp.UI.Web.Controllers
             var suggestionDtos = suggestions.Select(s => new SuggestionDto
             {
                 Id = s.Id,
-                Links = s.Links,
                 SuggestedProcess = s.SuggestedProcess,
                 SuggestedPolicy = s.SuggestedPolicy,
                 MinAverageWeight = s.MinAverageWeight,
@@ -56,7 +55,6 @@ namespace PanelApp.UI.Web.Controllers
             {
                 var suggestion = new Suggestion
                 {
-                    Links = suggestionDto.Links,
                     SuggestedProcess = suggestionDto.SuggestedProcess,
                     SuggestedPolicy = suggestionDto.SuggestedPolicy,
                     MinAverageWeight = suggestionDto.MinAverageWeight,

@@ -6,7 +6,6 @@ namespace PanelApp.BL.Domain.suggestion;
 public class Suggestion
 {
     public long Id { get; set; }
-    public string Links { get; set; }
     public Admin Admin { get; set; }
     public Quiz Quiz { get; set; }
     public string SuggestedProcess { get; set; }
@@ -19,10 +18,9 @@ public class Suggestion
     {
     }
 
-    public Suggestion(long id, string links, Admin admin, Quiz quiz, string suggestedProcess, decimal budget)
+    public Suggestion(long id, Admin admin, Quiz quiz, string suggestedProcess, decimal budget)
     {
         Id = id;
-        Links = links;
         Admin = admin;
         Quiz = quiz;
         SuggestedProcess = suggestedProcess;

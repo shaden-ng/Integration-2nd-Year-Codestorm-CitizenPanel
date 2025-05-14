@@ -29,40 +29,40 @@
     {
         <table class="table table-striped table-hover">
             <thead class="thead-dark">
-                <tr>
-                    <th>@Html.DisplayNameFor(model => model.First().SuggestedProcess)</th>
-                    <th>@Html.DisplayNameFor(model => model.First().SuggestedPolicy)</th>
-                    <th>@Html.DisplayNameFor(model => model.First().MinAverageWeight)</th>
-                    <th>@Html.DisplayNameFor(model => model.First().Budget)</th>
-                    <th>Actions</th>
-                </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().SuggestedProcess)</th>
+                <th>@Html.DisplayNameFor(model => model.First().SuggestedPolicy)</th>
+                <th>@Html.DisplayNameFor(model => model.First().MinAverageWeight)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Budget)</th>
+                <th>Actions</th>
+            </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@Html.DisplayFor(modelItem => item.SuggestedProcess)</td>
-                        <td>@Html.DisplayFor(modelItem => item.SuggestedPolicy)</td>
-                        <td>@Html.DisplayFor(modelItem => item.MinAverageWeight)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Budget)</td>
-                        <td>
-                            <a asp-controller="Policy" asp-action="Create" asp-route-suggestionId="@item.Id" class="btn btn-sm btn-success">
-                                <i class="fas fa-plus-circle"></i> Create Policy
-                            </a>
-                            @* Add other actions like Edit, Details, Delete for Suggestion if needed later *
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.SuggestedProcess)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SuggestedPolicy)</td>
+                    <td>@Html.DisplayFor(modelItem => item.MinAverageWeight)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Budget)</td>
+                    <td>
+                        <a asp-controller="Policy" asp-action="Create" asp-route-suggestionId="@item.Id" class="btn btn-sm btn-success">
+                            <i class="fas fa-plus-circle"></i> Create Policy
+                        </a>
+                        @* Add other actions like Edit, Details, Delete for Suggestion if needed later *
                             @* 
                             <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a> 
                             <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info"><i class="fas fa-info-circle"></i></a>
                             <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash-alt"></i></a>
                             *@
-                        </td>
-                    </tr>
-                }
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     }
 </div>
 
 @section Scripts {
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

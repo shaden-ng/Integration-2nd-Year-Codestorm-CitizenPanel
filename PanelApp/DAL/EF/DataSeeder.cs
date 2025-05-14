@@ -595,7 +595,6 @@ public class DataSeeder
             {
                 new Suggestion
                 {
-                    Links = "https://participatiewijzer.vng.nl/methoden/online-enquete",
                     SuggestedPolicy = "Online consultatie of enquête",
                     SuggestedProcess = "Licht participatietraject via enquête of poll",
                     Budget = 1500,
@@ -603,7 +602,6 @@ public class DataSeeder
                 },
                 new Suggestion
                 {
-                    Links = "https://participatiekompas.nl/tools/burgerpanel",
                     SuggestedPolicy = "Burgerpanel",
                     SuggestedProcess = "Standaard participatietraject met meerdere feedbackmomenten",
                     Budget = 2500,
@@ -611,8 +609,7 @@ public class DataSeeder
                 },
                 new Suggestion
                 {
-                    Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
-                        SuggestedPolicy = "Co-creatieproces met stakeholders",
+                    SuggestedPolicy = "Co-creatieproces met stakeholders",
                     SuggestedProcess = "Diepgaand traject met workshops en iteraties",
                     Budget = 3500,
                     MinAverageWeight = 15

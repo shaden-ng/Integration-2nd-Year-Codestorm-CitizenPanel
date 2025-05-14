@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations; // Added for validation attributes
 
 namespace PanelApp.UI.Web.Models.Dto;
 
@@ -7,9 +7,7 @@ public class SuggestionDto
 {
     public long Id { get; set; }
     
-    [Required(ErrorMessage = "Links are required.")]
-    public string Links { get; set; } 
-
+    
     [Required(ErrorMessage = "Suggested process is required.")]
     public string SuggestedProcess { get; set; }
     

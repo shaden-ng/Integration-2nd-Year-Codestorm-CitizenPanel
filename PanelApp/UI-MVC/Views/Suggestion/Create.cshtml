@@ -13,12 +13,6 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 <div class="form-group mb-3">
-                    <label asp-for="Links" class="control-label"></label>
-                    <input asp-for="Links" class="form-control" />
-                    <span asp-validation-for="Links" class="text-danger"></span>
-                </div>
-
-                <div class="form-group mb-3">
                     <label asp-for="SuggestedProcess" class="control-label"></label>
                     <textarea asp-for="SuggestedProcess" class="form-control" rows="3"></textarea>
                     <span asp-validation-for="SuggestedProcess" class="text-danger"></span>
@@ -57,5 +51,4 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 }
