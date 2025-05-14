@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.DAL.EF;
 
-namespace PanelApp.DAL.suggestionRepository;
+namespace PanelApp.DAL.PolicyRepository;
 
 public class PolicyRepository : IPolicyRepository
 {
@@ -12,27 +12,8 @@ public class PolicyRepository : IPolicyRepository
     {
         _context = context;
     }
-
-    // Existing suggestion methods...
     
     // Policy-related methods
-    public Suggestion GetSuggestionById(long id)
-    {
-        return _context.Suggestions
-            .Include(s => s.Admin)
-            .Include(s => s.Quiz)
-            .Include(s => s.Policies)
-            .FirstOrDefault(s => s.Id == id);
-    }
-
-    public IEnumerable<Suggestion> GetAllSuggestions()
-    {
-        return _context.Suggestions
-            .Include(s => s.Admin)
-            .Include(s => s.Quiz)
-            .Include(s => s.Policies)
-            .ToList();
-    }
 
     public IEnumerable<Policy> GetAllPolicies()
     {

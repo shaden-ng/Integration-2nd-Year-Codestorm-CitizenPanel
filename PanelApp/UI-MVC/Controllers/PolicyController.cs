@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.UI.Web.Models.Dto;
-using PanelApp.BL.suggestionManager;
-using PanelApp.BL.UserManager;
+using PanelApp.BL.PolicyManager;
+using PanelApp.BL.SuggestionManager;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -12,12 +12,12 @@ namespace PanelApp.UI.Web.Controllers;
 public class PolicyController : Controller
 {
     private readonly IPolicyManager _policyManager;
-    private readonly IUserManager _userManager;
-
-    public PolicyController(IPolicyManager policyManager, IUserManager userManager)
+    private readonly ISuggestionManager _suggestionManager;
+    
+    public PolicyController(IPolicyManager policyManager, ISuggestionManager suggestionManager)
     {
         _policyManager = policyManager;
-        _userManager = userManager;
+        _suggestionManager = suggestionManager;
     }
 
     // GET: Policy
@@ -64,7 +64,7 @@ public class PolicyController : Controller
     // GET: Policy/Create
     public IActionResult Create()
     {
-        var suggestions = _policyManager.GetAllSuggestions();
+        var suggestions = _suggestionManager.GetAllSuggestions();
         if (suggestions == null || !suggestions.Any())
         {
             TempData["Error"] = "No suggestions available to create policies for. Please create suggestions first.";
@@ -88,7 +88,7 @@ public class PolicyController : Controller
     {
         // Get suggestions for dropdown in case we need to return to the view
         ViewBag.Suggestions = new SelectList(
-            _policyManager.GetAllSuggestions(),
+            _suggestionManager.GetAllSuggestions(),
             "Id",
             "SuggestedProcess",
             policyDto.SuggestionId
@@ -99,7 +99,7 @@ public class PolicyController : Controller
             return View(policyDto);
         }
 
-        var suggestion = _policyManager.GetSuggestionById(policyDto.SuggestionId);
+        var suggestion = _suggestionManager.GetSuggestionById(policyDto.SuggestionId);
         if (suggestion == null)
         {
             ModelState.AddModelError("SuggestionId", "The selected suggestion is not valid.");

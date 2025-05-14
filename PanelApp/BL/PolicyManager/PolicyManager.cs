@@ -1,9 +1,6 @@
 using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.suggestionManager;
-using PanelApp.DAL.suggestionRepository;
-
-
-namespace PanelApp.BL.suggestionManager;
+using PanelApp.BL.PolicyManager;
+using PanelApp.DAL.PolicyRepository;
 
 public class PolicyManager : IPolicyManager
 {
@@ -12,19 +9,6 @@ public class PolicyManager : IPolicyManager
     public PolicyManager(IPolicyRepository policyRepository)
     {
         _policyRepository = policyRepository;
-    }
-
-    // Existing suggestion methods...
-    
-    // Policy-related methods
-    public Suggestion GetSuggestionById(long id)
-    {
-        return _policyRepository.GetSuggestionById(id);
-    }
-
-    public IEnumerable<Suggestion> GetAllSuggestions()
-    {
-        return _policyRepository.GetAllSuggestions();
     }
 
     public IEnumerable<Policy> GetAllPolicies()

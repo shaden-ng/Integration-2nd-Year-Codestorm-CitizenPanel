@@ -1,0 +1,61 @@
+@model PanelApp.UI.Web.Models.Dto.SuggestionDto
+
+@{ 
+    ViewData["Title"] = "Create Suggestion";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-plus-square"></i> @ViewData["Title"]</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Links" class="control-label"></label>
+                    <input asp-for="Links" class="form-control" />
+                    <span asp-validation-for="Links" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="SuggestedProcess" class="control-label"></label>
+                    <textarea asp-for="SuggestedProcess" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="SuggestedProcess" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="SuggestedPolicy" class="control-label"></label>
+                    <textarea asp-for="SuggestedPolicy" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="SuggestedPolicy" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="MinAverageWeight" class="control-label"></label>
+                    <input asp-for="MinAverageWeight" class="form-control" type="number" step="any" />
+                    <span asp-validation-for="MinAverageWeight" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Budget" class="control-label"></label>
+                    <input asp-for="Budget" class="form-control" type="number" step="any" />
+                    <span asp-validation-for="Budget" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Create
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+}

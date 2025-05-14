@@ -1,15 +1,9 @@
 using PanelApp.BL.Domain.suggestion;
 
-namespace PanelApp.BL.suggestionManager;
+namespace PanelApp.BL.PolicyManager;
 
 public interface IPolicyManager
 {
-    // Existing suggestion methods...
-    
-    // Existing suggestion methods...
-    Suggestion GetSuggestionById(long id);
-    IEnumerable<Suggestion> GetAllSuggestions();
-    
     // Policy-related methods
     IEnumerable<Policy> GetAllPolicies();
     Policy GetPolicyById(long id);

@@ -24,11 +24,14 @@ using Resend;
 using PanelApp.BL.QuizManager;
 using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
+using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Emailmanager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
-using PanelApp.BL.suggestionManager;
-using PanelApp.DAL.suggestionRepository;
+using PanelApp.BL.PolicyManager;
+using PanelApp.BL.SuggestionManager;
+using PanelApp.DAL.PolicyRepository;
+using PanelApp.DAL.SuggestionRepository;
 
 Env.Load();
 
@@ -90,6 +93,8 @@ builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
 builder.Services.AddScoped<IPolicyManager, PolicyManager>();
 builder.Services.AddTransient<IPolicyRepository, PolicyRepository>();
+builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
+builder.Services.AddTransient<ISuggestionRepository, SuggestionRepository>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
