@@ -10,10 +10,12 @@ namespace PanelApp.UI.Web.Controllers;
 public class HomePageAdminController : Controller
 {
     private readonly IHomePageManager _homePageManager;
+    private readonly IWebHostEnvironment _webHostEnvironment;
     
-    public HomePageAdminController(IHomePageManager homePageManager)
+    public HomePageAdminController(IHomePageManager homePageManager, IWebHostEnvironment webHostEnvironment)
     {
         _homePageManager = homePageManager;
+        _webHostEnvironment = webHostEnvironment;
     }
     
     [HttpGet]
@@ -42,7 +44,7 @@ public class HomePageAdminController : Controller
         try
         {
             _homePageManager.UpdateContent(updatedContent); // Update only the modified section
-            TempData["SuccessMessage"] = "Section updated successfully!";
+            TempData["SuccessMessage"] = "Sectie succesvol bijgewerkt!";
         }
         catch (Exception ex)
         {
@@ -52,4 +54,60 @@ public class HomePageAdminController : Controller
         return RedirectToAction("Edit");
     }
     
+    [HttpPost]
+    public async Task<IActionResult> UploadImage(string sectionKey, IFormFile imageFile)
+    {
+        if (string.IsNullOrEmpty(sectionKey))
+        {
+            TempData["ErrorMessage"] = "Geen sectie opgegeven voor de afbeelding.";
+            return RedirectToAction("Edit");
+        }
+
+        try
+        {
+            var result = await _homePageManager.UpdateSectionImageAsync(
+                sectionKey, 
+                imageFile, 
+                _webHostEnvironment.WebRootPath
+            );
+            
+            TempData["SuccessMessage"] = "Afbeelding succesvol geüpload!";
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+        }
+
+        return RedirectToAction("Edit");
+    }
+    
+    [HttpPost]
+    public IActionResult RemoveImage(string sectionKey)
+    {
+        if (string.IsNullOrEmpty(sectionKey))
+        {
+            TempData["ErrorMessage"] = "Geen sectie opgegeven om afbeelding te verwijderen.";
+            return RedirectToAction("Edit");
+        }
+
+        try
+        {
+            // Get content first to save the image path
+            var result = _homePageManager.RemoveSectionImage(sectionKey, _webHostEnvironment.WebRootPath);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Afbeelding succesvol verwijderd!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Geen afbeelding gevonden om te verwijderen.";
+            }
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+        }
+
+        return RedirectToAction("Edit");
+    }
 }
