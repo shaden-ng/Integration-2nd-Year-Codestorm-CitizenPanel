@@ -1,16 +1,23 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
 
 namespace PanelApp.DAL.UserRepository;
 
 public class UserRepository : IUserRepository
 {
     private readonly PanelAppDbContext _context;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public UserRepository(PanelAppDbContext context)
+    public UserRepository(PanelAppDbContext context, IHttpContextAccessor httpContextAccessor)
     {
         _context = context;
+        _httpContextAccessor = httpContextAccessor;
     }
     
     public Candidate ReadCandidate(long id)
@@ -72,5 +79,24 @@ public class UserRepository : IUserRepository
     public PanelMember ReadPanelMemberByUserId(long userId)
     {
         return _context.PanelMembers.FirstOrDefault(pm => pm.Id == userId);
+    }
+
+    public Admin ReadCurrentAdmin(string userId)
+    {
+        // If userId is null, extract it from the current HttpContext
+        if (string.IsNullOrEmpty(userId))
+        {
+            userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        }
+        
+        if (string.IsNullOrEmpty(userId) || !long.TryParse(userId, out long adminId))
+        {
+            return null;
+        }
+        
+        return _context.Users
+            .OfType<Admin>()
+            .Include(a => a.Name)
+            .FirstOrDefault(a => a.Id == adminId);
     }
 }
