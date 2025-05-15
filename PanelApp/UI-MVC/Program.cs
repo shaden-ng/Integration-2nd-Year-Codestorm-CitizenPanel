@@ -209,7 +209,7 @@ app.UseStaticFiles();
 
 // Serve Vite-built files
 app.UseFileServer(new FileServerOptions
-{
+{   
     FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/dist")),
     RequestPath = "",
     EnableDefaultFiles = true
