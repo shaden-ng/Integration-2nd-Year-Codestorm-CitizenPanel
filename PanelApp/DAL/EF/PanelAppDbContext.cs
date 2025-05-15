@@ -10,6 +10,7 @@ using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.DAL.EF;
 
@@ -57,6 +58,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<CitizenCharacteristic> Characteristics { get; set; }
 
     public DbSet<Period> Periods { get; set; }
+    public DbSet<File> Files { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
