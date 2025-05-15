@@ -17,4 +17,10 @@ public class HomePageContent
 
     [Required]
     public string SectionKey { get; set; } // e.g., "WhatIsCitizenPanel", "ParticipateNow".
+    
+    // Image path property
+    public string? ImagePath { get; set; } // Nullable as not all sections may have images
+    
+    // Field to track if there is an associated image
+    public bool HasImage => !string.IsNullOrEmpty(ImagePath);
 }

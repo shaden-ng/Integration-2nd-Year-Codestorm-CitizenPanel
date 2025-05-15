@@ -26,6 +26,7 @@ export default defineConfig({
                 resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
                 suggestion: resolve(__dirname, 'src/ts/suggestion/selectedPolicySuggestion.ts'),
+                home: resolve(__dirname, 'src/ts/home/previewImage.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

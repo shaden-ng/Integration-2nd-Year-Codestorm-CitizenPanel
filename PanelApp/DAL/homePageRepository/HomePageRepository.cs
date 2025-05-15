@@ -11,6 +11,7 @@ public class HomePageRepository : IHomePageRepository
     {
         _dbContext = dbContext;
     }
+    
     public IEnumerable<HomePageContent> ReadAllContents()
     {
         return _dbContext.HomePageContents.ToList();
@@ -19,12 +20,22 @@ public class HomePageRepository : IHomePageRepository
     public HomePageContent ReadContentById(string sectionKey)
     {
         return _dbContext.HomePageContents
-            .FirstOrDefault(c => c.SectionKey == sectionKey);
+            .SingleOrDefault(c => c.SectionKey == sectionKey);
     }
 
     public void UpdateContent(HomePageContent content)
     {
         _dbContext.HomePageContents.Update(content);
         _dbContext.SaveChanges();
+    }
+    
+    public void UpdateImagePath(string sectionKey, string imagePath)
+    {
+        var content = _dbContext.HomePageContents.SingleOrDefault(c => c.SectionKey == sectionKey);
+        if (content != null)
+        {
+            content.ImagePath = imagePath;
+            _dbContext.SaveChanges();
+        }
     }
 }
