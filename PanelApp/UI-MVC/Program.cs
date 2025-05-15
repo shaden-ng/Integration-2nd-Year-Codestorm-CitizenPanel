@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using DotNetEnv;
+using Google.Cloud.Storage.V1;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
@@ -28,14 +29,18 @@ using Microsoft.Extensions.FileProviders;
 using PanelApp.BL.Emailmanager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
+using PanelApp.BL.PolicyManager;
+using PanelApp.BL.SuggestionManager;
+using PanelApp.DAL.PolicyRepository;
+using PanelApp.DAL.SuggestionRepository;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // // Haal de connection string op uit de environment variable
- /*      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                                ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
 if (!string.IsNullOrEmpty(connectionString))
       {
@@ -45,9 +50,9 @@ if (!string.IsNullOrEmpty(connectionString))
                dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
          });
 // //  // // //
-      }*/
+      }
    
-
+/*
 // if(!string.IsNullOrEmpty(connectionString))
 // {
  // Add services to the container.
@@ -56,7 +61,7 @@ if (!string.IsNullOrEmpty(connectionString))
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 // }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -87,6 +92,10 @@ builder.Services.AddScoped<IPostManager, PostManager>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
+builder.Services.AddScoped<IPolicyManager, PolicyManager>();
+builder.Services.AddTransient<IPolicyRepository, PolicyRepository>();
+builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
+builder.Services.AddTransient<ISuggestionRepository, SuggestionRepository>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
@@ -95,14 +104,14 @@ builder.Services.AddControllersWithViews()
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
-/*builder.Services.AddControllersWithViews()
-     .AddSessionStateTempDataProvider(); // Use session for TempData*/
+builder.Services.AddControllersWithViews()
+     .AddSessionStateTempDataProvider(); // Use session for TempData
 
 //builder.Services.AddSession(); // Enable session
 
 // Redis connection uit environment
 
- /*var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+ var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                        ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 
  var redis = ConnectionMultiplexer.Connect(redisConnection);
@@ -126,9 +135,10 @@ builder.Services.AddControllersWithViews()
      options.IdleTimeout = TimeSpan.FromHours(1);
      options.Cookie.HttpOnly = true;
      options.Cookie.IsEssential = true;
- });*/
+ });
 
-
+// Add the HTTP context accessor
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -199,6 +209,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+var client = StorageClient.Create(); // gebruikt automatisch de JSON key
 
 app.UseHttpsRedirection();
 app.UseCookiePolicy();
@@ -214,7 +225,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
-// app.UseSession();
+ app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

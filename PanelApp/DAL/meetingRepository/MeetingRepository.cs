@@ -14,16 +14,27 @@ public class MeetingRepository : IMeetingRepository
         _context = context;
     }
     
-    public PanelPage CreatePanelPage(PanelPage panelPage)
+    public void CreatePanelPage(PanelPage panelPage)
     {
         _context.PanelPages.Add(panelPage);
         _context.SaveChanges();
-        return panelPage;
     }
     
-    public Recommendation CreateRecommendation(Recommendation recommendation)
+    public void CreateRecommendation(Recommendation recommendation)
     {
         _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+    }
+
+    public void DeleteRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Remove(recommendation);
+        _context.SaveChanges();
+    }
+    
+    public Recommendation UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
         _context.SaveChanges();
         return recommendation;
     }
@@ -85,6 +96,22 @@ public class MeetingRepository : IMeetingRepository
     public void CreateVote(Vote vote)
     {
         _context.Votes.Add(vote);
+        _context.SaveChanges();
+    }
+
+    public Recommendation ReadRecommendationByPanelAndPanelPage(long id)
+    {
+        return _context.Recommendations
+            .Include(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .Include(r => r.PanelPage)
+            .ThenInclude(p => p.Panel)
+            .FirstOrDefault(r => r.Id == id);
+    }
+    
+    public void DeleteVoteOption(VoteOption voteOption)
+    {
+        _context.VoteOptions.Remove(voteOption);
         _context.SaveChanges();
     }
 

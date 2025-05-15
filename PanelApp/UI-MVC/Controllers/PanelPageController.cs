@@ -54,6 +54,20 @@ public class PanelPageController : Controller
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
         return View(panelPage);
     }
+    
+    [Authorize(Roles = "organization, admin")]
+    [HttpGet]
+    public IActionResult AddRecommendation(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
+        return View(new NewPanelPageViewModel
+        { 
+            PanelId = panelId, 
+            PanelName = panel.Name, 
+            PanelDescription = panel.Description,
+            PanelPageId = panel.PanelPage.Id
+        });
+    }
 
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
@@ -79,15 +93,15 @@ public class PanelPageController : Controller
             {
                 foreach (var rec in panelPage.Recommendations)
                 {
-
+    
                     var period = new Period
                     {
                         StartDate = rec.Period.StartDate,
                         EndDate = rec.Period.EndDate
                     };
-
+    
                     var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
-                        new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType, period);
+                        new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
                     _meetingManager.AddVoteOption(recommendation.Id);
                 }
             }
@@ -103,7 +117,121 @@ public class PanelPageController : Controller
         }
         return RedirectToAction("Index", new { panelId = panelPage.PanelId });
     }
+    
+    [Authorize(Roles = "organization, admin")]
+    [HttpPost]
+    public IActionResult AddRecommendation(NewPanelPageViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
 
+        try
+        {
+            var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
+        
+            foreach (var rec in model.Recommendations)
+            {
+                var period = new Period
+                {
+                    StartDate = rec.Period.StartDate,
+                    EndDate = rec.Period.EndDate
+                };
+
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, 
+                    new List<VoteOption>(), panelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
+                
+                _meetingManager.AddVoteOption(recommendation.Id);
+            }
+
+            return RedirectToAction("Index", new { panelId = model.PanelId });
+        }
+        catch (ValidationException ex)
+        {
+            var errorMessages = ex.Message.Split('|');
+            foreach (var errorMessage in errorMessages)
+            {
+                ModelState.AddModelError("", errorMessage);
+            }
+            return View(model);
+        }
+    }
+
+    [Authorize(Roles = "organization,admin")]
+    [HttpDelete]
+    public IActionResult DeleteRecommendation(long id)
+    {
+        try
+        {
+            _meetingManager.DeleteRecommendation(id);
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error deleting recommendation");
+            return StatusCode(500, "Er is een fout opgetreden bij het verwijderen van de aanbeveling.");
+        }
+    }
+    
+    [Authorize(Roles = "organization,admin")]
+    [HttpGet]
+    public IActionResult EditRecommendation(long id)
+    {
+        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(id);;
+        if (recommendation == null)
+        {
+            return NotFound();
+        }
+
+        var model = new RecommendationViewModel
+        {
+            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
+            Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
+        };
+
+        return View(model);
+    }
+
+    [Authorize(Roles = "organization,admin")]
+    [HttpPost]
+    public IActionResult EditRecommendation(RecommendationViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(model.Id);
+            if (recommendation == null)
+            {
+                return NotFound();
+            }
+
+            var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
+
+            _meetingManager.UpdateRecommendation(
+                model.Id,
+                model.Title,
+                model.Description,
+                recommendation.Status,
+                // recommendation.VoteOptions,
+                panelPage,
+                // model.SelectedVoteOptionType,
+                model.Period,
+                model.IsPublic
+            );
+
+            return RedirectToAction("Index", new { panelId = model.PanelId });
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError("", ex.Message);
+            return View(model);
+        }
+    }
 
     [Authorize(Roles = "organization,admin")] 
     [HttpGet] 

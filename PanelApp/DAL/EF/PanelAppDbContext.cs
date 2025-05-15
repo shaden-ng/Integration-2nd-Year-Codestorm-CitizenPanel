@@ -48,6 +48,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Quiz> Quizzes { get; set; }
     public DbSet<AnswerOption> AnswerOptions { get; set; }
     public DbSet<Suggestion> Suggestions { get; set; }
+    public DbSet<Policy> Policies { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
     public DbSet<Organization> Organizations { get; set; }
@@ -252,6 +253,11 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<CitizenCharacteristic>()
             .HasMany(ch => ch.Candidates)
             .WithMany(c => c.Characteristics);
+
+        modelBuilder.Entity<Policy>()
+            .HasOne(p => p.Suggestion)
+            .WithMany(s => s.Policies)
+            .HasForeignKey(p => p.SuggestionId);
 
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);
