@@ -1,10 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Emailmanager;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
-using PanelApp.BL.panelManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
@@ -22,10 +20,12 @@ public class InvitationsController : ControllerBase
     {
         _invitationManager = invitationManager;
         _emailManager = emailManager;
+        _panelManager = panelManager;
     }
     
-    [HttpPost]
-    public async Task<IActionResult> AddNewInvitation(NewInvitationDto newInvitationDto)
+    [HttpPost("Panel/{panelId}/SendInvitations")]
+    [Authorize]
+    public async Task<IActionResult> AddNewInvitations(long panelId, NewInvitationDto newInvitationDto)
     {
         if (!ModelState.IsValid)
         {
@@ -34,8 +34,8 @@ public class InvitationsController : ControllerBase
         
         // var panel = _panelManager.GetPanel(newInvitationDto.PanelId); 
         
-        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.PanelMemberAmount
-            ,newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status/*,dictionary*/);
+        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateAmount
+            ,panelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
             
         // string recipientEmail1 = "partybeast690@gmail.com";
         string recipientEmail2 = "ka.leung@student.kdg.be";
@@ -52,7 +52,7 @@ public class InvitationsController : ControllerBase
             });
     }
     
-    [HttpGet] //TODO CHECK IF NEEDED [HTTPGET]
+    [HttpGet("{panelId}")]
     public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
     {
         var invitation = _invitationManager.GetInvitation(invitationId);

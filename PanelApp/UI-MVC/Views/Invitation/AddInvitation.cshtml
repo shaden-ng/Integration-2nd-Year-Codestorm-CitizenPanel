@@ -10,13 +10,13 @@
 
     <form asp-controller="Invitation" asp-action="AddInvitation">
         <div class="mb-3">
-            <label asp-for="PanelMemberAmount" class="form-label">Aantal PanelMembers</label>
+            <label asp-for="CandidateAmount" class="form-label">Aantal PanelMembers</label>
             @* <select class="form-control" id="candidateId" name="candidateId" required> *@
             @*     <option value="">Amount of PanelMembers</option> *@
             @* </select> *@
             <div>
-                <input type="number" class="form-control" asp-for="PanelMemberAmount">
-                <span asp-validation-for="PanelMemberAmount" class="text-danger small"></span>
+                <input type="number" class="form-control" asp-for="CandidateAmount">
+                <span asp-validation-for="CandidateAmount" class="text-danger small"></span>
             </div>
         </div>
 

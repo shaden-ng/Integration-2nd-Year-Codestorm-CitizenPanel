@@ -1,11 +1,10 @@
-﻿using Microsoft.Extensions.Logging;
-using PanelApp.BL.Domain.citizenPanel;
+﻿using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.PanelManager;
-using PanelApp.BL.lotteryManager;
-using PanelApp.BL.panelManager;
-using PanelApp.BL.userManager;
+using PanelApp.BL.LotteryManager;
+using PanelApp.DAL.SelectionRepository;
+using QRCoder;
 
 namespace PanelApp.BL.InvitationManager;
 using Domain.selection;
@@ -24,10 +23,12 @@ public class InvitationManager : IInvitationManager
             _lotteryManager = lotteryManager;
         }
 
-        public Invitation AddInvitation(long candidateId, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
+        public Invitation AddInvitation(long candidateAmount, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
         {
-            Candidate candidate =  GetCandidateById(candidateId);
-            Panel panel = _panelManager.GetPanelWithPanelPage(panelId);
+            Panel panel = _panelManager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
+            //TODO haal bekende criteria van panel en filter aan de hand van die
+            // PanelCriteria panelCriteria = panel
+            Candidate candidate =  GetCandidateById(panelId);
             Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
             Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
             

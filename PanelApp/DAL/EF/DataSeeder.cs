@@ -412,7 +412,7 @@ public class DataSeeder
         
         context.Panels.Add(panel);
 
-        context.Characteristics.AddRange(male, female, driver, biker);
+        context.Selections.AddRange(male, female, driver, biker);
                 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);

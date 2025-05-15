@@ -36,9 +36,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
     public DbSet<Lottery> Lotteries { get; set; }
-    // public DbSet<Selection> Selections { get; set; }
-    // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
-    // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Criteria> Criteria { get; set; }
     public DbSet<PanelCriteria> PanelCriteria { get; set; }
     // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
@@ -53,7 +50,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
     public DbSet<User> Users { get; set; }
-    public DbSet<CitizenCharacteristic> Characteristics { get; set; }
+    public DbSet<CitizenCharacteristic> Selections { get; set; }
 
     public DbSet<Period> Periods { get; set; }
     

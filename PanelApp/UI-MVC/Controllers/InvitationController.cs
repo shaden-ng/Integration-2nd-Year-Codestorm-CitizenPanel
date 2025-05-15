@@ -1,17 +1,22 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.PanelManager;
 
 namespace PanelApp.UI.Web.Controllers;
 
+
+[Route("Panel/{panelId}/")]
 public class InvitationController : Controller
 {
-    private readonly ILogger<InvitationController> _logger;
-
-    public InvitationController(ILogger<InvitationController> logger)
+    private readonly IPanelManager _panelManager;
+    
+    public InvitationController(IPanelManager panelManager)
     {
-        _logger = logger;
+        _panelManager = panelManager;
     }
     
-    [HttpGet]
+    [HttpGet("SendInvitations")]
+    [Authorize]
     public IActionResult AddInvitation(long panelId)
     {
         return View();

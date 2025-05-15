@@ -1,5 +1,5 @@
 ﻿using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.suggestion;
 
 namespace PanelApp.UI.Web.Models;
 
