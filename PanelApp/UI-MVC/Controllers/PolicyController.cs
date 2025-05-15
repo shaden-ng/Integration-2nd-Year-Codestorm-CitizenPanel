@@ -191,7 +191,7 @@ public class PolicyController : Controller
                 }
             }
             
-            TempData["SuccessMessage"] = "Beleidsregel succesvol bijgewerkt!";
+            TempData["SuccessMessage"] = "Beleidsmiddel succesvol bijgewerkt!";
             return RedirectToAction(nameof(Index));
         }
         return View(policyDto);
@@ -230,7 +230,7 @@ public class PolicyController : Controller
         {
             suggestionId = policy.SuggestionId;
             _policyManager.DeletePolicy(id);
-            TempData["SuccessMessage"] = "Beleidsregel succesvol verwijderd!";
+            TempData["SuccessMessage"] = "Beleidsmiddel succesvol verwijderd!";
         }
         
         // If returnUrl is specified, return to that URL (for example, back to suggestion details)

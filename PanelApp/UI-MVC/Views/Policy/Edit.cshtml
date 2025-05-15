@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.Dto.PolicyDto
 
 @{
-    ViewData["Title"] = "Beleidsregel Bewerken";
+    ViewData["Title"] = "Beleidsmiddel Bewerken";
 }
 
 <div class="container mt-4">
@@ -9,7 +9,7 @@
         <div class="col-md-8 col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-header bg-warning text-dark">
-                     <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Beleidsregel Bewerken: @Model.Name</h4>
+                     <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Beleidsmiddel Bewerken: @Model.Name</h4>
                 </div>
                 <div class="card-body">                     @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Any(x => x.Value.Errors.Any()))
                     {
