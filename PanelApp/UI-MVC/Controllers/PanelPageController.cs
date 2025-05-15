@@ -10,6 +10,7 @@ using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
 using PanelApp.UI.Web.Models;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -33,7 +34,7 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panel.PanelPage.Id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panel.PanelPage.Id);
         return View(panelPage);
     }
 
@@ -50,7 +51,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
         return View(panelPage);
     }
     
@@ -311,29 +312,68 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = post.PanelPageId});
     }
-
+    [Authorize(Roles = "organization,panelmember")]
     [HttpPost]
-    public async Task<IActionResult> Upload(List<IFormFile> files, long panelId)
+    public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
     {
         var combinedContent = new StringBuilder();
         var i = 0;
+        Meeting meeting = _meetingManager.GetMeeting(meetingId);
+        if (meeting.Files == null)
+        {
+            meeting.Files = new List<File>();
+        }
         foreach (var file in files)
         {
             if (file.Length > 0)
             {
+                Console.WriteLine(file.FileName);
                 i++;
                 using var reader = new StreamReader(file.OpenReadStream());
                 string content = await reader.ReadToEndAsync();
+                
+                //Turning files into strings for summarizing
                 combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
                 combinedContent.AppendLine(content + "\n\n");
+                
+                //Saving files to a reports directory
+                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
+                if (!Directory.Exists(uploadDir))
+                {
+                    Directory.CreateDirectory(uploadDir);
+                }
+                string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                string filePath = Path.Combine(uploadDir, fileName);
+                await using var fileStream = new FileStream(filePath, FileMode.Create);
+                await file.CopyToAsync(fileStream);
+                //Adding files to Meeting
+                File uploadedFile = new File
+                {
+                    Name = file.FileName,
+                    Path = "uploads/reports/" + fileName
+                };
+                meeting.Files.Add(uploadedFile);
             }
         }
+        //DISABLE THE SUMMARIZE WHEN TESTING.
+        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
+        _meetingManager.UpdateMeeting(meeting);
+        var panel = _meetingManager.GetPanelFromMeeting(meetingId);
+        return RedirectToAction("Index", new {panelId = panel.Id});
+    }
 
-        var summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
-        var panel = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panelId);
-        _meetingManager.UpdateMeetingSummary(panel.Panel.Meetings.First().Id,summary);
-        Console.WriteLine(combinedContent.ToString());
+    [Authorize (Roles = "organization, panelmember")]
+    [HttpGet]
+    public IActionResult Download(string filePath, string fileName)
+    {
+        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        var fullPath = Path.Combine(root, filePath);
 
-        return RedirectToAction("Index", new {panelId});
+        if (!System.IO.File.Exists(fullPath))
+            return NotFound();
+
+        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
+        var contentType = "application/octet-stream";
+        return File(fileBytes, contentType, fileName);
     }
 }

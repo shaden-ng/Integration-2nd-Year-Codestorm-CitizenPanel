@@ -178,10 +178,10 @@ public class MeetingManager : IMeetingManager
     {
         return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
     }
-
-    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
+    
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id)
     {
-        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
     }
 
     public PanelPage GetPanelPage(long panelPageId)
@@ -207,6 +207,10 @@ public class MeetingManager : IMeetingManager
     {
         var meeting = _meetingRepository.ReadMeeting(meetingId);
         meeting.Summary = summary;
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    public void UpdateMeeting(Meeting meeting)
+    {
         _meetingRepository.UpdateMeeting(meeting);
     }
     
@@ -235,4 +239,16 @@ public class MeetingManager : IMeetingManager
             .GetProperty("content");
         return message.ToString();
     }
+
+    public Panel GetPanelFromMeeting(long meetingId)
+    {
+        var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
+        return _panelRepository.ReadPanel(meeting.Panel.Id);
+    }
+
+    public Meeting GetMeeting(long meetingId)
+    {
+        return _meetingRepository.ReadMeeting(meetingId);
+    }
+
 }
