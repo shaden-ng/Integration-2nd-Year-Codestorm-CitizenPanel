@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",()=>{const o=()=>{var c;const e=(c=document.querySelector("#SelectedPolicyId option:checked"))==null?void 0:c.text;if(e&&e!=="-- Selecteer een bestaand beleid --"){const d=document.querySelector("#SuggestedPolicy");d&&(d.value=e)}},t=document.querySelector("#SelectedPolicyId");t&&t.addEventListener("change",o)});
+//# sourceMappingURL=suggestion.entry.js.map

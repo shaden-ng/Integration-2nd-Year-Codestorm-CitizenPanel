@@ -34,4 +34,20 @@ public class SuggestionRepository : ISuggestionRepository
         _context.Suggestions.Add(suggestion);
         _context.SaveChanges();
     }
+    
+    public void UpdateSuggestion(Suggestion suggestion)
+    {
+        _context.Suggestions.Update(suggestion);
+        _context.SaveChanges();
+    }
+    
+    public void DeleteSuggestion(long id)
+    {
+        var suggestion = _context.Suggestions.Find(id);
+        if (suggestion != null)
+        {
+            _context.Suggestions.Remove(suggestion);
+            _context.SaveChanges();
+        }
+    }
 }

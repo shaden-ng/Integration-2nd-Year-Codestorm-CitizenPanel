@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.Dto.SuggestionDto
 
 @{ 
-    ViewData["Title"] = "Create Suggestion";
+    ViewData["Title"] = "Nieuwe Suggestie";
 }
 
 <div class="container mt-4">
@@ -16,6 +16,12 @@
                     <label asp-for="SuggestedProcess" class="control-label"></label>
                     <textarea asp-for="SuggestedProcess" class="form-control" rows="3"></textarea>
                     <span asp-validation-for="SuggestedProcess" class="text-danger"></span>
+                </div>                <div class="form-group mb-3">
+                    <label asp-for="SelectedPolicyId" class="control-label"></label>
+                    <select asp-for="SelectedPolicyId" asp-items="ViewBag.Policies" class="form-select">
+                        <option value="">-- Selecteer een bestaand beleid --</option>
+                    </select>
+                    <small class="form-text text-muted">Selecteer een bestaand beleid of voer hieronder een nieuwe in</small>
                 </div>
 
                 <div class="form-group mb-3">
@@ -38,10 +44,10 @@
 
                 <div class="form-group mt-4">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Create
+                        <i class="fas fa-save"></i> Aanmaken
                     </button>
                     <a asp-action="Index" class="btn btn-outline-secondary">
-                        <i class="fas fa-arrow-left"></i> Back to List
+                        <i class="fas fa-arrow-left"></i> Terug naar Lijst
                     </a>
                 </div>
             </form>
@@ -51,4 +57,5 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/dist/suggestion.entry.js"></script>
 }

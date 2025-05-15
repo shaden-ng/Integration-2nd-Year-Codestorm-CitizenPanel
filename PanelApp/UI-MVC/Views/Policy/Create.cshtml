@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.Dto.PolicyDto
 
 @{
-    ViewData["Title"] = "Create New Policy";
+    ViewData["Title"] = "Nieuwe Beleidsregel Maken";
 }
 
 <div class="container mt-4">
@@ -9,44 +9,42 @@
         <div class="col-md-8 col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Create New Policy</h4>
+                    <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Nieuwe Beleidsregel Maken</h4>
                 </div>
-                <div class="card-body">
-                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+                <div class="card-body">                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Any(x => x.Value.Errors.Any()))
                     {
                         <div class="alert alert-danger" role="alert">
-                            <h5 class="alert-heading">Please correct the following errors:</h5>
+                            <h5 class="alert-heading">Corrigeer de volgende fouten:</h5>
                             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                         </div>
                     }
 
                     <form asp-action="Create">
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                        
-                        <div class="mb-3">
+                          <div class="mb-3">
                             <label asp-for="Name" class="form-label fw-bold"></label>
-                            <input asp-for="Name" class="form-control" placeholder="Enter policy name" />
+                            <input asp-for="Name" class="form-control" placeholder="Voer beleidsnaam in" />
                             <span asp-validation-for="Name" class="text-danger"></span>
                         </div>
                         
                         <div class="mb-3">
                             <label asp-for="Description" class="form-label fw-bold"></label>
-                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the policy"></textarea>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Beschrijf het beleid"></textarea>
                             <span asp-validation-for="Description" class="text-danger"></span>
                         </div>
                         
                         <div class="mb-3">
-                            <label asp-for="SuggestionId" class="form-label fw-bold">Associated Suggestion</label>
+                            <label asp-for="SuggestionId" class="form-label fw-bold">Gekoppelde Suggestie</label>
                             @if (ViewBag.Suggestions != null && ((SelectList)ViewBag.Suggestions).Any())
                             {
                                 <select asp-for="SuggestionId" class="form-select" asp-items="ViewBag.Suggestions">
-                                    <option value="">-- Select a Suggestion --</option>
+                                    <option value="">-- Selecteer een Suggestie --</option>
                                 </select>
                             }
                             else
                             {
                                 <div class="alert alert-warning p-2">
-                                    No suggestions available. <a asp-controller="Suggestion" asp-action="Create" class="alert-link">Create a suggestion first</a>.
+                                    Geen suggesties beschikbaar. <a asp-controller="Suggestion" asp-action="Create" class="alert-link">Maak eerst een suggestie aan</a>.
                                 </div>
                             }
                             <span asp-validation-for="SuggestionId" class="text-danger"></span>
@@ -54,13 +52,12 @@
 
                         <div class="form-check mb-3">
                             <input asp-for="IsActive" class="form-check-input" />
-                            <label asp-for="IsActive" class="form-check-label">Set as Active</label>
+                            <label asp-for="IsActive" class="form-check-label">Instellen als Actief</label>
                         </div>
                         
-                        <hr />
-                        <div class="d-flex justify-content-end">
-                            <a asp-action="Index" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Cancel</a>
-                            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Create Policy</button>
+                        <hr />                        <div class="d-flex justify-content-end">
+                            <a asp-action="Index" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Annuleren</a>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Beleidsregel Aanmaken</button>
                         </div>
                     </form>
                 </div>

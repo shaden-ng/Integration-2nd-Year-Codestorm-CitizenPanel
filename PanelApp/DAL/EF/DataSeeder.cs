@@ -619,6 +619,39 @@ public class DataSeeder
             context.Suggestions.AddRange(suggestions);
             context.SaveChanges();
             Console.WriteLine("✅ Suggestions saved.");
+
+            if (!context.Policies.Any())
+            {
+                var policies = new List<Policy>
+                {
+                    new Policy
+                    {
+                        Name = suggestions[0].SuggestedPolicy,
+                        Description = "Standaard participatietraject met meerdere feedbackmomenten.",
+                        IsActive = true,
+                        CreatedAt = DateTime.Now,
+                        Suggestion = suggestions[0]
+                    },
+                    new Policy
+                    {
+                        Name = suggestions[1].SuggestedPolicy,
+                        Description = "Diepgaand traject met workshops en iteraties.",
+                        IsActive = false,
+                        CreatedAt = DateTime.Now,
+                        Suggestion = suggestions[1]
+                    },
+                    new Policy
+                    {
+                        Name = suggestions[2].SuggestedPolicy,
+                        Description = "Licht participatietraject via enquête of poll.",
+                        IsActive = true,
+                        CreatedAt = DateTime.Now,
+                        Suggestion = suggestions[2]
+                    }
+                };
+                context.Policies.AddRange(policies);
+                context.SaveChanges();
+            }
         }
 
         if (!context.Quizzes.Any())

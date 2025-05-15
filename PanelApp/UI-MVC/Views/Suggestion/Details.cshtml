@@ -1,0 +1,116 @@
+@model PanelApp.UI.Web.Models.Dto.SuggestionDto
+
+@{
+    ViewData["Title"] = "Suggestie Details";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-info-circle"></i> @ViewData["Title"]</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Suggestie Informatie</h4>
+                </div><div class="card-body">                    <dl class="row">
+                        <dt class="col-sm-4">Voorgesteld Proces</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.SuggestedProcess)</dd>
+
+                        <dt class="col-sm-4">Voorgesteld Beleid</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.SuggestedPolicy)</dd>
+
+                        <dt class="col-sm-4">Minimaal Gemiddeld Gewicht</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.MinAverageWeight)</dd>
+
+                        <dt class="col-sm-4">Budget</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Budget)</dd>
+
+                        <dt class="col-sm-4">Heeft Quiz Associatie</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.HasQuizAssociation)</dd>
+                        <dd class="col-sm-8">                           
+                            @if (Model.HasQuizAssociation)
+                            {
+                                <span class="badge bg-info"><i class="fas fa-check"></i> Ja</span>
+                                <span class="ms-2">@Model.QuizInfo</span>
+                                <div class="alert alert-warning mt-2">
+                                    <i class="fas fa-exclamation-triangle"></i> Deze suggestie is gekoppeld aan een quiz en kan niet worden verwijderd.
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Nee</span>
+                            }
+                        </dd>
+                    </dl>                    <h5 class="mt-4 mb-3"><i class="fas fa-link"></i> Gerelateerde Beleidsregels</h5>
+                    @if (Model.Policies != null && Model.Policies.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Naam</th>
+                                        <th>Omschrijving</th>
+                                        <th>Status</th>
+                                        <th>Acties</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var policy in Model.Policies)
+                                    {
+                                        <tr>
+                                            <td>@policy.Name</td>
+                                            <td>@policy.Description</td>
+                                            <td>                                                @if (policy.IsActive)
+                                                {
+                                                    <span class="badge bg-success">Actief</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inactief</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a asp-action="Details" asp-controller="Policy" asp-route-id="@policy.Id" class="btn btn-outline-info" title="Details"><i class="bi bi-info-circle"></i></a>
+                                                <a asp-action="Delete" asp-controller="Policy" asp-route-id="@policy.Id" class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>                        <div class="alert alert-warning mt-3">
+                            <i class="fas fa-exclamation-triangle"></i> Let op: Deze suggestie heeft gekoppelde beleidsregels. U moet deze beleidsregels verwijderen voordat u de suggestie kunt verwijderen.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Er zijn geen beleidsregels gekoppeld aan deze suggestie.
+                        </div>
+                    }
+                </div>                
+                <div class="card-footer">
+                    <div class="card-footer bg-light text-end">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                            <i class="bi bi-pencil-square me-1"></i>Bewerken
+                        </a>
+                        @if (Model.HasQuizAssociation)
+                        {
+                            <button type="button" class="btn btn-danger me-2" disabled title="Kan niet verwijderen: Gekoppeld aan een quiz">
+                                <i class="fas fa-trash-alt me-1"></i>Verwijderen
+                            </button>
+                        }
+                        else
+                        {
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger me-2">
+                                <i class="fas fa-trash-alt me-1"></i>Verwijderen
+                            </a>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-list-ul me-1"></i>Terug naar Lijst
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

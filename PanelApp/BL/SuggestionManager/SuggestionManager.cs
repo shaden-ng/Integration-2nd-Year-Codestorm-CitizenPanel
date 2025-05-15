@@ -26,4 +26,14 @@ public class SuggestionManager : ISuggestionManager
     {
         _suggestionRepository.CreateSuggestion(suggestion);
     }
+    
+    public void UpdateSuggestion(Suggestion suggestion)
+    {
+        _suggestionRepository.UpdateSuggestion(suggestion);
+    }
+    
+    public void DeleteSuggestion(long id)
+    {
+        _suggestionRepository.DeleteSuggestion(id);
+    }
 }

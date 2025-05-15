@@ -8,4 +8,6 @@ public interface ISuggestionManager
     IEnumerable<Suggestion> GetAllSuggestions();
 
     void AddSuggestion(Suggestion suggestion);
+    void UpdateSuggestion(Suggestion suggestion);
+    void DeleteSuggestion(long id);
 }

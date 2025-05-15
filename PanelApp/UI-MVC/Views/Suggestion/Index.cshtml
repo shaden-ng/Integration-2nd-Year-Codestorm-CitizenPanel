@@ -1,66 +1,108 @@
 @model IEnumerable<PanelApp.UI.Web.Models.Dto.SuggestionDto>
 
 @{ 
-    ViewData["Title"] = "Suggestions";
+    ViewData["Title"] = "Suggesties";
 }
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2><i class="fas fa-lightbulb"></i> @ViewData["Title"]</h2>
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Create New Suggestion
-        </a>
+        <h1><i class="fas fa-lightbulb me-2"></i> @ViewData["Title"]</h1>
+        <div>
+            <a asp-controller="Policy" asp-action="Index" class="btn btn-info me-2">
+                <i class="fas fa-shield-alt"></i> Beleidsregels Beheren
+            </a>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nieuwe Suggestie
+            </a>
+        </div>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success" role="alert">
-            @TempData["SuccessMessage"]
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-1"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-1"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info" role="alert">
-            No suggestions found. You can create one using the button above.
-        </div>
-    }
-    else
-    {
-        <table class="table table-striped table-hover">
-            <thead class="thead-dark">
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.First().SuggestedProcess)</th>
-                <th>@Html.DisplayNameFor(model => model.First().SuggestedPolicy)</th>
-                <th>@Html.DisplayNameFor(model => model.First().MinAverageWeight)</th>
-                <th>@Html.DisplayNameFor(model => model.First().Budget)</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (!Model.Any())
             {
-                <tr>
-                    <td>@Html.DisplayFor(modelItem => item.SuggestedProcess)</td>
-                    <td>@Html.DisplayFor(modelItem => item.SuggestedPolicy)</td>
-                    <td>@Html.DisplayFor(modelItem => item.MinAverageWeight)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Budget)</td>
-                    <td>
-                        <a asp-controller="Policy" asp-action="Create" asp-route-suggestionId="@item.Id" class="btn btn-sm btn-success">
-                            <i class="fas fa-plus-circle"></i> Create Policy
-                        </a>
-                        @* Add other actions like Edit, Details, Delete for Suggestion if needed later *
-                            @* 
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a> 
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info"><i class="fas fa-info-circle"></i></a>
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash-alt"></i></a>
-                            *@
-                    </td>
-                </tr>
+                <div class="alert alert-info text-center">
+                    <p class="mb-0">Geen suggesties gevonden. U kunt er een maken via de knop hierboven.</p>
+                </div>
             }
-            </tbody>
-        </table>
-    }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.First().SuggestedProcess)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().SuggestedPolicy)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().MinAverageWeight)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().Budget)</th>
+                            <th class="text-end">Acties</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.SuggestedProcess)</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.SuggestedPolicy))
+                                    {
+                                        @Html.DisplayFor(modelItem => item.SuggestedPolicy)
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Geen beleid opgegeven</span>
+                                    }
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.MinAverageWeight)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Budget)</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info" title="Details">
+                                            <i class="bi bi-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary" title="Bewerken">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        @if (item.HasQuizAssociation)
+                                        {
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Verwijderen">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                            <span class="badge bg-info ms-1" title="Deze suggestie heeft een quiz associatie">
+                                                <i class="fas fa-question-circle"></i> Quiz
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Verwijderen">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
 </div>
 
 @section Scripts {
