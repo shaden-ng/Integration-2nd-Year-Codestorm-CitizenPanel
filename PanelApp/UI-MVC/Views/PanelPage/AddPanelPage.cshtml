@@ -37,58 +37,8 @@
                             </div>
                         </section>
 
-                        <section class="mb-4">
-                            <h3 class="h5 text-primary mb-3 border-bottom pb-2">
-                                <i class="bi bi-list-check me-2">Aanbevelingen</i>
-                            </h3>
+                        <partial name="_CreateRecommendationPartial"/>
 
-                            <div id="recommendations">
-                                <div class="recommendation-item card mb-3 p-3 bg-light bg-opacity-10">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" asp-for="Recommendations[0].Title" class="form-control"
-                                               placeholder="Vul je titel in" />
-                                        <label>Titel aanbeveling</label>
-                                        <span asp-validation-for="Recommendations[0].Title" class="text-danger"></span>
-                                    </div>
-
-                                    <div class="form-floating mb-3">
-                                        <input type="text" asp-for="Recommendations[0].Description" class="form-control"
-                                               placeholder="Beschrijving" />
-                                        <label>Beschrijving</label>
-                                        <span asp-validation-for="Recommendations[0].Description" class="text-danger"></span>
-                                    </div>
-
-                                    <div class="form-floating mb-3" id="majorityVoteOptions_0">
-                                        <div class="form-group mt-3">
-                                            <label>Type stemoptie</label>
-                                            <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
-                                                <option value="Majority">Meerderheid (Voor/Tegen)</option>
-                                                <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <div class="col-md-6">
-                                            <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label>
-                                            <input type="date" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
-                                        </div>
-                                        <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <div class="col-md-6">
-                                            <label asp-for="Recommendations[0].Period.EndDate" class="form-label">Einddatum</label>
-                                            <input type="date" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
-                                        </div>
-                                        <span asp-validation-for="Recommendations[0].Period.EndDate" class="text-danger"></span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button class="btn btn-outline-primary rounded-pill mt-2" type="button" id="addRecommendationButton">
-                                <i class="bi bi-plus-circle me-1">Aanbeveling toevoegen</i>
-                            </button>
-                        </section>
-                        
                         <div class="d-flex justify-content-end mt-4 pt-3 border-top">
                             <button type="submit" class="btn btn-primary rounded-pill px-4">
                                 <i class="bi bi-check-circle me-1">Aanmaken</i>

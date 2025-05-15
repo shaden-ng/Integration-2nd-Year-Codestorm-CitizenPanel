@@ -84,9 +84,16 @@
                             Deze voorbereidingen helpen jou als panellid om een goed geïnformeerde en constructieve bijdrage te leveren aan de aanbevelingen die worden opgesteld in dit project.
                         </p>
                     </div>
+                    
+                    <partial name="_VoteRecommendationPartial"/>
 
-                    <partial name="_RecommendationPartial"/>
-
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    {
+                        <a asp-controller="PanelPage" asp-action="AddRecommendation" asp-route-panelId="@Model.Panel.Id"
+                           type="button" class="btn btn-primary mb-3">
+                            Aanbeveling aanmaken
+                        </a>
+                    }
                     <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-5">
                         <a href="#" class="btn btn-outline-primary btn-lg rounded-pill px-4 me-md-2">
                             <i class="bi bi-arrow-left me-2"></i>Terug

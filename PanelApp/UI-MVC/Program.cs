@@ -1,7 +1,9 @@
 using System.Text.Json.Serialization;
 using DotNetEnv;
+using Google.Cloud.Storage.V1;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using PanelApp.BL;
 using Microsoft.AspNetCore.DataProtection;
 using StackExchange.Redis;
 using PanelApp.BL.InvitationManager;
@@ -24,7 +26,6 @@ using Resend;
 using PanelApp.BL.QuizManager;
 using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
-using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Emailmanager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
@@ -208,6 +209,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+var client = StorageClient.Create(); // gebruikt automatisch de JSON key
 
 app.UseHttpsRedirection();
 app.UseCookiePolicy();
