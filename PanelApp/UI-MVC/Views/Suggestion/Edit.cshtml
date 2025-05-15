@@ -1,0 +1,72 @@
+@model PanelApp.UI.Web.Models.Dto.SuggestionDto
+
+@{
+    ViewData["Title"] = "Suggestie Bewerken";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-edit"></i> @ViewData["Title"]</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Suggestie Bewerken</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SuggestedProcess" class="control-label">Voorgesteld Proces</label>
+                            <textarea asp-for="SuggestedProcess" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="SuggestedProcess" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SelectedPolicyId" class="control-label">Geselecteerd Beleid</label>
+                            <select asp-for="SelectedPolicyId" asp-items="ViewBag.Policies" class="form-select">
+                                <option value="">-- Selecteer een bestaand beleid --</option>
+                            </select>
+                            <small class="form-text text-muted">Selecteer een bestaand beleid of bewerk het huidige hieronder</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SuggestedPolicy" class="control-label">Voorgesteld Beleid</label>
+                            <textarea asp-for="SuggestedPolicy" class="form-control" rows="3" readonly></textarea>
+                            <span asp-validation-for="SuggestedPolicy" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MinAverageWeight" class="control-label">Minimaal Gemiddeld Gewicht</label>
+                            <input asp-for="MinAverageWeight" class="form-control" type="number" step="any" />
+                            <span asp-validation-for="MinAverageWeight" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Budget" class="control-label">Budget</label>
+                            <input asp-for="Budget" class="form-control" type="number" step="any" />
+                            <span asp-validation-for="Budget" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mt-4 text-end">
+                            <button type="submit" class="btn btn-primary me-2">
+                                <i class="fas fa-save"></i> Opslaan
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Terug naar Lijst
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/dist/suggestion.entry.js"></script>
+}

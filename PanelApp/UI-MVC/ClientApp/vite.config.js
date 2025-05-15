@@ -25,6 +25,7 @@ export default defineConfig({
                 countdown: resolve(__dirname, 'src/ts/countdown.ts'),
                 resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
+                suggestion: resolve(__dirname, 'src/ts/suggestion/selectedPolicySuggestion.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

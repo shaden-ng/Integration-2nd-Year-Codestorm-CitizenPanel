@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.UserRepository;
@@ -35,8 +37,7 @@ public class UserManager: IUserManager
             DateOfBirth = candidate.DateOfBirth,
             Gender = candidate.Gender,
             Municipality = candidate.Municipality,
-            //Characteristics = 
-            
+            // Characteristics = 
         };
 
         _userRepository.CreateCandidate(cand);
@@ -77,5 +78,10 @@ public class UserManager: IUserManager
         if (user == null) return null;
 
         return _userRepository.ReadPanelMemberByUserId(user.Id);
+    }
+
+    public Admin GetCurrentAdmin()
+    {
+        return _userRepository.ReadCurrentAdmin(null);
     }
 }

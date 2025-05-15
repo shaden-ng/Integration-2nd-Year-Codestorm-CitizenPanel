@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Google.Cloud.Storage.V1;
+using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
@@ -29,6 +30,10 @@ using Microsoft.Extensions.FileProviders;
 using PanelApp.BL.Emailmanager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
+using PanelApp.BL.PolicyManager;
+using PanelApp.BL.SuggestionManager;
+using PanelApp.DAL.PolicyRepository;
+using PanelApp.DAL.SuggestionRepository;
 
 Env.Load();
 
@@ -88,6 +93,12 @@ builder.Services.AddScoped<IPostManager, PostManager>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
+builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
+builder.Services.AddScoped<ISuggestionRepository, SuggestionRepository>();
+builder.Services.AddScoped<IPolicyManager, PolicyManager>();
+builder.Services.AddScoped<IPolicyRepository, PolicyRepository>();
+builder.Services.AddScoped<IHomePageRepository, HomePageRepository>();
+builder.Services.AddTransient<IUserManager, UserManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
