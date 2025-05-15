@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PanelApp.BL.Domain.suggestion;
 using PanelApp.UI.Web.Models.Dto;
-using PanelApp.BL.UserManager;
 using PanelApp.BL.SuggestionManager;
 using PanelApp.BL.PolicyManager;
 
@@ -13,13 +12,11 @@ namespace PanelApp.UI.Web.Controllers
     public class SuggestionController : Controller
     {
         private readonly ISuggestionManager _suggestionManager;
-        private readonly IUserManager _userManager;
         private readonly IPolicyManager _policyManager;
 
-        public SuggestionController(ISuggestionManager suggestionManager, IUserManager userManager, IPolicyManager policyManager)
+        public SuggestionController(ISuggestionManager suggestionManager, IPolicyManager policyManager)
         {
             _suggestionManager = suggestionManager;
-            _userManager = userManager;
             _policyManager = policyManager;
         }        // GET: Suggestion
         public IActionResult Index()

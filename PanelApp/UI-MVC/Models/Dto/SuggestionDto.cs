@@ -6,26 +6,30 @@ namespace PanelApp.UI.Web.Models.Dto;
 public class SuggestionDto
 {
     public long Id { get; set; }
-    
-    [Required(ErrorMessage = "Suggested process is required.")]
+      [Required(ErrorMessage = "Voorgesteld proces is vereist.")]
+    [Display(Name = "Voorgesteld Proces")]
     public string SuggestedProcess { get; set; }
     
-    [Required(ErrorMessage = "Suggested policy is required.")]
+    [Required(ErrorMessage = "Voorgesteld beleid is vereist.")]
+    [Display(Name = "Voorgesteld Beleid")]
     public string SuggestedPolicy { get; set; }
     
-    [Display(Name = "Select Existing Policy")]
+    [Display(Name = "Selecteer Bestaand Beleid")]
     public long? SelectedPolicyId { get; set; }
     
-    [Range(0, double.MaxValue, ErrorMessage = "Minimum average weight must be a non-negative number.")]
+    [Range(0, double.MaxValue, ErrorMessage = "Minimum gemiddeld gewicht moet een niet-negatief getal zijn.")]
+    [Display(Name = "Minimum Gemiddeld Gewicht")]
     public double MinAverageWeight { get; set; }
     
-    [Range(0, double.MaxValue, ErrorMessage = "Budget must be a non-negative number.")]    public decimal Budget { get; set; }
+    [Range(0, double.MaxValue, ErrorMessage = "Budget moet een niet-negatief getal zijn.")]
+    [Display(Name = "Budget")]
+    public decimal Budget { get; set; }
 
     public IEnumerable<PolicyDto> Policies { get; set; } = new List<PolicyDto>(); 
     
-    [Display(Name = "Associated with Quiz")]
+    [Display(Name = "Gekoppeld aan Quiz")]
     public bool HasQuizAssociation { get; set; }
     
-    [Display(Name = "Quiz Information")]
+    [Display(Name = "Quiz Informatie")]
     public string QuizInfo { get; set; }
 }

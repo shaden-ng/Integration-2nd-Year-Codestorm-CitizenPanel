@@ -35,13 +35,23 @@
                             }
                         </dd>
                     </dl>
-                </div>
-                <div class="card-footer bg-light">
+                </div>                <div class="card-footer bg-light">
                     <form asp-action="Delete">
-                        <input type="hidden" asp-for="Id" />                       
+                        <input type="hidden" asp-for="Id" />
+                        @if (ViewBag.ReturnUrl != null)
+                        {
+                            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                        }
                         
                         <div class="d-flex justify-content-end">
-                            <a asp-action="Index" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Annuleren</a>
+                            @if (ViewBag.ReturnUrl != null)
+                            {
+                                <a href="@ViewBag.ReturnUrl" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Annuleren</a>
+                            }
+                            else
+                            {
+                                <a asp-action="Index" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Annuleren</a>
+                            }
                             <button type="submit" class="btn btn-danger"><i class="bi bi-trash-fill me-1"></i>Beleidsregel Verwijderen</button>
                         </div>
                     </form>

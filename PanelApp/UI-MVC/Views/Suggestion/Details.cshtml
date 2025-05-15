@@ -68,10 +68,9 @@
                                                 {
                                                     <span class="badge bg-secondary">Inactief</span>
                                                 }
-                                            </td>
-                                            <td>
+                                            </td>                                            <td>
                                                 <a asp-action="Details" asp-controller="Policy" asp-route-id="@policy.Id" class="btn btn-outline-info" title="Details"><i class="bi bi-info-circle"></i></a>
-                                                <a asp-action="Delete" asp-controller="Policy" asp-route-id="@policy.Id" class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                                                <a asp-action="Delete" asp-controller="Policy" asp-route-id="@policy.Id" asp-route-returnUrl="@Url.Action("Details", "Suggestion", new { id = Model.Id })" class="btn btn-outline-danger" title="Verwijderen"><i class="bi bi-trash"></i></a>
                                             </td>
                                         </tr>
                                     }
