@@ -53,7 +53,7 @@ var builder = WebApplication.CreateBuilder(args);
 // // // //  // // //
         }
    
-
+/*
  if(!string.IsNullOrEmpty(connectionString))
  {
     // Add services to the container.
@@ -62,7 +62,7 @@ var builder = WebApplication.CreateBuilder(args);
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
