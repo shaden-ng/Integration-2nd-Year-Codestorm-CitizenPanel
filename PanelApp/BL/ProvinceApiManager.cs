@@ -1,4 +1,6 @@
 ﻿using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -36,5 +38,19 @@ public class ProvinceApiManager : IProvinceApiManager
         }
         
         return await response.Content.ReadAsStringAsync();
+    }
+
+    public async Task<string> GetMunicipalityInhabitants(string url)
+    {
+        var request = new HttpRequestMessage(
+            HttpMethod.Get, url);
+        request.Headers.Add("apiKey", "c12dcff1-8e93-4650-94f3-bb7b824929be");
+
+        var response = await _httpClient.SendAsync(request);
+
+        var json = await response.Content.ReadAsStringAsync();
+        var parsed = JsonNode.Parse(json);
+
+        var result = parsed["value"]
     }
 }
