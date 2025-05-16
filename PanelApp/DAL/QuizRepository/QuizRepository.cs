@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.QuizRepository;
@@ -87,16 +86,5 @@ public class QuizRepository : IQuizRepository
             _context.AnswerOptions.Remove(entity);
             _context.SaveChanges();
         }
-    }
-
-    // Suggestion operations
-    public IEnumerable<Suggestion> ReadAllSuggestions()
-    {
-        return _context.Suggestions.ToList();
-    }
-
-    public Suggestion ReadSuggestionById(long id)
-    {
-        return _context.Suggestions.Find(id);
     }
 }

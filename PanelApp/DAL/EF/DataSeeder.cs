@@ -612,78 +612,12 @@ public class DataSeeder
             Console.WriteLine("✅ Questions and AnswerOptions saved.");
         }
 
-        if (!context.Suggestions.Any())
-        {
-            var suggestions = new List<Suggestion>
-            {
-                new Suggestion
-                {
-                    SuggestedPolicy = "Online consultatie of enquête",
-                    SuggestedProcess = "Licht participatietraject via enquête of poll",
-                    Budget = 1500,
-                    MinAverageWeight = 0
-                },
-                new Suggestion
-                {
-                    SuggestedPolicy = "Burgerpanel",
-                    SuggestedProcess = "Standaard participatietraject met meerdere feedbackmomenten",
-                    Budget = 2500,
-                    MinAverageWeight = 5
-                },
-                new Suggestion
-                {
-                    SuggestedPolicy = "Co-creatieproces met stakeholders",
-                    SuggestedProcess = "Diepgaand traject met workshops en iteraties",
-                    Budget = 3500,
-                    MinAverageWeight = 15
-                }
-            };
-
-            context.Suggestions.AddRange(suggestions);
-            context.SaveChanges();
-            Console.WriteLine("✅ Suggestions saved.");
-
-            if (!context.Policies.Any())
-            {
-                var policies = new List<Policy>
-                {
-                    new Policy
-                    {
-                        Name = suggestions[0].SuggestedPolicy,
-                        Description = "Standaard participatietraject met meerdere feedbackmomenten.",
-                        IsActive = true,
-                        CreatedAt = DateTime.Now,
-                        Suggestion = suggestions[0]
-                    },
-                    new Policy
-                    {
-                        Name = suggestions[1].SuggestedPolicy,
-                        Description = "Diepgaand traject met workshops en iteraties.",
-                        IsActive = false,
-                        CreatedAt = DateTime.Now,
-                        Suggestion = suggestions[1]
-                    },
-                    new Policy
-                    {
-                        Name = suggestions[2].SuggestedPolicy,
-                        Description = "Licht participatietraject via enquête of poll.",
-                        IsActive = true,
-                        CreatedAt = DateTime.Now,
-                        Suggestion = suggestions[2]
-                    }
-                };
-                context.Policies.AddRange(policies);
-                context.SaveChanges();
-            }
-        }
-
         if (!context.Quizzes.Any())
         {
             var quiz = new Quiz
             {
                 TotalWeight = 0,
-                Questions = context.Questions.ToList(),
-                Suggestion = context.Suggestions.First()
+                Questions = context.Questions.ToList()
             };
 
             context.Quizzes.Add(quiz);

@@ -14,8 +14,7 @@ public class QuizManager : IQuizManager
         _quizRepository = quizRepository;
         _ambitionLevelRepository = ambitionLevelRepository; // Added
     }
-
-    // Question management with business logic
+    
     public IEnumerable<Question> GetAllQuestions()
     {
         return _quizRepository.ReadAllQuestions();
@@ -43,6 +42,11 @@ public class QuizManager : IQuizManager
         
         // Verify question exists
         var existingQuestion = GetQuestionById(question.Id);
+        if (existingQuestion == null)
+        {
+            throw new KeyNotFoundException($"Question with ID {question.Id} not found.");
+        }
+        
         ValidateQuestion(question);
         
         _quizRepository.UpdateQuestion(question);
@@ -52,6 +56,10 @@ public class QuizManager : IQuizManager
     {
         // Verify question exists before deletion
         var question = GetQuestionById(questionId);
+        if (question == null)
+        {
+            throw new KeyNotFoundException($"Question with ID {questionId} not found.");
+        }
         _quizRepository.DeleteQuestion(questionId);
     }
 
@@ -77,6 +85,11 @@ public class QuizManager : IQuizManager
         
         // Verify question exists
         var question = GetQuestionById(questionId);
+        if (question == null)
+        {
+            throw new KeyNotFoundException($"Question with ID {questionId} not found.");
+        }
+        
         ValidateAnswerOption(option);
         
         return _quizRepository.CreateAnswerOption(option);
@@ -88,7 +101,15 @@ public class QuizManager : IQuizManager
         
         // Verify both question and answer option exist
         var question = GetQuestionById(questionId);
+        if (question == null)
+        {
+            throw new KeyNotFoundException($"Question with ID {questionId} not found.");
+        }
         var existingOption = GetAnswerOptionById(option.Id);
+        if (existingOption == null)
+        {
+            throw new KeyNotFoundException($"Answer option with ID {option.Id} not found.");
+        }
         
         ValidateAnswerOption(option);
         _quizRepository.UpdateAnswerOption(option);
@@ -98,6 +119,12 @@ public class QuizManager : IQuizManager
     {
         // Verify answer option exists before deletion
         var option = GetAnswerOptionById(optionId);
+        
+        if (option == null)
+        {
+            throw new KeyNotFoundException($"Answer option with ID {optionId} not found.");
+        }
+        
         _quizRepository.DeleteAnswerOption(optionId);
     }
 
@@ -115,22 +142,7 @@ public class QuizManager : IQuizManager
         }
         return options;
     }
-
-    public IEnumerable<Suggestion> GetAllSuggestions()
-    {
-        return _quizRepository.ReadAllSuggestions();
-    }
-
-    public Suggestion GetSuggestionById(long id)
-    {
-        var suggestion = _quizRepository.ReadSuggestionById(id);
-        if (suggestion == null)
-        {
-            throw new KeyNotFoundException($"Suggestion with ID {id} not found.");
-        }
-        return suggestion;
-    }
-
+    
     // New implementation for AmbitionLevel
     public AmbitionLevel GetSuggestedAmbitionLevel(int totalScore)
     {

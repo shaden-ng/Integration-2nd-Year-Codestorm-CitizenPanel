@@ -12,7 +12,6 @@ public class Admin: IRole, IAccountDetails
     public string Password { get; set; }
     public long Id { get; set; }
     public ICollection<Question> Questions { get; set; }
-    public ICollection<Suggestion> Suggestions { get; set; }
     [Required]
     public AdminPlatform AdminPlatform { get; set; }
 

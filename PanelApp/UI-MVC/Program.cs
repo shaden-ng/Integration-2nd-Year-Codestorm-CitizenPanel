@@ -30,13 +30,10 @@ using Microsoft.Extensions.FileProviders;
 using PanelApp.BL.Emailmanager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
-using PanelApp.BL.PolicyManager;
-using PanelApp.BL.SuggestionManager;
-using PanelApp.DAL.PolicyRepository;
-using PanelApp.DAL.SuggestionRepository;
-// Add these using statements for the new repositories and interfaces
 using PanelApp.DAL.ProcessPhaseTypeRepository;
 using PanelApp.DAL.AmbitionLevelRepository;
+using PanelApp.BL.AmbitionLevelManager;
+using PanelApp.BL.ProcessPhaseTypeManager; // Added for the new manager
 
 Env.Load();
 
@@ -96,18 +93,14 @@ builder.Services.AddScoped<IPostManager, PostManager>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 builder.Services.AddScoped<IQuizManager, QuizManager>();
 builder.Services.AddTransient<IEmailManager, EmailManager>();
-builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
-builder.Services.AddScoped<ISuggestionRepository, SuggestionRepository>();
-builder.Services.AddScoped<IPolicyManager, PolicyManager>();
-builder.Services.AddScoped<IPolicyRepository, PolicyRepository>();
 builder.Services.AddScoped<IHomePageRepository, HomePageRepository>();
 builder.Services.AddTransient<IUserManager, UserManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
-
-// Register new repositories
 builder.Services.AddScoped<IAmbitionLevelRepository, AmbitionLevelRepository>();
 builder.Services.AddScoped<IProcessPhaseTypeRepository, ProcessPhaseTypeRepository>();
+builder.Services.AddScoped<IAmbitionLevelManager, AmbitionLevelManager>();
+builder.Services.AddScoped<IProcessPhaseTypeManager, ProcessPhaseTypeManager>(); // Added registration
 
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
@@ -245,7 +238,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
- app.UseSession();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
