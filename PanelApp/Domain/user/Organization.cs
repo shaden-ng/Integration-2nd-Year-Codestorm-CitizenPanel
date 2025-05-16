@@ -18,4 +18,5 @@ public class Organization: IRole
     [Required]
     public AdminPlatform AdminPlatform { get; set; }
     public ICollection<Survey> Surveys { get; set; }
+    public string Submunicipality { get; set; }
 }
