@@ -110,7 +110,7 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
 
-builder.Services.AddSession(); // Enable session
+//builder.Services.AddSession(); // Enable session
 
 // // // Redis connection uit environment
 // //
@@ -140,14 +140,6 @@ builder.Services.AddSession(); // Enable session
       options.Cookie.IsEssential = true;
   });
 
-// Sessies correct configureren met Redis
- builder.Services.AddSession(options =>
- {
-     options.Cookie.Name = ".BurgerPanel.Session";
-     options.IdleTimeout = TimeSpan.FromHours(1);
-     options.Cookie.HttpOnly = true;
-     options.Cookie.IsEssential = true;
- });
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
