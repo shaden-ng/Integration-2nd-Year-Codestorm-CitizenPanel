@@ -1,0 +1,109 @@
+@model PanelApp.UI.Web.Models.QuizResultViewModel
+
+@{ 
+    ViewData["Title"] = "Proces Visualisatie & Ambitie Keuze";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-primary">Proces Visualisatie</h1>
+        @if (Model.SuggestedAmbitionLevel != null)
+        {
+            <p class="lead">Uw totale score is: <strong>@Model.TotalScore</strong>.</p>
+            <p class="lead">Op basis van uw score, is het voorgestelde ambitieniveau: <strong class="text-success">@Model.SuggestedAmbitionLevel.Name</strong>.</p>
+        }
+    </div>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Kies een Ambitieniveau om Details te Bekijken</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.AllAmbitionLevels != null && Model.AllAmbitionLevels.Any())
+                    {
+                        <form method="get" asp-action="ProcessVisualization" asp-controller="Quiz">
+                            <div class="input-group mb-3">
+                                <label class="input-group-text" for="selectedAmbitionLevelId">Selecteer Ambitieniveau:</label>
+                                <select name="selectedAmbitionLevelId" class="form-select form-select-lg" onchange="this.form.submit()">
+                                    <option value="">-- Selecteer een niveau --</option>
+                                    @foreach (var level in Model.AllAmbitionLevels.OrderBy(al => al.MinScore))
+                                    {
+                                        <option value="@level.Id" selected="@(Model.UserSelectedAmbitionLevel?.Id == level.Id)">@level.Name (Score: @level.MinScore - @level.MaxScore)</option>
+                                    }
+                                </select>
+                            </div>
+                        </form>
+                        <p class="text-muted small">Selecteer een niveau om de bijbehorende fasen, beschrijvingen en budgetten te zien.</p>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Geen ambitieniveaus geconfigureerd in het systeem.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.UserSelectedAmbitionLevel != null)
+    {
+        <div class="text-center mb-3">
+             <h4>Details voor: <span class="badge bg-info">@Model.UserSelectedAmbitionLevel.Name</span></h4>
+        </div>
+        
+        @if (Model.UserSelectedAmbitionLevel.PhaseDetails != null && Model.UserSelectedAmbitionLevel.PhaseDetails.Any())
+        {
+            <div class="row">
+                @foreach (var phaseDetail in Model.UserSelectedAmbitionLevel.PhaseDetails.OrderBy(pd => pd.ProcessPhaseType.DisplayOrder))
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-header bg-light">
+                                <h5 class="card-title mb-0">@phaseDetail.ProcessPhaseType.Name</h5>
+                                <small class="text-muted">Fase @phaseDetail.ProcessPhaseType.DisplayOrder</small>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text"><strong>Beschrijving:</strong> @phaseDetail.Description</p>
+                                <p class="card-text"><strong>Geschat Budget:</strong> €@phaseDetail.EstimatedBudget.ToString("N2")</p>
+                                @if (!string.IsNullOrWhiteSpace(phaseDetail.PlatformFeatureLinks))
+                                {
+                                    <h6 class="mt-3">Platform Features:</h6>
+                                    <ul class="list-unstyled">
+                                        @foreach (var link in phaseDetail.PlatformFeatureLinks.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
+                                        {
+                                            <li><i class="fas fa-link text-primary me-2"></i>@link.Trim()</li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center" role="alert">
+                Er zijn geen procesfase details gedefinieerd voor het geselecteerde ambitieniveau: <strong>@Model.UserSelectedAmbitionLevel.Name</strong>.
+            </div>
+        }
+    }
+    else if (Model.AllAmbitionLevels != null && Model.AllAmbitionLevels.Any())
+    {
+        <div class="alert alert-info text-center" role="alert">
+            Selecteer een ambitieniveau hierboven om de bijbehorende procesfasen te zien.
+        </div>
+    }
+
+    <hr class="my-4">
+
+    <div class="text-center mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-home me-2"></i> Terug naar Home
+        </a>
+        <a asp-controller="Quiz" asp-action="Result" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>Terug naar Quizresultaten
+        </a>
+    </div>
+</div>

@@ -1,4 +1,5 @@
 ﻿using PanelApp.BL.Domain.suggestion;
+using System.Collections.Generic;
 
 namespace PanelApp.BL.QuizManager;
 
@@ -16,11 +17,14 @@ public interface IQuizManager
     AnswerOption GetAnswerOptionById(long optionId);
     AnswerOption CreateAnswerOption(long questionId, AnswerOption option);
     void UpdateAnswerOption(long questionId, AnswerOption option);
-    void DeleteAnswerOption(long ptionId);
+    void DeleteAnswerOption(long optionId);
     
     // Quiz specific operations
     IEnumerable<AnswerOption> GetAnswerOptions(IEnumerable<long> answerIds);
-    Suggestion GetSuggestionByMinAverageWeight(double avgWeight);
     IEnumerable<Suggestion> GetAllSuggestions();
     Suggestion GetSuggestionById(long id);
+
+    // Methods for AmbitionLevel
+    AmbitionLevel GetSuggestedAmbitionLevel(int totalScore);
+    IEnumerable<AmbitionLevel> GetAllAmbitionLevelsWithDetails();
 }

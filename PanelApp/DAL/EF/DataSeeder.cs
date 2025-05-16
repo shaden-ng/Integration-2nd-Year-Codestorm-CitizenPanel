@@ -690,5 +690,131 @@ public class DataSeeder
             context.SaveChanges();
             Console.WriteLine("✅ Quiz saved.");
         }
+
+        // Seed ProcessPhaseTypes if they don't exist
+        if (!context.ProcessPhaseTypes.Any())
+        {
+            var phaseTypes = new List<ProcessPhaseType>
+            {
+                new ProcessPhaseType { Name = "Rekruteren van deelnemers"},
+                new ProcessPhaseType { Name = "Bijeenkomsten organiseren"},
+                new ProcessPhaseType { Name = "Dataverzameling en analyse"},
+                new ProcessPhaseType { Name = "Communicatie en disseminatie"}
+            };
+    
+            context.ProcessPhaseTypes.AddRange(phaseTypes);
+            context.SaveChanges();
+            Console.WriteLine("✅ ProcessPhaseTypes saved.");
+        }
+
+// Seed AmbitionLevels and ProcessPhaseDetails
+        if (!context.AmbitionLevels.Any())
+        {
+            var processPhaseTypes = context.ProcessPhaseTypes.ToList();
+            if (!processPhaseTypes.Any())
+            {
+                Console.WriteLine("Error: ProcessPhaseTypes are not seeded. Cannot seed AmbitionLevels.");
+            }
+            else
+            {
+                var ambitionLevels = new List<AmbitionLevel>
+                {
+                    new AmbitionLevel
+                    {
+                        Name = "Basis Participatie",
+                        MinScore = 0,
+                        MaxScore = 20,
+                        PhaseDetails = new List<ProcessPhaseDetail>
+                        {
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
+                                Description = "Eenvoudige rekrutering via online kanalen.",
+                                EstimatedBudget = 500,
+                                PlatformFeatureLinks = "[]" // JSON array of links
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
+                                Description = "Eén online informatiebijeenkomst.",
+                                EstimatedBudget = 300,
+                                PlatformFeatureLinks = "[]"
+                            }
+                        }
+                    },
+                    new AmbitionLevel
+                    {
+                        Name = "Gemiddelde Participatie",
+                        MinScore = 21,
+                        MaxScore = 40,
+                        PhaseDetails = new List<ProcessPhaseDetail>
+                        {
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
+                                Description = "Uitgebreidere rekrutering via meerdere kanalen, inclusief offline.",
+                                EstimatedBudget = 1000,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/RekruteringTool\"]"
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
+                                Description = "Meerdere fysieke en online bijeenkomsten met interactieve workshops.",
+                                EstimatedBudget = 1500,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
+                                Description = "Enquêtes en interviews, basis data-analyse.",
+                                EstimatedBudget = 700,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/SurveyTool\"]"
+                            }
+                        }
+                    },
+                    new AmbitionLevel
+                    {
+                        Name = "Uitgebreide Participatie",
+                        MinScore = 41,
+                        MaxScore = 60, // Assuming max score from two questions (30+35=65) can be higher
+                        PhaseDetails = new List<ProcessPhaseDetail>
+                        {
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
+                                Description = "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
+                                EstimatedBudget = 2000,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
+                                Description = "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
+                                EstimatedBudget = 3000,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
+                                Description = "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
+                                EstimatedBudget = 1500,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
+                            },
+                            new ProcessPhaseDetail
+                            {
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Communicatie en disseminatie").Id,
+                                Description = "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
+                                EstimatedBudget = 1000,
+                                PlatformFeatureLinks = "[\"/PlatformFeatures/CommsTool\", \"/PlatformFeatures/EventManagement\"]"
+                            }
+                        }
+                    }
+                };
+        
+                context.AmbitionLevels.AddRange(ambitionLevels);
+                context.SaveChanges();
+                Console.WriteLine("✅ AmbitionLevels and ProcessPhaseDetails saved.");
+            }
+        }
     }
 }

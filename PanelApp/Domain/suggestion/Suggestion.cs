@@ -13,6 +13,7 @@ public class Suggestion
     public double MinAverageWeight { get; set; }
     public decimal Budget { get; set; }
     public ICollection<Policy> Policies { get; set; } = new List<Policy>();
+    public ICollection<ProcessPhase> ProcessPhases { get; set; } = new List<ProcessPhase>();
 
     public Suggestion()
     {

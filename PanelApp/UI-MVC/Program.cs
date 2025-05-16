@@ -34,6 +34,9 @@ using PanelApp.BL.PolicyManager;
 using PanelApp.BL.SuggestionManager;
 using PanelApp.DAL.PolicyRepository;
 using PanelApp.DAL.SuggestionRepository;
+// Add these using statements for the new repositories and interfaces
+using PanelApp.DAL.Interfaces;
+using PanelApp.DAL.Repositories;
 
 Env.Load();
 
@@ -101,6 +104,11 @@ builder.Services.AddScoped<IHomePageRepository, HomePageRepository>();
 builder.Services.AddTransient<IUserManager, UserManager>();
 // builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
+
+// Register new repositories
+builder.Services.AddScoped<IAmbitionLevelRepository, AmbitionLevelRepository>();
+builder.Services.AddScoped<IProcessPhaseTypeRepository, ProcessPhaseTypeRepository>();
+
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
     .AddJsonOptions(options =>

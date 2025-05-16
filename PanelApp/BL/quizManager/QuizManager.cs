@@ -1,16 +1,20 @@
 ﻿using PanelApp.BL.Domain.suggestion;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.QuizRepository;
+using PanelApp.DAL.Interfaces; // Added for IAmbitionLevelRepository
+using System.Linq; // Added for LINQ methods like OrderByDescending
 
 namespace PanelApp.BL.QuizManager;
 
 public class QuizManager : IQuizManager
 {
     private readonly IQuizRepository _quizRepository;
+    private readonly IAmbitionLevelRepository _ambitionLevelRepository; // Added
 
-    public QuizManager(IQuizRepository quizRepository)
+    public QuizManager(IQuizRepository quizRepository, IAmbitionLevelRepository ambitionLevelRepository) // Modified constructor
     {
         _quizRepository = quizRepository;
+        _ambitionLevelRepository = ambitionLevelRepository; // Added
     }
 
     // Question management with business logic
@@ -114,20 +118,6 @@ public class QuizManager : IQuizManager
         return options;
     }
 
-    public Suggestion GetSuggestionByMinAverageWeight(double avgWeight)
-    {
-        if (avgWeight < 0)
-        {
-            throw new ArgumentException("Average weight cannot be negative.");
-        }
-        
-        var suggestions = _quizRepository.ReadAllSuggestions()
-            .Where(s => s.MinAverageWeight <= avgWeight)
-            .OrderByDescending(s => s.MinAverageWeight);
-            
-        return suggestions.FirstOrDefault();
-    }
-
     public IEnumerable<Suggestion> GetAllSuggestions()
     {
         return _quizRepository.ReadAllSuggestions();
@@ -143,6 +133,35 @@ public class QuizManager : IQuizManager
         return suggestion;
     }
 
+    // New implementation for AmbitionLevel
+    public AmbitionLevel GetSuggestedAmbitionLevel(int totalScore)
+    {
+        var ambitionLevel = _ambitionLevelRepository.ReadAmbitionLevelByScore(totalScore);
+        if (ambitionLevel == null)
+        {
+            var allLevels = _ambitionLevelRepository.ReadAllAmbitionLevelsWithDetails().OrderBy(al => al.MinScore).ToList();
+            if (!allLevels.Any())
+            {
+                throw new InvalidOperationException("No ambition levels are defined in the system.");
+            }
+            if (totalScore < allLevels.First().MinScore)
+            {
+                return allLevels.First();
+            }
+            if (totalScore > allLevels.Last().MaxScore)
+            {
+                return allLevels.Last();
+            }
+            throw new KeyNotFoundException($"No ambition level found for score {totalScore}. Please check ambition level score ranges.");
+        }
+        return ambitionLevel;
+    }
+
+    public IEnumerable<AmbitionLevel> GetAllAmbitionLevelsWithDetails()
+    {
+        return _ambitionLevelRepository.ReadAllAmbitionLevelsWithDetails();
+    }
+
     // Private validation methods
     private void ValidateQuestion(Question question)
     {
@@ -150,7 +169,8 @@ public class QuizManager : IQuizManager
         if (string.IsNullOrWhiteSpace(question.Description))
         {
             throw new ArgumentException("Question description cannot be empty.");
-        }        if (question.Options == null || !question.Options.Any())
+        }
+        if (question.Options == null || !question.Options.Any())
         {
             throw new ArgumentException("Question must have at least one answer option.");
         }
