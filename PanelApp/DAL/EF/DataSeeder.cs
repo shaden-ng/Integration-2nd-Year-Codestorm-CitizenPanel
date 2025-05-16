@@ -589,16 +589,16 @@ public class DataSeeder
         {
             var answerOptions1 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "Burgerpanel", Weight = 10 },
-                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 },
-                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 30 }
+                new AnswerOption { Description = "Burgerpanel", Weight = 5 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 12 },
+                new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 }
             };
 
             var answerOptions2 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "2500 of minder", Weight = 15 },
-                new AnswerOption { Description = "tussen 3500 en 4500", Weight = 25 },
-                new AnswerOption { Description = "meer dan 4500", Weight = 35 }
+                new AnswerOption { Description = "2500 of minder", Weight = 5 },
+                new AnswerOption { Description = "tussen 3500 en 4500", Weight = 12 },
+                new AnswerOption { Description = "meer dan 4500", Weight = 20 }
             };
 
             var questions = new List<Question>
