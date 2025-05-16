@@ -47,7 +47,7 @@ public class QuizController : Controller
             TotalScore = totalScore,
             SuggestedAmbitionLevel = suggestedAmbitionLevel,
             AllAmbitionLevels = allAmbitionLevels,
-            UserSelectedAmbitionLevel = suggestedAmbitionLevel // Initially, user selected is the suggested one
+            UserSelectedAmbitionLevel = suggestedAmbitionLevel
         };
 
         HttpContext.Session.SetString("QuizResult", JsonSerializer.Serialize(viewModel, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve }));
@@ -70,10 +70,8 @@ public class QuizController : Controller
             return BadRequest("Invalid result data in session.");
         }
         
-        // Ensure UserSelectedAmbitionLevel is set, default to suggested if null (e.g. first load)
         viewModel.UserSelectedAmbitionLevel ??= viewModel.SuggestedAmbitionLevel;
-
-        // Re-serialize to session if we made changes (like setting UserSelectedAmbitionLevel)
+        
         HttpContext.Session.SetString("QuizResult", JsonSerializer.Serialize(viewModel, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve }));
 
         return View(viewModel);
@@ -100,7 +98,6 @@ public class QuizController : Controller
         }
         else
         {
-            // If no ID is passed, default to showing the initially suggested ambition level
             viewModel.UserSelectedAmbitionLevel = viewModel.SuggestedAmbitionLevel;
         }
         

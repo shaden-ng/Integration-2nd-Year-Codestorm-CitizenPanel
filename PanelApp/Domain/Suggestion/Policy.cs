@@ -1,7 +1,6 @@
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.Domain.suggestion;
-
 public class Policy
 {
     public long Id { get; set; }

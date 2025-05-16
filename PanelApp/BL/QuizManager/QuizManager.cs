@@ -1,8 +1,6 @@
 ﻿using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
 using PanelApp.DAL.QuizRepository;
-using PanelApp.DAL.Interfaces; // Added for IAmbitionLevelRepository
-using System.Linq; // Added for LINQ methods like OrderByDescending
+using PanelApp.DAL.AmbitionLevelRepository;
 
 namespace PanelApp.BL.QuizManager;
 

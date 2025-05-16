@@ -35,8 +35,8 @@ using PanelApp.BL.SuggestionManager;
 using PanelApp.DAL.PolicyRepository;
 using PanelApp.DAL.SuggestionRepository;
 // Add these using statements for the new repositories and interfaces
-using PanelApp.DAL.Interfaces;
-using PanelApp.DAL.Repositories;
+using PanelApp.DAL.ProcessPhaseTypeRepository;
+using PanelApp.DAL.AmbitionLevelRepository;
 
 Env.Load();
 

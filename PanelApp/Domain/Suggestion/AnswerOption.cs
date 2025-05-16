@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
 namespace PanelApp.BL.Domain.suggestion;
-
 public class AnswerOption
 {
     public long Id { get; set; }
