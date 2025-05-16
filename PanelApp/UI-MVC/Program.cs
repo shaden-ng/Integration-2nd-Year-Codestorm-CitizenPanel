@@ -140,14 +140,6 @@ builder.Services.AddControllersWithViews()
       options.Cookie.IsEssential = true;
   });
 
-// Sessies correct configureren met Redis
- builder.Services.AddSession(options =>
- {
-     options.Cookie.Name = ".BurgerPanel.Session";
-     options.IdleTimeout = TimeSpan.FromHours(1);
-     options.Cookie.HttpOnly = true;
-     options.Cookie.IsEssential = true;
- });
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
