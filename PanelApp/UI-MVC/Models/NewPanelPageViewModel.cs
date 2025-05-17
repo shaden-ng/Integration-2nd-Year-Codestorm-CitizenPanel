@@ -13,7 +13,6 @@ public class NewPanelPageViewModel : IValidatableObject
     public List<Recommendation> Recommendations { get; set; }
     public Period Period { get; set; }
     public long PanelPageId { get; set; }
-    public bool IsPublic { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

@@ -6,7 +6,12 @@
 }
 
 <div class="container py-4">
-    <h2 class="mb-4">@Model.Name</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">@Model.Name</h2>
+        <a class="btn btn-outline-secondary" asp-controller="ResultPanel" asp-action="ResultOverview">
+            <i class="bi bi-arrow-left"></i> Terug naar overzicht
+        </a>
+    </div>
 
     @if (Model.PanelPage.Recommendations != null && Model.PanelPage.Recommendations.Any())
     {
@@ -14,23 +19,34 @@
             @foreach (var recommendation in Model.PanelPage.Recommendations)
             {
                 <div class="col-md-6 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">@recommendation.Title</h5>
+                        </div>
                         <div class="card-body">
-                            <h5 class="card-title">@recommendation.Title</h5>
-                            <p class="card-text">@recommendation.Description</p>
-                            
+                            <p class="card-text mb-3">@recommendation.Description</p>
                             @foreach (var voteOption in recommendation.VoteOptions)
                             {
-                                <div class="chart-container">
-                                    <canvas id="chart-@recommendation.Id-@voteOption.Id"
-                                            class="chart-canvas"
-                                            data-votetype="@voteOption.VoteOptionType.ToString()"
-                                            data-agree="@voteOption.AgreeCount"
-                                            data-neutral="@voteOption.NeutralCount"
-                                            data-disagree="@voteOption.DisagreeCount"
-                                            data-supporter="@voteOption.SupporterCount"
-                                            data-opposition="@voteOption.OppositionCount">
-                                    </canvas>
+                                <div class="mb-4">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="fw-semibold me-2">@voteOption.VoteOptionType.ToString()</span>
+                                        <span class="badge bg-success me-1">Eens: @voteOption.AgreeCount</span>
+                                        <span class="badge bg-secondary me-1">Neutraal: @voteOption.NeutralCount</span>
+                                        <span class="badge bg-danger me-1">Oneens: @voteOption.DisagreeCount</span>
+                                        <span class="badge bg-info text-dark me-1">Voor: @voteOption.SupporterCount</span>
+                                        <span class="badge bg-warning text-dark">Tegen: @voteOption.OppositionCount</span>
+                                    </div>
+                                    <div class="chart-container">
+                                        <canvas id="chart-@recommendation.Id-@voteOption.Id"
+                                                class="chart-canvas"
+                                                data-votetype="@voteOption.VoteOptionType.ToString()"
+                                                data-agree="@voteOption.AgreeCount"
+                                                data-neutral="@voteOption.NeutralCount"
+                                                data-disagree="@voteOption.DisagreeCount"
+                                                data-supporter="@voteOption.SupporterCount"
+                                                data-opposition="@voteOption.OppositionCount">
+                                        </canvas>
+                                    </div>
                                 </div>
                             }
                         </div>
@@ -41,9 +57,10 @@
     }
     else
     {
-        <p>Geen aanbevelingen beschikbaar.</p>
+        <div class="alert alert-info mt-4">Geen aanbevelingen beschikbaar.</div>
     }
-
-    <a class="btn btn-secondary mt-4" asp-controller="ResultPanel" asp-action="ResultOverview">Terug naar overzicht</a>
 </div>
 
+@section Scripts {
+    <script src="~/dist/resultChart.entry.js" type="module"></script>
+}

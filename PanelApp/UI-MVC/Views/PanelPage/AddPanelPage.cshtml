@@ -18,6 +18,7 @@
                 <div class="card-body p-4">
                     <form asp-controller="PanelPage" asp-action="AddPanelPage" method="post">
                         <input asp-for="PanelId" name="panelId" value="@Model.PanelId" type="hidden"/>
+                        <input type="hidden" asp-for="PanelPageId" />
                         
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">
@@ -50,3 +51,8 @@
         </div>
     </div>
 </div>
+
+@section Scripts
+{
+    <script src="~/dist/recommendation.entry.js" type="module"></script>
+} 

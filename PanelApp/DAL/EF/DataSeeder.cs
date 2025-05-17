@@ -173,6 +173,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
+                IsPublic = true
             },
             new Panel
             {
@@ -181,7 +182,8 @@ public class DataSeeder
                 Size = 100,
                 Logo = "/images/citizenPanel4.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
+                IsPublic = true
             },
             new Panel
             {
@@ -190,7 +192,8 @@ public class DataSeeder
                 Size = 120,
                 Logo = "/images/citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
+                IsPublic = true
             },
             new Panel
             {
@@ -462,39 +465,39 @@ public class DataSeeder
         context.Candidates.Add(shaden);
         
         //Seeding to test lottery
-        context.Candidates.AddRange(
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { female, biker }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { female, driver }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { male, biker }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { male, biker }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { male, driver }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic> { male, driver }
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic>{female, driver}
-            },
-            new Candidate
-            {
-                Characteristics = new List<CitizenCharacteristic>{female, biker}
-            });
+        // context.Candidates.AddRange(
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { female, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { female, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic>{female, driver}
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic>{female, biker}
+        //     });
         
         context.SaveChanges();
 

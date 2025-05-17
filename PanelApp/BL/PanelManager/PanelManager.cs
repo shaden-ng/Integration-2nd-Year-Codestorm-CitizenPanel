@@ -68,6 +68,11 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanelWithPanelPage(panelId);
     }
 
+    public Panel GetPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id)
+    {
+        return _repository.ReadPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(id);
+    }
+
     public Panel GetPanel(long panelId)
     {
         return _repository.ReadPanel(panelId);

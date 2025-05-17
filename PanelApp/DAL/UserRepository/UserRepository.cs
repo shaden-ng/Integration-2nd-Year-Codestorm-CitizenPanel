@@ -71,14 +71,9 @@ public class UserRepository : IUserRepository
         return query.ToList();
     }
     
-    public User ReadUserByUserName(string userName)
+    public PanelMember ReadPanelMemberByUsername(string username)
     {
-        return _context.Users.FirstOrDefault(u => u.Name == userName);
-    }
-
-    public PanelMember ReadPanelMemberByUserId(long userId)
-    {
-        return _context.PanelMembers.FirstOrDefault(pm => pm.Id == userId);
+        return _context.PanelMembers.FirstOrDefault(pm => pm.Username == username);
     }
 
     public Admin ReadCurrentAdmin(string userId)

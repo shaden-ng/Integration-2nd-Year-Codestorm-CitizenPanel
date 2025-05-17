@@ -10,22 +10,55 @@
 {
     <script src="~/dist/validation.entry.js" defer></script>
 }
-<div class="m-4">
-    <h1>@ViewBag.Title</h1>
 
-<form asp-controller="Home" asp-action="Contact">
-    <div class="mb-3">
-        <label asp-for="Subject" class="form-label"></label>
-        <input asp-for="Subject" class="form-control"/>
-        <span asp-validation-for="Subject" class="small text-danger"></span>
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-7 col-md-9 col-12">
+        <div class="card shadow mb-4">
+            <div class="card-body p-4">
+                <h1 class="text-center fw-bold mb-3">@ViewBag.Title</h1>
+                <p class="text-center mb-4">
+                    Heeft u vragen, suggesties of opmerkingen? Vul dan onderstaand formulier in en wij nemen zo spoedig mogelijk contact met u op.<br/>
+                    U kunt ons ook rechtstreeks bereiken via <a href="mailto:info@CodeStorm.be">info@stemconnect.be</a>.<br/><br/>
+                    Wij staan open voor feedback en denken graag met u mee om onze dienstverlening te verbeteren.
+                </p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center mb-4">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+                
+                <form asp-controller="Home" asp-action="Contact" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold">Naam</label>
+                        <input asp-for="Name" class="form-control" placeholder="Uw naam"/>
+                        <span asp-validation-for="Name" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                        <input asp-for="Email" class="form-control" placeholder="Uw e-mailadres"/>
+                        <span asp-validation-for="Email" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="form-label fw-semibold">Onderwerp</label>
+                        <input asp-for="Subject" class="form-control" placeholder="Vul het onderwerp in"/>
+                        <span asp-validation-for="Subject" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label fw-semibold">Bericht</label>
+                        <textarea asp-for="Message" class="form-control" rows="5" placeholder="Typ uw bericht"></textarea>
+                        <span asp-validation-for="Message" class="small text-danger"></span>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Verstuur bericht</button>
+                </form>
+                <hr class="my-4"/>
+                <div class="text-center text-muted small">
+                    <strong>CodeStorm</strong><br/>
+                    Klantenservice<br/>
+                    info@CodeStorm.be
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="Message" class="form-label"></label>
-        <textarea asp-for="Message" class="form-control"></textarea>
-        <span asp-validation-for="Message" class="small text-danger"></span>
-    </div>
-
-    <button class="btn btn-primary" type="submit">Submit</button>
-</form>
 </div>

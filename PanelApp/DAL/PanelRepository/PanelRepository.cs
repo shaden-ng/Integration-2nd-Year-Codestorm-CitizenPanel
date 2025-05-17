@@ -102,9 +102,18 @@ public class PanelRepository: IPanelRepository
         return _context.Panels
             .Include(p => p.PanelPage)
             .Single(panel => panel.Id == id);
-
     }
 
+    public Panel ReadPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id)
+    {
+        return _context.Panels
+            .Include(p => p.PanelPage)
+            .ThenInclude(pp => pp.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .SingleOrDefault(panel => panel.Id == id);
+    }
+    
     public Organization ReadOrgByUserName(string userId)
     {
         return _context.Organizations
@@ -136,9 +145,4 @@ public class PanelRepository: IPanelRepository
         return _context.Meetings
             .Where(m => m.Panel == ReadPanel(id));
     }
-
-    // public Recommendation Recommendation()
-    // {
-    //     
-    // }
 }

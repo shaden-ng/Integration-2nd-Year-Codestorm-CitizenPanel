@@ -11,8 +11,6 @@ public interface IUserRepository
     public void UpdateCandidate(Candidate candidate, string securityCode);
     public PanelMember ReadPanelMember(long id);
     public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
-    User ReadUserByUserName(string userName);
-    PanelMember ReadPanelMemberByUserId(long userId);
     Admin ReadCurrentAdmin(string userId);
 
 }

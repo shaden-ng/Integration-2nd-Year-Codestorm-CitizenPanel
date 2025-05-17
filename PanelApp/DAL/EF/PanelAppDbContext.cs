@@ -61,6 +61,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Period> Periods { get; set; }
     public DbSet<File> Files { get; set; }
     
+    public DbSet<Contact> Contacts { get; set; }
+    
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }

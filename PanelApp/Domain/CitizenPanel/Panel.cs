@@ -33,4 +33,5 @@ public class Panel
     public ICollection<Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
     public CitizenCharacteristic CitizenCharacteristic { get; set; }
+    public bool IsPublic { get; set; }
 }
