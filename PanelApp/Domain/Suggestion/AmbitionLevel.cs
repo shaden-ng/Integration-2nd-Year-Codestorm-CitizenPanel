@@ -5,5 +5,5 @@ public class AmbitionLevel
     public string Name { get; set; } // e.g., "Ambitieniveau Hoog"
     public int MinScore { get; set; }
     public int MaxScore { get; set; }
-    public virtual ICollection<ProcessPhaseDetail> PhaseDetails { get; set; } = new List<ProcessPhaseDetail>();
+    public virtual ICollection<ProcessPhase> PhaseDetails { get; set; } = new List<ProcessPhase>();
 }

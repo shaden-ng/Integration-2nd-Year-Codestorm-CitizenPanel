@@ -63,18 +63,18 @@ public class AmbitionLevelManager : IAmbitionLevelManager
         existingAmbitionLevel.MaxScore = updatedAmbitionLevel.MaxScore;
 
         // Handle phase details
-        SynchronizePhaseDetails(existingAmbitionLevel, updatedAmbitionLevel.PhaseDetails?.ToList() ?? new List<ProcessPhaseDetail>());
+        SynchronizePhaseDetails(existingAmbitionLevel, updatedAmbitionLevel.PhaseDetails?.ToList() ?? new List<ProcessPhase>());
         
         // Save the updated AmbitionLevel
         _ambitionLevelRepository.UpdateAmbitionLevel(existingAmbitionLevel);
         _ambitionLevelRepository.SaveChanges(); // Add this line to persist all changes
     }
 
-    private void SynchronizePhaseDetails(AmbitionLevel existingAmbitionLevel, List<ProcessPhaseDetail> updatedPhaseDetails)
+    private void SynchronizePhaseDetails(AmbitionLevel existingAmbitionLevel, List<ProcessPhase> updatedPhaseDetails)
     {
         if (existingAmbitionLevel.PhaseDetails == null)
         {
-            existingAmbitionLevel.PhaseDetails = new List<ProcessPhaseDetail>();
+            existingAmbitionLevel.PhaseDetails = new List<ProcessPhase>();
         }
         
         var existingPhaseDetailsById = existingAmbitionLevel.PhaseDetails
@@ -100,7 +100,7 @@ public class AmbitionLevelManager : IAmbitionLevelManager
         }
         
         // Process all updated and new phase details
-        var phaseDetailsToKeep = new List<ProcessPhaseDetail>();
+        var phaseDetailsToKeep = new List<ProcessPhase>();
         
         foreach (var updatedPhaseDetail in updatedPhaseDetails)
         {
@@ -127,7 +127,7 @@ public class AmbitionLevelManager : IAmbitionLevelManager
             else if (updatedPhaseDetail.Id == 0)
             {
                 // Add new phase detail
-                var newPhaseDetail = new ProcessPhaseDetail
+                var newPhaseDetail = new ProcessPhase
                 {
                     ProcessPhaseTypeId = updatedPhaseDetail.ProcessPhaseTypeId,
                     Description = updatedPhaseDetail.Description ?? "",

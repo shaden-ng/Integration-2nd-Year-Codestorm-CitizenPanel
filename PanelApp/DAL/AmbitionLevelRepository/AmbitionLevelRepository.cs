@@ -30,7 +30,7 @@ public class AmbitionLevelRepository : IAmbitionLevelRepository
             
             if (phaseDetailCount == 0)
             {
-                var directPhaseDetails = _context.Set<ProcessPhaseDetail>()
+                var directPhaseDetails = _context.Set<ProcessPhase>()
                     .Where(pd => pd.AmbitionLevelId == ambitionLevelId)
                     .Include(pd => pd.ProcessPhaseType)
                     .ToList();
@@ -89,21 +89,21 @@ public class AmbitionLevelRepository : IAmbitionLevelRepository
         }
     }
     
-    public void AddPhaseDetail(ProcessPhaseDetail phaseDetail)
+    public void AddPhaseDetail(ProcessPhase phase)
     {
-        _context.Add(phaseDetail);
+        _context.Add(phase);
         _context.SaveChanges();
     }
 
-    public void UpdatePhaseDetail(ProcessPhaseDetail phaseDetail)
+    public void UpdatePhaseDetail(ProcessPhase phase)
     {
-        _context.Update(phaseDetail);
+        _context.Update(phase);
         _context.SaveChanges();
     }
 
-    public void RemovePhaseDetail(ProcessPhaseDetail phaseDetail)
+    public void RemovePhaseDetail(ProcessPhase phase)
     {
-        _context.Remove(phaseDetail);
+        _context.Remove(phase);
         _context.SaveChanges();
     }
 

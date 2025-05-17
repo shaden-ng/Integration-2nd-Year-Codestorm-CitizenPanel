@@ -11,8 +11,8 @@ public interface IAmbitionLevelRepository
     void DeleteAmbitionLevel(int ambitionLevelId);
     
     // New methods for phase details
-    void AddPhaseDetail(ProcessPhaseDetail phaseDetail);
-    void UpdatePhaseDetail(ProcessPhaseDetail phaseDetail);
-    void RemovePhaseDetail(ProcessPhaseDetail phaseDetail);
+    void AddPhaseDetail(ProcessPhase phase);
+    void UpdatePhaseDetail(ProcessPhase phase);
+    void RemovePhaseDetail(ProcessPhase phase);
     void SaveChanges();
 }

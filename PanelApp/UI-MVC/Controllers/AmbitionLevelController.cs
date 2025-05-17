@@ -97,13 +97,13 @@ namespace PanelApp.UI.Web.Controllers
                     Name = dto.Name,
                     MinScore = dto.MinScore,
                     MaxScore = dto.MaxScore,
-                    PhaseDetails = dto.PhaseDetails?.Select(pdDto => new ProcessPhaseDetail
+                    PhaseDetails = dto.PhaseDetails?.Select(pdDto => new ProcessPhase
                     {
                         ProcessPhaseTypeId = pdDto.ProcessPhaseTypeId,
                         Description = pdDto.Description,
                         EstimatedBudget = pdDto.EstimatedBudget,
                         PlatformFeatureLinks = pdDto.PlatformFeatureLinks ?? "[]"
-                    }).ToList() ?? new List<ProcessPhaseDetail>()
+                    }).ToList() ?? new List<ProcessPhase>()
                 };
 
                 _ambitionLevelManager.AddAmbitionLevel(ambitionLevel);
@@ -179,7 +179,7 @@ namespace PanelApp.UI.Web.Controllers
                         MinScore = dto.MinScore,
                         MaxScore = dto.MaxScore,
                         PhaseDetails = validPhaseDetails
-                            .Select(pdDto => new ProcessPhaseDetail
+                            .Select(pdDto => new ProcessPhase
                             {
                                 Id = pdDto.Id,
                                 ProcessPhaseTypeId = pdDto.ProcessPhaseTypeId,

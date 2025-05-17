@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PanelApp.BL.Domain.suggestion;
 
-public class ProcessPhaseDetail
+public class ProcessPhase
 {
     public int Id { get; set; }
     public string Description { get; set; }

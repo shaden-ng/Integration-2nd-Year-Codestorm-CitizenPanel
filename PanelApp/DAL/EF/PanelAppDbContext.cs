@@ -49,7 +49,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<AnswerOption> AnswerOptions { get; set; }
     public DbSet<AmbitionLevel> AmbitionLevels { get; set; }
     public DbSet<ProcessPhaseType> ProcessPhaseTypes { get; set; }
-    public DbSet<ProcessPhaseDetail> ProcessPhaseDetails { get; set; }
+    public DbSet<ProcessPhase> ProcessPhaseDetails { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
     public DbSet<Organization> Organizations { get; set; }
@@ -258,12 +258,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<ProcessPhaseType>();
 
-        modelBuilder.Entity<ProcessPhaseDetail>()
+        modelBuilder.Entity<ProcessPhase>()
             .HasOne(pd => pd.ProcessPhaseType)
             .WithMany()
             .HasForeignKey(pd => pd.ProcessPhaseTypeId);
 
-        modelBuilder.Entity<ProcessPhaseDetail>()
+        modelBuilder.Entity<ProcessPhase>()
             .Property(pd => pd.EstimatedBudget)
             .HasColumnType("decimal(18,2)");
 

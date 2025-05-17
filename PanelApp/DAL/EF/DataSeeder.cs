@@ -658,16 +658,16 @@ public class DataSeeder
                         Name = "Basis Participatie",
                         MinScore = 0,
                         MaxScore = 20,
-                        PhaseDetails = new List<ProcessPhaseDetail>
+                        PhaseDetails = new List<ProcessPhase>
                         {
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
                                 Description = "Eenvoudige rekrutering via online kanalen.",
                                 EstimatedBudget = 500,
                                 PlatformFeatureLinks = "[]" // JSON array of links
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
                                 Description = "Eén online informatiebijeenkomst.",
@@ -681,23 +681,23 @@ public class DataSeeder
                         Name = "Gemiddelde Participatie",
                         MinScore = 21,
                         MaxScore = 40,
-                        PhaseDetails = new List<ProcessPhaseDetail>
+                        PhaseDetails = new List<ProcessPhase>
                         {
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
                                 Description = "Uitgebreidere rekrutering via meerdere kanalen, inclusief offline.",
                                 EstimatedBudget = 1000,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/RekruteringTool\"]"
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
                                 Description = "Meerdere fysieke en online bijeenkomsten met interactieve workshops.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
                                 Description = "Enquêtes en interviews, basis data-analyse.",
@@ -711,30 +711,30 @@ public class DataSeeder
                         Name = "Uitgebreide Participatie",
                         MinScore = 41,
                         MaxScore = 60, // Assuming max score from two questions (30+35=65) can be higher
-                        PhaseDetails = new List<ProcessPhaseDetail>
+                        PhaseDetails = new List<ProcessPhase>
                         {
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
                                 Description = "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
                                 EstimatedBudget = 2000,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
                                 Description = "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
                                 EstimatedBudget = 3000,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
                                 Description = "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
                             },
-                            new ProcessPhaseDetail
+                            new ProcessPhase
                             {
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Communicatie en disseminatie").Id,
                                 Description = "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
