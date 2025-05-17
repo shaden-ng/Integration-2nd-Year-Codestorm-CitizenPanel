@@ -1,57 +1,82 @@
-@model PanelApp.UI.Web.Models.AboutViewModel
 @{
-    ViewBag.Title = "Over BurgerPanels";
+    ViewBag.Title = "Over Burgerpanels";
     Layout = "_Layout";
 }
 
-<div class="container m-4">
-
-    <div class="row">
-        <div class="col-12 text-center">
-            <h1 class="fw-bold">Wat zijn Burgerpanels?</h1>
+<div class="container my-2">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-11">
+            <div class="card shadow rounded-4 p-0">
+                <div class="card-body py-4 px-3 py-lg-5 px-lg-4">
+                    <div class="row align-items-center">
+                        <div class="col-12 text-center mb-2">
+                            <h1 class="fw-bold mb-4 mt-2">Wat zijn Burgerpanels?</h1>
+                        </div>
+                        <div class="col-lg-6 d-flex flex-column justify-content-center h-100">
+                            <div class="mb-2 text-center text-lg-start px-2 px-lg-0">
+                                <p class="mb-2 fs-5">
+                                    Burgerpanels brengen een representatieve groep burgers samen om beleidskeuzes te overwegen
+                                    en aanbevelingen te doen. Deze panels werken onafhankelijk en worden vaak begeleid door experts.
+                                </p>
+                                <p class="mb-2 fs-5">
+                                    Dit platform ondersteunt het proces door tools te bieden voor rekrutering, organisatie, bijeenkomsten,
+                                    en het delen van resultaten.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 d-flex flex-column justify-content-center h-100">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded mb-2 border-start border-primary border-5 text-lg-start mx-auto mx-lg-0">
+                                <h4 class="fw-bold">Waarom zijn burgerpanels belangrijk?</h4>
+                                <p class="mb-0">
+                                    Ze geven een directe stem aan burgers en bevorderen participatie in beleidsvorming.
+                                    Dit zorgt voor meer transparantie en vertrouwen in het beleid.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 d-flex justify-content-center">
+                            <a href="https://dewakkereburger.be/burgerpanels/" target="_blank" class="btn btn-primary btn-lg mt-1">
+                                Meer informatie over burgerpanels <i class="bi bi-box-arrow-up-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    
-    <!-- Hero Section -->
-    <div class="row align-items-center mt-3">
-        <!-- Image Section -->
-        <div class="col-lg-6 mb-4 mb-lg-0">
-            <img src="/images/citizenPanel5.png" alt="Burgerpanel" class="img-fluid rounded shadow">
-        </div>
 
-        <!-- Content Section -->
-        <div class="col-lg-6">
-            <div class="mb-4">
-                <p class="mb-3 fs-5">
-                    Burgerpanels brengen een representatieve groep burgers samen om beleidskeuzes te overwegen
-                    en aanbevelingen te doen. Deze panels werken onafhankelijk en worden vaak begeleid door experts.
-                </p>
-                <p class="mb-3 fs-5">
-                    Dit platform ondersteunt het proces door tools te bieden voor rekrutering, organisatie, bijeenkomsten,
-                    en het delen van resultaten.
-                </p>
+    <div class="row justify-content-center mt-3">
+        <div class="col-xl-10 col-lg-11">
+            <div class="card shadow rounded-4 p-0 mb-3">
+                <div class="card-body py-4 px-3 py-lg-5 px-lg-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7 text-lg-start text-center mb-2 mb-lg-0">
+                            <h2 class="fw-bold">Hoe werkt een burgerpanel?</h2>
+                            <p class="lead mb-2">
+                                Burgerpanels volgen een goed gedefinieerd proces: van planning en rekrutering tot bijeenkomsten
+                                en het delen van resultaten. Lees meer over de verschillende fasen en hoe dit platform ondersteuning biedt.
+                            </p>
+                            <a href="@Url.Action("Process", "Panel")" class="btn btn-success btn-lg mt-1">
+                                Lees meer over het proces <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="col-lg-5 d-flex justify-content-center">
+                            <img src="/images/citizenPanel5.png" alt="Proces burgerpanel" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="bg-primary bg-opacity-10 p-4 rounded mb-4 border-start border-primary border-5">
-                <h4 class="fw-bold">Waarom zijn burgerpanels belangrijk?</h4>
-                <p class="mb-0">
-                    Ze geven een directe stem aan burgers en bevorderen participatie in beleidsvorming.
-                    Dit zorgt voor meer transparantie en vertrouwen in het beleid.
-                </p>
-            </div>
-            <a href="https://dewakkereburger.be/burgerpanels/" target="_blank" class="btn btn-primary btn-lg">
-                Meer informatie over burgerpanels <i class="bi bi-box-arrow-up-right ms-2"></i>
-            </a>
         </div>
     </div>
 
-    <!-- Examples Section -->
-    <div class="row mt-5">
+    <div class="row mt-3">
         <div class="col-12 text-center">
             <h2 class="fw-bold">Voorbeelden van Burgerpanels</h2>
             <p class="lead text-muted">Inspirerende cases uit heel België</p>
         </div>
 
-        <div class="col-lg-4 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-3 d-flex justify-content-center">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title fw-bold">Federale Partijfinanciering</h5>
@@ -67,7 +92,7 @@
             </div>
         </div>
 
-        <div class="col-lg-4 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-3 d-flex justify-content-center">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title fw-bold">Masterplan voor de Dijle</h5>
@@ -83,7 +108,7 @@
             </div>
         </div>
 
-        <div class="col-lg-4 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-3 d-flex justify-content-center">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title fw-bold">Zoet Water Ontwikkeling</h5>
@@ -97,20 +122,6 @@
                     </a>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Process CTA Section -->
-    <div class="row mt-5 text-center">
-        <div class="col-12">
-            <h2 class="fw-bold">Hoe werkt een burgerpanel?</h2>
-            <p class="lead mb-3">
-                Burgerpanels volgen een goed gedefinieerd proces: van planning en rekrutering tot bijeenkomsten
-                en het delen van resultaten. Lees meer over de verschillende fasen en hoe dit platform ondersteuning biedt.
-            </p>
-            <a href="@Url.Action("Process", "Panel")" class="btn btn-success btn-lg">
-                Lees meer over het proces <i class="bi bi-arrow-right ms-2"></i>
-            </a>
         </div>
     </div>
 </div>

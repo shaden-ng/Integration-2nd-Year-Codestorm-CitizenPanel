@@ -1,0 +1,92 @@
+@import 'base/variables';
+@import 'base/reset';
+@import 'base/typography';
+@import 'utilities/mixins';
+@import 'components/navbar';
+@import 'components/button';
+@import 'components/card';
+@import 'pages/authorize';
+@import 'pages/recommendation';
+@import 'pages/resultChart';
+@import 'components/carousel';
+@import 'pages/home';
+@import 'pages/participate';
+@import 'utilities/alignment';
+
+//alles juiste scss file steken, juist manier van scss doen en geen dubbele code
+
+html, body {
+  height: 100%;
+}
+.wrapper {
+  min-height: 100%;
+  margin-bottom: -100px;
+  padding-bottom: 100px;
+}
+
+.text-center { text-align: center; }
+.text-end { text-align: right; }
+.text-start { text-align: left; }
+.highlight {
+  background-color: #f0f8ff;
+  padding: 3px 5px;
+  border-radius: 5px;
+}
+
+ul, ol {
+  margin-bottom: 20px;
+  margin-left: 30px;
+  font-size: 16px;
+}
+
+blockquote {
+  font-style: italic;
+  color: #555;
+  border-left: 4px solid $button-bg-color;
+  padding-left: 20px;
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  z-index: 10;
+  background: none;
+  border: none;
+  opacity: 1;
+
+  // Optional: increase clickable area
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-control-prev {
+  left: 0;
+}
+
+.carousel-control-next {
+  right: 0;
+  color: #ead9e4 !important;
+}
+
+.accordion-button {
+  background-color: #e0f7fa;
+  color: #006064;
+
+  &:hover {
+    background-color: #b2ebf2; 
+    color: #004d40;
+  }
+
+  &:not(.collapsed) {
+    background-color: #4dd0e1; 
+    color: white;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
+  }
+}

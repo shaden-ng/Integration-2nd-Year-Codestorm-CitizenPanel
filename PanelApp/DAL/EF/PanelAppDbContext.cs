@@ -61,6 +61,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Period> Periods { get; set; }
     public DbSet<File> Files { get; set; }
     
+    public DbSet<Contact> Contacts { get; set; }
+    
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
     }
@@ -89,6 +91,16 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     {
         base.OnModelCreating(modelBuilder);
         
+        
+        // Check de gebruikte provider
+        if (Database.IsNpgsql())
+        {
+            modelBuilder.Entity<Invitation>(entity =>
+            {
+                entity.Property(e => e.QrCode)
+                    .HasColumnType("bytea");
+            });
+        }
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()

@@ -1,16 +1,18 @@
 ﻿using Microsoft.AspNetCore.Http;
 using PanelApp.BL.Domain.HomePage;
+using PanelApp.BL.Domain.selection;
 using PanelApp.DAL.HomePageRepository;
 
 namespace PanelApp.BL.HomePageManager;
 
 public class HomePageManager : IHomePageManager
 {
-    private readonly IHomePageRepository _homePageRepository;
     // List of allowed image extensions
     private readonly string[] _allowedExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
     // Maximum file size (5MB)
     private const int MaxFileSize = 5 * 1024 * 1024; 
+
+    private readonly IHomePageRepository _homePageRepository;
 
     public HomePageManager(IHomePageRepository homePageRepository)
     {
@@ -42,7 +44,17 @@ public class HomePageManager : IHomePageManager
         }
     }
     
-    public async Task<bool> UpdateSectionImageAsync(string sectionKey, IFormFile imageFile, string webRootPath)
+    public Contact GetContactInfo(long id)
+    {
+        return _homePageRepository.ReadContact(id);
+    }
+    
+    public void AddContact(Contact contact)
+    {
+        _homePageRepository.CreateContact(contact);
+    }
+    
+        public async Task<bool> UpdateSectionImageAsync(string sectionKey, IFormFile imageFile, string webRootPath)
     {
         // Validation
         if (imageFile == null || imageFile.Length == 0)

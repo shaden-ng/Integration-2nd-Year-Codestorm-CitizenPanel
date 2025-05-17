@@ -46,7 +46,7 @@
             </div>
             <div class="mb-4">
                 <div class="form-check form-switch">
-                    <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input" />
+                    <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input"/>
                     <label asp-for="Recommendations[0].IsPublic" class="form-check-label">Publiek zichtbaar</label>
                 </div>
             </div>
@@ -57,3 +57,8 @@
     </button>
 </section>
 
+@section Scripts
+{
+    <script src="~/dist/votes.entry.js" type="module"></script>
+    <script src="~/dist/recommendation.entry.js" type="module"></script>
+} 
