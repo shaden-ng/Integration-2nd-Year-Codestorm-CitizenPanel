@@ -17,4 +17,5 @@ public interface IHomePageManager
     // Method to remove an image from a section
     public bool RemoveSectionImage(string sectionKey, string webRootPath);
 
+    
 }
