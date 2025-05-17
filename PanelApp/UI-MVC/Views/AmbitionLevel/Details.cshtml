@@ -1,0 +1,102 @@
+@model PanelApp.UI.Web.Models.Dto.AmbitionLevelDetailDto
+
+@{
+    ViewData["Title"] = "Ambitieniveau Details";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-info-circle me-2"></i> @ViewData["Title"]: @Model.Name</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Ambitieniveau Informatie</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">ID</dt>
+                        <dd class="col-sm-9">@Model.Id</dd>
+
+                        <dt class="col-sm-3">Naam</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+                        <dt class="col-sm-3">Minimale Score</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MinScore)</dd>
+
+                        <dt class="col-sm-3">Maximale Score</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MaxScore)</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (Model.PhaseDetails != null && Model.PhaseDetails.Any())
+            {
+                <div class="card mt-4 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-tasks me-2"></i> Procesfase Details (@Model.PhaseDetails.Count)</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="accordion" id="accordionPhaseDetails">
+                            @foreach (var phaseDetail in Model.PhaseDetails.Select((value, i) => new { i, value }))
+                            {
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="heading-@phaseDetail.value.Id">
+                                        <button class="accordion-button @(phaseDetail.i == 0 ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-@phaseDetail.value.Id" aria-expanded="@(phaseDetail.i == 0 ? "true" : "false")" aria-controls="collapse-@phaseDetail.value.Id">
+                                            <strong>Fase @(phaseDetail.i + 1): @phaseDetail.value.ProcessPhaseTypeName</strong>
+                                        </button>
+                                    </h2>
+                                    <div id="collapse-@phaseDetail.value.Id" class="accordion-collapse collapse @(phaseDetail.i == 0 ? "show" : "")" aria-labelledby="heading-@phaseDetail.value.Id" data-bs-parent="#accordionPhaseDetails">
+                                        <div class="accordion-body">
+                                            <dl class="row mb-0">
+                                                <dt class="col-sm-4">Beschrijving</dt>
+                                                <dd class="col-sm-8">@Html.Raw(phaseDetail.value.Description?.Replace("\n", "<br />"))</dd>
+
+                                                <dt class="col-sm-4">Geschat Budget</dt>
+                                                <dd class="col-sm-8">@phaseDetail.value.EstimatedBudget.ToString("C")</dd>
+
+                                                <dt class="col-sm-4">Platform Feature Links</dt>
+                                                <dd class="col-sm-8">
+                                                    @if (!string.IsNullOrWhiteSpace(phaseDetail.value.PlatformFeatureLinks) && phaseDetail.value.PlatformFeatureLinks != "[]")
+                                                    {
+                                                        <pre><code>@phaseDetail.value.PlatformFeatureLinks</code></pre>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>N.v.t.</span>
+                                                    }
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle me-2"></i> Er zijn geen procesfase details gekoppeld aan dit ambitieniveau.
+                </div>
+            }
+
+            <div class="mt-4 text-end">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                    <i class="fas fa-edit me-1"></i> Bewerken
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger me-2">
+                    <i class="fas fa-trash-alt me-1"></i> Verwijderen
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Terug naar Lijst
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/dist/ambitionLevel.entry.js" type="module"></script>
+}

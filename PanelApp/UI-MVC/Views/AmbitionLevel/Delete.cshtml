@@ -1,0 +1,57 @@
+@model PanelApp.UI.Web.Models.Dto.AmbitionLevelDetailDto
+
+@{
+    ViewData["Title"] = "Ambitieniveau Verwijderen";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-trash-alt text-danger me-2"></i> @ViewData["Title"]</h2>
+    <h3 class="text-danger">Weet u zeker dat u dit ambitieniveau wilt verwijderen?</h3>
+    <hr />
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Ambitieniveau: @Model.Name</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">ID</dt>
+                        <dd class="col-sm-9">@Model.Id</dd>
+
+                        <dt class="col-sm-3">Naam</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+                        <dt class="col-sm-3">Minimale Score</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MinScore)</dd>
+
+                        <dt class="col-sm-3">Maximale Score</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MaxScore)</dd>
+
+                        <dt class="col-sm-3">Aantal Gekoppelde Fases</dt>
+                        <dd class="col-sm-9">@Model.PhaseDetailsCount</dd>
+                    </dl>
+
+                    @if (Model.PhaseDetailsCount > 0)
+                    {
+                        <div class="alert alert-warning mt-3">
+                            <i class="fas fa-exclamation-triangle me-2"></i> <strong>Let op:</strong> Dit ambitieniveau heeft @Model.PhaseDetailsCount gekoppelde procesfase(s). Deze zullen ook worden verwijderd.
+                        </div>
+                    }
+
+                    <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" class="mt-3">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group text-end">
+                            <button type="submit" class="btn btn-danger me-2">
+                                <i class="fas fa-trash-alt me-1"></i> Definitief Verwijderen
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i> Annuleren
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

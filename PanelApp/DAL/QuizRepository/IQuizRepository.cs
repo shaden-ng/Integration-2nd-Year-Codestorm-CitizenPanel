@@ -19,8 +19,4 @@ public interface IQuizRepository
     AnswerOption CreateAnswerOption(AnswerOption option);
     void UpdateAnswerOption(AnswerOption option);
     void DeleteAnswerOption(long id);
-    
-    // Basic read for Suggestions
-    IEnumerable<Suggestion> ReadAllSuggestions();
-    Suggestion ReadSuggestionById(long id);
 }
