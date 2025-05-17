@@ -49,6 +49,7 @@ public class MeetingRepository : IMeetingRepository
             .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
     }
+    
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
     {
         return _context.PanelPages
@@ -115,8 +116,4 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);
     }
-
-
-
-
 }

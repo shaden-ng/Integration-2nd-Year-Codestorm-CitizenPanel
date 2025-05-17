@@ -11,6 +11,5 @@ public interface IUserManager
     public IEnumerable<Candidate> GetAllCandidatesWithName();
     public void UpdateCandidate(Candidate candidate, string securityCode);
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics);
-    public PanelMember GetPanelMember(long id);
-    PanelMember GetPanelMemberByUserName(string userName);
+    PanelMember GetPanelMemberByUsername(string username);
 }

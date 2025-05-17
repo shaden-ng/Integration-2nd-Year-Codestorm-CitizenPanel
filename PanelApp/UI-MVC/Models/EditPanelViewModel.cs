@@ -14,4 +14,5 @@ public class EditPanelViewModel
     public int Size { get; set; }
     public string ExistingLogo { get; set; } // To display the current logo if no new one is uploaded
     public IFormFile Logo { get; set; } // For uploading a new logo
+    public bool IsPublic { get; set; }
 }

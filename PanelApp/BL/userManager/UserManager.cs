@@ -69,13 +69,8 @@ public class UserManager: IUserManager
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);
     }
     
-    public PanelMember GetPanelMemberByUserName(string userName)
+    public PanelMember GetPanelMemberByUsername(string username)
     {
-        if (string.IsNullOrEmpty(userName)) return null;
-
-        var user = _userRepository.ReadUserByUserName(userName);
-        if (user == null) return null;
-
-        return _userRepository.ReadPanelMemberByUserId(user.Id);
+        return _userRepository.ReadPanelMemberByUsername(username);
     }
 }

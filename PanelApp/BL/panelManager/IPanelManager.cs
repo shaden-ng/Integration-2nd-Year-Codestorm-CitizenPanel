@@ -18,7 +18,7 @@ public interface IPanelManager
     public IEnumerable<Panel> GetAllPanelsWithPanelPage();
 
     public Panel GetPanelWithPanelPage(long panelId);
-
+    public Panel GetPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id);
     public Panel GetPanel(long panelId);
     IEnumerable<Panel> GetPanelsWithPanelPageByOrganization(string organizationEmail);
     

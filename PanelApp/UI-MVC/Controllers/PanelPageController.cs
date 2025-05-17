@@ -1,7 +1,5 @@
-
-using System.Text;
-using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.meeting;
@@ -28,12 +26,13 @@ public class PanelPageController : Controller
         _postManager = postManager;
         _logger = logger;
     }
-    
+
     [HttpGet]
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(panel.PanelPage.Id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(panel.PanelPage.Id);
+
         return View(panelPage);
     }
 
@@ -44,14 +43,6 @@ public class PanelPageController : Controller
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
-        return View(new NewPanelPageViewModel { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
-    }
-    
-    [HttpGet]
-    public IActionResult PanelPage(long id)
-    {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
-        return View(panelPage);
     }
     
     [Authorize(Roles = "organization, admin")]
@@ -185,7 +176,7 @@ public class PanelPageController : Controller
 
         var model = new RecommendationViewModel
         {
-            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
+            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, IsPublic = recommendation.IsPublic,
             Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
         };
 
@@ -211,16 +202,8 @@ public class PanelPageController : Controller
 
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
 
-            _meetingManager.UpdateRecommendation(
-                model.Id,
-                model.Title,
-                model.Description,
-                recommendation.Status,
-                // recommendation.VoteOptions,
-                panelPage,
-                // model.SelectedVoteOptionType,
-                model.Period,
-                model.IsPublic
+            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, 
+                recommendation.Status, panelPage, model.Period, model.IsPublic
             );
 
             return RedirectToAction("Index", new { panelId = model.PanelId });
@@ -309,9 +292,9 @@ public class PanelPageController : Controller
 
         _postManager.RemovePost(post);
 
-        return RedirectToAction("Index", new { panelId = post.PanelPageId});
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
-
+    
     [HttpPost]
     public async Task<IActionResult> Upload(List<IFormFile> files, long panelId)
     {

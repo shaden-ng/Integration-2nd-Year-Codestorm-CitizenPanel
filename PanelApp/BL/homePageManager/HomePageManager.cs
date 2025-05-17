@@ -1,4 +1,5 @@
 ﻿using PanelApp.BL.Domain.HomePage;
+using PanelApp.BL.Domain.selection;
 using PanelApp.DAL.HomePageRepository;
 
 namespace PanelApp.BL.HomePageManager;
@@ -36,5 +37,15 @@ public class HomePageManager : IHomePageManager
         {
             throw new KeyNotFoundException($"Content with SectionKey '{content.SectionKey}' not found.");
         }
+    }
+    
+    public Contact GetContactInfo(long id)
+    {
+        return _homePageRepository.ReadContact(id);
+    }
+    
+    public void AddContact(Contact contact)
+    {
+        _homePageRepository.CreateContact(contact);
     }
 }
