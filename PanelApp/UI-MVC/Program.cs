@@ -27,7 +27,7 @@ using Resend;
 using PanelApp.BL.QuizManager;
 using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
-using PanelApp.BL.Emailmanager;
+using PanelApp.BL.EmailManager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.BL.lotteryManager;
 using PanelApp.DAL.ProcessPhaseTypeRepository;
