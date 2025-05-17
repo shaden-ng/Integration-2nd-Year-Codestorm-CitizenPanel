@@ -55,6 +55,11 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Index.cshtml" />
     </ItemGroup>
     
     <ItemGroup>
