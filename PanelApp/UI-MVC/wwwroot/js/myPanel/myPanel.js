@@ -58,11 +58,17 @@
     
     function generateIdealModel(codeList){  //Give a list of submunicipality codes and receive a list of ideal percentages.
         const idealModel = document.getElementById("ideal");
+        idealModel.innerHTML=""; //Empties the innerHTML any time it's called so you don't overlap data.
         const parameters = codeList.map(code => `municipalityCodes=${encodeURIComponent(code)}`).join('&');
         console.log("selected values: " + codeList);
         console.log("parameters: "+ parameters);
         fetch (`/api/MyPanels/GetSubmunicipalityDetails?${parameters}`)
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok){
+                    throw new Error("Network messaging failed")
+                }
+                return response.json()
+            })
             .then(data =>{
                 //Total amount of people in the selected subs
                 const total = document.createElement("p")
