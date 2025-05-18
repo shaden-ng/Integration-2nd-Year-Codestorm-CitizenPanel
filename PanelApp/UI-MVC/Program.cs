@@ -200,8 +200,13 @@ using (var scope = app.Services.CreateScope())
         // identity seeding
         var userManager = scope.ServiceProvider.GetService<UserManager<IdentityUser>>();
         var roleManager = scope.ServiceProvider.GetService<RoleManager<IdentityRole>>();
-        IdentitySeeder identitySeeder = new IdentitySeeder(userManager, roleManager);
-        await identitySeeder.SeedAsync();
+        // Seed enkel als er nog geen users of roles zijn
+        if (!userManager.Users.Any() && !roleManager.Roles.Any())
+        {
+            IdentitySeeder identitySeeder = new IdentitySeeder(userManager, roleManager);
+            await identitySeeder.SeedAsync();
+        }
+
         // seeding
         DataSeeder.Seed(panelAppDbContext);
         
