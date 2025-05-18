@@ -12,7 +12,7 @@ using PanelApp.DAL.EF;
 namespace PanelApp.DAL.Migrations
 {
     [DbContext(typeof(PanelAppDbContext))]
-    [Migration("20250518215105_InitialCreate")]
+    [Migration("20250518223553_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
