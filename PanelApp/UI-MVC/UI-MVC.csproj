@@ -38,39 +38,40 @@
     </ItemGroup>
 
     <ItemGroup>
-        <_ContentIncludedByDefault Remove="wwwroot\js\site.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map"/>
-        <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2"/>
+      <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
     </ItemGroup>
-
+    
     <ItemGroup>
         <!-- Don't publish the MPA source files, but do show them in the project files list -->
-        <Content Remove="$(MpaRoot)**"/>
-        <None Remove="$(MpaRoot)**"/>
-        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
+        <Content Remove="$(MpaRoot)**" />
+        <None Remove="$(MpaRoot)**" />
+        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
     </ItemGroup>
-
+    
     <ItemGroup>
-        <Folder Include="Areas\"/>
-        <Folder Include="Areas\Identity\"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15"/>
-        <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0"/>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10"/>
-        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map"/>
+      <Folder Include="Areas\" />
+      <Folder Include="Areas\Identity\" />
+      <Folder Include="wwwroot\images\archive\" />
+      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
+      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
     </ItemGroup>
 
     <ItemGroup>

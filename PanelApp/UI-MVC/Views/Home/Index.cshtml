@@ -4,11 +4,6 @@
     ViewData["Title"] = "Home Page";
 }
 
-@section Scripts
-{
-    <script src="~/dist/index.entry.js" defer></script>
-}
-
 <div class="d-flex justify-content-end mb-2">
     @* Single Edit Button for Admin - Aligned to right *@
     @if (User.IsInRole("admin"))
@@ -32,7 +27,6 @@
         <h1 class="m-4 fw-bold">@content.SectionTitle</h1>
         <input type="hidden" value="@content.SectionContent">
     }
-    
     <div id="carouselSliders" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel" data-bs-interval="5000">
         <ol class="carousel-indicators">
             <button data-bs-target="#carouselSliders" data-bs-slide-to="0" class="active"></button>
@@ -40,15 +34,34 @@
             <button data-bs-target="#carouselSliders" data-bs-slide-to="2"></button>
         </ol>
         <div class="carousel-inner rounded-3">
-            <div class="carousel-item active">
-                <img class="d-block w-100" src="/images/citizenPanelCarousel1.png" alt="First slide">
-            </div>
-            <div class="carousel-item">
-                <img class="d-block w-100" src="/images/citizenPanelCarousel2.png" alt="Second slide">
-            </div>
-            <div class="carousel-item">
-                <img class="d-block w-100" src="/images/citizenPanelCarousel3.png" alt="Third slide">
-            </div>
+            @{
+                var carouselImages = Model.Where(c => c.SectionKey.StartsWith("Carousel") && !string.IsNullOrEmpty(c.ImagePath)).ToList();
+                bool firstCarousel = true;
+                
+                if (carouselImages.Any())
+                {
+                    foreach (var carouselImage in carouselImages)
+                    {
+                        <div class="carousel-item @(firstCarousel ? "active" : "")">
+                            <img class="d-block w-100" src="@carouselImage.ImagePath" alt="@carouselImage.SectionTitle">
+                        </div>
+                        firstCarousel = false;
+                    }
+                }
+                else
+                {
+                    // Fallback images if no carousel images are set
+                    <div class="carousel-item active">
+                        <img class="d-block w-100" src="/images/citizenPanelCarousel1.png" alt="First slide">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-100" src="/images/citizenPanelCarousel2.png" alt="Second slide">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-100" src="/images/citizenPanelCarousel3.png" alt="Third slide">
+                    </div>
+                }
+            }
         </div>
         <a class="carousel-control-prev" href="#carouselSliders" role="button" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -63,7 +76,17 @@
     <div class="row">
         <!-- First Section -->
         <div class="col-lg-6 col-sm-12">
-            <img src="/images/citizenPanel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
+            @{
+                var whatIsContent = Model.FirstOrDefault(c => c.SectionKey == "WhatIsCitizenPanel");
+                if (whatIsContent != null && !string.IsNullOrEmpty(whatIsContent.ImagePath))
+                {
+                    <img src="@whatIsContent.ImagePath" alt="@whatIsContent.SectionTitle" class="rounded-3 img-fluid mb-5">
+                }
+                else
+                {
+                    <img src="/images/citizenPanel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
+                }
+            }
         </div>
         <div class="col-lg-6 col-sm-12 m-auto text-center">
             @* Dynamic Content for "What is a Citizen Panel" *@
@@ -80,7 +103,17 @@
 
     <div class="row">
         <div class="col-lg-6 col-sm-12 order-lg-2 mt-3">
-            <img src="/images/citizenPanelCarousel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
+            @{
+                var participateContent = Model.FirstOrDefault(c => c.SectionKey == "ParticipateNow");
+                if (participateContent != null && !string.IsNullOrEmpty(participateContent.ImagePath))
+                {
+                    <img src="@participateContent.ImagePath" alt="@participateContent.SectionTitle" class="rounded-3 img-fluid mb-5">
+                }
+                else
+                {
+                    <img src="/images/citizenPanelCarousel2.png" alt="Burgerpanel" class="rounded-3 img-fluid mb-5">
+                }
+            }
         </div>
         <div class="col-lg-6 col-sm-12 order-lg-1 m-auto text-center">
             @* Dynamic Content for "Participate Now" *@
@@ -95,3 +128,8 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/dist/site.entry.js" type="module"></script>
+    <script src="~/dist/home.entry.js" type="module"></script>
+}

@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.Dto.PolicyDto
 
 @{
-    ViewData["Title"] = "Nieuwe Beleidsregel Maken";
+    ViewData["Title"] = "Nieuwe Beleidsmiddel Maken";
 }
 
 <div class="container mt-4">
@@ -9,7 +9,7 @@
         <div class="col-md-8 col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Nieuwe Beleidsregel Maken</h4>
+                    <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Nieuwe Beleidsmiddel Maken</h4>
                 </div>
                 <div class="card-body">                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Any(x => x.Value.Errors.Any()))
                     {
@@ -57,7 +57,7 @@
                         
                         <hr />                        <div class="d-flex justify-content-end">
                             <a asp-action="Index" class="btn btn-outline-secondary me-2"><i class="bi bi-x-circle me-1"></i>Annuleren</a>
-                            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Beleidsregel Aanmaken</button>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Beleidsmiddel Aanmaken</button>
                         </div>
                     </form>
                 </div>

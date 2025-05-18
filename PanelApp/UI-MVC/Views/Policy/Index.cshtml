@@ -1,13 +1,13 @@
 @model IEnumerable<PanelApp.UI.Web.Models.Dto.PolicyDto>
 
 @{
-    ViewData["Title"] = "Beleidsregels Beheer";
+    ViewData["Title"] = "Beleidsmiddelen Beheer";
 }
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1><i class="bi bi-shield-check me-2"></i>Beleidsregels Beheer</h1>
-        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Nieuwe Beleidsregel Maken</a>
+        <h1><i class="bi bi-shield-check me-2"></i>Beleidsmiddelen Beheer</h1>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Nieuwe Beleidsmiddel Maken</a>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -30,8 +30,8 @@
             @if (!Model.Any())
             {
                 <div class="alert alert-info text-center">
-                    <p class="mb-0">Geen beleidsregels gevonden.
-                        <a asp-action="Create" class="alert-link">Maak de eerste beleidsregel!</a>
+                    <p class="mb-0">Geen beleidsmiddelen gevonden.
+                        <a asp-action="Create" class="alert-link">Maak de eerste beleidsmiddel!</a>
                     </p>
                 </div>
             }

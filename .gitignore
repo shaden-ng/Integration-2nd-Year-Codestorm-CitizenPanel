@@ -1,6 +1,8 @@
 wwwroot/assets/
 wwwroot/dist/
 /uploads
+wwwroot/images/archive/.*
+wwwroot/images/homePage/.*
 
 # test
 

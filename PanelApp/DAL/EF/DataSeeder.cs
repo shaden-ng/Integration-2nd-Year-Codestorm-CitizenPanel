@@ -11,8 +11,7 @@ namespace PanelApp.DAL.EF;
 public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
-    {
-        // Check if HomePageContent already exists
+    {        // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
             var homePageContents = new List<HomePageContent>
@@ -27,13 +26,37 @@ public class DataSeeder
                 {
                     SectionKey = "WhatIsCitizenPanel",
                     SectionTitle = "Wat is een burgerpanel?",
-                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken."
+                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken.",
+                    ImagePath = "/images/citizenPanel2.png"
                 },
                 new HomePageContent
                 {
                     SectionKey = "ParticipateNow",
                     SectionTitle = "Doe nu mee!",
-                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!"
+                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!",
+                    ImagePath = "/images/citizenPanelCarousel2.png"
+                },
+                // Add carousel sections
+                new HomePageContent
+                {
+                    SectionKey = "Carousel1",
+                    SectionTitle = "Carousel Slide 1",
+                    SectionContent = "Eerste carousel afbeelding voor de homepagina",
+                    ImagePath = "/images/citizenPanelCarousel1.png"
+                },
+                new HomePageContent
+                {
+                    SectionKey = "Carousel2",
+                    SectionTitle = "Carousel Slide 2",
+                    SectionContent = "Tweede carousel afbeelding voor de homepagina",
+                    ImagePath = "/images/citizenPanelCarousel2.png"
+                },
+                new HomePageContent
+                {
+                    SectionKey = "Carousel3",
+                    SectionTitle = "Carousel Slide 3",
+                    SectionContent = "Derde carousel afbeelding voor de homepagina",
+                    ImagePath = "/images/citizenPanelCarousel3.png"
                 }
             };
 
