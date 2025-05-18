@@ -126,6 +126,12 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
+    public async Task CreateOrganizationAsync(Organization organization)
+    {
+        _context.Organizations.Add(organization);
+        await _context.SaveChangesAsync();
+    }
+
     public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
         return _context.AdminPlatform

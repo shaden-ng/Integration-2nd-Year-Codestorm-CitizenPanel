@@ -49,7 +49,6 @@ public class MyPanelController : Controller
 
         string stringFileName = UploadFile(panel.Logo);
         
-        // TODO replace username var with this when identity user implemented "userName = _userManager.GetUserName(User);"
         var user = await _userManager.GetUserAsync(User);
         var userEmail = await _userManager.GetEmailAsync(user);
 

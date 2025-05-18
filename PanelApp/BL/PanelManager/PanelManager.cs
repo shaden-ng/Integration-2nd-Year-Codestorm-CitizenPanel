@@ -106,7 +106,24 @@ public class PanelManager: IPanelManager
         
         return org;
     }
-    
+
+    public async Task AddOrganizationAsync(string userName, string name, string population, string numberOfProvinces, string identityUserId,
+        string email, long adminPlatformId)
+    {
+        var organization = new Organization
+        {
+            Username = userName,
+            OrganizationName = name,
+            Population = population,
+            SubmancipalityAmount = numberOfProvinces,
+            IdentityUserId = identityUserId,
+            Email = email,
+            AdminPlatformId = adminPlatformId
+        };
+        
+        await _repository.CreateOrganizationAsync(organization);
+    }
+
     public AdminPlatform GetAdminPlatform(long adminPlatformId)
     {
         return _repository.ReadAdminPlatform(adminPlatformId);

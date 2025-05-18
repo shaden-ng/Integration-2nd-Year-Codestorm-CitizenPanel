@@ -28,6 +28,7 @@ public interface IPanelManager
     public Organization GetOrgByUsername(string userId);
 
     public Organization AddOrg(string userName);
+    Task AddOrganizationAsync(string username, string name, string population, string numberOfProvinces, string identityUserId, string email, long adminPlatformId);
     
     /*
      * Admin Platform

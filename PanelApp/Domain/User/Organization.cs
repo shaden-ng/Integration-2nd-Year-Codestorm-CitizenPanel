@@ -11,11 +11,16 @@ public class Organization: IRole
     public string Username { get; set; }
     public string Password { get; set; }
     public string OrganizationName { get; set; }
-    public double Population { get; set; }
-    public double SubmancipalityAmount { get; set; }
-    // public ICollection<Selection> Selections { get; set; }
+    public string Population { get; set; }
+    public string SubmancipalityAmount { get; set; }
+    
+    [Required]
+    public string IdentityUserId { get; set; }
+    [EmailAddress]
+    public string Email { get; set; }
     public ICollection<Panel> Panels { get; set; }
     [Required]
     public AdminPlatform AdminPlatform { get; set; }
+    public long AdminPlatformId { get; set; }
     public ICollection<Survey> Surveys { get; set; }
 }

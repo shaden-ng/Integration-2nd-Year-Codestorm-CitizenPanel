@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
@@ -126,11 +127,12 @@ public class DataSeeder
 
         admin.AdminPlatform = adminPlatform;
         admin2.AdminPlatform = adminPlatform;
-
+        
         Organization markOrganization = new Organization
         {
             Username = "mark@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "mark@kdg.be",
             OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
@@ -139,12 +141,14 @@ public class DataSeeder
         {
             Username = "saidOrganization@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "saidOrganization@kdg.be",
             AdminPlatform = adminPlatform
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "leung@kdg.be",
             AdminPlatform = adminPlatform
         };
         context.Organizations.Add(markOrganization);
