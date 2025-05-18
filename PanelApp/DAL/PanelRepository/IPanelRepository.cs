@@ -29,6 +29,7 @@ public interface IPanelRepository
      */
     public Organization ReadOrgByUserName(string userId);
     public void CreateOrg(Organization organization);
+    Task CreateOrganizationAsync(Organization organization);
     
     /*
      * AdminPlatforms
