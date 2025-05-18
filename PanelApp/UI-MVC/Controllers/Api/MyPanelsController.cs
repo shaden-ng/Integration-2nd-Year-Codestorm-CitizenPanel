@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
 using PanelApp.UI.Web.Models.Dto;
@@ -35,6 +36,32 @@ public class MyPanelsController : ControllerBase
             Code = t.Item2
         });
         return Ok(returnedList);
+    }
+
+    [HttpGet("GetSubmunicipalityDetails")]
+    public async Task<IActionResult> GetSubmunicipalityDetails([FromQuery]List<string>municipalityCodes)
+    {
+        if (municipalityCodes.IsNullOrEmpty())
+        {
+            return BadRequest("Missing code");
+        }
+
+        var data = await _geoDataService.GetSubmunicipalityDetails(municipalityCodes);
+        var subDetails = new List<SubmancipalityDto>();
+        foreach (var sub in data.Item2)
+        {
+            subDetails.Add(new SubmancipalityDto
+            {
+                Name=sub.name,
+                Male=sub.male,
+                Young = sub.young
+            });
+        }
+        return Ok(new //Returns the total and a list of details to be processed by javascript
+        {
+            total = data.total,
+            subs = subDetails
+        });
     }
 
 }

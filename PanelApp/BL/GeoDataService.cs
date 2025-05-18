@@ -1,7 +1,7 @@
 ﻿using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Nodes;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Primitives;
@@ -57,7 +57,7 @@ public class GeoDataService
         return null;
     }*/
 
-    public async Task<List<(string, string)>> GetCodesFromProvinciesIncijfers(string url)
+    private async Task<List<(string, string)>> GetCodesFromProvinciesIncijfers(string url)
     {
         var request = new HttpRequestMessage(
             HttpMethod.Get, url);
@@ -90,21 +90,35 @@ public class GeoDataService
         return returnList;
     } 
 
-    public async Task<string> GetMunicipality(string municipalityCode)
+    public async Task<(int total,List<(string name,int male,int young)>)> GetSubmunicipalityDetails(List<string> municipalityCodes)
     {
         var url = new StringBuilder("https://provincies.incijfers.be/databank/selectiontableasjson.ashx?");
         url.Append("var=v1111a_tot_bevolking");//Totale bevolking
         url.Append(",v1111a_mannen");//Mannelijke bevolking
         url.Append(",v1111a_0_19");//Mensen onder 20 (jongeren)
-        url.Append("&geolevel=gemeente&geoitem=");
-        url.Append(municipalityCode);
+        url.Append("&geolevel=deelgemeente&geoitem=");
+        foreach (var code in municipalityCodes)
+        {
+            url.Append(code + ",");
+        }
 
         var request = new HttpRequestMessage(
             HttpMethod.Get, url.ToString());
         var response = await _httpClient.SendAsync(request);
         var json = await response.Content.ReadAsStringAsync();
-        var parsed = JsonNode.Parse(json);
+        var parsed = JsonDocument.Parse(json);
+        var rows = parsed.RootElement.GetProperty("rows");
 
-        return parsed.ToString();
+        int totalPopulation = 0;
+        var returnedList = new List<(string, int, int)>();
+        foreach (var row in rows.EnumerateArray())
+        {
+            string name = row[0].GetString();
+            int malePop = Int32.Parse(row[3].GetString() ?? "0");
+            int youngPop = Int32.Parse(row[4].GetString() ?? "0");
+            totalPopulation += Int32.Parse(row[2].GetString() ?? "0"); //Heighten total population for later measurements
+            returnedList.Add((name,malePop,youngPop));
+        }
+        return (totalPopulation,returnedList);
     }
 }
