@@ -21,16 +21,16 @@ public class PanelPageController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
     private ILogger<PanelPageController> _logger;
-    private readonly IProvinceApiManager _provinceApiManager;
+    private readonly GeoDataService _geoDataService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger, IProvinceApiManager provinceApiManager)
+        ILogger<PanelPageController> logger, GeoDataService geoDataService)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
-        _provinceApiManager = provinceApiManager;
+        _geoDataService = geoDataService;
     }
     
     [HttpGet]
@@ -378,11 +378,5 @@ public class PanelPageController : Controller
         var fileBytes = System.IO.File.ReadAllBytes(fullPath);
         var contentType = "application/octet-stream";
         return File(fileBytes, contentType, fileName);
-    }
-
-    [HttpGet]
-    public IActionResult GetMunicipalities()
-    {
-        var dropdownItems = await _provinceApiManager.GetMunicipalities();
     }
 }

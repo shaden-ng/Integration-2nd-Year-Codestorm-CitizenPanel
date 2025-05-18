@@ -3,6 +3,7 @@
 @{
     ViewBag.Title = "Panel Toevoegen";
     Layout = "_Layout";
+    var dropdownOptions = ViewBag.DropdownOptions as List<(string Name, string Code)>;
 }
 
 <div class="container mt-5">
@@ -49,6 +50,21 @@
                         <div class="form-text">Upload een vierkant PNG/JPG-bestand (aanbevolen 256×256 pixels)</div>
                         <span asp-validation-for="Logo" class="text-danger small"></span>
                     </div>
+                </div>
+                
+                <h3>Ideaalmodel</h3>
+                
+                <div class="mb-3 row">
+                    <label for="municipalities">Kies uw gemeente</label>
+                    <select name="municipalities" id="municipalities">
+                        @foreach (var option in dropdownOptions)
+                        {
+                            <option value="@option.Code">@option.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3 row" id="submunicipalities">
+                    <!-- Submunicipalities go here as soon as something is selected from municipalities list -->
                 </div>
 
                 <h3>Panel Criteria</h3>

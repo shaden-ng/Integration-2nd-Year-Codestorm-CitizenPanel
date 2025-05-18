@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
@@ -14,20 +15,23 @@ public class MyPanelController : Controller
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IWebHostEnvironment _webHostEnvironment;
     private readonly ICriteriaManager _criteriaManager;
+    private readonly GeoDataService _geoDataService;
 
     public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
-        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager)
+        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService)
     {
         _manager = manager;
         _userManager = userManager;
         _webHostEnvironment = webHostEnvironment;
         _criteriaManager = criteriaManager;
-
+        _geoDataService = geoDataService;
     }
 
     [HttpGet]
-    public IActionResult Add()
+    public async Task<IActionResult> Add()
     {
+        var dropDownItems = await _geoDataService.GetMunicipalities();
+        ViewBag.DropdownOptions = dropDownItems;
         return View();
     }
 

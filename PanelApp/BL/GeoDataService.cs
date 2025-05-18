@@ -56,7 +56,8 @@ public class GeoDataService
         Console.WriteLine(parsed);
         return null;
     }*/
-    public async Task<List<(string,string)>> GetMunicipalities() //Returns municipality name and code (code is only used back-end)
+
+    public async Task<List<(string, string)>> GetCodesFromProvinciesIncijfers(string url)
     {
         var request = new HttpRequestMessage(
             HttpMethod.Get, "https://provincies.incijfers.be/databank/selectiontableasjson.ashx?var=v9900_gebiedscode&geolevel=gemeente");
@@ -74,17 +75,29 @@ public class GeoDataService
 
         return returnList;
     }
-    
-    
+    public async Task<List<(string,string)>> GetMunicipalities() //Returns municipality name and code (code is only used back-end)
+    {
+        var returnList = await GetCodesFromProvinciesIncijfers(
+            "https://provincies.incijfers.be/databank/selectiontableasjson.ashx?var=v9900_gebiedscode&geolevel=gemeente");
+        return returnList;
+    }
 
-    public async Task<string> GetMunicipality(string municipalityKey)
+    public async Task<List<(string, string)>> GetSubmunicipalities(string municipalityCode) //Returns every submunicipality of a municipality
+    {
+        var returnList = await GetCodesFromProvinciesIncijfers(
+            $"https://provincies.incijfers.be/databank/selectiontableasjson.ashx?var=v9900_gebiedscode&geolevel=gemeente&geoitem={municipalityCode}&geosplit=deelgemeente"
+        );
+        return returnList;
+    } 
+
+    public async Task<string> GetMunicipality(string municipalityCode)
     {
         var url = new StringBuilder("https://provincies.incijfers.be/databank/selectiontableasjson.ashx?");
         url.Append("var=v1111a_tot_bevolking");//Totale bevolking
         url.Append(",v1111a_mannen");//Mannelijke bevolking
         url.Append(",v1111a_0_19");//Mensen onder 20 (jongeren)
         url.Append("&geolevel=gemeente&geoitem=");
-        url.Append(municipalityKey);
+        url.Append(municipalityCode);
 
         var request = new HttpRequestMessage(
             HttpMethod.Get, url.ToString());

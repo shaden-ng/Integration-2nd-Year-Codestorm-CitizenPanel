@@ -96,7 +96,7 @@ builder.Services.AddScoped<IPolicyManager, PolicyManager>();
 builder.Services.AddTransient<IPolicyRepository, PolicyRepository>();
 builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
 builder.Services.AddTransient<ISuggestionRepository, SuggestionRepository>();
-// builder.Services.AddTransient<IProvinceApiManager, ProvinceApiManager>();
+builder.Services.AddScoped<GeoDataService>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
@@ -104,8 +104,8 @@ builder.Services.AddControllersWithViews()
     {
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
-builder.Services.AddControllersWithViews()
-     .AddSessionStateTempDataProvider(); // Use session for TempData
+/*builder.Services.AddControllersWithViews()
+     .AddSessionStateTempDataProvider(); // Use session for TempData*/
 
 //builder.Services.AddSession(); // Enable session
 
@@ -209,7 +209,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-var client = StorageClient.Create(); // gebruikt automatisch de JSON key
+//var client = StorageClient.Create(); // gebruikt automatisch de JSON key
 
 app.UseHttpsRedirection();
 app.UseCookiePolicy();
@@ -225,7 +225,7 @@ app.UseFileServer(new FileServerOptions
 });
 
 app.UseRouting();
- app.UseSession();
+// app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
