@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
+using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
@@ -15,7 +16,7 @@ public class MyPanelsController : ControllerBase
         _geoDataService = geoDataService;
     }
 
-    [HttpGet]
+    [HttpGet("GetSubmunicipalities")]
     public async Task<IActionResult> GetSubmunicipalities(string municipalityCode)
     {
         if (municipalityCode.IsNullOrEmpty())
@@ -27,8 +28,13 @@ public class MyPanelsController : ControllerBase
         {
             return NotFound();
         }
-
-        return Ok(subs);
+        //convert to DTO for easier json formatting
+        var returnedList = subs.Select(t => new MunicipalityDto
+        {
+            Name = t.Item1,
+            Code = t.Item2
+        });
+        return Ok(returnedList);
     }
 
 }

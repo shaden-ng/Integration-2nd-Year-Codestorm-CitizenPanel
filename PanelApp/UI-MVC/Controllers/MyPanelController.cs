@@ -48,6 +48,8 @@ public class MyPanelController : Controller
         if (!ModelState
                 .IsValid) //check if the object is not valid using the validation set by validation keywords and costum
         {
+            var dropDownItems = await _geoDataService.GetMunicipalities();
+            ViewBag.DropdownOptions = dropDownItems;
             return View();
         }
 

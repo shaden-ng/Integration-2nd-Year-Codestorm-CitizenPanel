@@ -60,7 +60,7 @@ public class GeoDataService
     public async Task<List<(string, string)>> GetCodesFromProvinciesIncijfers(string url)
     {
         var request = new HttpRequestMessage(
-            HttpMethod.Get, "https://provincies.incijfers.be/databank/selectiontableasjson.ashx?var=v9900_gebiedscode&geolevel=gemeente");
+            HttpMethod.Get, url);
         var response = await _httpClient.SendAsync(request);
         var json = await response.Content.ReadAsStringAsync();
         var parse = JsonDocument.Parse(json);
