@@ -4,6 +4,7 @@ using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.MeetingManager;
@@ -20,14 +21,16 @@ public class PanelPageController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
     private ILogger<PanelPageController> _logger;
+    private readonly IProvinceApiManager _provinceApiManager;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger)
+        ILogger<PanelPageController> logger, IProvinceApiManager provinceApiManager)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
+        _provinceApiManager = provinceApiManager;
     }
     
     [HttpGet]
@@ -375,5 +378,11 @@ public class PanelPageController : Controller
         var fileBytes = System.IO.File.ReadAllBytes(fullPath);
         var contentType = "application/octet-stream";
         return File(fileBytes, contentType, fileName);
+    }
+
+    [HttpGet]
+    public IActionResult GetMunicipalities()
+    {
+        var dropdownItems = await _provinceApiManager.GetMunicipalities();
     }
 }

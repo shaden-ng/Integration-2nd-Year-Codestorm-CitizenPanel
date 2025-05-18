@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleVoteOptions(initialSelect, 0);
     }
 });
+
 function addRecommendation() {
     const container = document.getElementById('recommendations');
     if (!container)
@@ -41,6 +42,7 @@ function addRecommendation() {
     container.appendChild(newItem);
     recommendationIndex++;
 }
+
 function toggleVoteOptions(selectElement, index) {
     const majorityOptions = document.getElementById(`majorityVoteOptions_${index}`);
     const opinionOptions = document.getElementById(`opinionVoteOptions_${index}`);
@@ -49,14 +51,12 @@ function toggleVoteOptions(selectElement, index) {
             majorityOptions.style.display = 'block';
         if (opinionOptions)
             opinionOptions.style.display = 'none';
-    }
-    else if (selectElement.value === 'Opinion') {
+    } else if (selectElement.value === 'Opinion') {
         if (majorityOptions)
             majorityOptions.style.display = 'none';
         if (opinionOptions)
             opinionOptions.style.display = 'block';
-    }
-    else {
+    } else {
         if (majorityOptions)
             majorityOptions.style.display = 'none';
         if (opinionOptions)

@@ -1,6 +1,7 @@
 "use strict";
 let criteriaIndex = 0;
 let optionIndexes = {};
+
 // let optionIndex = 0;
 function addAnswerOption(index) {
     if (!(index in optionIndexes)) {
@@ -25,6 +26,7 @@ function addAnswerOption(index) {
     answerContainer.insertAdjacentHTML("beforeend", html);
     optionIndexes[index]++;
 }
+
 function addCriteria() {
     const container = document.getElementById("criteriaList");
     const html = `
@@ -50,6 +52,7 @@ function addCriteria() {
     container.insertAdjacentHTML("beforeend", html);
     criteriaIndex++;
 }
+
 document.addEventListener("DOMContentLoaded", () => {
     var _a;
     // Add main criteria button event

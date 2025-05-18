@@ -13,92 +13,92 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\BL\BL.csproj" />
-        <ProjectReference Include="..\Domain\Domain.csproj" />
+        <ProjectReference Include="..\BL\BL.csproj"/>
+        <ProjectReference Include="..\Domain\Domain.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="DotNetEnv" Version="3.1.1" />
-      <PackageReference Include="Google.Cloud.Storage.V1" Version="4.13.0" />
-      <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="9.0.4" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13" />
-      <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
-      <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="8.0.0" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
-      <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.2" />
-      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
-      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
-      <PackageReference Include="ScottPlot" Version="5.0.55" />
-      <PackageReference Include="StackExchange.Redis" Version="2.8.31" />
+        <PackageReference Include="DotNetEnv" Version="3.1.1"/>
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.13.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="9.0.4"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.13"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="8.0.0"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.13"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.2"/>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10"/>
+        <PackageReference Include="ScottPlot" Version="5.0.55"/>
+        <PackageReference Include="StackExchange.Redis" Version="2.8.31"/>
     </ItemGroup>
 
     <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
-      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\js\site.js"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map"/>
+        <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2"/>
     </ItemGroup>
-    
+
     <ItemGroup>
         <!-- Don't publish the MPA source files, but do show them in the project files list -->
-        <Content Remove="$(MpaRoot)**" />
-        <None Remove="$(MpaRoot)**" />
-        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
+        <Content Remove="$(MpaRoot)**"/>
+        <None Remove="$(MpaRoot)**"/>
+        <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
     </ItemGroup>
-    
+
     <ItemGroup>
-      <Folder Include="Areas\" />
-      <Folder Include="Areas\Identity\" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
-      <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
-      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
+        <Folder Include="Areas\"/>
+        <Folder Include="Areas\Identity\"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10"/>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map"/>
     </ItemGroup>
-    
+
     <ItemGroup>
-      <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml" />
+        <_ContentIncludedByDefault Remove="Views\Question\Index.cshtml"/>
     </ItemGroup>
-    
+
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" !Exists('$(MpaRoot)node_modules') ">
         <!-- Ensure Node.js is installed -->
         <Exec Command="node --version" ContinueOnError="true">
-            <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+            <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
         </Exec>
-        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
-        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
+        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE."/>
+        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..."/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
     </Target>
-    
+
     <Target Name="NpmRunBuild" BeforeTargets="Build" DependsOnTargets="NpmInstall">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
     </Target>
-    
+
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
         <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
-    
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+
         <!-- Include the newly-built files in the publish output -->
         <ItemGroup>
-            <DistFiles Include="$(WWWRoot)dist\**" />
+            <DistFiles Include="$(WWWRoot)dist\**"/>
             <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
                 <RelativePath>%(DistFiles.Identity)</RelativePath>
                 <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -106,9 +106,9 @@
             </ResolvedFileToPublish>
         </ItemGroup>
     </Target>
-    
+
     <Target Name="NpmClean" BeforeTargets="Clean">
-        <RemoveDir Directories="$(WWWRoot)dist" />
-        <RemoveDir Directories="$(MpaRoot)node_modules" />
+        <RemoveDir Directories="$(WWWRoot)dist"/>
+        <RemoveDir Directories="$(MpaRoot)node_modules"/>
     </Target>
 </Project>

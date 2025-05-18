@@ -37,10 +37,10 @@ using PanelApp.DAL.SuggestionRepository;
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
 
 // // Haal de connection string op uit de environment variable
-       var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+ /*      var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                                ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
 if (!string.IsNullOrEmpty(connectionString))
       {
@@ -51,17 +51,17 @@ if (!string.IsNullOrEmpty(connectionString))
          });
 // //  // // //
       }
-   
-/*
-// if(!string.IsNullOrEmpty(connectionString))
-// {
+*/
+
+if(!string.IsNullOrEmpty(connectionString))
+{
  // Add services to the container.
     builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     {
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
-// }
-*/
+}
+
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -96,7 +96,7 @@ builder.Services.AddScoped<IPolicyManager, PolicyManager>();
 builder.Services.AddTransient<IPolicyRepository, PolicyRepository>();
 builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
 builder.Services.AddTransient<ISuggestionRepository, SuggestionRepository>();
-// builder.Services.AddTransient<IAntwerpApiManager, AntwerpApiManager>();
+// builder.Services.AddTransient<IProvinceApiManager, ProvinceApiManager>();
 // builder.Services.AddTransient<CandidateDataSeeder>();
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
@@ -111,7 +111,7 @@ builder.Services.AddControllersWithViews()
 
 // Redis connection uit environment
 
- var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+/* var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                        ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 
  var redis = ConnectionMultiplexer.Connect(redisConnection);
@@ -135,7 +135,7 @@ builder.Services.AddControllersWithViews()
      options.IdleTimeout = TimeSpan.FromHours(1);
      options.Cookie.HttpOnly = true;
      options.Cookie.IsEssential = true;
- });
+ });*/
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();

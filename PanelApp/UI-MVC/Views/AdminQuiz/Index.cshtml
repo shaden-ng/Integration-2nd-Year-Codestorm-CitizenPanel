@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.QuestionListViewModel
+@model QuestionListViewModel
 
 @{
     ViewData["Title"] = "Beheer Quizvragen";
@@ -32,10 +32,10 @@
         @foreach (var question in Model.Questions)
         {
             <div class="col-md-6 mb-4">
-                <div class="card h-100">                    
+                <div class="card h-100">
                     <div class="card-body">
                         <h5 class="card-title">@question.Description</h5>
-                        
+
                         <div class="mt-3">
                             <h6>Antwoordopties:</h6>
                             <ul class="list-group">
@@ -52,7 +52,7 @@
                     <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
                         <a asp-action="EditQuestion" asp-route-id="@question.Id" class="btn btn-outline-primary">
                             <i class="fas fa-edit"></i> Bewerken
-                        </a>                        
+                        </a>
                         <a asp-action="DeleteConfirmation" asp-route-id="@question.Id" class="btn btn-outline-danger">
                             <i class="fas fa-trash"></i> Verwijderen
                         </a>
@@ -60,7 +60,8 @@
                     </div>
                 </div>
             </div>
-        }    </div>
+        }
+    </div>
 </div>
 
 @section Scripts {

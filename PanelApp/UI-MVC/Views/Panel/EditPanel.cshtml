@@ -16,11 +16,11 @@
                 </div>
                 <div class="card-body p-4 p-md-5">
                     <form asp-action="EditPanel" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
-                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="Id"/>
 
                         <div class="mb-4">
                             <label asp-for="Name" class="form-label fw-bold">Panelnaam <span class="text-danger">*</span></label>
-                            <input asp-for="Name" class="form-control form-control-lg" required />
+                            <input asp-for="Name" class="form-control form-control-lg" required/>
                             <span asp-validation-for="Name" class="text-danger small"></span>
                         </div>
 
@@ -32,14 +32,14 @@
 
                         <div class="mb-4">
                             <label asp-for="Size" class="form-label fw-bold">Aantal deelnemers <span class="text-danger">*</span></label>
-                            <input asp-for="Size" type="number" class="form-control" required />
+                            <input asp-for="Size" type="number" class="form-control" required/>
                             <span asp-validation-for="Size" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
                             <label asp-for="Logo" class="form-label fw-bold">Logo</label>
                             <div class="input-group">
-                                <input asp-for="Logo" type="file" class="form-control" accept="image/*" />
+                                <input asp-for="Logo" type="file" class="form-control" accept="image/*"/>
                             </div>
                             <small class="text-muted">Upload een vierkant logo in PNG of JPG formaat</small>
                             <span asp-validation-for="Logo" class="text-danger small d-block"></span>
