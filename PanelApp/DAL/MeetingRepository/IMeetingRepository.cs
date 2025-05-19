@@ -1,5 +1,6 @@
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.DAL.MeetingRepository;
 
@@ -22,4 +23,14 @@ public interface IMeetingRepository
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id);
     public Recommendation ReadRecommendationByPanelAndPanelPage(long id);
     public void DeleteVoteOption(VoteOption voteOption);
+    public void CreateTimeline(Timeline timeline);
+    public void CreateSteps(Step step);
+    public Timeline ReadTimelineWithSteps(long id);
+    public void CreateRecommendationToStep(long stepId, long recommendationId);
+    public Step ReadStepWithRecommendations(long stepId);
+    public List<Recommendation> ReadUnassignedRecommendations(long panelPageId);
+    public Timeline UpdateTimeline(Timeline timeline);
+    void UpdateStep(Step step);
+    public void CreateFileToStep(long stepId, File file);
+    public Step ReadStepWithFile(long stepId);
 }

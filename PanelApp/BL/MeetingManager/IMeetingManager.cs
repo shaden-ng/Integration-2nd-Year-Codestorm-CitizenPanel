@@ -2,6 +2,7 @@ using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.BL.MeetingManager;
 
@@ -32,4 +33,13 @@ public interface IMeetingManager
     public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
     public Panel GetPanelFromMeeting(long meetingId);
     public Meeting GetMeeting(long meetingId);
+    public Timeline AddTimeline(long panelPageId, string title, List<Step> steps);
+    public Timeline GetTimelineWithSteps(long id);
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline);
+    void AddRecommendationToStep(long stepId, long recommendationId);
+    Step GetStepWithRecommendations(long stepId);
+    public List<Recommendation> GetUnassignedRecommendations(long panelPageId);
+    public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps);
+    public void UpdateStep(Step step);
+    public void AddFileToStep(long stepId, File file);
 }

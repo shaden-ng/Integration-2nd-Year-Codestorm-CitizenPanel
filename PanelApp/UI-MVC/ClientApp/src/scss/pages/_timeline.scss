@@ -1,0 +1,39 @@
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 4px solid #0d6efd;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 3rem;
+}
+
+.timeline-marker {
+  width: 1.2rem;
+  height: 1.2rem;
+  background: #0d6efd;
+  border-radius: 50%;
+  position: absolute;
+  left: -2.5rem; // aligns with the border
+  top: 0.7rem;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #0d6efd;
+  z-index: 1;
+}
+
+.timeline-time {
+  width: 120px;
+  text-align: right;
+  color: #6c757d;
+  font-size: 0.95rem;
+  padding-top: 0.25rem;
+}
+
+.timeline-content {
+  margin-left: 0.5rem;
+  background: #fff;
+  border-radius: 0.5rem;
+}

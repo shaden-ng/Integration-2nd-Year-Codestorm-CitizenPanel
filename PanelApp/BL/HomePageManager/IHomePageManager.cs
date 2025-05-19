@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.selection;
 
