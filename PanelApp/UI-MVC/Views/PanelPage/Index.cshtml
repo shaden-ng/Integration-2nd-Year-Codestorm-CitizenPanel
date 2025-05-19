@@ -1,12 +1,12 @@
 ﻿@using PanelApp.BL.Domain.util
-@using PanelApp.BL.Domain.meeting
-@using Microsoft.IdentityModel.Tokens
 @model PanelApp.BL.Domain.citizenPanel.PanelPage
 
 @{
     ViewBag.Title = "Panel Pagina - " + Model.Panel.Name;
     Layout = "_Layout";
 }
+
+@* tijdlijn requirement plaatsen? panelmanager en repo opkuisen later *@
 
 <div class="container py-5">
     <input asp-for="Id" name="Id" value="@Model.Id" type="hidden"/>
@@ -84,6 +84,8 @@
                             Deze voorbereidingen helpen jou als panellid om een goed geïnformeerde en constructieve bijdrage te leveren aan de aanbevelingen die worden opgesteld in dit project.
                         </p>
                     </div>
+
+                    <partial name="_VoteRecommendationPartial" model="Model.Recommendations" />
                 </div>
             </div>
         </div>
@@ -105,7 +107,7 @@
                             </a>
                         </div>
                     }
-                    <partial name="_VoteRecommendationPartial"/>
+                    <partial name="_VoteRecommendationPartial" model="Model.Recommendations"/>
                 </div>
             </div>
 
@@ -167,6 +169,62 @@
             </div>
         </div>
     </div>
+            <!-- Bijeenkomstsectie -->
+            <div class="mb-5">
+                <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
+                @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
+                {
+                    <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3">
+                        Tijdlijn aanmaken
+                    </a>
+                }
+            </div>
+
+            @if (Model.Timeline != null)
+            {
+                <div class="timeline my-5">
+                    <div class="d-flex justify-content-end mb-3">
+                        @if (User.IsInRole("organization"))
+                        {
+                            <a asp-action="EditTimeline" asp-route-timelineId="@Model.Timeline.Id" class="btn me-2">
+                                <i class="bi bi-pencil-square me-1"></i>Tijdlijn bewerken
+                            </a>
+                        }
+                    </div>
+
+                    @foreach (var step in Model.Timeline.Steps)
+                    {
+                        <div class="timeline-item d-flex mb-5">
+                            <div class="timeline-time text-end pe-4 flex-shrink-0">
+                                <div class="fw-bold">@step.Period.StartDate?.ToString("dd MMM yyyy")</div>
+                                <div class="small text-muted">@step.Period.StartDate?.ToString("HH:mm") - @step.Period.EndDate?.ToString("HH:mm")</div>
+                            </div>
+                            <div class="timeline-marker bg-primary"></div>
+                            <div class="timeline-content card shadow-sm ms-4 p-0 flex-grow-1">
+                                <div class="card-header bg-primary bg-opacity-75 text-white rounded-top d-flex align-items-center">
+                                    <span class="me-auto">@step.Title</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-2">@step.Description</p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <a asp-action="StepRecommendation" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Aanbevelingen bekijken
+                                        </a>
+                                        <a asp-action="StepFiles" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Bestanden bekijken
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="text-center mt-4">
+                        <a asp-action="AddStepToTimeline" asp-controller="PanelPage" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-success rounded-pill px-4">
+                            <i class="bi bi-plus-circle me-2"></i>Stap aanmaken
+                        </a>
+                    </div>
+                </div>
+            }
 
     <!-- Discussion Forum Section (Full Width Below) -->
     <div class="row mt-5">
