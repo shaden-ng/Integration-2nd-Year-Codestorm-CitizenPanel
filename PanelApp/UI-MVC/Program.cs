@@ -112,7 +112,7 @@ builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
 
 builder.Services.AddSession(); // Enable session
-/*
+
 // // // // // // Redis connection uit environment
 // // // // //
       var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
@@ -141,7 +141,7 @@ builder.Services.AddSession(); // Enable session
          options.Cookie.IsEssential = true;
      });
 
-*/
+
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
 
