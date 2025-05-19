@@ -34,7 +34,7 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panel.PanelPage.Id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
         return View(panelPage);
     }
 
@@ -51,7 +51,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
         return View(panelPage);
     }
     

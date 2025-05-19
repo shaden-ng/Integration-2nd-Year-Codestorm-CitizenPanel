@@ -15,7 +15,7 @@ public interface IMeetingManager
         PanelPage panelPage, Period period, bool isPublic);
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
-    PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id); //I'm leaving it here but ????
+    PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id); //I'm leaving it here but ????
 
 
     public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id);

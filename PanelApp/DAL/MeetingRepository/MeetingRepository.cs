@@ -57,7 +57,7 @@ public class MeetingRepository : IMeetingRepository
             .Include(pp=> pp.Panel.Meetings)
             .SingleOrDefault(pp => pp.Id == id);
     }*/
-    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
             .Include(pp => pp.Recommendations)

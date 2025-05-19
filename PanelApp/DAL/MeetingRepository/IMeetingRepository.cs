@@ -19,7 +19,7 @@ public interface IMeetingRepository
     public Recommendation ReadRecommendationWithVoteOptions(long id);
     public VoteOption ReadVoteOptionWithVotes(long id);
     public Meeting ReadMeetingWithPanel(long id);
-    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id);
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id);
     public Recommendation ReadRecommendationByPanelAndPanelPage(long id);
     public void DeleteVoteOption(VoteOption voteOption);
 }
