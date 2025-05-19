@@ -46,7 +46,7 @@
                         <div>
                             @if (panel.PanelPage != null)
                             {
-                                <a class="btn btn-primary btn-lg px-4 rounded-pill"
+                                <a class="btn btn-primary rounded-pill shadow"
                                    asp-area="" asp-controller="PanelPage" asp-action="Index"
                                    asp-route-panelId="@panel.Id">Bekijken <i class="fas fa-arrow-right ms-1"></i>
                                 </a>
@@ -65,7 +65,7 @@
                             {
                                 @if (panel.PanelPage != null)
                                 {
-                                    <a class="btn btn-warning btn-lg px-3 rounded-pill"
+                                    <a class="btn btn-warning rounded-pill shadow"
                                        asp-area="" asp-controller="Panel" asp-action="EditPanel"
                                        asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
                                     </a>
