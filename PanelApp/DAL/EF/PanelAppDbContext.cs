@@ -47,8 +47,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Question> Questions { get; set; }
     public DbSet<Quiz> Quizzes { get; set; }
     public DbSet<AnswerOption> AnswerOptions { get; set; }
-    public DbSet<Suggestion> Suggestions { get; set; }
-    public DbSet<Policy> Policies { get; set; }
+    public DbSet<AmbitionLevel> AmbitionLevels { get; set; }
+    public DbSet<ProcessPhaseType> ProcessPhaseTypes { get; set; }
+    public DbSet<ProcessPhase> ProcessPhaseDetails { get; set; }
 
     public DbSet<Admin> Admins { get; set; }
     public DbSet<Organization> Organizations { get; set; }
@@ -59,6 +60,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
     public DbSet<Period> Periods { get; set; }
     public DbSet<File> Files { get; set; }
+    
+    public DbSet<Contact> Contacts { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
@@ -88,6 +91,16 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     {
         base.OnModelCreating(modelBuilder);
         
+        
+        // Check de gebruikte provider
+        if (Database.IsNpgsql())
+        {
+            modelBuilder.Entity<Invitation>(entity =>
+            {
+                entity.Property(e => e.QrCode)
+                    .HasColumnType("bytea");
+            });
+        }
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()
@@ -192,12 +205,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Invitation>()
             .OwnsOne(i => i.Period);
-
-        modelBuilder.Entity<Quiz>()
-            .HasOne(quiz => quiz.Suggestion)
-            .WithOne(suggestion => suggestion.Quiz)
-            .HasForeignKey<Quiz>(quiz => quiz.Id)
-            .IsRequired();
+        
 
             modelBuilder.Entity<PanelMember>()
                 .HasOne(panelMember => panelMember.Survey)
@@ -254,10 +262,22 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasMany(ch => ch.Candidates)
             .WithMany(c => c.Characteristics);
 
-        modelBuilder.Entity<Policy>()
-            .HasOne(p => p.Suggestion)
-            .WithMany(s => s.Policies)
-            .HasForeignKey(p => p.SuggestionId);
+        // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
+        modelBuilder.Entity<AmbitionLevel>()
+            .HasMany(al => al.PhaseDetails)
+            .WithOne(pd => pd.AmbitionLevel)
+            .HasForeignKey(pd => pd.AmbitionLevelId);
+
+        modelBuilder.Entity<ProcessPhaseType>();
+
+        modelBuilder.Entity<ProcessPhase>()
+            .HasOne(pd => pd.ProcessPhaseType)
+            .WithMany()
+            .HasForeignKey(pd => pd.ProcessPhaseTypeId);
+
+        modelBuilder.Entity<ProcessPhase>()
+            .Property(pd => pd.EstimatedBudget)
+            .HasColumnType("decimal(18,2)");
 
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);

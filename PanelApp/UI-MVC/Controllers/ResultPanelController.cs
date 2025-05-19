@@ -22,7 +22,7 @@ public class ResultPanelController : Controller
     [HttpGet]
     public IActionResult Result(long id)
     {
-        var panel = _panelManager.GetPanelWithPanelPage(id);
+        var panel = _panelManager.GetPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(id);
         return View(panel);
     }
 }
