@@ -267,12 +267,21 @@ public class PanelPageController : Controller
             return NotFound();
         }
 
+        if (post.PanelPage == null || post.PanelPage.Panel == null)
+        {
+            _logger.LogError($"PanelPage or Panel not found for Post ID: {postId}");
+            return NotFound("Gerelateerde panelinformatie niet gevonden.");
+        }
+
+        
         var editPostModel = new EditPostViewModel
         {
             Id = post.Id,
             Title = post.Title,
             Content = post.Content,
-            IsPublic = post.IsPublic
+            IsPublic = post.IsPublic,
+            PanelPageId = post.PanelPage.Id,
+            PanelId = post.PanelPage.Panel.Id
         };
 
         return View(editPostModel);
