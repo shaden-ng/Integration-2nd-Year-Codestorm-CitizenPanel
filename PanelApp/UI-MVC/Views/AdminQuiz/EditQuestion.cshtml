@@ -14,15 +14,15 @@
                 <div class="card-body">
                     <form asp-action="EditQuestion" method="post">
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-                        
-                        <input type="hidden" asp-for="Id" />
+
+                        <input type="hidden" asp-for="Id"/>
                         @await Html.PartialAsync("_QuestionForm", Model)
-                        
+
                         <div id="answerOptionsContainer"></div>
                         <button type="button" class="btn btn-outline-success mb-3" onclick="window.questionForm.addAnswerOption()">
                             <i class="fas fa-plus"></i> Voeg Antwoordoptie Toe
                         </button>
-                        
+
                         <div class="d-flex justify-content-between">
                             <a asp-action="Index" class="btn btn-outline-secondary">
                                 <i class="fas fa-arrow-left"></i> Terug naar Lijst
@@ -39,6 +39,6 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
     <script type="module" src="~/dist/question.entry.js"></script>
 }

@@ -1,10 +1,32 @@
 "use strict";
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    function adopt(value) {
+        return value instanceof P ? value : new P(function (resolve) {
+            resolve(value);
+        });
+    }
+
     return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
@@ -79,8 +101,7 @@ document.addEventListener('DOMContentLoaded', () => __awaiter(void 0, void 0, vo
                     if (data.qrCode && qrCodeImage && qrCodeWrapper) {
                         qrCodeImage.src = `data:image/png;base64,${data.qrCode}`;
                         qrCodeWrapper.style.display = 'block'; // Ensure it's visible
-                    }
-                    else {
+                    } else {
                         console.error('QR Code is undefined or elements are missing. Response:', data);
                         if (qrCodeImage)
                             qrCodeImage.alt = 'Failed to generate QR Code';
@@ -93,13 +114,11 @@ document.addEventListener('DOMContentLoaded', () => __awaiter(void 0, void 0, vo
                         securityCodeText.textContent = data.securityCode;
                     if (urlAndSecurityCodeWrapper)
                         urlAndSecurityCodeWrapper.style.display = 'block';
-                }
-                else {
+                } else {
                     const errorText = yield response.text();
                     console.error('Failed to generate QR code:', response.statusText, errorText);
                 }
-            }
-            catch (error) {
+            } catch (error) {
                 console.error('Error:', error);
             }
         }));

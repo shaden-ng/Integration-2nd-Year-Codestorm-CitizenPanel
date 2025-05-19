@@ -16,11 +16,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             data.forEach((item: any) => {
                 const option = document.createElement('option');
                 option.value = item.id.toString();
-                
+
                 if (item.name && item.name.firstName) {
                     option.textContent = `${item.name.firstName} ${item.name.lastName}`;
-                }
-                else {
+                } else {
                     option.textContent = item.name || `Item ${item.id}`;
                 }
 

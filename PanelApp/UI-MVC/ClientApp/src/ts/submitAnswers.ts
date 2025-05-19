@@ -15,8 +15,8 @@ function handleFormSubmit(e: Event) {
 
     fetch("/Quiz/SubmitAnswers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answerIds })
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({answerIds})
     })
         .then(response => response.ok ? window.location.href = "/Quiz/Result"
             : console.error("Submission error:", response.status))

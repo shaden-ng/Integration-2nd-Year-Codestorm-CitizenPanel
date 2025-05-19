@@ -8,7 +8,8 @@ type CountdownElement = HTMLElement & {
 class RecommendationTimer {
     private timerId?: number;
 
-    constructor(private element: HTMLElement) {}
+    constructor(private element: HTMLElement) {
+    }
 
     public start(): void {
         const badge = this.element.querySelector('.countdown-badge') as CountdownElement;

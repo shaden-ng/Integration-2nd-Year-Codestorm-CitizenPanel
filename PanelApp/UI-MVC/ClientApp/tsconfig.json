@@ -5,7 +5,7 @@
     "target": "es6",
     "allowJs": true,
     "moduleResolution": "node",
-    "outDir": "../wwwroot/js",
+    "outDir": "../wwwroot/js"
   },
   "exclude": [
     "vite.config.js",

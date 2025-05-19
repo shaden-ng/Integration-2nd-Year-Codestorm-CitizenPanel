@@ -1,5 +1,5 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+Object.defineProperty(exports, "__esModule", {value: true});
 require("@popperjs/core");
 require("bootstrap");
 require("bootstrap-icons/font/bootstrap-icons.css");

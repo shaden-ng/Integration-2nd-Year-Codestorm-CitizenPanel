@@ -93,14 +93,14 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         
         // Check de gebruikte provider
-        if (Database.IsNpgsql())
+        /*if (Database.IsNpgsql())
         {
             modelBuilder.Entity<Invitation>(entity =>
             {
                 entity.Property(e => e.QrCode)
                     .HasColumnType("bytea");
             });
-        }
+        }*/
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()

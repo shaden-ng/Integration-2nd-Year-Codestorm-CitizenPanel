@@ -1,6 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Diagnostics;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
@@ -20,15 +18,12 @@ public class PanelPagesController : ControllerBase
         _userManager = userManager;
         _meetingManager = meetingManager;
     }
-    
+
     [HttpPost]
     public IActionResult AddVote(VoteDto voteDto)
     {
-        if (!Enum.TryParse(voteDto.VoteType, out VoteDetailType voteDetailType))
-        {
-            return BadRequest("Ongeldig stemtype");
-        }
-    
+        if (!Enum.TryParse(voteDto.VoteType, out VoteDetailType voteDetailType)) return BadRequest("Ongeldig stemtype");
+
         var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
         var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDetailType);
         return Ok(

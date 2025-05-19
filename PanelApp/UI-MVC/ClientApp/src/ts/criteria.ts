@@ -1,12 +1,13 @@
 ﻿let criteriaIndex = 0;
 let optionIndexes: Record<number, number> = {};
+
 // let optionIndex = 0;
 
 function addAnswerOption(index: number): void {
     if (!(index in optionIndexes)) {
         optionIndexes[index] = 0;
     }
-    
+
     const answerContainer = document.getElementById(`answerOptionsList_${index}`)!;
     const optionIdx = optionIndexes[index];
 

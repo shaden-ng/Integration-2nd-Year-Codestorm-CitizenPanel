@@ -1,4 +1,5 @@
 "use strict";
+
 function handleFormSubmit(e) {
     e.preventDefault();
     const form = e.target;
@@ -10,13 +11,14 @@ function handleFormSubmit(e) {
     });
     fetch("/Quiz/SubmitAnswers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answerIds })
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({answerIds})
     })
         .then(response => response.ok ? window.location.href = "/Quiz/Result"
-        : console.error("Submission error:", response.status))
+            : console.error("Submission error:", response.status))
         .catch(console.error);
 }
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('quiz-form-id');
     if (!form)
