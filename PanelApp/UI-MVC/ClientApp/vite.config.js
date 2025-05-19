@@ -26,7 +26,8 @@ export default defineConfig({
                 resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
                 ambitionLevel: resolve(__dirname, 'src/ts/ambitionLevel/ambitionLevel.ts'),
-                home: resolve(__dirname, 'src/ts/home/previewImage.ts')
+                home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
+                timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

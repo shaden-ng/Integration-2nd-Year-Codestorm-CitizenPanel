@@ -17,7 +17,6 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.PanelManager;
 
@@ -32,12 +31,14 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
         private readonly IPanelManager _panelManager;
+
         public RegisterModel(
             UserManager<IdentityUser> userManager,
             IUserStore<IdentityUser> userStore,
             SignInManager<IdentityUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            IPanelManager panelManager)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -45,6 +46,7 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _panelManager = panelManager;
         }
 
         /// <summary>
@@ -72,33 +74,33 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
         /// </summary>
         public class InputModel
         {
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [EmailAddress]
-            [Display(Name = "Email")]
+            [Required(ErrorMessage = "E-mailadres is verplicht.")]
+            [EmailAddress(ErrorMessage = "Ongeldig e-mailadres.")]
+            [Display(Name = "E-mailadres")]
             public string Email { get; set; }
 
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessage = "Wachtwoord is verplicht.")]
+            [StringLength(100, ErrorMessage = "Het {0} moet minimaal {2} en maximaal {1} tekens lang zijn.", MinimumLength = 6)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "Wachtwoord")]
             public string Password { get; set; }
             
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Display(Name = "Bevestig wachtwoord")]
+            [Compare("Password", ErrorMessage = "Het wachtwoord en bevestigingswachtwoord komen niet overeen.")]
             public string ConfirmPassword { get; set; }
+
+            [Required(ErrorMessage = "Naam van de organisatie is verplicht.")]
+            [Display(Name = "Naam Organisatie")]
+            public string OrganizationName { get; set; }
+
+            [Required(ErrorMessage = "Populatie is verplicht.")]
+            [Display(Name = "Populatie (bv. aantal inwoners)")]
+            public string Population { get; set; }
+
+            [Required(ErrorMessage = "Aantal provincies is verplicht.")]
+            [Display(Name = "Aantal Provincies")]
+            public string NumberOfProvinces { get; set; }
         }
 
 
@@ -125,6 +127,7 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
                     _logger.LogInformation("User created a new account with password.");
 
                     var userId = await _userManager.GetUserIdAsync(user);
+                    var userName = await _userManager.GetUserNameAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
                     var callbackUrl = Url.Page(
@@ -138,10 +141,24 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
 
                     //add default role (organization) + add  new organization
                     await _userManager.AddToRoleAsync(user, CustomIdentityConstants.OrganizationRole); //add a default role
-                    
-                    //TODO maak een nieuwe organisatie aan doe overeen kom met de nieuwe user die zich registreert
-                    // string email = await _userManager.GetEmailAsync(user);
-                    // _panelManager.AddOrg(email);
+                    var defaultAdminPlatform = _panelManager.GetAdminPlatform(1);
+                    try
+                    {
+                        await _panelManager.AddOrganizationAsync(
+                            userName,
+                            Input.OrganizationName,
+                            Input.Population,
+                            Input.NumberOfProvinces,
+                            userId,
+                            Input.Email,
+                            defaultAdminPlatform.Id);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed to create organization for user {UserId}", userId);
+                        ModelState.AddModelError(string.Empty, "Er is een fout opgetreden bij het registreren van de organisatiegegevens.");
+                        return Page(); // Return to the registration page with an error
+                    }
                     
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
@@ -151,7 +168,7 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
                     else
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
-                        return LocalRedirect(returnUrl);
+                        return RedirectToAction("OngoingPanels", "Panel");
                     }
                 }
                 foreach (var error in result.Errors)

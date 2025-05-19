@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.meeting;
@@ -126,11 +127,12 @@ public class DataSeeder
 
         admin.AdminPlatform = adminPlatform;
         admin2.AdminPlatform = adminPlatform;
-
+        
         Organization markOrganization = new Organization
         {
             Username = "mark@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "mark@kdg.be",
             OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
@@ -139,12 +141,14 @@ public class DataSeeder
         {
             Username = "saidOrganization@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "saidOrganization@kdg.be",
             AdminPlatform = adminPlatform
         };
         Organization kaOrganization = new Organization
         {
             Username = "leung@kdg.be",
             Password = "Password123*",
+            IdentityUserId = "leung@kdg.be",
             AdminPlatform = adminPlatform
         };
         context.Organizations.Add(markOrganization);
@@ -238,30 +242,30 @@ public class DataSeeder
             PanelManager = saidOrganization
         };
         
-        Recommendation recommendation1 = new Recommendation
-        {
-            Title = "Aanbeveling voor duurzame energie",
-            Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
-            Status = Status.ACTIVE,
-            SelectedVoteOptionType = VoteOptionType.OPINION, 
-            Period = new Period
-            {
-                StartDate = DateTime.UtcNow,
-                EndDate = DateTime.UtcNow.AddDays(7)
-            },
-            VoteOptions = new List<VoteOption>
-            {
-                new VoteOption
-                {
-                    VoteOptionType = VoteOptionType.OPINION,
-                    AgreeCount = 0,
-                    DisagreeCount = 0,
-                    NeutralCount = 0
-                }
-            }
-        };
+        // Recommendation recommendation1 = new Recommendation
+        // {
+        //     Title = "Aanbeveling voor duurzame energie",
+        //     Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
+        //     Status = Status.ACTIVE,
+        //     SelectedVoteOptionType = VoteOptionType.OPINION, 
+        //     Period = new Period
+        //     {
+        //         StartDate = DateTime.UtcNow,
+        //         EndDate = DateTime.UtcNow.AddDays(7)
+        //     },
+        //     VoteOptions = new List<VoteOption>
+        //     {
+        //         new VoteOption
+        //         {
+        //             VoteOptionType = VoteOptionType.OPINION,
+        //             AgreeCount = 0,
+        //             DisagreeCount = 0,
+        //             NeutralCount = 0
+        //         }
+        //     }
+        // };
         
-        context.Recommendations.Add(recommendation1);
+        // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
         var informationTypes = new[]
@@ -294,7 +298,7 @@ public class DataSeeder
             panelPages.Add(panelPage);
         }
 
-        panelPages[0].Recommendations.Add(recommendation1);
+        // panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
         context.SaveChanges(); // ✅ Save to get PanelPage IDs

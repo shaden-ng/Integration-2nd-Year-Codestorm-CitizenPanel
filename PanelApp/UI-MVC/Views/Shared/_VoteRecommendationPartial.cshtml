@@ -1,15 +1,15 @@
 @using PanelApp.BL.Domain.util
-@model PanelApp.BL.Domain.citizenPanel.PanelPage
+@model IEnumerable<PanelApp.BL.Domain.meeting.Recommendation>
 
 <section class="recommendation-section">
     <h3 class="h5">
         <i class="bi bi-list-check me-2"></i>Aanbevelingen
     </h3>
 
-    @if (Model.Recommendations != null && Model.Recommendations.Any())
+    @if (Model != null && Model.Any())
     {
         <div class="list-group scrollable-list">
-            @foreach (var recommendation in Model.Recommendations)
+            @foreach (var recommendation in Model)
             {
                 @if (recommendation.IsPublic || User.IsInRole("admin") || User.IsInRole("organization"))
                 {
@@ -122,9 +122,3 @@
         </div>
     }
 </section>
-
-@section Scripts
-{
-    <script src="~/dist/votes.entry.js" type="module"></script>
-    <script src="~/dist/recommendation.entry.js" type="module"></script>
-} 

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.selection;
 
@@ -11,6 +11,7 @@ public interface IHomePageManager
     public void UpdateContent(HomePageContent content);
     public Contact GetContactInfo(long id);
     public void AddContact(Contact contact);
+    
     // Method to update image for a section, handles validation and file processing
     public Task<bool> UpdateSectionImageAsync(string sectionKey, IFormFile imageFile, string webRootPath);
     
