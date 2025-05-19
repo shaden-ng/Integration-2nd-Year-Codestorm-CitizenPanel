@@ -64,6 +64,7 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
             .Include(pp=> pp.Panel.Meetings)
             .ThenInclude(m=> m.Files)
+            .Include(pp => pp.Posts)
             .SingleOrDefault(pp => pp.Id == id);
     }
 
