@@ -33,7 +33,7 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panel.PanelPage.Id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
         return View(panelPage);
     }
 
@@ -50,7 +50,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
         return View(panelPage);
     }
     
@@ -266,12 +266,21 @@ public class PanelPageController : Controller
             return NotFound();
         }
 
+        if (post.PanelPage == null || post.PanelPage.Panel == null)
+        {
+            _logger.LogError($"PanelPage or Panel not found for Post ID: {postId}");
+            return NotFound("Gerelateerde panelinformatie niet gevonden.");
+        }
+
+        
         var editPostModel = new EditPostViewModel
         {
             Id = post.Id,
             Title = post.Title,
             Content = post.Content,
-            IsPublic = post.IsPublic
+            IsPublic = post.IsPublic,
+            PanelPageId = post.PanelPage.Id,
+            PanelId = post.PanelPage.Panel.Id
         };
 
         return View(editPostModel);
@@ -381,7 +390,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult AddTimeline(long panelPageId)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panelPageId);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
 
         var recommendations = _meetingManager.GetUnassignedRecommendations(panelPageId);
         ViewBag.Recommendations = recommendations;
@@ -398,13 +407,13 @@ public class PanelPageController : Controller
 [Authorize(Roles = "organization, admin")]
 public async Task<IActionResult> AddTimeline(TimelineViewModel model)
 {
-    var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(model.PanelPageId);
+    var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
     var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
 
     if (model.Steps == null || !model.Steps.Any())
     {
         ModelState.AddModelError("", "A timeline must have at least one step.");
-        _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(model.PanelPageId);
+        _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
         ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
         return View(model);
     }

@@ -59,13 +59,14 @@ public class MeetingRepository : IMeetingRepository
             .Include(pp=> pp.Panel.Meetings)
             .SingleOrDefault(pp => pp.Id == id);
     }*/
-    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(long id)
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
             .Include(pp=> pp.Panel.Meetings)
             .ThenInclude(m=> m.Files)
+            .Include(pp => pp.Posts)
             .Include(t => t.Timeline)
             .ThenInclude(s => s.Steps)
             .SingleOrDefault(pp => pp.Id == id);
@@ -186,7 +187,7 @@ public Step ReadStepWithRecommendations(long stepId)
 //manager?
     public List<Recommendation> ReadUnassignedRecommendations(long panelPageId)
     {
-        var panelPage = ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panelPageId);
+        var panelPage = ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
 
         var assignedIds = (panelPage.Timeline?.Steps != null)
             ? panelPage.Timeline.Steps
