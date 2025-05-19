@@ -1,0 +1,100 @@
+@model TimelineViewModel
+
+@{
+    ViewBag.Title = "Tijdlijn Bewerken";
+    Layout = "_Layout";
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">Tijdlijn bewerken</h2>
+    <form asp-action="EditTimeline" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="PanelPageId" />
+        <section class="mb-4">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Titel</label>
+                <input asp-for="Title" class="form-control" />
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <h3 class="h5 text-primary mb-3 border-bottom pb-2">
+                <i class="bi bi-list-ol me-2"></i>Stappen
+            </h3>
+            <div id="steps">
+                @if (Model.Steps != null)
+                {
+                    for (var i = 0; i < Model.Steps.Count; i++)
+                    {
+                        <div class="step-item card mb-3 p-3 bg-light bg-opacity-10">
+                            <input type="hidden" name="Steps[@i].Id" value="@Model.Steps[i].Id" />
+                            <div class="form-floating mb-3">
+                                <input type="text" name="Steps[@i].Title" value="@Model.Steps[i].Title" class="form-control" placeholder="Titel van stap" required />
+                                <label>Titel van stap</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <textarea name="Steps[@i].Description" class="form-control" placeholder="Beschrijving" required>@Model.Steps[i].Description</textarea>
+                                <label>Beschrijving</label>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col">
+                                    <div class="form-floating">
+                                        <input type="datetime-local" name="Steps[@i].Period.StartDate" value="@(Model.Steps[i].Period?.StartDate?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+                                        <label>Startdatum en tijd</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating">
+                                        <input type="datetime-local" name="Steps[@i].Period.EndDate" value="@(Model.Steps[i].Period?.EndDate?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+                                        <label>Einddatum en tijd</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label>Selecteer aanbevelingen</label>
+                                <button type="button" class="btn btn-secondary btn-sm deselect-all-btn mb-2 ms-2">Deselecteer alles</button>
+                                <select class="form-select" multiple name="Steps[@i].Recommendations">
+                                    @foreach (var rec in ViewBag.Recommendations)
+                                    {
+                                        <option value="@rec.Id">@rec.Title</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>Bestanden uploaden</label>
+                                <input type="file" name="Steps[@i].UploadedFiles" multiple class="form-control" />
+                            </div>
+                            <button type="button" class="btn btn-danger btn-sm delete-step-btn mt-2">Verwijder stap</button>
+                        </div>
+                    }
+                }
+            </div>
+            <button class="btn btn-outline-primary rounded-pill mt-2" type="button" id="addStepButton">
+                <i class="bi bi-plus-circle me-1"></i>Stap toevoegen
+            </button>
+        </section>
+
+        <button type="submit" class="btn btn-primary mt-3">Tijdlijn opslaan</button>
+    </form>
+
+    <div id="recommendation-options-template" style="display:none;">
+        @foreach (var rec in ViewBag.Recommendations)
+        {
+            <option value="@rec.Id">@rec.Title</option>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/dist/timeline.entry.js" type="module"></script>
+}

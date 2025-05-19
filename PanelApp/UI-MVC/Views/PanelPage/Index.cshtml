@@ -1,6 +1,4 @@
 ﻿@using PanelApp.BL.Domain.util
-@using PanelApp.BL.Domain.meeting
-@using Microsoft.IdentityModel.Tokens
 @model PanelApp.BL.Domain.citizenPanel.PanelPage
 
 @{
@@ -8,7 +6,7 @@
     Layout = "_Layout";
 }
 
-@* partial view aanmaken voor aanbevelingen want deze klasse heeft teveel code *@
+@* tijdlijn requirement plaatsen? panelmanager en repo opkuisen later *@
 
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -86,8 +84,8 @@
                             Deze voorbereidingen helpen jou als panellid om een goed geïnformeerde en constructieve bijdrage te leveren aan de aanbevelingen die worden opgesteld in dit project.
                         </p>
                     </div>
-                    
-                    <partial name="_VoteRecommendationPartial"/>
+
+                    <partial name="_VoteRecommendationPartial" model="Model.Recommendations" />
 
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
@@ -106,50 +104,62 @@
                     </div>
                 </div>
             </div>
-            <!-- Meeting Section -->
+            <!-- Bijeenkomstsectie -->
             <div class="mb-5">
-                <h2 class="h4 text-primary mb-4 border-bottom pb-2">Meetings</h2>
-                
-                @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
+                <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
+                @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
                 {
-                    //TODO: Organizations can add meetings.
-                    //TODO: Styling.
-                    //TODO: Upload security.
-                    //TODO: Uploaded files get automatically deleted when the Meeting is closed (NTH).
-                    foreach (var meeting in Model.Panel.Meetings)
-                    {
-                        <div class="card shadow-lg rounded-4 border-0 mb-5">
-                            <h3 class="h5 text-primary">Meeting</h3>
-                            <form asp-action="Upload" method="post" enctype="multipart/form-data">
-                                <label for="fileUpload">Upload your reports:</label>
-                                <input type="file" id="fileUpload" name="files" multiple accept=".txt,.doc">
-                                <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit">
-                                    <i class="bi bi-upload me-2">Upload</i>
-                                </button>
-                                <input type="hidden" id="meetingId" name="meetingId" value="@meeting.Id"/>
-                            </form>
-                            @if (!meeting.Files.IsNullOrEmpty())
-                            {
-                                <p>Beschikbare reports</p>
-                                <div class = "d-flex justify-content-center p-4">
-                                    @foreach (var file in meeting.Files)
-                                    {
-                                    
-                                        <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name" class="d-flex flex-column align-items-center text-center p-2 bg-dark-subtle rounded">
-                                            <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
-                                            Download @file.Name
-                                        </a>
-                                    }
-                                </div>
-                                <h4 class="h5">Summary</h4>
-                                <p>@meeting.Summary</p>
-                            }
-                        </div>
-
-                        
-                    }
+                    <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3">
+                        Tijdlijn aanmaken
+                    </a>
                 }
             </div>
+
+            @if (Model.Timeline != null)
+            {
+                <div class="timeline my-5">
+                    <div class="d-flex justify-content-end mb-3">
+                        @if (User.IsInRole("organization"))
+                        {
+                            <a asp-action="EditTimeline" asp-route-timelineId="@Model.Timeline.Id" class="btn me-2">
+                                <i class="bi bi-pencil-square me-1"></i>Tijdlijn bewerken
+                            </a>
+                        }
+                    </div>
+
+                    @foreach (var step in Model.Timeline.Steps)
+                    {
+                        <div class="timeline-item d-flex mb-5">
+                            <div class="timeline-time text-end pe-4 flex-shrink-0">
+                                <div class="fw-bold">@step.Period.StartDate?.ToString("dd MMM yyyy")</div>
+                                <div class="small text-muted">@step.Period.StartDate?.ToString("HH:mm") - @step.Period.EndDate?.ToString("HH:mm")</div>
+                            </div>
+                            <div class="timeline-marker bg-primary"></div>
+                            <div class="timeline-content card shadow-sm ms-4 p-0 flex-grow-1">
+                                <div class="card-header bg-primary bg-opacity-75 text-white rounded-top d-flex align-items-center">
+                                    <span class="me-auto">@step.Title</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-2">@step.Description</p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <a asp-action="StepRecommendation" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Aanbevelingen bekijken
+                                        </a>
+                                        <a asp-action="StepFiles" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Bestanden bekijken
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="text-center mt-4">
+                        <a asp-action="AddStepToTimeline" asp-controller="PanelPage" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-success rounded-pill px-4">
+                            <i class="bi bi-plus-circle me-2"></i>Stap aanmaken
+                        </a>
+                    </div>
+                </div>
+            }
 
             <!-- Discussion Forum Section -->
             <div class="mb-5">

@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices.JavaScript;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
@@ -9,6 +10,7 @@ using PanelApp.BL.Domain.util;
 using PanelApp.DAL.MeetingRepository;
 using PanelApp.DAL.UserRepository;
 using PanelApp.DAL.PanelRepository;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.BL.MeetingManager;
 
@@ -209,6 +211,7 @@ public class MeetingManager : IMeetingManager
         meeting.Summary = summary;
         _meetingRepository.UpdateMeeting(meeting);
     }
+    
     public void UpdateMeeting(Meeting meeting)
     {
         _meetingRepository.UpdateMeeting(meeting);
@@ -251,4 +254,96 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadMeeting(meetingId);
     }
 
+    public Timeline AddTimeline(long panelPageId, string title, List<Step> steps)
+    {
+        var panelPage = _meetingRepository.ReadPanelPage(panelPageId);
+        var timeline = new Timeline
+        {
+            Title = title,
+            PanelPage = panelPage,
+            Steps = new List<Step>()
+        };
+        
+        _meetingRepository.CreateTimeline(timeline);
+        return timeline;
+    }
+    
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
+    {
+        var step = new Step
+        {
+            Title = title,
+            Description = description,
+            Period = period,
+            Timeline = timeline
+        };
+        
+        _meetingRepository.CreateSteps(step);
+        return step;
+    }
+    
+    public Timeline GetTimelineWithSteps(long id)
+    {
+        return _meetingRepository.ReadTimelineWithSteps(id);
+    }
+    
+    public void AddRecommendationToStep(long stepId, long recommendationId)
+    {
+        _meetingRepository.CreateRecommendationToStep(stepId, recommendationId);
+    }
+    
+    public Step GetStepWithRecommendations(long stepId)
+    {
+        return _meetingRepository.ReadStepWithRecommendations(stepId);
+    }
+
+    public List<Recommendation> GetUnassignedRecommendations(long panelPageId)
+    {
+        return _meetingRepository.ReadUnassignedRecommendations(panelPageId);
+    }
+    
+    public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps)
+    {
+        var timeline = _meetingRepository.ReadTimelineWithSteps(timelineId);
+        if (timeline == null)
+            return;
+
+        timeline.Title = title;
+
+        foreach (var updatedStep in updatedSteps)
+        {
+            var existingStep = _meetingRepository.ReadStepWithRecommendations(updatedStep.Id);
+            if (existingStep != null)
+            {
+                existingStep.Title = updatedStep.Title;
+                existingStep.Description = updatedStep.Description;
+                existingStep.Period = updatedStep.Period;
+
+                if (updatedStep.Recommendations != null)
+                {
+                    var recs = updatedStep.Recommendations
+                        .Select(r => _meetingRepository.ReadRecommendationWithVoteOptions(r.Id))
+                        .Where(r => r != null)
+                        .ToList();
+                    existingStep.Recommendations = recs;
+                }
+                else
+                {
+                    existingStep.Recommendations = new List<Recommendation>();
+                }
+            }
+        }
+
+        _meetingRepository.UpdateTimeline(timeline);
+    }
+    
+    public void UpdateStep(Step step)
+    {
+        _meetingRepository.UpdateStep(step);
+    }
+    
+    public void AddFileToStep(long stepId, File file)
+    {
+        _meetingRepository.CreateFileToStep(stepId, file);
+    }
 }

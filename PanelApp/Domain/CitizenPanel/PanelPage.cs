@@ -16,5 +16,5 @@ public class PanelPage
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
-    // Foreign key
+    public Timeline Timeline { get; set; }
 }

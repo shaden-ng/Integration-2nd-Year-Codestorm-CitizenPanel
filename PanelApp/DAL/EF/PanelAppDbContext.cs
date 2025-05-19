@@ -121,6 +121,19 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasForeignKey(post => post.PanelPageId)
             .IsRequired();
         
+        modelBuilder.Entity<Timeline>()
+            .HasOne(t => t.PanelPage)
+            .WithOne(pp => pp.Timeline)
+            .HasForeignKey<Timeline>(t => t.PanelPageId)
+            .IsRequired();
+        
+        modelBuilder.Entity<Step>().OwnsOne(s => s.Period);
+
+        // modelBuilder.Entity<PanelPage>()
+        //     .HasOne(pp => pp.Meeting)
+        //     .WithOne(m => m.PanelPage);
+        
+        
         // modelBuilder.Entity<Candidate>(entity =>
         // {
         //     entity.OwnsOne(c => c.Name, name =>

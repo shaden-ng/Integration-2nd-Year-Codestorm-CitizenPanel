@@ -1,14 +1,16 @@
+using System.Net;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.DAL.EF;
+using File = PanelApp.BL.Domain.meeting.File;
 
 namespace PanelApp.DAL.MeetingRepository;
 
 public class MeetingRepository : IMeetingRepository
 {
     private readonly PanelAppDbContext _context;
-
+//later namen bekijken en dubbels weghalen en code cleaner maken
     public MeetingRepository(PanelAppDbContext context)
     {
         _context = context;
@@ -64,6 +66,8 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
             .Include(pp=> pp.Panel.Meetings)
             .ThenInclude(m=> m.Files)
+            .Include(t => t.Timeline)
+            .ThenInclude(s => s.Steps)
             .SingleOrDefault(pp => pp.Id == id);
     }
 
@@ -134,7 +138,98 @@ public class MeetingRepository : IMeetingRepository
             .FirstOrDefault(m => m.Id == id);
     }
 
+    public void CreateTimeline(Timeline timeline)
+    {
+        _context.Timelines.Add(timeline);
+        _context.SaveChanges();
+    }
+    
+    public void CreateSteps(Step step)
+    {
+        _context.Steps.Add(step);
+        _context.SaveChanges();
+    }
+    
+    public Timeline ReadTimelineWithSteps(long id)
+    {
+        return _context.Timelines
+            .Include(t => t.Steps)
+            .Include(t => t.PanelPage)
+            .ThenInclude(pp => pp.Panel)
+            .SingleOrDefault(t => t.Id == id);
+    }
+    
+    public void CreateRecommendationToStep(long stepId, long recommendationId)
+    {
+        var step = _context.Steps.Include(s => s.Recommendations).FirstOrDefault(s => s.Id == stepId);
+        var recommendation = _context.Recommendations.Find(recommendationId);
+    
+        if (step != null && recommendation != null)
+        {
+            step.Recommendations.Add(recommendation);
+            _context.SaveChanges();
+        }
+    }
 
+public Step ReadStepWithRecommendations(long stepId)
+{
+    return _context.Steps
+        .Include(f => f.Files)
+        .Include(s => s.Timeline)
+            .ThenInclude(t => t.PanelPage)
+        .Include(s => s.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
+            .ThenInclude(v => v.Votes)
+        .FirstOrDefault(s => s.Id == stepId);
+}
 
+//manager?
+    public List<Recommendation> ReadUnassignedRecommendations(long panelPageId)
+    {
+        var panelPage = ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFiles(panelPageId);
 
+        var assignedIds = (panelPage.Timeline?.Steps != null)
+            ? panelPage.Timeline.Steps
+                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
+                .Select(r => r.Id)
+                .ToHashSet()
+            : new HashSet<long>();
+
+        return panelPage.Recommendations?
+            .Where(r => !assignedIds.Contains(r.Id))
+            .ToList() ?? new List<Recommendation>();
+    }
+    
+    public Timeline UpdateTimeline(Timeline timeline)
+    {
+        _context.Timelines.Update(timeline);
+        _context.SaveChanges();
+        return timeline;
+    }
+    
+    public void DeleteTimeline(Timeline timeline)
+    {
+        _context.Timelines.Remove(timeline);
+        _context.SaveChanges();
+    }
+    
+    public void UpdateStep(Step step)
+    {
+        _context.Steps.Update(step);
+        _context.SaveChanges();
+    }
+    //ander manier zoeken
+    public void CreateFileToStep(long stepId, File file)
+    {
+        var step = ReadStepWithFile(stepId);
+        step.Files.Add(file);
+        _context.SaveChanges();
+    }
+    
+    public Step ReadStepWithFile(long stepId)
+    {
+       return _context.Steps
+            .Include(s => s.Files)
+            .FirstOrDefault(s => s.Id == stepId);
+    }
 }
