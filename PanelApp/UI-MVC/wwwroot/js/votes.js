@@ -47,14 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
             })
                 .then(response => response.json())
                 .then(data => {
-                const badge = document.getElementById(`${voteType === null || voteType === void 0 ? void 0 : voteType.toLowerCase()}-${voteOptionId}`);
-                if (badge) {
-                    badge.textContent = data.totalVotes;
-                }
-            })
+                    const badge = document.getElementById(`${voteType === null || voteType === void 0 ? void 0 : voteType.toLowerCase()}-${voteOptionId}`);
+                    if (badge) {
+                        badge.textContent = data.totalVotes;
+                    }
+                })
                 .catch(error => {
-                console.error('Error:', error);
-            });
+                    console.error('Error:', error);
+                });
         });
     });
 });

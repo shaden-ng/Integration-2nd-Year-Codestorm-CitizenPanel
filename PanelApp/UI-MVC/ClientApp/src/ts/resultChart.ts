@@ -1,4 +1,5 @@
-import { Chart, registerables } from 'chart.js';
+import {Chart, registerables} from 'chart.js';
+
 Chart.register(...registerables);
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -37,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: {
                             display: true,
                             text: 'Opinie Stemverdeling',
-                            font: { size: 16 }
+                            font: {size: 16}
                         }
                     }
                 }
@@ -79,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: {
                             display: true,
                             text: 'Meerderheid Stemverdeling',
-                            font: { size: 16 }
+                            font: {size: 16}
                         }
                     }
                 }

@@ -1,16 +1,16 @@
-import { dirname, resolve } from 'path';
-import { defineConfig } from 'vite';
-import { fileURLToPath } from 'url';
+import {dirname, resolve} from 'path';
+import {defineConfig} from 'vite';
+import {fileURLToPath} from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
-    base: './',    build: {
+    base: './', build: {
         sourcemap: true,
         outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
         emptyOutDir: true,
-        rollupOptions: {           
+        rollupOptions: {
             input: {
                 index: resolve(__dirname, 'src/ts/index.ts'),
                 site: resolve(__dirname, 'src/ts/site.ts'),
