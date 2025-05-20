@@ -63,30 +63,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
             })
                 .then((response) => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.json();
-            })
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
                 .then((data) => {
-                const badge = document.getElementById(`${voteType.toLowerCase()}-${voteOptionId}`);
-                if (badge) {
-                    badge.textContent = data.amount.toString();
-                }
-            })
+                    const badge = document.getElementById(`${voteType.toLowerCase()}-${voteOptionId}`);
+                    if (badge) {
+                        badge.textContent = data.amount.toString();
+                    }
+                })
                 .catch((error) => {
-                console.error('Error:', error);
-                // Re-enable buttons if the request failed
-                if (voteContainer) {
-                    const allButtons = voteContainer.querySelectorAll('.vote-btn');
-                    allButtons.forEach((btn) => {
-                        btn.style.display = '';
-                    });
-                }
-                if (resultDiv) {
-                    resultDiv.style.display = 'none';
-                }
-            });
+                    console.error('Error:', error);
+                    // Re-enable buttons if the request failed
+                    if (voteContainer) {
+                        const allButtons = voteContainer.querySelectorAll('.vote-btn');
+                        allButtons.forEach((btn) => {
+                            btn.style.display = '';
+                        });
+                    }
+                    if (resultDiv) {
+                        resultDiv.style.display = 'none';
+                    }
+                });
         });
     });
 });

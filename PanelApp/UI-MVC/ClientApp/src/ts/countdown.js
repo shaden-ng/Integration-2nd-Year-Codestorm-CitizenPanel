@@ -2,6 +2,7 @@ class RecommendationTimer {
     constructor(element) {
         this.element = element;
     }
+
     start() {
         const badge = this.element.querySelector('.countdown-badge');
         if (!badge || !badge.dataset.enddate)
@@ -14,6 +15,7 @@ class RecommendationTimer {
         this.update(badge, endDate);
         this.timerId = window.setInterval(() => this.update(badge, endDate), 1000);
     }
+
     update(badge, endDate) {
         const now = new Date();
         const timeLeft = endDate.getTime() - now.getTime();
@@ -25,23 +27,27 @@ class RecommendationTimer {
         }
         this.updateCountdownText(badge, timeLeft);
     }
+
     stop() {
         if (this.timerId) {
             clearInterval(this.timerId);
             this.timerId = undefined;
         }
     }
+
     markAsClosed(badge) {
         badge.textContent = 'Afgesloten';
         badge.classList.remove('bg-success');
         badge.classList.add('bg-secondary');
     }
+
     disableVoteButtons() {
         const buttons = this.element.querySelectorAll('.vote-btn');
         buttons.forEach(button => {
             button.disabled = true;
         });
     }
+
     updateCountdownText(element, timeLeft) {
         const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
         const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -56,11 +62,13 @@ class RecommendationTimer {
         element.textContent = text;
     }
 }
+
 export function initializeCountdownTimers() {
     document.querySelectorAll('.list-group-item').forEach(element => {
         new RecommendationTimer(element).start();
     });
 }
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', initializeCountdownTimers);
 // Export for unit tests

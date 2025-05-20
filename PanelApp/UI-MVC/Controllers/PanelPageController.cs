@@ -2,6 +2,7 @@ using System.Text;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.MeetingManager;
@@ -19,14 +20,16 @@ public class PanelPageController : Controller
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
     private ILogger<PanelPageController> _logger;
+    private readonly GeoDataService _geoDataService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger)
+        ILogger<PanelPageController> logger, GeoDataService geoDataService)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
+        _geoDataService = geoDataService;
     }
     
     [HttpGet]
@@ -95,8 +98,9 @@ public class PanelPageController : Controller
     
                     var period = new Period
                     {
-                        StartDate = rec.Period.StartDate,
-                        EndDate = rec.Period.EndDate
+                        StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
+                        EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
+
                     };
     
                     var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
@@ -134,8 +138,8 @@ public class PanelPageController : Controller
             {
                 var period = new Period
                 {
-                    StartDate = rec.Period.StartDate,
-                    EndDate = rec.Period.EndDate
+                    StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
+                    EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
                 };
 
                 var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, 

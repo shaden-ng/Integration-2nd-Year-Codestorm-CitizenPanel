@@ -502,6 +502,8 @@ namespace PanelApp.DAL.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Title = table.Column<string>(type: "text", nullable: true),
+                    Description = table.Column<string>(type: "text", nullable: true),
                     Summary = table.Column<string>(type: "text", nullable: true),
                     PanelId = table.Column<long>(type: "bigint", nullable: true),
                     MeetingDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
@@ -562,26 +564,6 @@ namespace PanelApp.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Files",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "text", nullable: true),
-                    Path = table.Column<string>(type: "text", nullable: true),
-                    MeetingId = table.Column<long>(type: "bigint", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Files", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Files_Meetings_MeetingId",
-                        column: x => x.MeetingId,
-                        principalTable: "Meetings",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
                 name: "AccessCodes",
                 columns: table => new
                 {
@@ -633,22 +615,18 @@ namespace PanelApp.DAL.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    MeetingId = table.Column<long>(type: "bigint", nullable: true),
-                    PanelPageId = table.Column<long>(type: "bigint", nullable: true)
+                    PanelPageId = table.Column<long>(type: "bigint", nullable: false),
+                    Title = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Timelines", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Timelines_Meetings_MeetingId",
-                        column: x => x.MeetingId,
-                        principalTable: "Meetings",
-                        principalColumn: "Id");
-                    table.ForeignKey(
                         name: "FK_Timelines_PanelPages_PanelPageId",
                         column: x => x.PanelPageId,
                         principalTable: "PanelPages",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -764,7 +742,9 @@ namespace PanelApp.DAL.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Title = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: true),
-                    Date = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    Period_Id = table.Column<long>(type: "bigint", nullable: true),
+                    Period_StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    Period_EndDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     TimelineId = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
@@ -865,6 +845,32 @@ namespace PanelApp.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Files",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: true),
+                    Path = table.Column<string>(type: "text", nullable: true),
+                    MeetingId = table.Column<long>(type: "bigint", nullable: true),
+                    StepId = table.Column<long>(type: "bigint", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Files", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Files_Meetings_MeetingId",
+                        column: x => x.MeetingId,
+                        principalTable: "Meetings",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Files_Steps_StepId",
+                        column: x => x.StepId,
+                        principalTable: "Steps",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Recommendations",
                 columns: table => new
                 {
@@ -936,8 +942,7 @@ namespace PanelApp.DAL.Migrations
                     Text = table.Column<string>(type: "text", nullable: true),
                     ResultId = table.Column<long>(type: "bigint", nullable: true),
                     File = table.Column<string>(type: "text", nullable: true),
-                    MeetingId = table.Column<long>(type: "bigint", nullable: true),
-                    StepId = table.Column<long>(type: "bigint", nullable: true)
+                    MeetingId = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -951,11 +956,6 @@ namespace PanelApp.DAL.Migrations
                         name: "FK_Reports_Recommendations_ResultId",
                         column: x => x.ResultId,
                         principalTable: "Recommendations",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Reports_Steps_StepId",
-                        column: x => x.StepId,
-                        principalTable: "Steps",
                         principalColumn: "Id");
                 });
 
@@ -1102,6 +1102,11 @@ namespace PanelApp.DAL.Migrations
                 column: "MeetingId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Files_StepId",
+                table: "Files",
+                column: "StepId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Invitations_CandidateId",
                 table: "Invitations",
                 column: "CandidateId");
@@ -1223,11 +1228,6 @@ namespace PanelApp.DAL.Migrations
                 column: "ResultId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Reports_StepId",
-                table: "Reports",
-                column: "StepId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Steps_TimelineId",
                 table: "Steps",
                 column: "TimelineId");
@@ -1243,14 +1243,10 @@ namespace PanelApp.DAL.Migrations
                 column: "PanelId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Timelines_MeetingId",
-                table: "Timelines",
-                column: "MeetingId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Timelines_PanelPageId",
                 table: "Timelines",
-                column: "PanelPageId");
+                column: "PanelPageId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_AdminPlatformId",
@@ -1379,13 +1375,13 @@ namespace PanelApp.DAL.Migrations
                 name: "AccessCodes");
 
             migrationBuilder.DropTable(
+                name: "Meetings");
+
+            migrationBuilder.DropTable(
                 name: "Steps");
 
             migrationBuilder.DropTable(
                 name: "Timelines");
-
-            migrationBuilder.DropTable(
-                name: "Meetings");
 
             migrationBuilder.DropTable(
                 name: "PanelPages");

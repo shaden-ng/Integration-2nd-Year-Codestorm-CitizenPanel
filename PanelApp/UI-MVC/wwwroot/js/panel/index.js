@@ -1,13 +1,13 @@
 const tableBody = document.getElementById('panelTableBody')
 
-async function retrieveAllPanels(){
+async function retrieveAllPanels() {
     const response = await fetch('/api/panels', {
-        headers : { 
-            Accept: 'application/json' 
-        },   
+        headers: {
+            Accept: 'application/json'
+        },
     })
 
-    if(response.status === 200){
+    if (response.status === 200) {
         tableBody.innerHTML = ''
 
         const panels = await response.json()

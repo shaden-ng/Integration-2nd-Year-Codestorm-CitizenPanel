@@ -418,33 +418,6 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Posts");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Step", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<long?>("TimelineId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Title")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TimelineId");
-
-                    b.ToTable("Steps");
-                });
-
             modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
                 {
                     b.Property<long>("Id")
@@ -469,29 +442,6 @@ namespace PanelApp.DAL.Migrations
                     b.HasIndex("PanelId");
 
                     b.ToTable("Surveys");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Timeline", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long?>("MeetingId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long?>("PanelPageId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MeetingId");
-
-                    b.HasIndex("PanelPageId");
-
-                    b.ToTable("Timelines");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Chart", b =>
@@ -527,9 +477,14 @@ namespace PanelApp.DAL.Migrations
                     b.Property<string>("Path")
                         .HasColumnType("text");
 
+                    b.Property<long?>("StepId")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
 
                     b.HasIndex("MeetingId");
+
+                    b.HasIndex("StepId");
 
                     b.ToTable("Files");
                 });
@@ -542,6 +497,9 @@ namespace PanelApp.DAL.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("MeetingDate")
                         .HasColumnType("timestamp with time zone");
 
@@ -549,6 +507,9 @@ namespace PanelApp.DAL.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("Summary")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -622,9 +583,6 @@ namespace PanelApp.DAL.Migrations
                     b.Property<long?>("ResultId")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("StepId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("Text")
                         .HasColumnType("text");
 
@@ -634,9 +592,53 @@ namespace PanelApp.DAL.Migrations
 
                     b.HasIndex("ResultId");
 
-                    b.HasIndex("StepId");
-
                     b.ToTable("Reports");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("TimelineId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TimelineId");
+
+                    b.ToTable("Steps");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("PanelPageId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PanelPageId")
+                        .IsUnique();
+
+                    b.ToTable("Timelines");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Vote", b =>
@@ -1406,15 +1408,6 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("PanelPage");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Step", b =>
-                {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Timeline", "Timeline")
-                        .WithMany("Steps")
-                        .HasForeignKey("TimelineId");
-
-                    b.Navigation("Timeline");
-                });
-
             modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.user.Organization", "Organization")
@@ -1430,26 +1423,15 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Timeline", b =>
-                {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
-                        .WithMany()
-                        .HasForeignKey("MeetingId");
-
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
-                        .WithMany()
-                        .HasForeignKey("PanelPageId");
-
-                    b.Navigation("Meeting");
-
-                    b.Navigation("PanelPage");
-                });
-
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.File", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
                         .WithMany("Files")
                         .HasForeignKey("MeetingId");
+
+                    b.HasOne("PanelApp.BL.Domain.meeting.Step", null)
+                        .WithMany("Files")
+                        .HasForeignKey("StepId");
 
                     b.Navigation("Meeting");
                 });
@@ -1473,7 +1455,7 @@ namespace PanelApp.DAL.Migrations
                         .WithMany("Recommendations")
                         .HasForeignKey("PanelPageId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Step", null)
+                    b.HasOne("PanelApp.BL.Domain.meeting.Step", null)
                         .WithMany("Recommendations")
                         .HasForeignKey("StepId");
 
@@ -1513,13 +1495,53 @@ namespace PanelApp.DAL.Migrations
                         .WithMany()
                         .HasForeignKey("ResultId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Step", null)
-                        .WithMany("Reports")
-                        .HasForeignKey("StepId");
-
                     b.Navigation("Meeting");
 
                     b.Navigation("Result");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+                {
+                    b.HasOne("PanelApp.BL.Domain.meeting.Timeline", "Timeline")
+                        .WithMany("Steps")
+                        .HasForeignKey("TimelineId");
+
+                    b.OwnsOne("PanelApp.BL.Domain.util.PeriodTimeline", "Period", b1 =>
+                        {
+                            b1.Property<long>("StepId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<DateTime?>("EndDate")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<long>("Id")
+                                .HasColumnType("bigint");
+
+                            b1.Property<DateTime?>("StartDate")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.HasKey("StepId");
+
+                            b1.ToTable("Steps");
+
+                            b1.WithOwner()
+                                .HasForeignKey("StepId");
+                        });
+
+                    b.Navigation("Period");
+
+                    b.Navigation("Timeline");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+                {
+                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
+                        .WithOne("Timeline")
+                        .HasForeignKey("PanelApp.BL.Domain.meeting.Timeline", "PanelPageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PanelPage");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Vote", b =>
@@ -1865,13 +1887,8 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Posts");
 
                     b.Navigation("Recommendations");
-                });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Step", b =>
-                {
-                    b.Navigation("Recommendations");
-
-                    b.Navigation("Reports");
+                    b.Navigation("Timeline");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
@@ -1879,11 +1896,6 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("PanelMembers");
 
                     b.Navigation("Questions");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Timeline", b =>
-                {
-                    b.Navigation("Steps");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Chart", b =>
@@ -1899,6 +1911,18 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
                 {
                     b.Navigation("VoteOptions");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+                {
+                    b.Navigation("Files");
+
+                    b.Navigation("Recommendations");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+                {
+                    b.Navigation("Steps");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
