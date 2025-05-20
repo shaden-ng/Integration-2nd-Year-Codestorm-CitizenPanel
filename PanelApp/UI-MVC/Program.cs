@@ -38,8 +38,8 @@ using PanelApp.BL.ProcessPhaseTypeManager; // Added for the new manager
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
-//var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
-
+var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+/*
 // // // // // // // Haal de connection string op uit de environment variable
             var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                                     ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
@@ -52,8 +52,8 @@ var builder = WebApplication.CreateBuilder(args);
              });
 // // // // // // //  // // //
            }
-   
-/*
+   */
+
  if(!string.IsNullOrEmpty(connectionString))
  {
     // Add services to the container.
@@ -62,7 +62,7 @@ var builder = WebApplication.CreateBuilder(args);
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-*/
+
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -117,7 +117,7 @@ builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
 
 builder.Services.AddSession(); // Enable session
-
+/*
 // // // // // // Redis connection uit environment
 // // // // //
       var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
@@ -145,7 +145,7 @@ builder.Services.AddSession(); // Enable session
          options.Cookie.HttpOnly = true;
          options.Cookie.IsEssential = true;
      });
-
+*/
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
@@ -195,12 +195,12 @@ using (var scope = app.Services.CreateScope())
 {
     var panelAppDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
     //panelAppDbContext.Database.EnsureDeleted();
-     panelAppDbContext.Database.Migrate(); // toepassen van bestaande migraties
+     //panelAppDbContext.Database.Migrate(); // toepassen van bestaande migraties
 
    // bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
    // if (isDbCreated)
   //  {
-  //if (panelAppDbContext.CreateDatabase(dropDatabase:true))
+  if (panelAppDbContext.CreateDatabase(dropDatabase:true))
   {
         // identity seeding
         var userManager = scope.ServiceProvider.GetService<UserManager<IdentityUser>>();
