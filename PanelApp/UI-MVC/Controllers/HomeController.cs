@@ -30,7 +30,7 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        var content = _homePageManager.GetAllContents;
+        var content = _homePageManager.GetAllContents();
         return View(content);
     }
 
