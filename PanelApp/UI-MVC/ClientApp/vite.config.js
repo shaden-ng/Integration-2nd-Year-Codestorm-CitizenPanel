@@ -27,7 +27,8 @@ export default defineConfig({
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
                 ambitionLevel: resolve(__dirname, 'src/ts/ambitionLevel/ambitionLevel.ts'),
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
-                timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts')
+                timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
+                panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmembers.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',
