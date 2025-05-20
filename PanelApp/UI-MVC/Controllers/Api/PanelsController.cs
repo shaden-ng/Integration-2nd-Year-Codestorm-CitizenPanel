@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.user;
+﻿using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.LotteryManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.UserManager;
@@ -42,7 +40,6 @@ public class PanelsController : ControllerBase
         {
             var member = _userManager.AddPanelMember(candidate,panel);
             panel.MembersList.Add(member);
-            _panelManager.UpdatePanel(panel);
             var memberDto = new PanelMemberDto();
             memberDto.Name = member.Candidate.Name.ToString();
             foreach (var characteristic in member.Candidate.Characteristics)
@@ -51,6 +48,7 @@ public class PanelsController : ControllerBase
             }
             returnList.Add(memberDto);
         }
+        _panelManager.UpdatePanel(panel);
         return Ok(returnList);
     }
 }
