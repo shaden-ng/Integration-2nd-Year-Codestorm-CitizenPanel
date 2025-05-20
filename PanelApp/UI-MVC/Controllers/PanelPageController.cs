@@ -14,6 +14,9 @@ using File = PanelApp.BL.Domain.meeting.File;
 namespace PanelApp.UI.Web.Controllers;
 
 //onnodige code weghalen later
+// als ik bij aanbevelingen bij tijdlijn toevoegd, bv 3 recommendations en 2 steps,
+// ik voeg 1 recommendaton bij stap 1 en 1 recommendation bij stap 2 dan =>
+// edittimeline ik voeg 1 recommendation toe bij 1 van de stappen dan zal de andere recommendation vrijgegeven worden
 public class PanelPageController : Controller
 {
     private readonly IMeetingManager _meetingManager;
@@ -491,7 +494,7 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
         ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(timeline.PanelPageId);
         var model = new StepViewModel
         {
-            TimelineId = timelineId 
+            TimelineId = timelineId ,
         };
         return View(model);
     }
@@ -553,7 +556,7 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
 
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
-    public async Task<IActionResult> EditTimeline(TimelineViewModel model, string DeletedStepIds)
+    public async Task<IActionResult> EditTimeline(TimelineViewModel model, string deletedStepIds)
     {
         
         if (model.Steps == null || !model.Steps.Any())
@@ -569,9 +572,9 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
             return View(model);
         }
         
-        if (!string.IsNullOrEmpty(DeletedStepIds))
+        if (!string.IsNullOrEmpty(deletedStepIds))
         {
-            var ids = DeletedStepIds.Split(',').Select(long.Parse).ToList();
+            var ids = deletedStepIds.Split(',').Select(long.Parse).ToList();
             foreach (var id in ids)
             {
                 _meetingManager.DeleteStep(id);

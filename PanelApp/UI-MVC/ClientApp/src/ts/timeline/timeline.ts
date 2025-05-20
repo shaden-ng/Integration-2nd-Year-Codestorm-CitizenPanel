@@ -2,17 +2,41 @@ let stapIndex = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('addStepButton')?.addEventListener('click', voegStapToe);
-    
+
+    function reindexSteps() {
+        const stepItems = document.querySelectorAll('.step-item');
+        stepItems.forEach((item, index) => {
+            item.querySelectorAll('[name]').forEach(input => {
+                const field = input as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                if (field.name) {
+                    field.name = field.name.replace(/Steps\[\d+\]/, `Steps[${index}]`);
+                }
+            });
+        });
+    }
+
     document.querySelectorAll('.delete-step-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const stapElement = (btn as HTMLElement).closest('.step-item');
-            if (stapElement) {
-                stapElement.remove();
-                updateAanbevelingOpties();
+            const idInput = stapElement?.querySelector('input[name$=".Id"]') as HTMLInputElement;
+            if (idInput && idInput.value) {
+                let deletedInput = document.getElementById('DeletedStepIds') as HTMLInputElement;
+                if (!deletedInput) {
+                    deletedInput = document.createElement('input');
+                    deletedInput.type = 'hidden';
+                    deletedInput.name = 'DeletedStepIds';
+                    deletedInput.id = 'DeletedStepIds';
+                    deletedInput.value = '';
+                    stapElement?.closest('form')?.appendChild(deletedInput);
+                }
+                deletedInput.value += (deletedInput.value ? ',' : '') + idInput.value;
             }
+            stapElement?.remove();
+            reindexSteps();
+            updateAanbevelingOpties();
         });
     });
-
+    
     document.querySelectorAll('.deselect-all-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const parent = btn.closest('.step-item');
