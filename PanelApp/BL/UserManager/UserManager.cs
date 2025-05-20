@@ -74,4 +74,11 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadCurrentAdmin(null);
     }
+
+    public void CreatePanelMember(Candidate candidate, long panelId)
+    {
+        //TODO : Validation
+        var panelMember = new PanelMember();
+        return _userRepository.CreatePanelMember(panelMember);
+    }
 }

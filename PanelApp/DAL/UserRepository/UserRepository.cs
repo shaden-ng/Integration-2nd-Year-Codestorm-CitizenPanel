@@ -94,4 +94,11 @@ public class UserRepository : IUserRepository
             .Include(a => a.Name)
             .FirstOrDefault(a => a.Id == adminId);
     }
+
+    public void CreatePanelMember(PanelMember panelMember)
+    {
+        _context.PanelMembers.Add(panelMember);
+        _context.SaveChanges();
+    }
+
 }

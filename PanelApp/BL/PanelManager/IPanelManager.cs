@@ -35,7 +35,9 @@ public interface IPanelManager
      */
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
-    public Panel GetPanelWithPanelCriteria(int id);
-    public IEnumerable<Meeting> GetPanelMeetings(int id);
+    public Panel GetPanelWithPanelCriteria(long id);
+    public IEnumerable<Meeting> GetPanelMeetings(long id);
+    public Panel GetPanelWithReservees(long id);
+    public IEnumerable<Candidate> GetPanelReservees(long id);
 
 }

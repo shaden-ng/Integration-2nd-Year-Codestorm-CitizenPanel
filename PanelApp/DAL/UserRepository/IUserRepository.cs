@@ -13,4 +13,5 @@ public interface IUserRepository
     public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
     Admin ReadCurrentAdmin(string userId);
 
+    public void CreatePanelMember(Candidate candidate, long panelId);
 }

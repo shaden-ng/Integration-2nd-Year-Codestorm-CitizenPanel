@@ -1,0 +1,16 @@
+﻿@using PanelApp.BL.Domain.citizenPanel
+@model PanelApp.BL.Domain.citizenPanel.Panel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>PanelMembers</h2>
+<h3>Reservees Lijst</h3>
+@foreach (var candidate in Model.ReserveesList)
+{
+    <p>@candidate.Name</p>
+}
+<a>Doe loting</a>
+

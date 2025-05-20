@@ -220,11 +220,12 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .OwnsOne(i => i.Period);
         
 
-            modelBuilder.Entity<PanelMember>()
+            /*modelBuilder.Entity<PanelMember>()
                 .HasOne(panelMember => panelMember.Survey)
                 .WithMany(survey => survey.PanelMembers)
             // .HasForeignKey(panelMember => panelMember.SurveyId)  
-            .IsRequired();
+            .IsRequired();*/
+                
 
             modelBuilder.Entity<AdminPlatform>()
                 .HasMany(ap => ap.Organizations)
@@ -259,9 +260,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Admin>()
             .OwnsOne(c => c.Name);
-        
-        modelBuilder.Entity<PanelMember>()
-            .OwnsOne(c => c.Name);
+
+        /*modelBuilder.Entity<PanelMember>()
+            .OwnsOne(c => c.Name);*/
         
         modelBuilder.Entity<PlanningGroupMember>()
             .OwnsOne(c => c.Name);

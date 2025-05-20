@@ -146,9 +146,23 @@ public class PanelRepository: IPanelRepository
             .Single(panel => panel.Id == id);
     }
 
-    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    public IEnumerable<Meeting> ReadPanelMeetings(long id)
     {
         return _context.Meetings
             .Where(m => m.Panel == ReadPanel(id));
     }
+
+    public Panel ReadPanelWithReservees(long id)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Single(panel => panel.Id == id);
+    }
+
+    public IEnumerable<Candidate> ReadPanelReservees(long id)
+    {
+        var panel = ReadPanelWithReservees(id);
+        return panel.ReserveesList;
+    }
+
 }

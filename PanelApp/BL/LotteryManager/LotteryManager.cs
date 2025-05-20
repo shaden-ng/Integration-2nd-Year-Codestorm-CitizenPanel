@@ -1,4 +1,5 @@
-﻿using PanelApp.BL.Domain.selection;
+﻿using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.lotteryManager;
 using PanelApp.BL.UserManager;
@@ -78,9 +79,11 @@ public class LotteryManager : ILotteryManager
     public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
+
+        var newGroups = new List<(Dictionary<string,string>,double)>();
         
         var allCandidates = _userManager.GetAllCandidates();
-        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
+        /*var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
         foreach (var group in groups) //Create the list of candidates with the criteria.
         {
             var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
@@ -88,8 +91,23 @@ public class LotteryManager : ILotteryManager
             {
                 matchingCandidates.Add(candidate);
             }
-        }
+        }*/
         //return matchingCandidates;
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
+    }
+    public IEnumerable<Candidate> DrawCandidatesFromPanel(
+        Panel panel)
+    {
+        var groups = new List<(Dictionary<string,string>,double)>();
+        var criteria = panel.PanelCriteria;
+        var totalToSelect = panel.MembersAmount;
+        foreach (var criterium in criteria.Criterias)
+        {
+            var characteristics = criterium.CitizenCharacteristic;
+            var dict = new Dictionary<string,string>{[characteristics.CharacteristicKey] = characteristics.CharacteristicValue};
+            var percent = criterium.Percentage;
+            groups.Add((dict,percent));
+        }
+        return _lotterySolverService.SolveLotteryWithIndependentCriteria(panel.ReserveesList.ToList(),groups,totalToSelect);
     }
 }

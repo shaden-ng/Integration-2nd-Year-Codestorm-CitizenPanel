@@ -165,6 +165,93 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
+        //Characteristics seeding
+        //Characteristic seeding
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+        context.Characteristics.AddRange(male,female,driver,biker);
+        
+        //Seeding to test lottery
+        var cand1 = new Candidate
+        {
+            Name = new FullName { FirstName = "Jane", LastName = "Doe" },
+            Characteristics = new List<CitizenCharacteristic> { female, biker },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+        };
+        var cand2 = new Candidate
+        {
+            Name = new FullName { FirstName = "Janet", LastName = "Done" },
+            Characteristics = new List<CitizenCharacteristic> { female, driver },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+
+        };
+        var cand3 = new Candidate
+        {
+            Name = new FullName { FirstName = "John", LastName = "Joe" },
+            Characteristics = new List<CitizenCharacteristic> { male, biker },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+
+        };
+        var cand4 = new Candidate
+        {
+            Name = new FullName { FirstName = "Joe", LastName = "Deer" },
+            Characteristics = new List<CitizenCharacteristic> { male, biker },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+
+        };
+        var cand5 = new Candidate
+        {
+            Name = new FullName { FirstName = "Jake", LastName = "Boe" },
+            Characteristics = new List<CitizenCharacteristic> { male, driver },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+        };
+        var cand6 = new Candidate
+        {
+            Name = new FullName { FirstName = "Jock", LastName = "Bike" },
+            Characteristics = new List<CitizenCharacteristic> { male, driver },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+        };
+        var cand7 = new Candidate
+        {
+            Name = new FullName { FirstName = "Jace", LastName = "Moe" },
+            Characteristics = new List<CitizenCharacteristic> { female, driver },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+
+        };
+        var cand8 = new Candidate
+        { 
+            Name = new FullName{FirstName="Joanne",LastName="Soso"},
+            Characteristics = new List<CitizenCharacteristic>{female, biker}, 
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
+        };
+        
+        context.AddRange(cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8);
+        context.SaveChanges();
+        
+        //Creating criteria for lottery
+        Criteria maleCriteria = new Criteria
+        {
+            CitizenCharacteristic = male,
+            Percentage = 50
+        };
+        Criteria femaleCriteria = new Criteria
+        {
+            CitizenCharacteristic = female,
+            Percentage = 50
+        };
+        Criteria bikerCriteria = new Criteria
+        {
+            CitizenCharacteristic = biker,
+            Percentage = 50
+        };
+        Criteria driverCriteria = new Criteria
+        {
+            CitizenCharacteristic = driver,
+            Percentage = 25
+        };
+        context.Criteria.AddRange(maleCriteria,femaleCriteria,bikerCriteria,driverCriteria);
         
         // 1. Create and save Panels
         var panels = new List<Panel>
@@ -206,7 +293,13 @@ public class DataSeeder
                 Size = 90,
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
+                    Crossed = false
+                }
             },
             new Panel
             {
@@ -410,12 +503,6 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
-                
-        //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
         
         Candidate ka = new Candidate
         {
@@ -461,53 +548,13 @@ public class DataSeeder
          */
         
         context.Panels.Add(panel);
-
-        context.Characteristics.AddRange(male, female, driver, biker);
-                
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
         
-        //Seeding to test lottery
-        // context.Candidates.AddRange(
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, driver}
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, biker}
-        //     });
-        
-        context.SaveChanges();
 
-        /*
-         *
-         */
+        //Adding candidates to panel
+        
 
 
         if (!context.Candidates.Any())
