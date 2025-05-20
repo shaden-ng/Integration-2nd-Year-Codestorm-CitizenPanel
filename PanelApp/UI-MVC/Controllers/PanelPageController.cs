@@ -105,8 +105,9 @@ public class PanelPageController : Controller
     
                     var period = new Period
                     {
-                        StartDate = rec.Period.StartDate,
-                        EndDate = rec.Period.EndDate
+                        StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
+                        EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
+
                     };
     
                     var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
@@ -144,8 +145,8 @@ public class PanelPageController : Controller
             {
                 var period = new Period
                 {
-                    StartDate = rec.Period.StartDate,
-                    EndDate = rec.Period.EndDate
+                    StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
+                    EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
                 };
 
                 var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, 
