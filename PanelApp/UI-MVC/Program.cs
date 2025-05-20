@@ -116,7 +116,7 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
 
-builder.Services.AddSession(); // Enable session
+//builder.Services.AddSession(); // Enable session
 
 // // // // // // Redis connection uit environment
 // // // // //
