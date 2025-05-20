@@ -346,4 +346,10 @@ public class MeetingManager : IMeetingManager
     {
         _meetingRepository.CreateFileToStep(stepId, file);
     }
+    
+    public void DeleteStep(long stepId)
+    {
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        _meetingRepository.DeleteStep(step);
+    }
 }

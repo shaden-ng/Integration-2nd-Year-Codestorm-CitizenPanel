@@ -33,4 +33,5 @@ public interface IMeetingRepository
     void UpdateStep(Step step);
     public void CreateFileToStep(long stepId, File file);
     public Step ReadStepWithFile(long stepId);
+    public void DeleteStep(Step step);
 }

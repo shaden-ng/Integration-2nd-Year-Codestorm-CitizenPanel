@@ -1,3 +1,5 @@
+@use "../base/variables" as vars;
+
 .auth-page {
   display: flex;
   align-items: center;
@@ -25,7 +27,7 @@ body:has(.auth-page) {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #f8f9fa;
+  background: vars.$background-color;
 
   img {
     width: 100%;
@@ -39,7 +41,7 @@ body:has(.auth-page) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: vars.$secondary-color;
   flex-direction: column;
   min-width: 0;
   overflow: hidden;

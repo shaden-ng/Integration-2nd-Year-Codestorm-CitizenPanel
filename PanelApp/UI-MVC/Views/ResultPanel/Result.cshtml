@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using PanelApp.BL.Domain.util
 @model PanelApp.BL.Domain.citizenPanel.Panel
 
 @{
@@ -28,14 +30,18 @@
                             @foreach (var voteOption in recommendation.VoteOptions)
                             {
                                 <div class="mb-4">
-                                    <div class="d-flex align-items-center mb-2">
-                                        <span class="fw-semibold me-2">@voteOption.VoteOptionType.ToString()</span>
+                                
+                                    @if (voteOption.VoteOptionType == VoteOptionType.OPINION)
+                                    {
                                         <span class="badge bg-success me-1">Eens: @voteOption.AgreeCount</span>
                                         <span class="badge bg-secondary me-1">Neutraal: @voteOption.NeutralCount</span>
                                         <span class="badge bg-danger me-1">Oneens: @voteOption.DisagreeCount</span>
+                                    }
+                                    else if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
+                                    {
                                         <span class="badge bg-info text-dark me-1">Voor: @voteOption.SupporterCount</span>
                                         <span class="badge bg-warning text-dark">Tegen: @voteOption.OppositionCount</span>
-                                    </div>
+                                    }
                                     <div class="chart-container">
                                         <canvas id="chart-@recommendation.Id-@voteOption.Id"
                                                 class="chart-canvas"

@@ -549,7 +549,7 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
 
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
-    public async Task<IActionResult> EditTimeline(TimelineViewModel model)
+    public async Task<IActionResult> EditTimeline(TimelineViewModel model, string DeletedStepIds)
     {
         
         if (model.Steps == null || !model.Steps.Any())
@@ -563,6 +563,15 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
         {
             ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
             return View(model);
+        }
+        
+        if (!string.IsNullOrEmpty(DeletedStepIds))
+        {
+            var ids = DeletedStepIds.Split(',').Select(long.Parse).ToList();
+            foreach (var id in ids)
+            {
+                _meetingManager.DeleteStep(id);
+            }
         }
 
         var updatedSteps = model.Steps.Select(s => new Step

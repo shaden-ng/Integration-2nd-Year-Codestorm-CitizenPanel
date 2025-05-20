@@ -42,4 +42,5 @@ public interface IMeetingManager
     public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps);
     public void UpdateStep(Step step);
     public void AddFileToStep(long stepId, File file);
+    public void DeleteStep(long stepId);
 }
