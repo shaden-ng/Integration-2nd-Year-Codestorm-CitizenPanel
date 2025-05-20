@@ -138,6 +138,15 @@ public class PanelRepository: IPanelRepository
             .Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
     
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
+    {
+        return _context.Panels.Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.CitizenCharacteristic)
+            .Include(p=>p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
+            .Single(panel => panel.Id == id);
+    }
     public Panel ReadPanelWithPanelCriteria(long id)
     {
         return _context.Panels.Include(p => p.PanelCriteria)
@@ -146,9 +155,23 @@ public class PanelRepository: IPanelRepository
             .Single(panel => panel.Id == id);
     }
 
-    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    public IEnumerable<Meeting> ReadPanelMeetings(long id)
     {
         return _context.Meetings
             .Where(m => m.Panel == ReadPanel(id));
     }
+
+    public Panel ReadPanelWithReservees(long id)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Single(panel => panel.Id == id);
+    }
+
+    public IEnumerable<Candidate> ReadPanelReservees(long id)
+    {
+        var panel = ReadPanelWithReservees(id);
+        return panel.ReserveesList;
+    }
+
 }

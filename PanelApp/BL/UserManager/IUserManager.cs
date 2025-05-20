@@ -14,4 +14,5 @@ public interface IUserManager
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics);
     Admin GetCurrentAdmin();
     AdminPlatform GetAdminPlatform(long adminPlatformId);
+    public PanelMember AddPanelMember(Candidate candidate, Panel panel);
 }

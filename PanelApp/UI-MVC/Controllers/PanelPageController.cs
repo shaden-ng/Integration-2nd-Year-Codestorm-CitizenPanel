@@ -59,6 +59,13 @@ public class PanelPageController : Controller
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
         return View(panelPage);
     }
+
+    [HttpGet]
+    public IActionResult PanelMembers(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithReservees(panelId);
+        return View(panel);
+    }
     
     [Authorize(Roles = "organization, admin")]
     [HttpGet]

@@ -80,4 +80,17 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadAdminPlatform(adminPlatformId);
     }
+
+    public PanelMember AddPanelMember(Candidate candidate, Panel panel)
+    {
+        //TODO : Validation
+        var panelMember = new PanelMember
+        {
+            Candidate = candidate,
+            Username = candidate.Name.ToString() ?? ("").ToLower(),
+            Panel = panel
+        };
+        _userRepository.CreatePanelMember(panelMember);
+        return panelMember;
+    }
 }

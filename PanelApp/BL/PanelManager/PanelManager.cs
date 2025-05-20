@@ -53,6 +53,12 @@ public class PanelManager: IPanelManager
         return editPanel;
     }
 
+    public Panel UpdatePanel(Panel panel)
+    {
+        _repository.UpdatePanel(panel);
+        return panel;
+    }
+
     private Panel GetPanelWithPanelManager(long panelId)
     {
         return _repository.ReadPanelWithPanelManager(panelId);
@@ -129,13 +135,27 @@ public class PanelManager: IPanelManager
         return _repository.ReadAdminPlatform(adminPlatformId);
     }
 
-    public Panel GetPanelWithPanelCriteria(int id)
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
+    {
+        return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
+    }
+    public Panel GetPanelWithPanelCriteria(long id)
     {
         return _repository.ReadPanelWithPanelCriteria(id);
     }
 
-    public IEnumerable<Meeting> GetPanelMeetings(int id)
+    public IEnumerable<Meeting> GetPanelMeetings(long id)
     {
         return _repository.ReadPanelMeetings(id);
+    }
+
+    public Panel GetPanelWithReservees(long id)
+    {
+        return _repository.ReadPanelWithReservees(id);
+    }
+
+    public IEnumerable<Candidate> GetPanelReservees(long id)
+    {
+        return _repository.ReadPanelReservees(id);
     }
 }

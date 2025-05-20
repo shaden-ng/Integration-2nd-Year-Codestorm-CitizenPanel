@@ -9,7 +9,8 @@ public class Criteria
     public bool AskCandidate { get; set; } = false;
 
     public CitizenCharacteristic CitizenCharacteristic { get; set; } = new CitizenCharacteristic();
-    // public int Target { get; set; }
+    //public int Target { get; set; }
     // public int CurrentAmount { get; set; }
+    public int Percentage { get; set; }
     public ICollection<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();
 }

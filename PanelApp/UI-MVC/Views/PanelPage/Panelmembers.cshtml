@@ -1,0 +1,24 @@
+﻿@using PanelApp.BL.Domain.citizenPanel
+@using Microsoft.IdentityModel.Tokens
+@model PanelApp.BL.Domain.citizenPanel.Panel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>PanelMembers</h2>
+<h3>Reservees Lijst</h3>
+@foreach (var candidate in Model.ReserveesList)
+{
+    <p>@candidate.Name</p>
+}
+<button id="drawButton" value=@Model.Id>Doe Loting</button>
+
+<div id="drawnMembers">
+    <!-- Panelmembers added to the panel will go here-->
+</div>
+
+@section Scripts{
+    <script src="~/dist/panelmember.entry.js" type="module"></script>
+}

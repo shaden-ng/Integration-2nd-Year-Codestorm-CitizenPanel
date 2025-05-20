@@ -23,7 +23,9 @@ public class Panel
     
     //invitation
     public long InvitationAmount { get; set; }
-    public ICollection<PanelMember> ReserveesList { get; set; }
+    public int MembersAmount { get; set; }
+    public ICollection<Candidate> ReserveesList { get; set; }
+    public ICollection<PanelMember> MembersList { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<Question> Questions { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
@@ -32,6 +34,6 @@ public class Panel
     public PanelPage PanelPage { get; set; }
     public ICollection<Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCharacteristic CitizenCharacteristic { get; set; }
+    //public CitizenCharacteristic CitizenCharacteristic { get; set; }
     public bool IsPublic { get; set; }
 }
