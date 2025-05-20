@@ -181,8 +181,8 @@
         <div class="card-body">
             @if (Model.Timeline != null)
             {
-                <div class="timeline my-4 position-relative">
-                    @if (User.IsInRole("organization"))
+                <div class="timeline position-relative ps-5 ms-3 border-start border-3 border-primary">
+                @if (User.IsInRole("organization"))
                     {
                         <div class="d-flex justify-content-end mb-3">
                             <a asp-action="EditTimeline" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-outline-primary btn-sm">
@@ -193,11 +193,11 @@
                     @foreach (var step in Model.Timeline.Steps)
                     {
                         <div class="d-flex mb-4 align-items-start position-relative">
-                            <div class="timeline-time text-end pe-4 flex-shrink-0" style="width:120px;">
+                            <div class="timeline-time text-end pe-4 flex-shrink-0">
                                 <div class="fw-bold">@step.Period.StartDate?.ToString("dd MMM yyyy")</div>
                                 <div class="small text-muted">@step.Period.StartDate?.ToString("HH:mm") - @step.Period.EndDate?.ToString("HH:mm")</div>
                             </div>
-                            <div class="timeline-marker bg-primary position-relative" style="width:16px; height:16px; border-radius:50%; margin-top:8px; margin-right:16px;"></div>
+                            <div class="timeline-marker bg-primary position-relative"></div>
                             <div class="timeline-content card shadow-sm ms-2 p-0 flex-grow-1">
                                 <div class="card-header bg-primary bg-opacity-75 text-white rounded-top d-flex align-items-center">
                                     <span class="me-auto">@step.Title</span>
