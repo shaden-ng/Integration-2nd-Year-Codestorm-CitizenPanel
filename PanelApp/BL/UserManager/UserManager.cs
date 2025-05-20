@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.UserRepository;
@@ -75,10 +76,16 @@ public class UserManager: IUserManager
         return _userRepository.ReadCurrentAdmin(null);
     }
 
-    public void CreatePanelMember(Candidate candidate, long panelId)
+    public PanelMember AddPanelMember(Candidate candidate, Panel panel)
     {
         //TODO : Validation
-        var panelMember = new PanelMember();
-        return _userRepository.CreatePanelMember(panelMember);
+        var panelMember = new PanelMember
+        {
+            Candidate = candidate,
+            Username = candidate.Name.ToString() ?? ("").ToLower(),
+            Panel = panel
+        };
+        _userRepository.CreatePanelMember(panelMember);
+        return panelMember;
     }
 }

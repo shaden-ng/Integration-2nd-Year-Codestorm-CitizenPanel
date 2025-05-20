@@ -53,6 +53,12 @@ public class PanelManager: IPanelManager
         return editPanel;
     }
 
+    public Panel UpdatePanel(Panel panel)
+    {
+        _repository.UpdatePanel(panel);
+        return panel;
+    }
+
     private Panel GetPanelWithPanelManager(long panelId)
     {
         return _repository.ReadPanelWithPanelManager(panelId);
@@ -129,6 +135,10 @@ public class PanelManager: IPanelManager
         return _repository.ReadAdminPlatform(adminPlatformId);
     }
 
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
+    {
+        return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
+    }
     public Panel GetPanelWithPanelCriteria(long id)
     {
         return _repository.ReadPanelWithPanelCriteria(id);

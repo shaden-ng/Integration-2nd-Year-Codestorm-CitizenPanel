@@ -36,8 +36,10 @@ public interface IPanelRepository
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public IEnumerable<Meeting> ReadPanelMeetings(long id);
-    
     public Panel ReadPanelWithPanelCriteria(long id);
+
+    
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
     public Panel ReadPanelWithReservees(long id);
 
     public IEnumerable<Candidate> ReadPanelReservees(long id);

@@ -105,7 +105,7 @@ public class LotteryManager : ILotteryManager
         {
             var characteristics = criterium.CitizenCharacteristic;
             var dict = new Dictionary<string,string>{[characteristics.CharacteristicKey] = characteristics.CharacteristicValue};
-            var percent = criterium.Percentage;
+            var percent = criterium.Percentage/100;
             groups.Add((dict,percent));
         }
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(panel.ReserveesList.ToList(),groups,totalToSelect);

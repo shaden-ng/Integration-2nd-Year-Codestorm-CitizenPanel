@@ -299,7 +299,8 @@ public class DataSeeder
                 {
                     Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
                     Crossed = false
-                }
+                },
+                MembersAmount = 4
             },
             new Panel
             {

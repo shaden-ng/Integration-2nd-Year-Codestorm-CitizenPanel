@@ -14,6 +14,7 @@ public interface IPanelManager
     public Panel AddPanel(string name,string description, int size, string logo, Organization organization, PanelCriteria panelCriteria);
     public void RemovePanel(long panelId);
     public Panel UpdatePanel(long id, string name, string description, int size, string logo);
+    public Panel UpdatePanel(Panel panel);
 
     public IEnumerable<Panel> GetAllPanelsWithPanelPage();
 
@@ -35,7 +36,9 @@ public interface IPanelManager
      */
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
     public Panel GetPanelWithPanelCriteria(long id);
+
     public IEnumerable<Meeting> GetPanelMeetings(long id);
     public Panel GetPanelWithReservees(long id);
     public IEnumerable<Candidate> GetPanelReservees(long id);

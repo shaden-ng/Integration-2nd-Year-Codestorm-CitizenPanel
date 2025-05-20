@@ -138,6 +138,15 @@ public class PanelRepository: IPanelRepository
             .Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
     
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
+    {
+        return _context.Panels.Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.CitizenCharacteristic)
+            .Include(p=>p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
+            .Single(panel => panel.Id == id);
+    }
     public Panel ReadPanelWithPanelCriteria(long id)
     {
         return _context.Panels.Include(p => p.PanelCriteria)
