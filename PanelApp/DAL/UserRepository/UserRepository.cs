@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
+using PanelApp.BL.Domain.citizenPanel;
 
 namespace PanelApp.DAL.UserRepository;
 
@@ -93,5 +94,13 @@ public class UserRepository : IUserRepository
             .OfType<Admin>()
             .Include(a => a.Name)
             .FirstOrDefault(a => a.Id == adminId);
+    }
+
+    public AdminPlatform ReadAdminPlatform(long adminPlatformId)
+    {
+        return _context.AdminPlatform
+            .Include(ap => ap.Admins)
+            .Include(ap => ap.Organizations)
+            .SingleOrDefault(ap => ap.Id == adminPlatformId);
     }
 }

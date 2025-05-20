@@ -1,3 +1,4 @@
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 
 namespace PanelApp.BL.UserManager;
@@ -12,4 +13,5 @@ public interface IUserManager
     public void UpdateCandidate(Candidate candidate, string securityCode);
     public IEnumerable<Candidate> GetCandidatesByCharacteristics(Dictionary<string, string> characteristics);
     Admin GetCurrentAdmin();
+    AdminPlatform GetAdminPlatform(long adminPlatformId);
 }
