@@ -1,7 +1,8 @@
-// Example card style
+@use "../base/variables" as vars;
+
 .card {
   border-radius: 0.75rem;
-  background-color: #f8f9fa;
+  background-color: vars.$background-color;
   border: none;
   margin-bottom: 1rem;
   padding: 1rem;

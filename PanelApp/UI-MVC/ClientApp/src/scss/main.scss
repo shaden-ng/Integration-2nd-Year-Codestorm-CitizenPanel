@@ -1,20 +1,21 @@
-@import 'base/variables';
-@import 'base/reset';
-@import 'base/typography';
-@import 'utilities/mixins';
-@import 'components/navbar';
-@import 'components/button';
-@import 'components/card';
-@import 'pages/authorize';
-@import 'pages/recommendation';
-@import 'pages/resultChart';
-@import 'components/carousel';
-@import 'pages/home';
-@import 'pages/participate';
-@import 'utilities/alignment';
-@import 'pages/timeline';
+@use 'base/variables' as vars;
+@use 'base/reset';
+@use 'base/typography';
+@use 'utilities/mixins';
+@use 'components/navbar';
+@use 'components/button';
+@use 'components/card';
+@use 'pages/authorize';
+@use 'pages/recommendation';
+@use 'pages/resultChart';
+@use 'components/carousel';
+@use 'pages/home';
+@use 'pages/participate';
+@use 'utilities/alignment';
+@use 'pages/timeline';
 
-//alles juiste scss file steken, juist manier van scss doen en geen dubbele code
+//alles juiste scss file steken, juist manier van scss doen en geen dubbele code (mixins)
+//de kleuren in variabelen juiste namen geven
 
 html, body {
   height: 100%;
@@ -43,7 +44,7 @@ ul, ol {
 blockquote {
   font-style: italic;
   color: #555;
-  border-left: 4px solid $button-bg-color;
+  //border-left: 4px solid vars.$button-bg-color;
   padding-left: 20px;
   margin: 20px 0;
   font-size: 18px;

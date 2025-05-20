@@ -1,9 +1,11 @@
+@use "../base/variables" as vars;
+
 .recommendation-section {
   margin-top: 1rem;
 
   h3 {
-    color: #0d6efd;
-    border-bottom: 1px solid #dee2e6;
+    color: vars.$primary-color;
+    border-bottom: 1px solid vars.$recommendation-border-color;
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
   }
@@ -18,7 +20,7 @@
     margin-bottom: 1rem;
     padding: 1rem;
     border-radius: 0.75rem;
-    background-color: #f8f9fa;
+    background-color: vars.$background-color;
     border: none;
   }
 
@@ -29,7 +31,7 @@
 
     .label {
       font-weight: 600;
-      color: #0d6efd;
+      color: vars.$recommendation-color;
       margin-right: 0.5rem;
     }
   }
@@ -50,7 +52,7 @@
   .vote-result {
     margin-top: 1rem;
     font-weight: 600;
-    color: #0d6efd;
+    color: vars.$recommendation-color;
   }
 
   .countdown-badge {

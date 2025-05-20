@@ -233,4 +233,10 @@ public Step ReadStepWithRecommendations(long stepId)
             .Include(s => s.Files)
             .FirstOrDefault(s => s.Id == stepId);
     }
+    
+    public void DeleteStep(Step step)
+    {
+        _context.Steps.Remove(step);
+        _context.SaveChanges();
+    }
 }
