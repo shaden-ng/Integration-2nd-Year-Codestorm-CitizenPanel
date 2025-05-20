@@ -672,7 +672,7 @@ public class DataSeeder
                                 ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
                                 Description = "Eenvoudige rekrutering via online kanalen.",
                                 EstimatedBudget = 500,
-                                PlatformFeatureLinks = "[]" // JSON array of links
+                                PlatformFeatureLinks = "[]" 
                             },
                             new ProcessPhase
                             {

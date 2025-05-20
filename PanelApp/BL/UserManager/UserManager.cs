@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.DAL.UserRepository;
@@ -73,5 +74,10 @@ public class UserManager: IUserManager
     public Admin GetCurrentAdmin()
     {
         return _userRepository.ReadCurrentAdmin(null);
+    }
+
+    public AdminPlatform GetAdminPlatform(long adminPlatformId)
+    {
+        return _userRepository.ReadAdminPlatform(adminPlatformId);
     }
 }

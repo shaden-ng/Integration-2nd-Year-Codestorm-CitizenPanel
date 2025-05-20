@@ -51,25 +51,42 @@
                         <span asp-validation-for="Logo" class="text-danger small"></span>
                     </div>
                 </div>
-                
+
                 <h3>Ideaalmodel</h3>
-                
-                <div class="mb-3 row">
-                    <label for="municipalities">Kies uw gemeente</label>
-                    <select name="municipalities" id="municipalities">
-                        @foreach (var option in dropdownOptions)
-                        {
-                            <option value="@option.Code">@option.Name</option>
-                        }
-                    </select>
+
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" for="municipalities">Kies uw gemeente</label>
+                    <div class="col-sm-9">
+                        <select name="municipalities" id="municipalities" class="form-control">
+                            @foreach (var option in dropdownOptions)
+                            {
+                                <option value="@option.Code">@option.Name</option>
+                            }
+                        </select>
+                    </div>
                 </div>
-                <div class="mb-3 row" id="submunicipalities">
-                    <!-- Submunicipalities go here as soon as something is selected from municipalities list -->
+
+                <div class="mb-4 row" id="submunicipalities">
+                    <div class="col-sm-3">
+                        <label class="col-form-label fw-bold" id="submunicipalitiesLabel" style="display: none;">Deelgemeentes</label>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="submunicipalitiesListContainer" class="bg-light p-3 border rounded" style="max-height: 250px; overflow-y: auto;">
+                            <!-- Submunicipalities (e.g., checkboxes like 'Antwerpen (Dg.)', 'Berchem (Antwerpen)', etc.) will be dynamically loaded here by JavaScript -->
+                            <em id="submunicipalitiesPlaceholder" class="form-text text-muted d-block text-center">Selecteer een gemeente hierboven om deelgemeentes te tonen.</em>
+                        </div>
+                    </div>
                 </div>
-                
-                <div id="ideal">
-                    <!-- Ideal model goes here -->
+
+                <div class="mb-4 row">
+                    <div class="col-sm-9 offset-sm-3">
+                        <div id="ideal">
+                            <!-- Ideal model goes here -->
+                        </div>
+                    </div>
                 </div>
+
+
 
                 <h3>Panel Criteria</h3>
 
@@ -102,6 +119,6 @@
 
 @section Scripts
 {
-    <script src="~/js/myPanel/myPanel.js"></script>
+    <script src="~/dist/myPanel.entry.js" type="module"></script>
     <script src="~/dist/criteria.entry.js" type="module"></script>
 }
