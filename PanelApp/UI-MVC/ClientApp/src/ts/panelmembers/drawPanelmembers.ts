@@ -16,6 +16,10 @@
                 })
                 
                 if (response.ok){
+                    //Parse return data
+                    const data = await response.json()
+                    console.log(data);
+                    fillMembersList(data)
                     console.log("Panel members drawn successfully");
                 }
                 else{
@@ -28,3 +32,20 @@
         });
     }
 });
+
+function fillMembersList(list){
+    const membersList = document.getElementById("drawnMembers")
+    list.forEach(member => {
+        console.log(member)
+        const nameField = document.createElement("p");
+        const ul = document.createElement("ul");
+        nameField.innerText=member.name;
+        member.characteristics.forEach(characteristic => {
+            const listEntry = document.createElement("li");
+            listEntry.innerText=characteristic;
+            ul.appendChild(listEntry);
+        });
+        membersList.appendChild(nameField);
+        membersList.appendChild(ul);
+    });
+}
