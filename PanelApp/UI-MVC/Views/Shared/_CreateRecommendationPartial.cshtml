@@ -33,14 +33,14 @@
             <div class="form-floating mb-3">
                 <div class="col-md-6">
                     <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label>
-                    <input type="date" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
+                    <input type="datetime-local" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
                 </div>
                 <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
                 <div class="col-md-6">
                     <label asp-for="Recommendations[0].Period.EndDate" class="form-label">Einddatum</label>
-                    <input type="date" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
+                    <input type="datetime-local" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
                 </div>
                 <span asp-validation-for="Recommendations[0].Period.EndDate" class="text-danger"></span>
             </div>
@@ -49,6 +49,7 @@
                     <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input"/>
                     <label asp-for="Recommendations[0].IsPublic" class="form-check-label">Publiek zichtbaar</label>
                 </div>
+                <small class="text-muted">Publieke posts zijn zichtbaar voor alle panelleden</small>
             </div>
         </div>
     </div>

@@ -2,7 +2,6 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
-using System.Runtime.InteropServices.JavaScript;
 using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.user;
