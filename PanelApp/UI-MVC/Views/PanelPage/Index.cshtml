@@ -6,7 +6,9 @@
     Layout = "_Layout";
 }
 
-@* tijdlijn requirement plaatsen? panelmanager en repo opkuisen later *@
+@* tijdlijn requirements plaatsen (bv tijd niet in het verleden)? panelmanager en repo opkuisen later *@
+@* tijdlijn en aanbevelingen kunnen door panelmembers ook gemaakt worden *@
+@* de aanbevelingen onderscheiden tussen => als niet uitgevoerd is dan aanbeveling uitzetten en dan status op niet uitgevoerd zetten, alsook zetten wanneer een aanbeveling begint *@
 
 <div class="container py-5">
     <input asp-for="Id" name="Id" value="@Model.Id" type="hidden"/>
@@ -87,10 +89,8 @@
                 </div>
             </div>
         </div>
-
-        <!-- Sidebar Column (Recommendations & Meetings) -->
+        
         <div class="col-lg-5 col-md-6">
-            <!-- Recommendations Section -->
             <div class="card shadow-sm rounded-4 border-0 mb-4">
                 <div class="card-header bg-light py-3 border-0">
                     <h3 class="h5 text-primary mb-0"><i class="bi bi-lightbulb me-2"></i>Aanbevelingen</h3>
@@ -170,11 +170,11 @@
 
     <div class="card shadow-sm rounded-4 border-0 mb-4 mb-md-5 mt-4">
         <div class="card-header bg-light py-3 border-0 d-flex align-items-center">
-            <h3 class="h5 text-primary mb-0"><i class="bi bi-clock-history me-2"></i>Timeline</h3>
+            <h3 class="h5 text-primary mb-0"><i class="bi bi-clock-history me-2"></i>Tijdlijn</h3>
             @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
             {
                 <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" class="btn btn-primary btn-sm ms-auto">
-                    <i class="bi bi-plus-circle me-1"></i> Create Timeline
+                    <i class="bi bi-plus-circle me-1"></i> Tijdlijn aanmaken
                 </a>
             }
         </div>
@@ -182,11 +182,11 @@
             @if (Model.Timeline != null)
             {
                 <div class="timeline position-relative ps-5 ms-3 border-start border-3 border-primary">
-                @if (User.IsInRole("organization"))
+                    @if (User.IsInRole("organization"))
                     {
                         <div class="d-flex justify-content-end mb-3">
                             <a asp-action="EditTimeline" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-pencil-square me-1"></i>Edit Timeline
+                                <i class="bi bi-pencil-square me-1"></i>Tijdlijn bewerken
                             </a>
                         </div>
                     }
@@ -206,10 +206,10 @@
                                     <p class="mb-2">@step.Description</p>
                                     <div class="d-flex gap-2 mt-2">
                                         <a asp-action="StepRecommendation" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
-                                            View Recommendations
+                                            Bekijk aanbevelingen
                                         </a>
                                         <a asp-action="StepFiles" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
-                                            View Files
+                                            Bekijk bestanden
                                         </a>
                                     </div>
                                 </div>
@@ -218,7 +218,7 @@
                     }
                     <div class="text-center mt-4">
                         <a asp-action="AddStepToTimeline" asp-controller="PanelPage" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-success rounded-pill px-4">
-                            <i class="bi bi-plus-circle me-2"></i>Add Step
+                            <i class="bi bi-plus-circle me-2"></i>Stap toevoegen
                         </a>
                     </div>
                 </div>
@@ -226,11 +226,12 @@
             else
             {
                 <div class="alert alert-info mb-0">
-                    <i class="bi bi-info-circle me-2"></i>No timeline available yet.
+                    <i class="bi bi-info-circle me-2"></i>Er is nog geen tijdlijn beschikbaar.
                 </div>
             }
         </div>
     </div>
+
 
     <!-- Discussion Forum Section (Full Width Below) -->
     <div class="row mt-5">

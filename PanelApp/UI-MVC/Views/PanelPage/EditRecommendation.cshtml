@@ -36,16 +36,16 @@
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label asp-for="Period.StartDate" class="form-label">Startdatum</label>
-                                <input asp-for="Period.StartDate" type="date" class="form-control" />
+                                <input asp-for="Period.StartDate" type="datetime-local" class="form-control" />
                                 <span asp-validation-for="Period.StartDate" class="text-danger"></span>
                             </div>
                             <div class="col-md-6">
                                 <label asp-for="Period.EndDate" class="form-label">Einddatum</label>
-                                <input asp-for="Period.EndDate" type="date" class="form-control" />
+                                <input asp-for="Period.EndDate" type="datetime-local" class="form-control" />
                                 <span asp-validation-for="Period.EndDate" class="text-danger"></span>
                             </div>
                         </div>
-
+                        
                         <div class="mb-4">
                             <div class="form-check form-switch">
                                 <input asp-for="IsPublic" class="form-check-input" type="checkbox" />
@@ -53,6 +53,19 @@
                             </div>
                             <small class="text-muted">Publieke aanbevelingen zijn zichtbaar voor alle panelleden</small>
                             <span asp-validation-for="IsPublic" class="text-danger small d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsExecuted" class="form-check-input" type="checkbox" />
+                                <label asp-for="IsExecuted" class="form-check-label">Aanbeveling uitgevoerd</label>
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <textarea asp-for="Explanation" class="form-control" placeholder="Uitleg" rows="6"></textarea>
+                            <label asp-for="Explanation">Uitleg over uitvoering</label>
+                            <span asp-validation-for="Explanation" class="text-danger"></span>
                         </div>
 
                         <div class="d-flex justify-content-end mt-4 pt-3 border-top">

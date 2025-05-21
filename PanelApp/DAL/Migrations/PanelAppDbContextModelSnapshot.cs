@@ -519,7 +519,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Meetings");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1445,7 +1445,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
                         .WithMany()
@@ -1491,7 +1491,7 @@ namespace PanelApp.DAL.Migrations
                         .WithMany()
                         .HasForeignKey("MeetingId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Result")
+                    b.HasOne("PanelApp.BL.Domain.meeting.RecommendationResult", "Result")
                         .WithMany()
                         .HasForeignKey("ResultId");
 
@@ -1561,11 +1561,11 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Recommendation")
+                    b.HasOne("PanelApp.BL.Domain.meeting.RecommendationResult", "RecommendationResult")
                         .WithMany("VoteOptions")
                         .HasForeignKey("RecommendationId");
 
-                    b.Navigation("Recommendation");
+                    b.Navigation("RecommendationResult");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.selection.Criteria", b =>
@@ -1908,7 +1908,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Files");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
                 {
                     b.Navigation("VoteOptions");
                 });
