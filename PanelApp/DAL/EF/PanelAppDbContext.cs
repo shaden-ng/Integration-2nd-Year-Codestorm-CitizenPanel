@@ -233,7 +233,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .IsRequired();
 
             // modelBuilder.Entity<Chart>()
-            //     .HasOne(c => c.Recommendation)
+            //     .HasOne(c => c.RecommendationResult)
             //     .WithOne(r => r.Chart)
             //     .HasForeignKey<Chart>(chart => chart.Id)
             //     .IsRequired();

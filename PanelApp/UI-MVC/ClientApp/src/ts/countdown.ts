@@ -84,7 +84,6 @@ document.addEventListener('DOMContentLoaded', initializeCountdownTimers);
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-        initializeCountdownTimers,
         RecommendationTimer
     };
 }
