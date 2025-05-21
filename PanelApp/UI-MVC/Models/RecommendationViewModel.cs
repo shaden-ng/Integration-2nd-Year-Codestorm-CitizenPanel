@@ -16,4 +16,6 @@ public class RecommendationViewModel
     public long PanelPageId { get; set; }
     public long PanelId { get; set; }
     public bool IsPublic { get; set; }
+    public bool IsExecuted { get; set; }
+    public string Explanation { get; set; }
 }

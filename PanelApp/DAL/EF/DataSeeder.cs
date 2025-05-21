@@ -242,7 +242,7 @@ public class DataSeeder
             PanelManager = saidOrganization
         };
         
-        // Recommendation recommendation1 = new Recommendation
+        // RecommendationResult recommendation1 = new RecommendationResult
         // {
         //     Title = "Aanbeveling voor duurzame energie",
         //     Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
