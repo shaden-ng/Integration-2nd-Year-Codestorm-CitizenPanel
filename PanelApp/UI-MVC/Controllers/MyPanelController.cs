@@ -66,8 +66,8 @@ public class MyPanelController : Controller
     }
 
     private string UploadFile(IFormFile file)
-    {
-        string fileName = "CodeStormLogo.png";
+    { //    "CodeStormLogo.png"
+        string fileName = "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
         if (file != null)
         {
             string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
@@ -86,7 +86,10 @@ public class MyPanelController : Controller
             {
                 file.CopyTo(fileStream);
             }
+            
         }
+        //return Path.Combine("/uploads", fileName);
+
         return fileName;
     }
 }
