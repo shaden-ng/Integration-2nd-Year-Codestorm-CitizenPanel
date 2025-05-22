@@ -327,56 +327,6 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
-    
-    [Authorize(Roles = "organization,panelmember")]
-    [HttpPost]
-    public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
-    {
-        var combinedContent = new StringBuilder();
-        var i = 0;
-        Meeting meeting = _meetingManager.GetMeeting(meetingId);
-        if (meeting.Files == null)
-        {
-            meeting.Files = new List<File>();
-        }
-        foreach (var file in files)
-        {
-            if (file.Length > 0)
-            {
-                Console.WriteLine(file.FileName);
-                i++;
-                using var reader = new StreamReader(file.OpenReadStream());
-                string content = await reader.ReadToEndAsync();
-                
-                //Turning files into strings for summarizing
-                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
-                combinedContent.AppendLine(content + "\n\n");
-                
-                //Saving files to a reports directory
-                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
-                if (!Directory.Exists(uploadDir))
-                {
-                    Directory.CreateDirectory(uploadDir);
-                }
-                string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-                string filePath = Path.Combine(uploadDir, fileName);
-                await using var fileStream = new FileStream(filePath, FileMode.Create);
-                await file.CopyToAsync(fileStream);
-                //Adding files to Meeting
-                File uploadedFile = new File
-                {
-                    Name = file.FileName,
-                    Path = "uploads/reports/" + fileName
-                };
-                meeting.Files.Add(uploadedFile);
-            }
-        }
-        //DISABLE THE SUMMARIZE WHEN TESTING.
-        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
-        _meetingManager.UpdateMeeting(meeting);
-        var panel = _meetingManager.GetPanelFromMeeting(meetingId);
-        return RedirectToAction("Index", new {panelId = panel.Id});
-    }
 
     [Authorize (Roles = "organization, panelmember")]
     [HttpGet]

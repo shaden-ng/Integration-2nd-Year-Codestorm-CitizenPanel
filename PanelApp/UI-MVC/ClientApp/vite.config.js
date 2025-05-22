@@ -29,6 +29,7 @@ export default defineConfig({
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
+                summary: resolve(__dirname, 'src/ts/panelPage/summary.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

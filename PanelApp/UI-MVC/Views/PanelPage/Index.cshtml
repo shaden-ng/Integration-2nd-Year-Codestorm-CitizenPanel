@@ -121,7 +121,7 @@
                         {
                             <div class="mb-3 p-3 border rounded-3 bg-light-subtle">
                                 <h4 class="h6 text-dark mb-2">Meeting Details</h4>
-                                <form asp-action="Upload" method="post" enctype="multipart/form-data" class="mb-2">
+                                <form asp-action="Upload" asp-controller="PanelPages" method="post" enctype="multipart/form-data" class="mb-2">
                                     <div class="mb-2">
                                         <label for="fileUpload-@meeting.Id" class="form-label small">Upload uw rapporten:</label>
                                         <input type="file" id="fileUpload-@meeting.Id" name="files" multiple accept=".txt,.doc,.pdf,.docx" class="form-control form-control-sm">
@@ -143,11 +143,14 @@
                                             </a>
                                         }
                                     </div>
+                                    <div id="summarize">Samenvatten</div>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(meeting.Summary))
                                 {
                                     <h5 class="h6 text-muted mt-2 mb-1 small">Samenvatting:</h5>
-                                    <p class="text-dark small mb-0">@meeting.Summary</p>
+                                    <div id="summaryField">
+                                        
+                                    </div>
                                 }
                             </div>
                             @if (Model.Panel.Meetings.Last() != meeting)
