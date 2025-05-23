@@ -129,9 +129,11 @@
                                     <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" type="submit">
                                         <i class="bi bi-upload me-1"></i>Uploaden
                                     </button>
-                                    <input type="hidden" name="meetingId" value="@meeting.Id"/>
+                                        <input type="hidden" name="meetingId" value="@meeting.Id"/>
                                 </form>
-                                @if (meeting.Files != null && meeting.Files.Any())
+                                @if (meeting.Files != null 
+                                     //&& meeting.Files.Any()
+                                    )
                                 {
                                     <h5 class="h6 text-muted mt-2 mb-1 small">Beschikbare rapporten:</h5>
                                     <div class="list-group list-group-flush list-group-sm">
@@ -143,13 +145,25 @@
                                             </a>
                                         }
                                     </div>
-                                    <div id="summarize">Samenvatten</div>
-                                }
-                                @if (!string.IsNullOrWhiteSpace(meeting.Summary))
-                                {
-                                    <h5 class="h6 text-muted mt-2 mb-1 small">Samenvatting:</h5>
                                     <div id="summaryField">
-                                        
+                                        @if (string.IsNullOrEmpty(meeting.Summary) 
+                                             //&& User.IsInRole("organization")
+                                            )
+                                        {
+                                            <button id = summarizeButton class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                                                <i class="bi-plus-square"></i>
+                                                Maak samenvatting
+                                                </button>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="h6 text-muted mt-2 mb-1 small">Samenvatting:</h5>
+                                            <button id="expandButton">
+                                                <i class="bi-plus-square"></i>
+                                                Uitklappen
+                                            </button>
+                                            <div id="summary"></div>
+                                        }
                                     </div>
                                 }
                             </div>
@@ -340,6 +354,7 @@
 
 @section Scripts
 {
+    <script src="~/dist/summary.entry.js" type="module"></script>
     <script src="~/dist/countdown.entry.js" type="module"></script>
     <script src="~/dist/recommendation.entry.js" type="module"></script>
     <script src="~/dist/votes.entry.js" type="module"></script>

@@ -239,4 +239,12 @@ public Step ReadStepWithRecommendations(long stepId)
         _context.Steps.Remove(step);
         _context.SaveChanges();
     }
+
+    public Meeting ReadMeetingWithFiles(long meetingId)
+    {
+        return _context.Meetings
+            .Include(m => m.Files)
+            .FirstOrDefault(m => m.Id == meetingId);
+    }
+
 }

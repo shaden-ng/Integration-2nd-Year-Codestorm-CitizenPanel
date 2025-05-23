@@ -351,4 +351,10 @@ public class MeetingManager : IMeetingManager
         var step = _meetingRepository.ReadStepWithRecommendations(stepId);
         _meetingRepository.DeleteStep(step);
     }
+
+    public Meeting GetMeetingWithFiles(long meetingId)
+    {
+        return _meetingRepository.ReadMeetingWithFiles(meetingId);
+    }
+
 }
