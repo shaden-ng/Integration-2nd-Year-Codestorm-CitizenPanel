@@ -61,7 +61,7 @@ public class MyPanelController : Controller
         var org = _manager.GetOrgByUsername(userEmail);
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(panel.Criterias, true); //TODO default waarde veranderen adhv hoe de gebruiker het wilt (crossed of niet)
         
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);
         return RedirectToAction("AddPanelPage", "PanelPage", new {panelId = addedPanel.Id});
     }
 
