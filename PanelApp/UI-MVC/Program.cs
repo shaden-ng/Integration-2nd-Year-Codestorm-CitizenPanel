@@ -36,6 +36,7 @@ using PanelApp.BL.AmbitionLevelManager;
 using PanelApp.BL.ProcessPhaseTypeManager;
 
 Env.Load();
+/*
 var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,8 +63,9 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 // // // // // // // //  // // //
     }
 }    
+*/
+var builder = WebApplication.CreateBuilder(args);
 
-/*
 // // // // // // // // Haal de connection string op uit de environment variable
              var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
                                      ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
@@ -76,7 +78,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
               });
 // // // // // // // //  // // //
             }
-   */
+   
 /*
  if(!string.IsNullOrEmpty(connectionString))
  {
@@ -134,7 +136,7 @@ builder.Services.AddControllersWithViews()
     });
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
-
+/*
 if (env == "Development")
 {
 
@@ -167,7 +169,30 @@ else
         options.Cookie.IsEssential = true;
     });
 }
+*/
 
+var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+// // // // // //
+var redis = ConnectionMultiplexer.Connect(redisConnection);
+// // // // // //
+// // // // // //
+// // // // // // // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
+builder.Services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
+    .SetApplicationName("BurgerPanelApp");
+// // // // // //
+// // // // // // // Redis cache gebruiken voor sessie-opslag
+builder.Services.AddStackExchangeRedisCache(options => { options.Configuration = redisConnection; });
+// // // // //
+// // // // // // Sessies correct configureren met Redis
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = ".BurgerPanel.Session";
+    options.IdleTimeout = TimeSpan.FromHours(1);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
 
@@ -222,12 +247,14 @@ using (var scope = app.Services.CreateScope())
    // if (isDbCreated)
   //  {
  // if (panelAppDbContext.CreateDatabase(dropDatabase:true))
+ /*
  if (env == "Development")
  {
      // Alleen lokaal gebruiken — verwijder en hercreëer database
      panelAppDbContext.Database.EnsureDeleted();
      panelAppDbContext.Database.EnsureCreated();
  } else
+ */
  {
      // In productie — enkel migraties toepassen
      panelAppDbContext.Database.Migrate();
@@ -266,7 +293,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-if (env != "Development")
+//if (env != "Development")
 {
     var client = StorageClient.Create(); // gebruikt automatisch GOOGLE_APPLICATION_CREDENTIALS
 }
