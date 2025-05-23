@@ -38,7 +38,7 @@ using PanelApp.BL.ProcessPhaseTypeManager;
 Env.Load();
 
 var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
-/*
+
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionStringg = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
@@ -63,8 +63,8 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
 // // // // // // // //  // // //
     }
 }  
-*/  
-
+ 
+/*
 var builder = WebApplication.CreateBuilder(args);
 
 // // // // // // // // Haal de connection string op uit de environment variable
@@ -79,7 +79,7 @@ var builder = WebApplication.CreateBuilder(args);
               });
 // // // // // // // //  // // //
             }
-   
+   */
 /*
  if(!string.IsNullOrEmpty(connectionString))
  {
