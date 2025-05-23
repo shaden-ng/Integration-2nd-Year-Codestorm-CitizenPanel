@@ -519,7 +519,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Meetings");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -531,6 +531,12 @@ namespace PanelApp.DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
+
+                    b.Property<string>("Explanation")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsExecuted")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("IsPublic")
                         .HasColumnType("boolean");
@@ -1445,7 +1451,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
                         .WithMany()
@@ -1491,7 +1497,7 @@ namespace PanelApp.DAL.Migrations
                         .WithMany()
                         .HasForeignKey("MeetingId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.RecommendationResult", "Result")
+                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Result")
                         .WithMany()
                         .HasForeignKey("ResultId");
 
@@ -1561,11 +1567,11 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.RecommendationResult", "RecommendationResult")
+                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Recommendation")
                         .WithMany("VoteOptions")
                         .HasForeignKey("RecommendationId");
 
-                    b.Navigation("RecommendationResult");
+                    b.Navigation("Recommendation");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.selection.Criteria", b =>
@@ -1908,7 +1914,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Files");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.RecommendationResult", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
                 {
                     b.Navigation("VoteOptions");
                 });
