@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Send vote to server
-            fetch('/api/votes', {
+            fetch('/api/PanelPages/Vote', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
