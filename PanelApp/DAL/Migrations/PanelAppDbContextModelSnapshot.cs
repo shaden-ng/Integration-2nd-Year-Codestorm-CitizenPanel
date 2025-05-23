@@ -3,7 +3,6 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using PanelApp.DAL.EF;
 
 #nullable disable
@@ -16,19 +15,15 @@ namespace PanelApp.DAL.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.13")
-                .HasAnnotation("Relational:MaxIdentifierLength", 63);
-
-            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.13");
 
             modelBuilder.Entity("CandidateCitizenCharacteristic", b =>
                 {
                     b.Property<long>("CandidatesId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("CharacteristicsId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("CandidatesId", "CharacteristicsId");
 
@@ -40,19 +35,19 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("NormalizedName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -67,19 +62,17 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ClaimType")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ClaimValue")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("RoleId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -91,54 +84,54 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("AccessFailedCount")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("NormalizedUserName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("PasswordHash")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("PhoneNumber")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("SecurityStamp")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -156,19 +149,17 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ClaimType")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ClaimValue")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -181,18 +172,18 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<string>("LoginProvider")
                         .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ProviderKey")
                         .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ProviderDisplayName")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("LoginProvider", "ProviderKey");
 
@@ -204,10 +195,10 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
                     b.Property<string>("UserId")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("RoleId")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("UserId", "RoleId");
 
@@ -219,73 +210,41 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
                     b.Property<string>("UserId")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("LoginProvider")
                         .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Value")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.HomePage.HomePageContent", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("ImagePath")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SectionContent")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
-
-                    b.Property<string>("SectionKey")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SectionTitle")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("HomePageContents");
-                });
-
             modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AccessCode", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("PanelPageId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("SecurityCode")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Url")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("Used")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -298,9 +257,7 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -311,42 +268,40 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("CitizenCharacteristicId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long>("InvitationAmount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("InvitationId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsPublic")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Logo")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("LotteryCategoryId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("PanelCriteriaId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("PanelManagerId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("Size")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -365,20 +320,18 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("InformationType")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("PanelId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -392,24 +345,22 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Content")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsPublic")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("PanelPageId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -422,18 +373,16 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("OrganizationId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("PanelId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("PanelMemberId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -444,41 +393,65 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Surveys");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Chart", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.HomePage.HomePageContent", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SectionContent")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SectionKey")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SectionTitle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HomePageContents");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Chart", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.ToTable("Charts");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.File", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.File", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("MeetingId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Path")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("StepId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -489,28 +462,26 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Files");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Meeting", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Meeting", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("MeetingDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("PanelId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Summary")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -519,47 +490,45 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Meetings");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Recommendation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(300)
-                        .HasColumnType("character varying(300)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Explanation")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsExecuted")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsPublic")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("MeetingId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("PanelPageId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("SelectedVoteOptionType")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("Status")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("StepId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -572,25 +541,23 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Recommendations");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Report", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Report", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("File")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("MeetingId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("ResultId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Text")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -601,22 +568,20 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Reports");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Step", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("TimelineId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -625,19 +590,17 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Steps");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Timeline", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("PanelPageId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -647,25 +610,23 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Timelines");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Vote", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Vote", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("Amount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("PanelMemberId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("VoteDetailType")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("VoteOptionId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -676,34 +637,32 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Votes");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.VoteOption", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("AgreeCount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("DisagreeCount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("NeutralCount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("OppositionCount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("RecommendationId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("SupporterCount")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("VoteOptionType")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -712,75 +671,69 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("VoteOptions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.CitizenCharacteristic", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.CitizenCharacteristic", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("CharacteristicKey")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("CharacteristicValue")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.ToTable("Characteristics");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Contact", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Contact", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(300)
-                        .HasColumnType("character varying(300)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Subject")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.ToTable("Contacts");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Criteria", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Criteria", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("AskCandidate")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("CandidateId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("CitizenCharacteristicId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("PanelCriteriaId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -793,32 +746,30 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Criteria");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Invitation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Invitation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("CandidateId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("PanelId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<byte[]>("QrCode")
-                        .HasColumnType("bytea");
+                        .HasColumnType("BLOB");
 
                     b.Property<string>("SecurityCode")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Url")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -829,32 +780,28 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Invitations");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Lottery", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Lottery", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.ToTable("Lotteries");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.PanelCriteria", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.PanelCriteria", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("Crossed")
-                        .HasColumnType("boolean");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -865,18 +812,16 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("MaxScore")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("MinScore")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -887,22 +832,23 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("CriteriaId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("QuestionId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Weight")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -913,28 +859,77 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("AnswerOptions");
                 });
 
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.PolicyResource", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SuitabilityFeedback")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UnsuitabilityFeedback")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PolicyResources");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.PolicyResourceRule", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AdviceIfConditionMet")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AdviceIfConditionNotMet")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("LeadsToUnsuitability")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("PolicyResourceId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RuleName")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolicyResourceId");
+
+                    b.ToTable("PolicyResourceRules");
+                });
+
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.ProcessPhase", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("AmbitionLevelId")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal>("EstimatedBudget")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("PlatformFeatureLinks")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("ProcessPhaseTypeId")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -949,15 +944,13 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("DisplayOrder")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -968,34 +961,17 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long?>("AdminId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
-                    b.Property<long?>("PanelId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long?>("QuizId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long?>("SurveyId")
-                        .HasColumnType("bigint");
+                    b.Property<long>("QuizId")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AdminId");
-
-                    b.HasIndex("PanelId");
-
                     b.HasIndex("QuizId");
-
-                    b.HasIndex("SurveyId");
 
                     b.ToTable("Questions");
                 });
@@ -1004,40 +980,64 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("TotalWeight")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
                     b.ToTable("Quizzes");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Admin", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.RuleCondition", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<long>("PolicyResourceRuleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RequiredAnswerValue")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolicyResourceRuleId");
+
+                    b.ToTable("RuleConditions");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Admin", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
 
                     b.Property<long>("AdminPlatformId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Gender")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Password")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -1046,34 +1046,32 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Admins");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Candidate", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Candidate", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("AccessCodeId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Gender")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Municipality")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Password")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -1082,83 +1080,41 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Candidates");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Organization", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.PanelMember", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("AdminPlatformId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("text");
-
-                    b.Property<string>("IdentityUserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("OrganizationName")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Password")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Population")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SubmancipalityAmount")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Username")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AdminPlatformId");
-
-                    b.ToTable("Organizations");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.user.PanelMember", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("AccessCodeId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Criteria")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Gender")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Municipality")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long?>("PanelId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Password")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<long>("SurveyId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Username")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -1171,47 +1127,81 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("PanelMembers");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.PlanningGroupMember", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.PlanningGroupMember", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Gender")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Password")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("PlanningRole")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.ToTable("PlanningGroupMembers");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.User", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Role.Organization", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<long>("AdminPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IdentityUserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OrganizationName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Population")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SubmancipalityAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Username")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminPlatformId");
+
+                    b.ToTable("Organizations");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.User.User", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("AdminPlatformId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -1224,18 +1214,16 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<long?>("ChartId")
-                        .HasColumnType("bigint");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Label")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.Property<double>("Value")
-                        .HasColumnType("double precision");
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
@@ -1248,21 +1236,19 @@ namespace PanelApp.DAL.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("Age")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("Gender")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("Region")
-                        .HasColumnType("integer");
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("RequiredAnswer")
-                        .HasColumnType("text");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -1271,13 +1257,13 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("CandidateCitizenCharacteristic", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.Candidate", null)
+                    b.HasOne("PanelApp.BL.Domain.User.Candidate", null)
                         .WithMany()
                         .HasForeignKey("CandidatesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PanelApp.BL.Domain.selection.CitizenCharacteristic", null)
+                    b.HasOne("PanelApp.BL.Domain.Selection.CitizenCharacteristic", null)
                         .WithMany()
                         .HasForeignKey("CharacteristicsId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1344,13 +1330,13 @@ namespace PanelApp.DAL.Migrations
                     b.OwnsOne("PanelApp.BL.Domain.Util.Period", "Period", b1 =>
                         {
                             b1.Property<long>("AccessCodeId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<DateTime>("EndDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.Property<DateTime>("StartDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("AccessCodeId");
 
@@ -1367,19 +1353,19 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Panel", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.selection.CitizenCharacteristic", "CitizenCharacteristic")
+                    b.HasOne("PanelApp.BL.Domain.Selection.CitizenCharacteristic", "CitizenCharacteristic")
                         .WithMany()
                         .HasForeignKey("CitizenCharacteristicId");
 
-                    b.HasOne("PanelApp.BL.Domain.util.LotteryCategory", "LotteryCategory")
+                    b.HasOne("PanelApp.BL.Domain.Util.LotteryCategory", "LotteryCategory")
                         .WithMany()
                         .HasForeignKey("LotteryCategoryId");
 
-                    b.HasOne("PanelApp.BL.Domain.selection.PanelCriteria", "PanelCriteria")
+                    b.HasOne("PanelApp.BL.Domain.Selection.PanelCriteria", "PanelCriteria")
                         .WithMany()
                         .HasForeignKey("PanelCriteriaId");
 
-                    b.HasOne("PanelApp.BL.Domain.user.Organization", "PanelManager")
+                    b.HasOne("PanelApp.BL.Domain.User.Role.Organization", "PanelManager")
                         .WithMany("Panels")
                         .HasForeignKey("PanelManagerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1416,7 +1402,7 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Survey", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.Organization", "Organization")
+                    b.HasOne("PanelApp.BL.Domain.User.Role.Organization", "Organization")
                         .WithMany("Surveys")
                         .HasForeignKey("OrganizationId");
 
@@ -1429,20 +1415,20 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.File", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.File", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Meeting", "Meeting")
                         .WithMany("Files")
                         .HasForeignKey("MeetingId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.Step", null)
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Step", null)
                         .WithMany("Files")
                         .HasForeignKey("StepId");
 
                     b.Navigation("Meeting");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Meeting", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Meeting", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", "Panel")
                         .WithMany("Meetings")
@@ -1451,9 +1437,9 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Recommendation", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Meeting", "Meeting")
                         .WithMany()
                         .HasForeignKey("MeetingId");
 
@@ -1461,20 +1447,20 @@ namespace PanelApp.DAL.Migrations
                         .WithMany("Recommendations")
                         .HasForeignKey("PanelPageId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.Step", null)
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Step", null)
                         .WithMany("Recommendations")
                         .HasForeignKey("StepId");
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.Period", "Period", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.Period", "Period", b1 =>
                         {
                             b1.Property<long>("RecommendationId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<DateTime>("EndDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.Property<DateTime>("StartDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("RecommendationId");
 
@@ -1491,13 +1477,13 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Period");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Report", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Report", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Meeting", "Meeting")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Meeting", "Meeting")
                         .WithMany()
                         .HasForeignKey("MeetingId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Result")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Recommendation", "Result")
                         .WithMany()
                         .HasForeignKey("ResultId");
 
@@ -1506,25 +1492,25 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Result");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Step", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Timeline", "Timeline")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Timeline", "Timeline")
                         .WithMany("Steps")
                         .HasForeignKey("TimelineId");
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.PeriodTimeline", "Period", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.PeriodTimeline", "Period", b1 =>
                         {
                             b1.Property<long>("StepId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<DateTime?>("EndDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.Property<long>("Id")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<DateTime?>("StartDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("StepId");
 
@@ -1539,24 +1525,24 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Timeline");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Timeline", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelPage")
                         .WithOne("Timeline")
-                        .HasForeignKey("PanelApp.BL.Domain.meeting.Timeline", "PanelPageId")
+                        .HasForeignKey("PanelApp.BL.Domain.Meeting.Timeline", "PanelPageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("PanelPage");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Vote", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Vote", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.PanelMember", "PanelMember")
+                    b.HasOne("PanelApp.BL.Domain.User.PanelMember", "PanelMember")
                         .WithMany("Votes")
                         .HasForeignKey("PanelMemberId");
 
-                    b.HasOne("PanelApp.BL.Domain.meeting.VoteOption", "VoteOption")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.VoteOption", "VoteOption")
                         .WithMany("Votes")
                         .HasForeignKey("VoteOptionId");
 
@@ -1565,35 +1551,35 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("VoteOption");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.VoteOption", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Recommendation", "Recommendation")
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Recommendation", "Recommendation")
                         .WithMany("VoteOptions")
                         .HasForeignKey("RecommendationId");
 
                     b.Navigation("Recommendation");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Criteria", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Criteria", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.Candidate", null)
+                    b.HasOne("PanelApp.BL.Domain.User.Candidate", null)
                         .WithMany("CandidateCriterias")
                         .HasForeignKey("CandidateId");
 
-                    b.HasOne("PanelApp.BL.Domain.selection.CitizenCharacteristic", "CitizenCharacteristic")
+                    b.HasOne("PanelApp.BL.Domain.Selection.CitizenCharacteristic", "CitizenCharacteristic")
                         .WithMany()
                         .HasForeignKey("CitizenCharacteristicId");
 
-                    b.HasOne("PanelApp.BL.Domain.selection.PanelCriteria", null)
+                    b.HasOne("PanelApp.BL.Domain.Selection.PanelCriteria", null)
                         .WithMany("Criterias")
                         .HasForeignKey("PanelCriteriaId");
 
                     b.Navigation("CitizenCharacteristic");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Invitation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Invitation", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.Candidate", "Candidate")
+                    b.HasOne("PanelApp.BL.Domain.User.Candidate", "Candidate")
                         .WithMany("Invitations")
                         .HasForeignKey("CandidateId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1605,16 +1591,16 @@ namespace PanelApp.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.Period", "Period", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.Period", "Period", b1 =>
                         {
                             b1.Property<long>("InvitationId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<DateTime>("EndDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.Property<DateTime>("StartDate")
-                                .HasColumnType("timestamp with time zone");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("InvitationId");
 
@@ -1633,13 +1619,24 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AnswerOption", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.selection.Criteria", null)
+                    b.HasOne("PanelApp.BL.Domain.Selection.Criteria", null)
                         .WithMany("AnswerOptions")
                         .HasForeignKey("CriteriaId");
 
                     b.HasOne("PanelApp.BL.Domain.Suggestion.Question", null)
                         .WithMany("Options")
                         .HasForeignKey("QuestionId");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.PolicyResourceRule", b =>
+                {
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.PolicyResource", "PolicyResource")
+                        .WithMany()
+                        .HasForeignKey("PolicyResourceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PolicyResource");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.ProcessPhase", b =>
@@ -1663,52 +1660,49 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Question", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.user.Admin", "Admin")
-                        .WithMany("Questions")
-                        .HasForeignKey("AdminId");
-
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", "Panel")
-                        .WithMany("Questions")
-                        .HasForeignKey("PanelId");
-
                     b.HasOne("PanelApp.BL.Domain.Suggestion.Quiz", "Quiz")
                         .WithMany("Questions")
-                        .HasForeignKey("QuizId");
-
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Survey", null)
-                        .WithMany("Questions")
-                        .HasForeignKey("SurveyId");
-
-                    b.Navigation("Admin");
-
-                    b.Navigation("Panel");
+                        .HasForeignKey("QuizId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Quiz");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Admin", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.RuleCondition", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.AdminPlatform", "AdminPlatform")
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.PolicyResourceRule", "PolicyResourceRule")
+                        .WithMany("Conditions")
+                        .HasForeignKey("PolicyResourceRuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PolicyResourceRule");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Admin", b =>
+                {
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.AdminPlatform", "AdminPlatform")
                         .WithMany("Admins")
                         .HasForeignKey("AdminPlatformId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.FullName", "Name", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.FullName", "Name", b1 =>
                         {
                             b1.Property<long>("AdminId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("FirstName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.Property<long>("Id")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("LastName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("AdminId");
 
@@ -1723,27 +1717,27 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Name");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Candidate", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Candidate", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.AccessCode", "AccessCode")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.AccessCode", "AccessCode")
                         .WithMany()
                         .HasForeignKey("AccessCodeId");
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.FullName", "Name", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.FullName", "Name", b1 =>
                         {
                             b1.Property<long>("CandidateId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("FirstName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.Property<long>("Id")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("LastName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("CandidateId");
 
@@ -1758,48 +1752,37 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Name");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Organization", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.PanelMember", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.AdminPlatform", "AdminPlatform")
-                        .WithMany("Organizations")
-                        .HasForeignKey("AdminPlatformId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("AdminPlatform");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.user.PanelMember", b =>
-                {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.AccessCode", "AccessCode")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.AccessCode", "AccessCode")
                         .WithMany("PanelMembers")
                         .HasForeignKey("AccessCodeId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", null)
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", null)
                         .WithMany("ReserveesList")
                         .HasForeignKey("PanelId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Survey", "Survey")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Survey", "Survey")
                         .WithMany("PanelMembers")
                         .HasForeignKey("SurveyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.FullName", "Name", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.FullName", "Name", b1 =>
                         {
                             b1.Property<long>("PanelMemberId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("FirstName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.Property<long>("Id")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("LastName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("PanelMemberId");
 
@@ -1816,23 +1799,23 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Survey");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.PlanningGroupMember", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.PlanningGroupMember", b =>
                 {
-                    b.OwnsOne("PanelApp.BL.Domain.util.FullName", "Name", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.FullName", "Name", b1 =>
                         {
                             b1.Property<long>("PlanningGroupMemberId")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("FirstName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.Property<long>("Id")
-                                .HasColumnType("bigint");
+                                .HasColumnType("INTEGER");
 
                             b1.Property<string>("LastName")
                                 .IsRequired()
-                                .HasColumnType("text");
+                                .HasColumnType("TEXT");
 
                             b1.HasKey("PlanningGroupMemberId");
 
@@ -1845,35 +1828,46 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Name");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.User", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Role.Organization", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.AdminPlatform", "AdminPlatform")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.AdminPlatform", "AdminPlatform")
+                        .WithMany("Organizations")
+                        .HasForeignKey("AdminPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AdminPlatform");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.User.User", b =>
+                {
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.AdminPlatform", "AdminPlatform")
                         .WithMany()
                         .HasForeignKey("AdminPlatformId");
 
                     b.Navigation("AdminPlatform");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.util.ChartDataItem", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Util.ChartDataItem", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.meeting.Chart", null)
+                    b.HasOne("PanelApp.BL.Domain.Meeting.Chart", null)
                         .WithMany("DataItems")
                         .HasForeignKey("ChartId");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.AccessCode", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AccessCode", b =>
                 {
                     b.Navigation("PanelMembers");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.AdminPlatform", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AdminPlatform", b =>
                 {
                     b.Navigation("Admins");
 
                     b.Navigation("Organizations");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Panel", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Panel", b =>
                 {
                     b.Navigation("Invitations");
 
@@ -1881,14 +1875,12 @@ namespace PanelApp.DAL.Migrations
 
                     b.Navigation("PanelPage");
 
-                    b.Navigation("Questions");
-
                     b.Navigation("ReserveesList");
 
                     b.Navigation("Surveys");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.PanelPage", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.PanelPage", b =>
                 {
                     b.Navigation("Posts");
 
@@ -1897,51 +1889,49 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Timeline");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Survey", b =>
                 {
                     b.Navigation("PanelMembers");
-
-                    b.Navigation("Questions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Chart", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Chart", b =>
                 {
                     b.Navigation("DataItems");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Meeting", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Meeting", b =>
                 {
                     b.Navigation("Files");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Recommendation", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Recommendation", b =>
                 {
                     b.Navigation("VoteOptions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Step", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Step", b =>
                 {
                     b.Navigation("Files");
 
                     b.Navigation("Recommendations");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.Timeline", b =>
                 {
                     b.Navigation("Steps");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.meeting.VoteOption", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Meeting.VoteOption", b =>
                 {
                     b.Navigation("Votes");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.Criteria", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.Criteria", b =>
                 {
                     b.Navigation("AnswerOptions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.selection.PanelCriteria", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Selection.PanelCriteria", b =>
                 {
                     b.Navigation("Criterias");
                 });
@@ -1949,6 +1939,11 @@ namespace PanelApp.DAL.Migrations
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AmbitionLevel", b =>
                 {
                     b.Navigation("PhaseDetails");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.PolicyResourceRule", b =>
+                {
+                    b.Navigation("Conditions");
                 });
 
             modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Question", b =>
@@ -1961,28 +1956,23 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Questions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Admin", b =>
-                {
-                    b.Navigation("Questions");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Candidate", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Candidate", b =>
                 {
                     b.Navigation("CandidateCriterias");
 
                     b.Navigation("Invitations");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.user.Organization", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.User.PanelMember", b =>
+                {
+                    b.Navigation("Votes");
+                });
+
+            modelBuilder.Entity("PanelApp.BL.Domain.User.Role.Organization", b =>
                 {
                     b.Navigation("Panels");
 
                     b.Navigation("Surveys");
-                });
-
-            modelBuilder.Entity("PanelApp.BL.Domain.user.PanelMember", b =>
-                {
-                    b.Navigation("Votes");
                 });
 #pragma warning restore 612, 618
         }
