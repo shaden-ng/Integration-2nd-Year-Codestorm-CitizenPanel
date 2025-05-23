@@ -66,30 +66,29 @@ public class MyPanelController : Controller
     }
 
     private string UploadFile(IFormFile file)
-    { //    "CodeStormLogo.png"
-        string fileName = "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
-        if (file != null)
+    {
+        if (file == null)
         {
-            string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-            
-            // Ensure the uploads directory exists
-            if (!Directory.Exists(uploadDir))
-            {
-                Directory.CreateDirectory(uploadDir);
-            }
-            
-            string fileExtension = Path.GetExtension(file.FileName);
-            fileName = Guid.NewGuid().ToString() + fileExtension; // Generate unique file name
-
-            string filePath = Path.Combine(uploadDir, fileName);
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                file.CopyTo(fileStream);
-            }
-            
+            // Fallback als geen bestand gekozen
+            return "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
         }
-        //return Path.Combine("/uploads", fileName);
 
-        return fileName;
+        string fileExtension = Path.GetExtension(file.FileName);
+        string fileName = $"{Guid.NewGuid()}{fileExtension}";
+
+        // ➕ Je kan ook lokaal opslaan als back-up of voor debug
+        string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+        if (!Directory.Exists(uploadDir))
+            Directory.CreateDirectory(uploadDir);
+
+        string filePath = Path.Combine(uploadDir, fileName);
+        using (var fileStream = new FileStream(filePath, FileMode.Create))
+        {
+            file.CopyTo(fileStream);
+        }
+
+        // 🔁 Stuur een publieke GCS-link terug (de app verwacht een URL)
+        return $"https://storage.googleapis.com/burgerpanel-bucket/{fileName}";
     }
+
 }
