@@ -1,10 +1,11 @@
 using System.Collections;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 using PanelApp.DAL.PanelRepository;
+using PanelApp.BL.Domain.User.Role;
 using SQLitePCL;
 
 namespace PanelApp.BL.PanelManager;

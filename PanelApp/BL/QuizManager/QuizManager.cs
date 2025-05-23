@@ -1,4 +1,4 @@
-﻿using PanelApp.BL.Domain.suggestion;
+﻿using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.QuizRepository;
 using PanelApp.DAL.AmbitionLevelRepository;
 
@@ -63,7 +63,21 @@ public class QuizManager : IQuizManager
         _quizRepository.DeleteQuestion(questionId);
     }
 
-    // Answer option management with business logic
+    public Quiz GetQuiz(long quizId)
+    {
+        var quiz = _quizRepository.ReadQuiz(quizId); 
+        if (quiz == null)
+        {
+            throw new KeyNotFoundException($"Quiz with ID {quizId} not found.");
+        }
+        return quiz;
+    }
+    
+    public IEnumerable<Quiz> GetAllQuizzes()
+    {
+        return _quizRepository.ReadAllQuizzes();
+    }
+
     public IEnumerable<AnswerOption> GetAllAnswerOptions()
     {
         return _quizRepository.ReadAllAnswerOptions();
@@ -142,7 +156,12 @@ public class QuizManager : IQuizManager
         }
         return options;
     }
-    
+
+    public IEnumerable<Question> GetQuestionsByQuizId(long quizId)
+    {
+        return _quizRepository.ReadQuestionsByQuizId(quizId);
+    }
+
     // New implementation for AmbitionLevel
     public AmbitionLevel GetSuggestedAmbitionLevel(int totalScore)
     {

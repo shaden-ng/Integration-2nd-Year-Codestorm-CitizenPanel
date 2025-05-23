@@ -1,6 +1,6 @@
-﻿using PanelApp.BL.Domain.suggestion;
+﻿using PanelApp.BL.Domain.Suggestion;
 
-namespace PanelApp.BL.Domain.selection;
+namespace PanelApp.BL.Domain.Selection;
 
 public class Criteria
 {

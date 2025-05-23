@@ -1,0 +1,222 @@
+@model PanelApp.UI.Web.Models.PolicyResourceRuleViewModel
+
+@{
+    ViewData["Title"] = "Create Rule";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Regel maken voor @Model.AvailablePolicyResources.FirstOrDefault()?.Name</h1>
+
+    <form asp-action="Create" method="post" id="ruleForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="PolicyResourceId" />
+        
+        <div class="form-group mb-3">
+            <label asp-for="RuleName" class="control-label"></label>
+            <input asp-for="RuleName" class="form-control" />
+            <span asp-validation-for="RuleName" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mb-3">
+            <div class="form-check">
+                <input asp-for="LeadsToUnsuitability" class="form-check-input" />
+                <label asp-for="LeadsToUnsuitability" class="form-check-label"></label>
+                <small class="form-text text-muted">Selecteer dit als het voldoen aan de voorwaarden ertoe leidt dat de beleidsresource ongeschikt is.</small>
+            </div>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label asp-for="AdviceIfConditionMet" class="control-label"></label>
+            <textarea asp-for="AdviceIfConditionMet" class="form-control" rows="3" placeholder="Advice to display when all rule conditions are met"></textarea>
+            <span asp-validation-for="AdviceIfConditionMet" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label asp-for="AdviceIfConditionNotMet" class="control-label"></label>
+            <textarea asp-for="AdviceIfConditionNotMet" class="form-control" rows="3" placeholder="Advice to display when rule conditions are not met (optional)"></textarea>
+            <span asp-validation-for="AdviceIfConditionNotMet" class="text-danger"></span>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Regelvoorwaarden</h5>
+                <button type="button" class="btn btn-sm btn-primary" id="addConditionBtn">Voorwaarde toevoegen</button>
+            </div>
+            <div class="card-body">
+                <div id="conditionsContainer">
+                    @if (Model.Conditions != null && Model.Conditions.Any())
+                    {
+                        for (int i = 0; i < Model.Conditions.Count; i++)
+                        {
+                            <div class="card mb-3 condition-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">Voorwaarde @(i + 1)</h6>
+                                        <button type="button" class="btn btn-sm btn-danger remove-condition">Verwijderen</button>
+                                    </div>
+                                    <input type="hidden" name="Conditions[@i].Id" value="@Model.Conditions[i].Id" />
+                                    
+                                    <div class="form-group mb-2">
+                                        <label>Vraag</label>                                       
+                                        <select class="form-control" name="Conditions[@i].QuestionId" required>
+                                            <option value="">-- Selecteer een vraag --</option>
+                                            @foreach (var question in Model.AvailableQuestions)
+                                            {
+                                                if (Model.Conditions[i].QuestionId == question.Id)
+                                                {
+                                                    <option value="@question.Id" selected>@question.Description</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@question.Id">@question.Description</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Vereiste antwoordwaarde</label>
+                                        <select class="form-control answer-select" name="Conditions[@i].RequiredAnswerValue" required>
+                                            <option value="">-- Selecteer een antwoord --</option>
+                                            @{
+                                                var selectedQuestion = Model.AvailableQuestions.FirstOrDefault(q => q.Id == Model.Conditions[i].QuestionId);
+                                                if (selectedQuestion != null && selectedQuestion.Options != null)
+                                                {
+                                                    foreach (var option in selectedQuestion.Options)
+                                                    {
+                                                        if (Model.Conditions[i].RequiredAnswerValue == option.Value)
+                                                        {
+                                                            <option value="@option.Value" selected>@option.Description (@option.Value)</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@option.Value">@option.Description (@option.Value)</option>
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                        <small class="form-text text-muted">Selecteer het antwoord dat moet voldoen aan deze voorwaarde.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                
+                @if (Model.Conditions == null || !Model.Conditions.Any())
+                {
+                    <div class="alert alert-info">
+                        Er zijn nog geen voorwaarden toegevoegd. Klik op 'Voorwaarde toevoegen' om te bepalen wanneer deze regel van toepassing moet zijn.
+                    </div>
+                }
+            </div>
+        </div>
+        
+        <div class="form-group mt-4">
+            <button type="submit" class="btn btn-primary">Creëren</button>
+            <a asp-action="Index" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-secondary">Terug naar lijst</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            let conditionCounter = @(Model.Conditions?.Count ?? 0);
+
+            // Function to update answer options based on selected question
+            function updateAnswerOptions(questionSelect) {
+                const questionId = $(questionSelect).val();
+                const answerSelect = $(questionSelect).closest('.card-body').find('.answer-select');
+
+                // Clear current options
+                answerSelect.empty();
+                answerSelect.append('<option value="">-- Selecteer een antwoord --</option>');
+
+                if (questionId) {
+                    // Get the options for this question from the server
+                    $.getJSON(`/Admin/GetQuestionOptions/${questionId}`, function(options) {
+                        if (options && options.length > 0) {
+                            options.forEach(option => {
+                                answerSelect.append(`<option value="${option.value}">${option.description} (${option.value})</option>`);
+                            });
+                        }
+                    });
+                }
+            }
+
+            // Handle question selection change for existing and future elements
+            $(document).on('change', '.question-select', function() {
+                updateAnswerOptions(this);
+            });
+
+            // Initialize answer dropdowns for existing conditions
+            $('.question-select').each(function() {
+                if ($(this).val()) {
+                    updateAnswerOptions(this);
+                }
+            });
+
+            // Add condition button handler with updated HTML template
+            $("#addConditionBtn").click(function() {
+                const conditionHtml = `
+            <div class="card mb-3 condition-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0">Voorwaarde ${conditionCounter + 1}</h6>
+                        <button type="button" class="btn btn-sm btn-danger remove-condition">Verwijderen</button>
+                    </div>
+                    <input type="hidden" name="Conditions[${conditionCounter}].Id" value="0" />
+                    
+                    <div class="form-group mb-2">
+                        <label>Vraag</label>
+                        <select class="form-control question-select" name="Conditions[${conditionCounter}].QuestionId" required>
+                            <option value="">-- Selecteer een vraag --</option>
+                            @foreach (var question in Model.AvailableQuestions)
+                {
+                    <option value="@question.Id">@question.Description</option>
+                }
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Vereiste antwoordwaarde</label>
+                        <select class="form-control answer-select" name="Conditions[${conditionCounter}].RequiredAnswerValue" required>
+                            <option value="">-- Selecteer een antwoord --</option>
+                        </select>
+                        <small class="form-text text-muted">Selecteer het antwoord dat moet voldoen aan deze voorwaarde.</small>
+                    </div>
+                </div>
+            </div>
+        `;
+
+                $("#conditionsContainer").append(conditionHtml);
+
+                // Remove the "no conditions" message if it exists
+                $("#conditionsContainer .alert-info").remove();
+
+                conditionCounter++;
+            });
+            
+            // Remove condition button handler (using event delegation for dynamically added elements)
+            $("#conditionsContainer").on("click", ".remove-condition", function() {
+                $(this).closest(".condition-card").remove();
+                
+                // Display the "no conditions" message if no conditions remain
+                if ($("#conditionsContainer .condition-card").length === 0) {
+                    $("#conditionsContainer").html('<div class="alert alert-info">No conditions added yet. Click "Add Condition" to define when this rule should apply.</div>');
+                }
+                
+                // Renumber the remaining conditions
+                $(".condition-card").each(function(index) {
+                    $(this).find("h6").text(`Condition ${index + 1}`);
+                });
+            });
+        });
+    </script>
+}
+

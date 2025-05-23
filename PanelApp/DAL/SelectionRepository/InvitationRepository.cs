@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.SelectionRepository;

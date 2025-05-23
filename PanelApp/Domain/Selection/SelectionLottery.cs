@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.CitizenPanel;
 
 namespace PanelApp.BL.Domain.selection;
 

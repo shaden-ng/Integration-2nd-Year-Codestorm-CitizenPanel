@@ -1,6 +1,6 @@
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
-using File = PanelApp.BL.Domain.meeting.File;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.DAL.MeetingRepository;
 

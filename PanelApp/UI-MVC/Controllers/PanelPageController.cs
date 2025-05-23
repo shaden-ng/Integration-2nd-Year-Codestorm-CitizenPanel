@@ -3,13 +3,13 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
 using PanelApp.UI.Web.Models;
-using File = PanelApp.BL.Domain.meeting.File;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -50,7 +50,6 @@ public class PanelPageController : Controller
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
-        return View(new NewPanelPageViewModel { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
     }
     
     [HttpGet]
@@ -410,69 +409,69 @@ public class PanelPageController : Controller
         return View(model);
     }
     
-   [HttpPost]
-[Authorize(Roles = "organization, admin")]
-public async Task<IActionResult> AddTimeline(TimelineViewModel model)
-{
-    var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
-    var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
-
-    if (model.Steps == null || !model.Steps.Any())
+    [HttpPost]
+    [Authorize(Roles = "organization, admin")]
+    public async Task<IActionResult> AddTimeline(TimelineViewModel model)
     {
-        ModelState.AddModelError("", "A timeline must have at least one step.");
-        _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
-        ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
-        return View(model);
-    }
-    
-    foreach (var stepVm in model.Steps)
-    {
-        var period = new PeriodTimeline
-        {
-            StartDate = stepVm.Period?.StartDate,
-            EndDate = stepVm.Period?.EndDate
-        };
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
+        var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
 
-        var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
-
-        if (stepVm.Recommendations != null)
+        if (model.Steps == null || !model.Steps.Any())
         {
-            foreach (var recommendationId in stepVm.Recommendations)
-            {
-                _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
-            }
+            ModelState.AddModelError("", "A timeline must have at least one step.");
+            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
+            ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
+            return View(model);
         }
         
-        if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+        foreach (var stepVm in model.Steps)
         {
-            foreach (var file in stepVm.UploadedFiles)
+            var period = new PeriodTimeline
             {
-                if (file.Length > 0)
+                StartDate = stepVm.Period?.StartDate,
+                EndDate = stepVm.Period?.EndDate
+            };
+
+            var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
+
+            if (stepVm.Recommendations != null)
+            {
+                foreach (var recommendationId in stepVm.Recommendations)
                 {
-                    string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/stepfiles");
-                    if (!Directory.Exists(uploadDir))
-                        Directory.CreateDirectory(uploadDir);
-
-                    string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-                    string filePath = Path.Combine(uploadDir, fileName);
-
-                    using var fileStream = new FileStream(filePath, FileMode.Create);
-                    await file.CopyToAsync(fileStream);
-
-                    var uploadedFile = new File
+                    _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
+                }
+            }
+            
+            if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+            {
+                foreach (var file in stepVm.UploadedFiles)
+                {
+                    if (file.Length > 0)
                     {
-                        Name = file.FileName,
-                        Path = "uploads/stepfiles/" + fileName
-                    };
+                        string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/stepfiles");
+                        if (!Directory.Exists(uploadDir))
+                            Directory.CreateDirectory(uploadDir);
 
-                    _meetingManager.AddFileToStep(step.Id, uploadedFile);
+                        string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                        string filePath = Path.Combine(uploadDir, fileName);
+
+                        using var fileStream = new FileStream(filePath, FileMode.Create);
+                        await file.CopyToAsync(fileStream);
+
+                        var uploadedFile = new File
+                        {
+                            Name = file.FileName,
+                            Path = "uploads/stepfiles/" + fileName
+                        };
+
+                        _meetingManager.AddFileToStep(step.Id, uploadedFile);
+                    }
                 }
             }
         }
-    }
 
-    return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
-}
+        return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
+    }
     
     [HttpGet]
     public IActionResult StepRecommendation(long stepId)

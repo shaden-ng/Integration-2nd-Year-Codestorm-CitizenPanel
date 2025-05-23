@@ -1,8 +1,8 @@
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.user;
+namespace PanelApp.BL.Domain.User;
 
 public class PanelMember : IAccountDetails
 {

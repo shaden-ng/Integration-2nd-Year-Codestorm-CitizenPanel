@@ -1,6 +1,4 @@
-﻿using PanelApp.BL.Domain.user;
-
-namespace PanelApp.BL.Domain.selection;
+﻿namespace PanelApp.BL.Domain.Selection;
 
 public class CandidateCriteria
 {

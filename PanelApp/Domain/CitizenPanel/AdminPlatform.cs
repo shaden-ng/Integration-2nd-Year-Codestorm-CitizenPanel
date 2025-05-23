@@ -1,7 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.User.Role;
 
-namespace PanelApp.BL.Domain.citizenPanel;
+namespace PanelApp.BL.Domain.CitizenPanel;
 
 public class AdminPlatform
 {

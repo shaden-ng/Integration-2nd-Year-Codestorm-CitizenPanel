@@ -1,6 +1,6 @@
-﻿using PanelApp.BL.Domain.util;
+﻿using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.user;
+namespace PanelApp.BL.Domain.User;
 
 public interface IAccountDetails
 {

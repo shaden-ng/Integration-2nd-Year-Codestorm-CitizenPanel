@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.UI.Web.Models;
 
@@ -9,6 +9,7 @@ public class QuestionAdminViewModel
     
     [Required(ErrorMessage = "Description is required")]
     public string Description { get; set; }
+    public long QuizId { get; set; }
     
     public List<AnswerOptionViewModel> Options { get; set; } = new();
 }
@@ -28,6 +29,14 @@ public class AnswerOptionViewModel
 public class QuestionListViewModel
 {
     public IEnumerable<Question> Questions { get; set; }
-    public string? SuccessMessage { get; set; }
-    public string? ErrorMessage { get; set; }
+    public string SuccessMessage { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+public class QuizListModel
+{
+    public IEnumerable<Quiz> Quizzes { get; set; }
+    public string SearchTerm { get; set; }
+    public string SuccessMessage { get; set; }
+    public string ErrorMessage { get; set; }
 }

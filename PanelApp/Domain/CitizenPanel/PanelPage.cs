@@ -1,9 +1,8 @@
-using System.Collections;
-using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.citizenPanel;
+namespace PanelApp.BL.Domain.CitizenPanel;
 
 public class PanelPage
 {

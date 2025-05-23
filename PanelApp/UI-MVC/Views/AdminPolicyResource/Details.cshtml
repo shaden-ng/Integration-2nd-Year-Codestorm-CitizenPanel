@@ -1,0 +1,36 @@
+@model PanelApp.BL.Domain.Suggestion.PolicyResource
+
+@{
+    ViewData["Title"] = "Beleidsmiddel Details";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Beleidsmiddel Details</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>@Model.Name</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Naam</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Beschrijving</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Feedback over geschiktheid</dt>
+                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.SuitabilityFeedback) ? "-" : Model.SuitabilityFeedback)</dd>
+
+                <dt class="col-sm-3">Feedback over ongeschiktheid</dt>
+                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.UnsuitabilityFeedback) ? "-" : Model.UnsuitabilityFeedback)</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Bewerk</a>
+            <a asp-action="Index" class="btn btn-secondary">Terug naar lijst</a>
+            <a asp-controller="AdminPolicyResourceRule" asp-action="Index" asp-route-policyResourceId="@Model.Id" class="btn btn-info">Regels beheren</a>
+        </div>
+    </div>
+</div>

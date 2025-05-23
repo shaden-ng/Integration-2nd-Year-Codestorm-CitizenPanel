@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.UI.Web.Models;
 

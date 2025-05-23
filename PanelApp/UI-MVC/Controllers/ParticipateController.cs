@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.UserManager;

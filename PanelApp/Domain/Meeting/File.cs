@@ -1,4 +1,4 @@
-namespace PanelApp.BL.Domain.meeting;
+namespace PanelApp.BL.Domain.Meeting;
 
 public class File
 {

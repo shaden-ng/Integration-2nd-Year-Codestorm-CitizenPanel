@@ -267,7 +267,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("HomePageContents");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.AccessCode", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AccessCode", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -294,7 +294,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("AccessCodes");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.AdminPlatform", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AdminPlatform", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -307,7 +307,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("AdminPlatform");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Panel", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Panel", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -361,7 +361,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Panels");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.PanelPage", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.PanelPage", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -388,7 +388,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("PanelPages");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Post", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Post", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -418,7 +418,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Posts");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Survey", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -855,7 +855,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("PanelCriteria");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.AmbitionLevel", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AmbitionLevel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -877,7 +877,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("AmbitionLevels");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.AnswerOption", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AnswerOption", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -907,7 +907,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("AnswerOptions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.ProcessPhase", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.ProcessPhase", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -939,7 +939,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("ProcessPhaseDetails");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.ProcessPhaseType", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.ProcessPhaseType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -958,7 +958,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("ProcessPhaseTypes");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.Question", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Question", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -994,7 +994,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Questions");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.Quiz", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Quiz", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1214,7 +1214,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.util.ChartDataItem", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Util.ChartDataItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1238,7 +1238,7 @@ namespace PanelApp.DAL.Migrations
                     b.ToTable("ChartDataItems");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.util.LotteryCategory", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Util.LotteryCategory", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1329,13 +1329,13 @@ namespace PanelApp.DAL.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.AccessCode", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.AccessCode", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelPage")
                         .WithMany()
                         .HasForeignKey("PanelPageId");
 
-                    b.OwnsOne("PanelApp.BL.Domain.util.Period", "Period", b1 =>
+                    b.OwnsOne("PanelApp.BL.Domain.Util.Period", "Period", b1 =>
                         {
                             b1.Property<long>("AccessCodeId")
                                 .HasColumnType("bigint");
@@ -1359,7 +1359,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Period");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Panel", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Panel", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.selection.CitizenCharacteristic", "CitizenCharacteristic")
                         .WithMany()
@@ -1388,18 +1388,18 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("PanelManager");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.PanelPage", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.PanelPage", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", "Panel")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", "Panel")
                         .WithOne("PanelPage")
-                        .HasForeignKey("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelId");
+                        .HasForeignKey("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelId");
 
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Post", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Post", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelPage")
                         .WithMany("Posts")
                         .HasForeignKey("PanelPageId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1408,13 +1408,13 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("PanelPage");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.citizenPanel.Survey", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.CitizenPanel.Survey", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.user.Organization", "Organization")
                         .WithMany("Surveys")
                         .HasForeignKey("OrganizationId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", "Panel")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", "Panel")
                         .WithMany("Surveys")
                         .HasForeignKey("PanelId");
 
@@ -1438,7 +1438,7 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Meeting", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", "Panel")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", "Panel")
                         .WithMany("Meetings")
                         .HasForeignKey("PanelId");
 
@@ -1451,7 +1451,7 @@ namespace PanelApp.DAL.Migrations
                         .WithMany()
                         .HasForeignKey("MeetingId");
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelPage")
                         .WithMany("Recommendations")
                         .HasForeignKey("PanelPageId");
 
@@ -1535,7 +1535,7 @@ namespace PanelApp.DAL.Migrations
 
             modelBuilder.Entity("PanelApp.BL.Domain.meeting.Timeline", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.PanelPage", "PanelPage")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.PanelPage", "PanelPage")
                         .WithOne("Timeline")
                         .HasForeignKey("PanelApp.BL.Domain.meeting.Timeline", "PanelPageId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1593,7 +1593,7 @@ namespace PanelApp.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PanelApp.BL.Domain.citizenPanel.Panel", "Panel")
+                    b.HasOne("PanelApp.BL.Domain.CitizenPanel.Panel", "Panel")
                         .WithMany("Invitations")
                         .HasForeignKey("PanelId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1625,26 +1625,26 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Period");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.AnswerOption", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AnswerOption", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.selection.Criteria", null)
                         .WithMany("AnswerOptions")
                         .HasForeignKey("CriteriaId");
 
-                    b.HasOne("PanelApp.BL.Domain.suggestion.Question", null)
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.Question", null)
                         .WithMany("Options")
                         .HasForeignKey("QuestionId");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.ProcessPhase", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.ProcessPhase", b =>
                 {
-                    b.HasOne("PanelApp.BL.Domain.suggestion.AmbitionLevel", "AmbitionLevel")
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.AmbitionLevel", "AmbitionLevel")
                         .WithMany("PhaseDetails")
                         .HasForeignKey("AmbitionLevelId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PanelApp.BL.Domain.suggestion.ProcessPhaseType", "ProcessPhaseType")
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.ProcessPhaseType", "ProcessPhaseType")
                         .WithMany()
                         .HasForeignKey("ProcessPhaseTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1655,7 +1655,7 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("ProcessPhaseType");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.Question", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Question", b =>
                 {
                     b.HasOne("PanelApp.BL.Domain.user.Admin", "Admin")
                         .WithMany("Questions")
@@ -1665,7 +1665,7 @@ namespace PanelApp.DAL.Migrations
                         .WithMany("Questions")
                         .HasForeignKey("PanelId");
 
-                    b.HasOne("PanelApp.BL.Domain.suggestion.Quiz", "Quiz")
+                    b.HasOne("PanelApp.BL.Domain.Suggestion.Quiz", "Quiz")
                         .WithMany("Questions")
                         .HasForeignKey("QuizId");
 
@@ -1940,17 +1940,17 @@ namespace PanelApp.DAL.Migrations
                     b.Navigation("Criterias");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.AmbitionLevel", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.AmbitionLevel", b =>
                 {
                     b.Navigation("PhaseDetails");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.Question", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Question", b =>
                 {
                     b.Navigation("Options");
                 });
 
-            modelBuilder.Entity("PanelApp.BL.Domain.suggestion.Quiz", b =>
+            modelBuilder.Entity("PanelApp.BL.Domain.Suggestion.Quiz", b =>
                 {
                     b.Navigation("Questions");
                 });

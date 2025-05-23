@@ -1,8 +1,8 @@
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
-using File = PanelApp.BL.Domain.meeting.File;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.BL.MeetingManager;
 

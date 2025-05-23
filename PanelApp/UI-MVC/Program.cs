@@ -33,7 +33,9 @@ using PanelApp.BL.lotteryManager;
 using PanelApp.DAL.ProcessPhaseTypeRepository;
 using PanelApp.DAL.AmbitionLevelRepository;
 using PanelApp.BL.AmbitionLevelManager;
+using PanelApp.BL.ExplorationManager;
 using PanelApp.BL.ProcessPhaseTypeManager;
+using PanelApp.DAL.ExplorationRepository;
 
 Env.Load();
 
@@ -101,6 +103,8 @@ builder.Services.AddScoped<IAmbitionLevelRepository, AmbitionLevelRepository>();
 builder.Services.AddScoped<IProcessPhaseTypeRepository, ProcessPhaseTypeRepository>();
 builder.Services.AddScoped<IAmbitionLevelManager, AmbitionLevelManager>();
 builder.Services.AddScoped<IProcessPhaseTypeManager, ProcessPhaseTypeManager>();
+builder.Services.AddScoped<IExplorationRepository, ExplorationRepository>();
+builder.Services.AddScoped<IExplorationManager, ExplorationManager>();
 
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()

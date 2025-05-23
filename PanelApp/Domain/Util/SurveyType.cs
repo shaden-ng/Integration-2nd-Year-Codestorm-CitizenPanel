@@ -1,4 +1,4 @@
-namespace PanelApp.BL.Domain.util;
+namespace PanelApp.BL.Domain.Util;
 
 public enum SurveyType
 {

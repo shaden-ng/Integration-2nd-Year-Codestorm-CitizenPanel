@@ -1,0 +1,37 @@
+@model PanelApp.BL.Domain.Suggestion.PolicyResource
+
+@{
+    ViewData["Title"] = "Beleidsmiddel verwijderen";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Beleidsmiddel verwijderen</h1>
+    
+    <div class="alert alert-danger">
+        <h3>Weet u zeker dat u deze beleidsmiddel wilt verwijderen?</h3>
+        <p>Deze actie kan niet ongedaan worden gemaakt. Als u deze beleidsmiddel verwijdert, worden ook alle bijbehorende regels verwijderd.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>@Model.Name</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Naam</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Beschrijving</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Verwijderen</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuleren</a>
+            </form>
+        </div>
+    </div>
+</div>

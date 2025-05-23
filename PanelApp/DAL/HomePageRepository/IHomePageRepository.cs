@@ -1,5 +1,5 @@
 ﻿using PanelApp.BL.Domain.HomePage;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
 
 namespace PanelApp.DAL.HomePageRepository;
 
