@@ -95,6 +95,26 @@
                                         </ul>
                                     }
                                 </div>
+                                
+                                @if (recommendation.IsExecuted)
+                                {
+                                    <div class="alert alert-success mt-2">
+                                        <i class="bi bi-check-circle-fill me-2"></i>
+                                        <strong>Deze aanbeveling is uitgevoerd.</strong>
+                                        @if (!string.IsNullOrEmpty(recommendation.Explanation))
+                                        {
+                                            <div class="mt-1">@recommendation.Explanation</div>
+                                        }
+                                    </div>
+                                }
+                                else if (!string.IsNullOrEmpty(recommendation.Explanation))
+                                {
+                                    <div class="alert alert-info mt-2">
+                                        <i class="bi bi-info-circle-fill me-2"></i>
+                                        <strong>Niet uitgevoerd:</strong>
+                                        <div class="mt-1">@recommendation.Explanation</div>
+                                    </div>
+                                }
                                 <a href="@Url.Action("EditRecommendation", "PanelPage", new { id = recommendation.Id })"
                                    class="btn btn-outline-primary">
                                     <i class="bi bi-pencil"></i> Bewerken

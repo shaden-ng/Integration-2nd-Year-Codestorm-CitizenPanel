@@ -49,7 +49,8 @@ public class PanelRepository: IPanelRepository
 
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage()
     {
-        return _context.Panels.Include(p => p.PanelPage).ToList();
+        return _context.Panels
+            .Include(p => p.PanelPage).ToList();
     }
     
     

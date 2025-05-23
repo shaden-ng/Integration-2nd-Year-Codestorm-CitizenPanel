@@ -244,6 +244,30 @@ public class DataSeeder
             PanelManager = saidOrganization
         };
         
+        // RecommendationResult recommendation1 = new RecommendationResult
+        // {
+        //     Title = "Aanbeveling voor duurzame energie",
+        //     Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
+        //     Status = Status.ACTIVE,
+        //     SelectedVoteOptionType = VoteOptionType.OPINION, 
+        //     Period = new Period
+        //     {
+        //         StartDate = DateTime.UtcNow,
+        //         EndDate = DateTime.UtcNow.AddDays(7)
+        //     },
+        //     VoteOptions = new List<VoteOption>
+        //     {
+        //         new VoteOption
+        //         {
+        //             VoteOptionType = VoteOptionType.OPINION,
+        //             AgreeCount = 0,
+        //             DisagreeCount = 0,
+        //             NeutralCount = 0
+        //         }
+        //     }
+        // };
+        
+        // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
         var informationTypes = new[]
@@ -275,6 +299,8 @@ public class DataSeeder
 
             panelPages.Add(panelPage);
         }
+
+        // panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
         context.SaveChanges(); // ✅ Save to get PanelPage IDs
@@ -444,6 +470,41 @@ public class DataSeeder
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
         
+        //Seeding to test lottery
+        // context.Candidates.AddRange(
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { female, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { female, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic>{female, driver}
+        //     },
+        //     new Candidate
+        //     {
+        //         Characteristics = new List<CitizenCharacteristic>{female, biker}
+        //     });
+        
         context.SaveChanges();
 
         /*
@@ -517,6 +578,7 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
+                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow.AddMonths(-2),
@@ -680,7 +742,7 @@ public class DataSeeder
                     {
                         Name = "Basis Participatie",
                         MinScore = 0,
-                        MaxScore = 10, // Adjusted for Quiz2 max score of 30 (e.g., 0-10)
+                        MaxScore = 20,
                         PhaseDetails = new List<ProcessPhase>
                         {
                             new ProcessPhase
@@ -702,8 +764,8 @@ public class DataSeeder
                     new AmbitionLevel
                     {
                         Name = "Gemiddelde Participatie",
-                        MinScore = 11, // Adjusted (e.g., 11-20)
-                        MaxScore = 20, // Adjusted
+                        MinScore = 21,
+                        MaxScore = 40,
                         PhaseDetails = new List<ProcessPhase>
                         {
                             new ProcessPhase
@@ -732,8 +794,8 @@ public class DataSeeder
                     new AmbitionLevel
                     {
                         Name = "Uitgebreide Participatie",
-                        MinScore = 21, // Adjusted (e.g., 21-30)
-                        MaxScore = 30, // Adjusted (max score from Quiz2's new questions: 10+10+10=30)
+                        MinScore = 41,
+                        MaxScore = 60, // Assuming max score from two questions (30+35=65) can be higher
                         PhaseDetails = new List<ProcessPhase>
                         {
                             new ProcessPhase

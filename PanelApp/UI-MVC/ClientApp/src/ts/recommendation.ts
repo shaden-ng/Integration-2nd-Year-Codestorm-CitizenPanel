@@ -41,12 +41,12 @@ function addRecommendation(): void {
         <div class="form-floating mb-3">
             <div class="col-md-6">
                 <label class="form-label">Startdatum</label>
-                <input type="date" name="Recommendations[${recommendationIndex}].Period.StartDate" class="form-control" />
+                <input type="datetime-local" name="Recommendations[${recommendationIndex}].Period.StartDate" class="form-control" />
                 <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Period.StartDate" data-valmsg-replace="true"></span>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Einddatum</label>
-                <input type="date" name="Recommendations[${recommendationIndex}].Period.EndDate" class="form-control" />
+                <input type="datetime-local" name="Recommendations[${recommendationIndex}].Period.EndDate" class="form-control" />
                 <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Period.EndDate" data-valmsg-replace="true"></span>
             </div>
         </div>

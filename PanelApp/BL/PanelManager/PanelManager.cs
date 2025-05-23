@@ -31,7 +31,7 @@ public class PanelManager: IPanelManager
                 PanelCriteria = panelCriteria
             };
             //TODO validation
-
+            
             _repository.CreatePanel(panel);
         return panel;
     }

@@ -92,15 +92,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         base.OnModelCreating(modelBuilder);
         
         
-        // Check de gebruikte provider
-        /*if (Database.IsNpgsql())
-        {
-            modelBuilder.Entity<Invitation>(entity =>
-            {
-                entity.Property(e => e.QrCode)
-                    .HasColumnType("bytea");
-            });
-        }*/
+      
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()
@@ -233,7 +225,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .IsRequired();
 
             // modelBuilder.Entity<Chart>()
-            //     .HasOne(c => c.Recommendation)
+            //     .HasOne(c => c.RecommendationResult)
             //     .WithOne(r => r.Chart)
             //     .HasForeignKey<Chart>(chart => chart.Id)
             //     .IsRequired();

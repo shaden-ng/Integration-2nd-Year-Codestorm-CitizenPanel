@@ -62,7 +62,8 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.PanelPages
             .Include(pp => pp.Recommendations)
-            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
+            .ThenInclude(r => r.VoteOptions)
+            .Include(pp => pp.Panel)
             .Include(pp=> pp.Panel.Meetings)
             .ThenInclude(m=> m.Files)
             .Include(pp => pp.Posts)
@@ -134,7 +135,7 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Meetings
             .Include(m => m.Panel)
-            //.ThenInclude(p => p.PanelPage)
+            // .ThenInclude(p => p.PanelPage)
             .FirstOrDefault(m => m.Id == id);
     }
 
@@ -180,7 +181,7 @@ public Step ReadStepWithRecommendations(long stepId)
         .Include(s => s.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .ThenInclude(v => v.Votes)
-        .FirstOrDefault(s => s.Id == stepId);
+        .SingleOrDefault(s => s.Id == stepId);
 }
 
 //manager?
@@ -207,17 +208,12 @@ public Step ReadStepWithRecommendations(long stepId)
         return timeline;
     }
     
-    public void DeleteTimeline(Timeline timeline)
-    {
-        _context.Timelines.Remove(timeline);
-        _context.SaveChanges();
-    }
-    
     public void UpdateStep(Step step)
     {
         _context.Steps.Update(step);
         _context.SaveChanges();
     }
+    
     //ander manier zoeken
     public void CreateFileToStep(long stepId, File file)
     {

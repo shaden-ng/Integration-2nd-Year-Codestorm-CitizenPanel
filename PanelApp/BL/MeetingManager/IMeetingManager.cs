@@ -13,7 +13,7 @@ public interface IMeetingManager
         bool isPublic);
     public void DeleteRecommendation(long id);
     public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
-        PanelPage panelPage, Period period, bool isPublic);
+        PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation);
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
     PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id); //I'm leaving it here but ????
@@ -30,7 +30,7 @@ public interface IMeetingManager
     public void DeleteVoteOption(long id);
     public void UpdateMeetingSummary(long meetingId, string summary);
     public Task<String> SummarizeTextFilesWithAi(string textToSummarize);
-    public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation);
+    public PanelPage AddPanelPage(long panelId, Status status);
     public Panel GetPanelFromMeeting(long meetingId);
     public Meeting GetMeeting(long meetingId);
     public Timeline AddTimeline(long panelPageId, string title, List<Step> steps);

@@ -39,23 +39,52 @@ using PanelApp.DAL.ExplorationRepository;
 
 Env.Load();
 
+var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+
+var connectionStringg = builder.Configuration.GetConnectionString("PanelAppDbContextConnection") ?? throw new InvalidOperationException("Connection string 'PanelAppDbContextConnection' not found.");
+
+if (env == "Development" && !string.IsNullOrEmpty(connectionStringg))
+{
+builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+{
+    dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
+});
+}else
+{
+    var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                           ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+    if (!string.IsNullOrEmpty(connectionString))
+    {
+// // // // // // // //  //  //Configureer de database met PostgreSQL
+        builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+        {
+            dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+        });
+// // // // // // // //  // // //
+    }
+    var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
+    
+}  
+ 
+/*
+var builder = WebApplication.CreateBuilder(args);
 
 // // // // // // // // Haal de connection string op uit de environment variable
-//             var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-//                                     ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-//      if (!string.IsNullOrEmpty(connectionString))
-//            {
+             var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+                                     ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
+      if (!string.IsNullOrEmpty(connectionString))
+            {
 // // // // // // // //  //  //Configureer de database met PostgreSQL
-//               builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-//             {
-//                     dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-//              });
+               builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
+            {
+                     dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
+              });
 // // // // // // // //  // // //
-//            }
-   
-
+            }
+   */
+/*
  if(!string.IsNullOrEmpty(connectionString))
  {
     // Add services to the container.
@@ -64,7 +93,7 @@ var connectionString = builder.Configuration.GetConnectionString("PanelAppDbCont
         dbContextOptionsBuilder.UseSqlite("Data Source=PanelAppDb.db");
     });    
 }
-
+*/
 // builder.Services.AddScoped<UnitOfWork>();
 
 builder.Services.AddOptions();
@@ -115,36 +144,63 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
 
-builder.Services.AddSession(); // Enable session
+if (env == "Development")
+{
 
+builder.Services.AddSession(); // Enable session
+}
+else
+{
 // // // // // // // Redis connection uit environment
 // // // // // //
-//       var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
-//                             ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+    var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                          ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 // // // // // //
-//       var redis = ConnectionMultiplexer.Connect(redisConnection);
+    var redis = ConnectionMultiplexer.Connect(redisConnection);
 // // // // // //
 // // // // // //
 // // // // // // // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
-//       builder.Services.AddDataProtection()
-//           .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
-//           .SetApplicationName("BurgerPanelApp");
+    builder.Services.AddDataProtection()
+        .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
+        .SetApplicationName("BurgerPanelApp");
 // // // // // //
 // // // // // // // Redis cache gebruiken voor sessie-opslag
-//       builder.Services.AddStackExchangeRedisCache(options =>
-//       {
-//           options.Configuration = redisConnection;
-//       });
+    builder.Services.AddStackExchangeRedisCache(options => { options.Configuration = redisConnection; });
 // // // // //
 // // // // // // Sessies correct configureren met Redis
-//      builder.Services.AddSession(options =>
-//      {
-//          options.Cookie.Name = ".BurgerPanel.Session";
-//         options.IdleTimeout = TimeSpan.FromHours(1);
-//          options.Cookie.HttpOnly = true;
-//          options.Cookie.IsEssential = true;
-//      });
+    builder.Services.AddSession(options =>
+    {
+        options.Cookie.Name = ".BurgerPanel.Session";
+        options.IdleTimeout = TimeSpan.FromHours(1);
+        options.Cookie.HttpOnly = true;
+        options.Cookie.IsEssential = true;
+    });
+}
 
+/*
+var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
+                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
+// // // // // //
+var redis = ConnectionMultiplexer.Connect(redisConnection);
+// // // // // //
+// // // // // //
+// // // // // // // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
+builder.Services.AddDataProtection()
+    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
+    .SetApplicationName("BurgerPanelApp");
+// // // // // //
+// // // // // // // Redis cache gebruiken voor sessie-opslag
+builder.Services.AddStackExchangeRedisCache(options => { options.Configuration = redisConnection; });
+// // // // //
+// // // // // // Sessies correct configureren met Redis
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = ".BurgerPanel.Session";
+    options.IdleTimeout = TimeSpan.FromHours(1);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+}); 
+*/
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
@@ -199,7 +255,19 @@ using (var scope = app.Services.CreateScope())
    // bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
    // if (isDbCreated)
   //  {
-  if (panelAppDbContext.CreateDatabase(dropDatabase:true))
+ // if (panelAppDbContext.CreateDatabase(dropDatabase:true))
+ 
+ if (env == "Development")
+ {
+     // Alleen lokaal gebruiken — verwijder en hercreëer database
+     panelAppDbContext.Database.EnsureDeleted();
+     panelAppDbContext.Database.EnsureCreated();
+ } else
+ 
+ {
+     // In productie — enkel migraties toepassen
+     panelAppDbContext.Database.Migrate();
+ }
   {
         // identity seeding
         var userManager = scope.ServiceProvider.GetService<UserManager<IdentityUser>>();
@@ -234,7 +302,12 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-// var client = StorageClient.Create(); // gebruikt automatisch de JSON key
+if (env != "Development")
+{
+    var client = StorageClient.Create(); // gebruikt automatisch GOOGLE_APPLICATION_CREDENTIALS
+}
+ 
+ 
 
 app.UseHttpsRedirection();
 app.UseCookiePolicy();

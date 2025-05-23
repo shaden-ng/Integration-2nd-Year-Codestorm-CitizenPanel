@@ -64,7 +64,7 @@ public class PanelPageController : Controller
     public IActionResult AddRecommendation(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        return View(new NewPanelPageViewModel
+        return View(new NewRecommendationViewModel
         { 
             PanelId = panelId, 
             PanelName = panel.Name, 
@@ -75,57 +75,31 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
-    public IActionResult AddPanelPage(NewPanelPageViewModel panelPage)
+    public IActionResult AddPanelPage(NewPanelPageViewModel panelPageViewModel)
     {
         if (!ModelState.IsValid)
         {
-            var panel = _panelManager.GetPanelWithPanelPage(panelPage.PanelId);
+            var panel = _panelManager.GetPanelWithPanelPage(panelPageViewModel.PanelId);
             if (panel != null)
             {
-                panelPage.PanelName = panel.Name;
-                panelPage.PanelDescription = panel.Description;
+                panelPageViewModel.PanelName = panel.Name;
+                panelPageViewModel.PanelDescription = panel.Description;
             }
-            return View(panelPage);
+            return View(panelPageViewModel);
         }
         
         var createdPanelPage =
-            _meetingManager.AddPanelPage(panelPage.PanelId, panelPage.Status, new List<Recommendation>());
-        
-        try
+            _meetingManager.AddPanelPage(panelPageViewModel.PanelId, panelPageViewModel.Status);
+        if (createdPanelPage == null)
         {
-            if (panelPage.Recommendations != null)
-            {
-                foreach (var rec in panelPage.Recommendations)
-                {
-    
-                    var period = new Period
-                    {
-                        StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
-                        EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
-
-                    };
-    
-                    var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
-                        new List<VoteOption>(), createdPanelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
-                    _meetingManager.AddVoteOption(recommendation.Id);
-                }
-            }
+            ModelState.AddModelError("", "Er is een fout opgetreden bij het aanmaken van de panelpagina.");
         }
-        catch (ValidationException ex)
-        {
-            var errorMessages = ex.Message.Split('|');
-            foreach (var errorMessage in errorMessages)
-            {
-                ModelState.AddModelError("", errorMessage);
-                return View(panelPage);
-            }
-        }
-        return RedirectToAction("Index", new { panelId = panelPage.PanelId });
+        return RedirectToAction("Index", "PanelPage", new { panelId = panelPageViewModel.PanelId });
     }
     
     [Authorize(Roles = "organization, admin")]
     [HttpPost]
-    public IActionResult AddRecommendation(NewPanelPageViewModel model)
+    public IActionResult AddRecommendation(NewRecommendationViewModel model)
     {
         if (!ModelState.IsValid)
         {
@@ -217,16 +191,8 @@ public class PanelPageController : Controller
 
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
 
-            _meetingManager.UpdateRecommendation(
-                model.Id,
-                model.Title,
-                model.Description,
-                recommendation.Status,
-                // recommendation.VoteOptions,
-                panelPage,
-                // model.SelectedVoteOptionType,
-                model.Period,
-                model.IsPublic
+            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, recommendation.Status, 
+                panelPage, model.Period, model.IsPublic, model.IsExecuted, model.Explanation
             );
 
             return RedirectToAction("Index", new { panelId = model.PanelId });
@@ -242,11 +208,11 @@ public class PanelPageController : Controller
     [HttpGet] 
     public IActionResult AddPost(long panelPageId)
     {
-        ViewBag.PanelPageId = panelPageId;
+        ViewBag.Id = panelPageId;
         return View(new NewPostViewModel { PanelPageId = panelPageId });
     }
 
-   [HttpPost]
+    [HttpPost]
     [Authorize(Roles = "organization")]
     public IActionResult AddPost(NewPostViewModel postModel)
     {
@@ -423,7 +389,7 @@ public class PanelPageController : Controller
             ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
             return View(model);
         }
-        
+    
         foreach (var stepVm in model.Steps)
         {
             var period = new PeriodTimeline
@@ -441,7 +407,7 @@ public class PanelPageController : Controller
                     _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
                 }
             }
-            
+        
             if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
             {
                 foreach (var file in stepVm.UploadedFiles)

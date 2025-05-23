@@ -3,11 +3,11 @@ using PanelApp.BL.PanelManager;
 
 namespace PanelApp.UI.Web.Controllers;
 
-public class ResultPanelController : Controller
+public class PanelResultController : Controller
 {
     private readonly IPanelManager _panelManager;
 
-    public ResultPanelController(IPanelManager panelManager)
+    public PanelResultController(IPanelManager panelManager)
     {
         _panelManager = panelManager;
     }

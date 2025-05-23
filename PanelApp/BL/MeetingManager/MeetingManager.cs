@@ -28,14 +28,13 @@ public class MeetingManager : IMeetingManager
         _apiKey = configuration["OpenAI:ApiKey"];
     }   
     
-    public PanelPage AddPanelPage(long panelId, Status status, ICollection<Recommendation> recommendation)
+    public PanelPage AddPanelPage(long panelId, Status status)
     {
         var panel = _panelRepository.ReadPanel(panelId);
         PanelPage panelPage = new PanelPage
         {
             Panel = panel,
-            Status = status,
-            Recommendations = recommendation
+            Status = status
         };
         
         _meetingRepository.CreatePanelPage(panelPage);
@@ -80,7 +79,8 @@ public class MeetingManager : IMeetingManager
         _meetingRepository.DeleteRecommendation(recommendation);
     }
 
-    public Recommendation UpdateRecommendation(long id, string title, string description, Status status, PanelPage panelPage, Period period, bool isPublic)
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status, 
+        PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
     {
         var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
         if (recommendation == null)
@@ -88,12 +88,13 @@ public class MeetingManager : IMeetingManager
             throw new ArgumentException("Recommendation not found");
         }
 
-        recommendation.Title = title;
         recommendation.Description = description;
         recommendation.Status = status;
         recommendation.PanelPage = panelPage;
         recommendation.Period = period;
         recommendation.IsPublic = isPublic;
+        recommendation.IsExecuted = isExecuted;
+        recommendation.Explanation = explanation;
 
         var errors = new List<ValidationResult>();
         bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);

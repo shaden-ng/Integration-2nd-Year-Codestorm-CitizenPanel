@@ -5,6 +5,7 @@ using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.BL.Domain.Meeting;
 
+//check of timeremaining mag
 public class Recommendation
 {
     public long Id { get; set; }
@@ -21,21 +22,25 @@ public class Recommendation
     public Period Period { get; set; }
     public VoteOptionType SelectedVoteOptionType { get; set; }
     public bool IsPublic { get; set; }
-    
+    public bool IsExecuted { get; set; }
+    public string Explanation { get; set; }
+
     public bool IsActive()
     {
-        return DateTime.Today >= Period.StartDate && DateTime.Today <= Period.EndDate && Status == Status.OPEN;
+        var now = DateTime.Now;
+        return now >= Period.StartDate && now <= Period.EndDate && Status == Status.OPEN;
     }
 
     public string TimeRemaining
     {
         get
         {
+            var now = DateTime.Now;
             if (!IsActive()) return Status.CLOSED.ToString();
-            
-            var timeLeft = Period.EndDate - DateTime.Today;
+
+            var timeLeft = Period.EndDate - now;
             if (timeLeft.TotalSeconds <= 0) return Status.CLOSED.ToString();
-            
+
             return $"{timeLeft.Days}d {timeLeft.Hours}h {timeLeft.Minutes}m {timeLeft.Seconds}s";
         }
     }

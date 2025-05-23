@@ -885,6 +885,8 @@ namespace PanelApp.DAL.Migrations
                     Period_EndDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     SelectedVoteOptionType = table.Column<int>(type: "integer", nullable: false),
                     IsPublic = table.Column<bool>(type: "boolean", nullable: false),
+                    IsExecuted = table.Column<bool>(type: "boolean", nullable: false),
+                    Explanation = table.Column<string>(type: "text", nullable: true),
                     StepId = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
