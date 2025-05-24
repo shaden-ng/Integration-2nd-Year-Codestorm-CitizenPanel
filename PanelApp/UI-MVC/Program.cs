@@ -265,8 +265,8 @@ using (var scope = app.Services.CreateScope())
  } else
  
  {
-     // In productie — enkel migraties toepassen
-     panelAppDbContext.Database.Migrate();
+     // In productie: NIET deleten, maar wel aanmaken als niet bestaat
+     panelAppDbContext.Database.EnsureCreated();
  }
   {
         // identity seeding
