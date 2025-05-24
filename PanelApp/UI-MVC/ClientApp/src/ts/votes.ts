@@ -55,8 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 resultDiv.textContent = message;
                 resultDiv.style.display = 'block';
             }
-
-            // Send vote to server
+            
             fetch('/api/votes', {
                 method: 'POST',
                 headers: {
@@ -68,21 +67,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     amount: 1
                 })
             })
-                .then((response: Response) => {
+                .then((response) => {
+                    if (response.status === 500) {
+                        alert('Je hebt al gestemd op deze aanbeveling.');
+                        return Promise.reject('Conflict');
+                    }
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
                     }
                     return response.json();
                 })
-                .then((data: { amount: number }) => {
-                    const badge: HTMLElement | null = document.getElementById(`${voteType.toLowerCase()}-${voteOptionId}`);
+                .then((data) => {
+                    const badge = document.getElementById(`${voteType.toLowerCase()}-${voteOptionId}`);
                     if (badge) {
                         badge.textContent = data.amount.toString();
                     }
                 })
                 .catch((error: Error) => {
                     console.error('Error:', error);
-                    // Re-enable buttons if the request failed
                     if (voteContainer) {
                         const allButtons: NodeListOf<HTMLButtonElement> = voteContainer.querySelectorAll('.vote-btn');
                         allButtons.forEach((btn: HTMLButtonElement) => {

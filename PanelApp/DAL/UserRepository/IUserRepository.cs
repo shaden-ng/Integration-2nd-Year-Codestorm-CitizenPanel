@@ -14,5 +14,5 @@ public interface IUserRepository
     public IEnumerable<Candidate> ReadCandidatesByCharacteristics(Dictionary<string,string> characteristics);
     Admin ReadCurrentAdmin(string userId);
     AdminPlatform ReadAdminPlatform(long adminPlatformId);
-
+    public PanelMember ReadPanelMemberByEmail(string email);
 }

@@ -26,9 +26,8 @@ public interface IMeetingRepository
     public void CreateTimeline(Timeline timeline);
     public void CreateSteps(Step step);
     public Timeline ReadTimelineWithSteps(long id);
-    public void CreateRecommendationToStep(long stepId, long recommendationId);
+    public Recommendation ReadRecommendation(long recommendationId);
     public Step ReadStepWithRecommendations(long stepId);
-    public List<Recommendation> ReadUnassignedRecommendations(long panelPageId);
     public Timeline UpdateTimeline(Timeline timeline);
     void UpdateStep(Step step);
     public void CreateFileToStep(long stepId, File file);

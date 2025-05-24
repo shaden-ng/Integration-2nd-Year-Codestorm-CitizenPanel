@@ -103,4 +103,9 @@ public class UserRepository : IUserRepository
             .Include(ap => ap.Organizations)
             .SingleOrDefault(ap => ap.Id == adminPlatformId);
     }
+    
+    public PanelMember ReadPanelMemberByEmail(string email)
+    {
+        return _context.PanelMembers.Single(p => p.Email == email);
+    }
 }

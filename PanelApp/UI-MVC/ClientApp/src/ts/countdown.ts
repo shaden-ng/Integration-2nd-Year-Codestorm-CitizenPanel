@@ -1,15 +1,13 @@
-// countdown.ts
 type CountdownElement = HTMLElement & {
     dataset: {
         enddate: string;
     };
 };
 
-class RecommendationTimer {
-    private timerId?: number;
+export class RecommendationTimer {
+    private timerId: number | undefined;
 
-    constructor(private element: HTMLElement) {
-    }
+    constructor(private element: HTMLElement) {}
 
     public start(): void {
         const badge = this.element.querySelector('.countdown-badge') as CountdownElement;
@@ -29,10 +27,20 @@ class RecommendationTimer {
         const now = new Date();
         const timeLeft = endDate.getTime() - now.getTime();
 
+        // Check recommendation status from server
+        const recommendationStatus = this.element.getAttribute('data-status');
+        if (recommendationStatus === 'CLOSED') {
+            this.stop();
+            this.markAsClosed(badge);
+            this.disableVoteButtons();
+            return;
+        }
+
         if (timeLeft <= 0) {
             this.stop();
             this.markAsClosed(badge);
             this.disableVoteButtons();
+            this.sendCloseRequest();
             return;
         }
 
@@ -54,8 +62,30 @@ class RecommendationTimer {
 
     private disableVoteButtons(): void {
         const buttons = this.element.querySelectorAll<HTMLButtonElement>('.vote-btn');
-        buttons.forEach(button => {
+        buttons.forEach((button) => {
             button.disabled = true;
+        });
+    }
+
+    private sendCloseRequest(): void {
+        const recommendationIdElement = this.element.querySelector('[data-recommendation-id]');
+        if (!recommendationIdElement) return;
+
+        const recommendationId = parseInt(recommendationIdElement.getAttribute('data-recommendation-id') || '', 10);
+        if (isNaN(recommendationId)) return;
+
+        fetch('/PanelPage/EditRecommendation', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                Id: recommendationId,
+                IsExecuted: true,
+                Explanation: 'Aanbeveling is automatisch gesloten op basis van de einddatum.',
+            }),
+        }).catch((error) => {
+            console.error('Error updating recommendation:', error);
         });
     }
 
@@ -74,16 +104,27 @@ class RecommendationTimer {
     }
 }
 
+export function initializeExplanationToggle(): void {
+    document.addEventListener('DOMContentLoaded', () => {
+        const executedCheckbox = document.getElementById('IsExecuted') as HTMLInputElement | null;
+        const explanationGroup = document.getElementById('explanationGroup');
+
+        if (!executedCheckbox || !explanationGroup) return;
+
+        // Toggle visibility on change
+        executedCheckbox.addEventListener('change', () => {
+            explanationGroup.style.display = executedCheckbox.checked ? 'block' : 'none';
+        });
+
+        // Set initial visibility based on checkbox state
+        explanationGroup.style.display = executedCheckbox.checked ? 'block' : 'none';
+    });
+}
+
 export function initializeCountdownTimers(): void {
-    document.querySelectorAll<HTMLElement>('.list-group-item').forEach(element => {
+    document.querySelectorAll<HTMLElement>('.list-group-item').forEach((element) => {
         new RecommendationTimer(element).start();
     });
 }
 
 document.addEventListener('DOMContentLoaded', initializeCountdownTimers);
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        RecommendationTimer
-    };
-}

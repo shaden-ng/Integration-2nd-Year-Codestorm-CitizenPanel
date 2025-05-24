@@ -78,4 +78,9 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadAdminPlatform(adminPlatformId);
     }
+
+    public PanelMember GetPanelMemberByEmail(string email)
+    {
+        return _userRepository.ReadPanelMemberByEmail(email);
+    }
 }
