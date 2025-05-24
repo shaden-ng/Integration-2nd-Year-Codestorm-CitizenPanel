@@ -12,6 +12,7 @@ public class NewRecommendationViewModel : IValidatableObject
     public List<Recommendation> Recommendations { get; set; }
     public Period Period { get; set; }
     public long PanelPageId { get; set; }
+    public double? MajorityThresholdPercentage { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -34,13 +35,12 @@ public class NewRecommendationViewModel : IValidatableObject
                 "Einddatum en tijd mogen niet gelijk zijn aan de startdatum en tijd",
                 new[] { "Recommendations[0].Period.EndDate" }));
         }
-        else if (endDate < startDate)
+        else if (startDate > endDate)
         {
             results.Add(new ValidationResult(
-                "Einddatum en tijd moeten na de startdatum en tijd liggen",
-                new[] { "Recommendations[0].Period.EndDate" }));
+                "De startdatum en tijd moeten vóór de einddatum en tijd liggen.",
+                new[] { "Recommendations[0].Period.StartDate", "Recommendations[0].Period.EndDate" }));
         }
-
         return results;
     }
 }

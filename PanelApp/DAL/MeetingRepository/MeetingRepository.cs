@@ -50,29 +50,21 @@ public class MeetingRepository : IMeetingRepository
             .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
     }
-    /*public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
-    {
-        return _context.PanelPages
-            .Include(pp => pp.Recommendations)
-            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
-            .Include(pp=> pp.Panel.Meetings)
-            .SingleOrDefault(pp => pp.Id == id);
-    }*/
+    
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .Include(pp => pp.Panel)
-            .Include(pp=> pp.Panel.Meetings)
+            .ThenInclude(pp=> pp.Meetings)
             .ThenInclude(m=> m.Files)
             .Include(pp => pp.Posts)
             .Include(t => t.Timeline)
             .ThenInclude(s => s.Steps)
             .SingleOrDefault(pp => pp.Id == id);
     }
-
-
+    
     public PanelPage ReadPanelPage(long panelPageId)
     {
         return _context.PanelPages.Find(panelPageId);
@@ -126,6 +118,7 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
+    //find ipv firstordefault
     public Meeting ReadMeeting(long id)
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);
@@ -159,46 +152,22 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(pp => pp.Panel)
             .SingleOrDefault(t => t.Id == id);
     }
-    
-    public void CreateRecommendationToStep(long stepId, long recommendationId)
+
+    public Recommendation ReadRecommendation(long recommendationId)
     {
-        var step = _context.Steps.Include(s => s.Recommendations).FirstOrDefault(s => s.Id == stepId);
-        var recommendation = _context.Recommendations.Find(recommendationId);
-    
-        if (step != null && recommendation != null)
-        {
-            step.Recommendations.Add(recommendation);
-            _context.SaveChanges();
-        }
+        return _context.Recommendations.Find(recommendationId);
     }
 
-public Step ReadStepWithRecommendations(long stepId)
-{
-    return _context.Steps
-        .Include(f => f.Files)
-        .Include(s => s.Timeline)
+    public Step ReadStepWithRecommendations(long stepId)
+    {
+        return _context.Steps
+            .Include(f => f.Files)
+            .Include(s => s.Timeline)
             .ThenInclude(t => t.PanelPage)
-        .Include(s => s.Recommendations)
+            .Include(s => s.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .ThenInclude(v => v.Votes)
-        .SingleOrDefault(s => s.Id == stepId);
-}
-
-//manager?
-    public List<Recommendation> ReadUnassignedRecommendations(long panelPageId)
-    {
-        var panelPage = ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
-
-        var assignedIds = (panelPage.Timeline?.Steps != null)
-            ? panelPage.Timeline.Steps
-                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
-                .Select(r => r.Id)
-                .ToHashSet()
-            : new HashSet<long>();
-
-        return panelPage.Recommendations?
-            .Where(r => !assignedIds.Contains(r.Id))
-            .ToList() ?? new List<Recommendation>();
+            .SingleOrDefault(s => s.Id == stepId);
     }
     
     public Timeline UpdateTimeline(Timeline timeline)
@@ -214,17 +183,15 @@ public Step ReadStepWithRecommendations(long stepId)
         _context.SaveChanges();
     }
     
-    //ander manier zoeken
     public void CreateFileToStep(long stepId, File file)
     {
-        var step = ReadStepWithFile(stepId);
-        step.Files.Add(file);
+        _context.Files.Add(file);
         _context.SaveChanges();
     }
     
     public Step ReadStepWithFile(long stepId)
     {
-       return _context.Steps
+        return _context.Steps
             .Include(s => s.Files)
             .FirstOrDefault(s => s.Id == stepId);
     }
