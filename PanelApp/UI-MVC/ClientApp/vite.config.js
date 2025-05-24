@@ -29,7 +29,8 @@ export default defineConfig({
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
-                startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts')
+                startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
+                adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',
