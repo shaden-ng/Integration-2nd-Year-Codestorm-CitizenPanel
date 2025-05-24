@@ -1,5 +1,5 @@
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.DAL.UserRepository;
 

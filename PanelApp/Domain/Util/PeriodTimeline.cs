@@ -1,4 +1,4 @@
-namespace PanelApp.BL.Domain.util;
+namespace PanelApp.BL.Domain.Util;
 
 //deze aanpassen? => period nullable maken?
 public class PeriodTimeline

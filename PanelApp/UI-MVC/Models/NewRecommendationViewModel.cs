@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.UI.Web.Models;
 

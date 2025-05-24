@@ -1,5 +1,5 @@
-﻿using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.user;
+﻿using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.BL.InvitationManager;
 

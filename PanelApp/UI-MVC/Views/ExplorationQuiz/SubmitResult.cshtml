@@ -1,0 +1,45 @@
+@model List<PanelApp.BL.Domain.Suggestion.PolicySuggestion>
+@{
+    ViewData["Title"] = "Resultaat Verkenning";
+    var quizId = ViewBag.QuizId;
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h2 class="mb-0 text-white">@ViewData["Title"]</h2>
+        </div>
+        <div class="card-body">
+            @if (Model == null || !Model.Any())
+            {
+                <p>Er is geen feedback beschikbaar op basis van uw antwoorden.</p>
+            }
+            else
+            {
+                foreach (var suggestion in Model)
+                {
+                    <div class="alert @(suggestion.IsSuitable ? "alert-success" : "alert-warning")" role="alert">
+                        <h4 class="alert-heading">@(suggestion.IsSuitable ? "Geschikt" : "Minder Geschikt")</h4>
+                        <p>@suggestion.Feedback</p>
+                    </div>
+                }
+            }
+
+            <div class="text-center mt-4">
+                @if (quizId != null)
+                {
+                    <a asp-action="Index" asp-controller="ExplorationQuiz" asp-route-quizId="@quizId" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-redo-alt mr-2"></i>Probeer opnieuw
+                    </a>
+                }
+                <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary">
+                    <i class="fas fa-home mr-2"></i>Terug naar home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

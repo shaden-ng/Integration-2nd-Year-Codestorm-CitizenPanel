@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.BL.Domain.selection;
 

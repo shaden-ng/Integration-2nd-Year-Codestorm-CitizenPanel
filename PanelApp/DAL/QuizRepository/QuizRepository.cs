@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.QuizRepository;
@@ -86,5 +86,30 @@ public class QuizRepository : IQuizRepository
             _context.AnswerOptions.Remove(entity);
             _context.SaveChanges();
         }
+    }
+
+    public Quiz ReadQuiz(long quizId)
+    {
+        var quiz = _context.Quizzes
+                            .Include(q => q.Questions)
+                            .ThenInclude(qt => qt.Options)
+                            .FirstOrDefault(q => q.Id == quizId);
+        return quiz; 
+    }
+    
+    public IEnumerable<Quiz> ReadAllQuizzes()
+    {
+        return _context.Quizzes
+                      .Include(q => q.Questions)
+                      .ThenInclude(qt => qt.Options)
+                      .ToList();
+    }
+
+    public IEnumerable<Question> ReadQuestionsByQuizId(long quizId)
+    {
+        return _context.Questions
+                      .Include(q => q.Options)
+                      .Where(q => q.QuizId == quizId)
+                      .ToList();
     }
 }

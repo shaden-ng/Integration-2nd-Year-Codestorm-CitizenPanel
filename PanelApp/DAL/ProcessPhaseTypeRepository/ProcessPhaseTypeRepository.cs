@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.ProcessPhaseTypeRepository;
 public class ProcessPhaseTypeRepository : IProcessPhaseTypeRepository

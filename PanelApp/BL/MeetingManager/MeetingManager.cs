@@ -2,14 +2,15 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using System.Runtime.InteropServices.JavaScript;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 using PanelApp.DAL.MeetingRepository;
 using PanelApp.DAL.UserRepository;
 using PanelApp.DAL.PanelRepository;
-using File = PanelApp.BL.Domain.meeting.File;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.BL.MeetingManager;
 

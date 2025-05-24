@@ -1,4 +1,4 @@
-namespace PanelApp.BL.Domain.suggestion;
+namespace PanelApp.BL.Domain.Suggestion;
 public class AmbitionLevel
 {
     public int Id { get; set; }

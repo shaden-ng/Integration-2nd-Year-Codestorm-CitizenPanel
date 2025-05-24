@@ -18,7 +18,13 @@ public class QuizController : Controller
 
     public IActionResult Index()
     {
-        var questions = _quizManager.GetAllQuestions();
+        // Get the quiz questions from the manager
+        var quiz = _quizManager.GetQuiz(2);
+        if (quiz == null)
+        {
+            return NotFound("Quiz not found.");
+        }
+        var questions = _quizManager.GetQuestionsByQuizId(quiz.Id);
         return View(questions);
     }
 

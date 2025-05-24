@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.PostRepository;

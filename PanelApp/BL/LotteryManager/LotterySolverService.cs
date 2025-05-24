@@ -1,5 +1,5 @@
 ﻿using Google.OrTools.Sat;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.BL.lotteryManager;
 

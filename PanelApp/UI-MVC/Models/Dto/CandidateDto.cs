@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.UI.Web.Models.Dto;
 

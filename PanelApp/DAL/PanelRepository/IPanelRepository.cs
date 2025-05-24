@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User.Role;
 namespace PanelApp.DAL.PanelRepository;
 
 public interface IPanelRepository

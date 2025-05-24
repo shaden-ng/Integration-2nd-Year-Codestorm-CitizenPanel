@@ -1,5 +1,4 @@
-﻿using PanelApp.BL.Domain.selection;
-using PanelApp.BL.InvitationManager;
+﻿using PanelApp.BL.Domain.Selection;
 using PanelApp.DAL.CriteriaRepository;
 
 namespace PanelApp.BL.InvitationManager;

@@ -1,0 +1,28 @@
+@model PanelApp.UI.Web.Models.RuleConditionViewModel
+
+<div class="card mb-3 condition-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Nieuwe Voorwaarde</h6>
+            <button type="button" class="btn btn-sm btn-danger remove-condition">Remove</button>
+        </div>
+        <input type="hidden" name="Conditions[INDEX].Id" value="0" />
+        
+        <div class="form-group mb-2">
+            <label>Question</label>
+            <select class="form-control" name="Conditions[INDEX].QuestionId" required>
+                <option value="">-- Selecteer een vraag --</option>
+                @foreach (var question in ViewBag.Questions)
+                {
+                    <option value="@question.Id">@question.Description</option>
+                }
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Vereiste antwoordwaarde</label>
+            <input type="text" class="form-control" name="Conditions[INDEX].RequiredAnswerValue" required />
+            <small class="form-text text-muted">Voer de exacte antwoordwaarde in die overeenkomt met de opgegeven vraag om deze voorwaarde toe te passen.</small>
+        </div>
+    </div>
+</div>

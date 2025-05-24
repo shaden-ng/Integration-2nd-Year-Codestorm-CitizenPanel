@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.PanelManager;
 using QRCoder;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 using PanelApp.DAL.SelectionRepository;
 
 namespace PanelApp.BL.InvitationManager;

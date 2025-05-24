@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.UI.Web.Models.Dto;
 using PanelApp.BL.AmbitionLevelManager;
 

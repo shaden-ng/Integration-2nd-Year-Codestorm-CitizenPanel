@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using System.Collections.Generic;
 
 namespace PanelApp.UI.Web.Models

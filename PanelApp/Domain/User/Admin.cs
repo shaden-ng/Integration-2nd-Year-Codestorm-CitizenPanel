@@ -1,17 +1,16 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.user.role;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.user;
+namespace PanelApp.BL.Domain.User;
 
 public class Admin: IRole, IAccountDetails
 {
     public string Username { get; set; }
     public string Password { get; set; }
     public long Id { get; set; }
-    public ICollection<Question> Questions { get; set; }
     [Required]
     public AdminPlatform AdminPlatform { get; set; }
 

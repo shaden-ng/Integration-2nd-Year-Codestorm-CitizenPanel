@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 using PanelApp.DAL.EF;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
-using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.CitizenPanel;
 
 namespace PanelApp.DAL.UserRepository;
 

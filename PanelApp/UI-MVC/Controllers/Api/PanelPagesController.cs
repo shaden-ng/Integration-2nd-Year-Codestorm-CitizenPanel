@@ -1,6 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;

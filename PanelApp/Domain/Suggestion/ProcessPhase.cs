@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace PanelApp.BL.Domain.suggestion;
+namespace PanelApp.BL.Domain.Suggestion;
 
 public class ProcessPhase
 {

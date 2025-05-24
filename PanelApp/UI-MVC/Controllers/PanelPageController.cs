@@ -3,13 +3,13 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
 using PanelApp.UI.Web.Models;
-using File = PanelApp.BL.Domain.meeting.File;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.UI.Web.Controllers;
 
@@ -49,7 +49,7 @@ public class PanelPageController : Controller
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewPanelPageViewModel
-            { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description});
+            { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
     }
     
     [HttpGet]
@@ -391,7 +391,7 @@ public class PanelPageController : Controller
         
         if (model.Steps == null || !model.Steps.Any())
         {
-            ModelState.AddModelError("", "A timeline must have at least one step.");
+            ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
             _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
             ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
             return View(model);
@@ -533,7 +533,7 @@ public class PanelPageController : Controller
         
         if (model.Steps == null || !model.Steps.Any())
         {
-            ModelState.AddModelError("", "A timeline must have at least one step.");
+            ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
             ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
             return View(model);
         }

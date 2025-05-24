@@ -1,4 +1,4 @@
-namespace PanelApp.BL.Domain.user.role;
+namespace PanelApp.BL.Domain.User.Role;
 
 public interface IRole: IRoleOwner
 {

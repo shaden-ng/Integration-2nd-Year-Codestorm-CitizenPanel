@@ -1,4 +1,4 @@
-﻿using PanelApp.BL.Domain.citizenPanel;
+﻿using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.DAL.PostRepository;
 
 namespace PanelApp.BL.PostManager;

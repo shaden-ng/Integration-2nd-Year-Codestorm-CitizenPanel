@@ -1,7 +1,7 @@
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.user.role;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User.Role;
 
-namespace PanelApp.BL.Domain.user;
+namespace PanelApp.BL.Domain.User;
 
 public class User: IRoleOwner
 {
