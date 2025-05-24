@@ -15,7 +15,6 @@ namespace PanelApp.BL.MeetingManager;
 
 public class MeetingManager : IMeetingManager
 {
-    
     private readonly IMeetingRepository _meetingRepository;
     private readonly IPanelRepository _panelRepository;
     private readonly string _apiKey;
@@ -41,7 +40,7 @@ public class MeetingManager : IMeetingManager
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
+    public Recommendation AddRecommendation(string title, string description, Status status, double? majorityThresholdPercentage, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -52,7 +51,8 @@ public class MeetingManager : IMeetingManager
             PanelPage = panelPage,
             SelectedVoteOptionType = selectedVoteOptionType,
             Period = period,
-            IsPublic = isPublic
+            IsPublic = isPublic,
+            MajorityThresholdPercentage = majorityThresholdPercentage
         };
  
         var errors = new List<ValidationResult>();
@@ -78,15 +78,12 @@ public class MeetingManager : IMeetingManager
         _meetingRepository.DeleteRecommendation(recommendation);
     }
 
-    public Recommendation UpdateRecommendation(long id, string title, string description, Status status, 
-        PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
+        double? majorityThresholdPercentage, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
     {
-        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
-        if (recommendation == null)
-        {
-            throw new ArgumentException("Recommendation not found");
-        }
+        var recommendation = _meetingRepository.ReadRecommendation(id);
 
+        recommendation.Title = title;
         recommendation.Description = description;
         recommendation.Status = status;
         recommendation.PanelPage = panelPage;
@@ -94,17 +91,17 @@ public class MeetingManager : IMeetingManager
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;
         recommendation.Explanation = explanation;
+        recommendation.MajorityThresholdPercentage = majorityThresholdPercentage;
 
         var errors = new List<ValidationResult>();
         bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);
-
         if (!isValid)
         {
-            string errorMessages = string.Join("|", errors.Select(e => e.ErrorMessage));
-            throw new ValidationException(errorMessages);
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
         }
 
-        return _meetingRepository.UpdateRecommendation(recommendation);
+        _meetingRepository.UpdateRecommendation(recommendation);
+        return recommendation;
     }
     
     public VoteOption AddVoteOption(long recommendationId)
@@ -145,6 +142,14 @@ public class MeetingManager : IMeetingManager
     
     public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
     {
+
+        var existingVote = voteOption.Votes.FirstOrDefault(v => v.PanelMember.Id == panelMember.Id);
+    
+        if (existingVote != null)
+        {
+            throw new InvalidOperationException("Je hebt al gestemd op deze aanbeveling.");
+        }
+        
         var vote = new Vote
         {
             PanelMember = panelMember,
@@ -170,6 +175,13 @@ public class MeetingManager : IMeetingManager
                 else if (voteDetailType == VoteDetailType.DISAGREE)
                     voteOption.DisagreeCount += amount;
                 break;
+        }
+        
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(vote, new ValidationContext(vote), errors, true);
+        if (!isValid)
+        {
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
         }
 
         _meetingRepository.CreateVote(vote);
@@ -287,19 +299,40 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadTimelineWithSteps(id);
     }
     
-    public void AddRecommendationToStep(long stepId, long recommendationId)
+    public Step AddRecommendationToStep(long stepId, long recommendationId)
     {
-        _meetingRepository.CreateRecommendationToStep(stepId, recommendationId);
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        var recommendation = _meetingRepository.ReadRecommendation(recommendationId);
+
+        if (recommendation != null)
+        {
+            step.Recommendations.Add(recommendation); 
+            _meetingRepository.UpdateStep(step);   
+        }
+
+        return step;
     }
-    
+
+
     public Step GetStepWithRecommendations(long stepId)
     {
         return _meetingRepository.ReadStepWithRecommendations(stepId);
     }
-
+    
     public List<Recommendation> GetUnassignedRecommendations(long panelPageId)
     {
-        return _meetingRepository.ReadUnassignedRecommendations(panelPageId);
+        var panelPage = _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+    
+        var assignedIds = (panelPage.Timeline?.Steps != null)
+            ? panelPage.Timeline.Steps
+                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
+                .Select(r => r.Id)
+                .ToHashSet()
+            : new HashSet<long>();
+    
+        return panelPage.Recommendations?
+            .Where(r => !assignedIds.Contains(r.Id))
+            .ToList() ?? new List<Recommendation>();
     }
     
     public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps)
@@ -342,14 +375,23 @@ public class MeetingManager : IMeetingManager
         _meetingRepository.UpdateStep(step);
     }
     
-    public void AddFileToStep(long stepId, File file)
-    {
+    public File AddFileToStep(long stepId, File file) {
+        var step = _meetingRepository.ReadStepWithFile(stepId);
+
+        file.Step = step;
         _meetingRepository.CreateFileToStep(stepId, file);
+        
+        return file;
     }
-    
+
     public void DeleteStep(long stepId)
     {
         var step = _meetingRepository.ReadStepWithRecommendations(stepId);
         _meetingRepository.DeleteStep(step);
+    }
+
+    public Recommendation GetRecommendation(long recommendationId)
+    {
+        return _meetingRepository.ReadRecommendation(recommendationId);
     }
 }

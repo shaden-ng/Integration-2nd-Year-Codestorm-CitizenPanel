@@ -7,8 +7,9 @@
 }
 
 @* tijdlijn requirements plaatsen (bv tijd niet in het verleden)? panelmanager en repo opkuisen later *@
-@* tijdlijn en aanbevelingen kunnen door panelmembers ook gemaakt worden *@
+@* tijdlijn en aanbevelingen kunnen door panelmembers ook gemaakt worden??? neen, denk ik toch *@
 @* de aanbevelingen onderscheiden tussen => als niet uitgevoerd is dan aanbeveling uitzetten en dan status op niet uitgevoerd zetten, alsook zetten wanneer een aanbeveling begint *@
+@* als ik aanbevelingen edit dan reset het alles => een update knop maken *@
 
 <div class="container py-5">
     <input asp-for="Id" name="Id" value="@Model.Id" type="hidden"/>
@@ -89,7 +90,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-lg-5 col-md-6">
             <div class="card shadow-sm rounded-4 border-0 mb-4">
                 <div class="card-header bg-light py-3 border-0">
@@ -181,6 +182,7 @@
         <div class="card-body">
             @if (Model.Timeline != null)
             {
+                <h4 class="mb-4 text-dark">@Model.Timeline.Title</h4>
                 <div class="timeline position-relative ps-5 ms-3 border-start border-3 border-primary">
                     @if (User.IsInRole("organization"))
                     {
@@ -338,6 +340,7 @@
 
 @section Scripts
 {
+    <script src="~/dist/startCountdown.entry.js" type="module"></script>
     <script src="~/dist/countdown.entry.js" type="module"></script>
     <script src="~/dist/recommendation.entry.js" type="module"></script>
     <script src="~/dist/votes.entry.js" type="module"></script>

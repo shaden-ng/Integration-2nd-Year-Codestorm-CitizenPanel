@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     datasets: [{
                         data: [agree, neutral, disagree],
                         backgroundColor: [
-                            'rgba(75, 192, 192, 0.7)',    // Eens - groen
-                            'rgba(169, 169, 169, 0.7)',   // Neutraal - grijs
-                            'rgba(255, 99, 132, 0.7)'     // Oneens - rood
+                            'rgba(75, 192, 192, 0.7)',    
+                            'rgba(169, 169, 169, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'    
                         ],
                         borderWidth: 1
                     }]
@@ -56,8 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         label: 'Aantal stemmen',
                         data: [supporter, opposition],
                         backgroundColor: [
-                            'rgba(54, 162, 235, 0.7)',  // Voorstander - blauw
-                            'rgba(255, 99, 132, 0.7)'   // Tegenstander - rood
+                            'rgba(54, 162, 235, 0.7)',  
+                            'rgba(255, 99, 132, 0.7)'  
                         ],
                         borderWidth: 1
                     }]
