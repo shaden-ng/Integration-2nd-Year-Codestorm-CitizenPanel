@@ -28,8 +28,8 @@ public class InvitationManager : IInvitationManager
         Panel panel = _panelManager.GetPanelWithPanelPage(panelId);
         Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
         Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
-            
-        // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
+
+        //string invitationUrl = "https://localhost:5097/Participate/SecurityCheck"; //+ invitation.SecurityCode;
         string invitationUrl = "https://codestorm.be/Participate/SecurityCheck";
         // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
         invitation.QrCode = GenerateQrCode(invitationUrl);
