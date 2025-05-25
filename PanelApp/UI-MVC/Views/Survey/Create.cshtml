@@ -1,0 +1,72 @@
+@model PanelApp.UI.Web.Models.ViewModels.CreateSurveyViewModel
+
+@{
+    ViewData["Title"] = "Create Survey";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h4 mb-0">
+                        <i class="bi bi-clipboard2-plus me-2"></i>Create Survey for @Model.PanelName
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="bi bi-info-circle-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <p class="mb-1"><strong>Using Google Forms to Create Surveys</strong></p>
+                                <p class="mb-0">
+                                    This will create a Google Form for your survey. After creation, you'll be able to:
+                                </p>
+                                <ul class="mb-0 mt-2">
+                                    <li>Share the form link with your panel members</li>
+                                    <li>Edit the form to add your own questions</li>
+                                    <li>View responses in real-time</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" asp-for="PanelId" />
+                        <input type="hidden" asp-for="PanelName" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Survey Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter a title for your survey" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Survey Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter a description that explains the purpose of this survey to participants"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-controller="Survey" asp-action="Index" asp-route-panelId="@Model.PanelId" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-clipboard2-plus me-1"></i>Create Survey
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

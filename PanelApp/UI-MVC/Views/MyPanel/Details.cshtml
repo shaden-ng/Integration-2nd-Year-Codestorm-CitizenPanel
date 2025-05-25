@@ -55,3 +55,21 @@
             }</span>
     </div>
 </section>
+
+<!-- Panel Management Actions -->
+<section class="my-4">    <h4 class="mb-3">Panel Management</h4>
+    <div class="d-flex flex-wrap gap-2">
+        @if (User.IsInRole("organization"))
+        {
+            <a asp-controller="Survey" asp-action="Index" asp-route-panelId="@Model.Id" class="btn btn-primary">
+                <i class="bi bi-clipboard-data me-2"></i>Manage Surveys
+            </a>
+        }
+        @if (User.IsInRole("panelmember"))
+        {
+            <a asp-controller="Survey" asp-action="PanelMemberSurveys" asp-route-panelId="@Model.Id" class="btn btn-primary">
+                <i class="bi bi-clipboard-check me-2"></i>My Surveys
+            </a>
+        }
+    </div>
+</section>

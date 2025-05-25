@@ -237,6 +237,76 @@
 
     <!-- Discussion Forum Section (Full Width Below) -->
     <div class="row mt-5">
+        <!-- Surveys Section -->
+        <div class="col-12 mb-4">
+            <div class="card shadow-lg rounded-4 border-0">
+                <div class="card-header bg-light py-3 border-0">
+                    <h2 class="h4 text-primary mb-0"><i class="bi bi-clipboard-data me-2"></i>Surveys</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    @if (User.IsInRole("organization"))
+                    {
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start mb-4">
+                            <a href="@Url.Action("Create", "Survey", new { panelId = Model.Panel.Id })" class="btn btn-info text-white rounded-pill px-4">
+                                <i class="bi bi-plus-circle me-2"></i>Nieuwe Survey Toevoegen
+                            </a>
+                            <a href="@Url.Action("Index", "Survey", new { panelId = Model.Panel.Id })" class="btn btn-outline-primary rounded-pill px-4">
+                                <i class="bi bi-list-check me-2"></i>Bekijk Alle Surveys
+                            </a>
+                        </div>
+                    }                    @{
+                        var surveys = ViewBag.Surveys as List<PanelApp.BL.Domain.CitizenPanel.Survey>;
+                        if (surveys != null && surveys.Any())
+                        {
+                            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                                @foreach (var survey in surveys)
+                                {
+                                    <div class="col">
+                                        <div class="card h-100 shadow-sm border-0 rounded-3">
+                                            <div class="card-body p-3 d-flex flex-column">
+                                                <h5 class="card-title fw-bold mb-2">@survey.Title</h5>
+                                                <p class="card-text small mb-3 flex-grow-1">@survey.Description</p>
+                                                <div class="d-flex align-items-center mt-auto">
+                                                    @if (User.IsInRole("panelmember"))
+                                                    {
+                                                        <a href="@survey.GoogleFormUrl" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3 w-100">
+                                                            <i class="bi bi-clipboard-check me-2"></i>Complete Survey
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@survey.GoogleFormUrl" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3 w-100">
+                                                            <i class="bi bi-clipboard-check me-2"></i>View Survey
+                                                        </a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            @if (User.IsInRole("panelmember"))
+                            {
+                                <div class="text-center mt-4">
+                                    <a href="@Url.Action("PanelMemberSurveys", "Survey", new { panelId = Model.Panel.Id })" class="btn btn-outline-primary rounded-pill px-4">
+                                        <i class="bi bi-list-check me-2"></i>View All My Surveys
+                                    </a>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-4 bg-light rounded-3">
+                                <i class="bi bi-clipboard-x fs-3 text-muted mb-2"></i>
+                                <p class="text-muted small">Nog geen surveys beschikbaar voor dit panel.</p>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
         <div class="col-12">
             <div class="card shadow-lg rounded-4 border-0">
                 <div class="card-header bg-light py-3 border-0">

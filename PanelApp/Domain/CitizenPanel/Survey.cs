@@ -10,4 +10,12 @@ public class Survey
     public Organization Organization { get; set; }
     public Panel Panel { get; set; }
     public long PanelMemberId { get; set; }
+    
+    // Google Forms properties
+    public string GoogleFormUrl { get; set; }
+    public string GoogleFormId { get; set; }
+    public string GoogleFormEditUrl { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public bool IsCompleted { get; set; }
 }

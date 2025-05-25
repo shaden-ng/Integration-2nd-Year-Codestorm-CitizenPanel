@@ -36,6 +36,8 @@ using PanelApp.BL.AmbitionLevelManager;
 using PanelApp.BL.ExplorationManager;
 using PanelApp.BL.ProcessPhaseTypeManager;
 using PanelApp.DAL.ExplorationRepository;
+using PanelApp.BL.SurveyManager;
+using PanelApp.DAL.SurveyRepository;
 
 Env.Load();
 
@@ -134,6 +136,11 @@ builder.Services.AddScoped<IAmbitionLevelManager, AmbitionLevelManager>();
 builder.Services.AddScoped<IProcessPhaseTypeManager, ProcessPhaseTypeManager>();
 builder.Services.AddScoped<IExplorationRepository, ExplorationRepository>();
 builder.Services.AddScoped<IExplorationManager, ExplorationManager>();
+
+// Register Google Forms and Survey services
+builder.Services.AddScoped<IGoogleFormsService, GoogleFormsService>();
+builder.Services.AddScoped<ISurveyRepository, SurveyRepository>();
+builder.Services.AddScoped<ISurveyManager, SurveyManager>();
 
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()

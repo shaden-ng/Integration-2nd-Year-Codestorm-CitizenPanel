@@ -56,12 +56,13 @@ public class PanelRepository: IPanelRepository
     
     /*
      * Users
-     */
-
-    public Panel ReadPanel(long id)
+     */    public Panel ReadPanel(long id)
     {
         return _context.Panels
-            .Single(panel => panel.Id == id);
+            .Include(p => p.PanelManager) // Include the Organization
+            .Include(p => p.Surveys) // Include the Surveys
+            .Include(p => p.ReserveesList) // Include the PanelMembers
+            .SingleOrDefault(panel => panel.Id == id);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)

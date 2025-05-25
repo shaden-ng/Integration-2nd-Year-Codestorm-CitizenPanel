@@ -8,6 +8,7 @@ using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
+using PanelApp.BL.SurveyManager;
 using PanelApp.UI.Web.Models;
 using File = PanelApp.BL.Domain.Meeting.File;
 
@@ -22,17 +23,19 @@ public class PanelPageController : Controller
     private readonly IMeetingManager _meetingManager;
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
+    private readonly ISurveyManager _surveyManager;
     private ILogger<PanelPageController> _logger;
     private readonly GeoDataService _geoDataService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger, GeoDataService geoDataService)
+        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
         _geoDataService = geoDataService;
+        _surveyManager = surveyManager;
     }
     
     [HttpGet]
@@ -40,6 +43,11 @@ public class PanelPageController : Controller
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
+        
+        // Get surveys for this panel
+        var surveys = _surveyManager.GetSurveysByPanelId(panelId);
+        ViewBag.Surveys = surveys;
+        
         return View(panelPage);
     }
 

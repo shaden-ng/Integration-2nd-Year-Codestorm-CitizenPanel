@@ -70,15 +70,11 @@
         <None Remove="$(MpaRoot)**" />
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**" />
     </ItemGroup>
-    
-    <ItemGroup>
+      <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
       <Folder Include="wwwroot\images\archive\" />
-      <Folder Include="wwwroot\uploads\stepfiles\" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
-      <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
-      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+      <Folder Include="wwwroot\uploads\stepfiles\" />    
       <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
     </ItemGroup>
     
