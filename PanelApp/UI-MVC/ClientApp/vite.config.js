@@ -33,7 +33,7 @@ export default defineConfig({
                 startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
                 addPanelPageContent: resolve(__dirname, 'src/ts/panelpage/addPanelpageContent.ts'),
                 editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/editPanelpageContent.ts'),
-                progressChart: resolve(__dirname, 'src/ts/progressChart.ts')
+                progressChart: resolve(__dirname, 'src/ts/progressChart.ts'),
                 adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule.ts'),
             },
             output: {
