@@ -28,15 +28,17 @@
             </div>
         }
     }
-
+    
     <div class="row g-4">
         @foreach (var panel in Model)
         {
-            <div class="col-lg-4 col-md-6 col-sm-12 d-flex">
-                <div class="card h-100 w-100 shadow border-dark-subtle rounded-3 overflow-hidden d-flex flex-column">
-                    <div class="card-body d-flex flex-column p-4 flex-grow-1 text-center">
-                    <div class="mx-auto mb-4 mt-n5 bg-white rounded-circle p-1 border border-dark-subtle shadow-sm" style="width: 150px; height: 150px;">
-                            <img src="@Url.Content(panel.Logo)" class="img-fluid rounded-circle w-100 h-100 object-fit-cover" alt="Panel Logo">
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card h-100 shadow border-dark-subtle rounded-3 overflow-hidden">
+                    <div class="card-body text-center p-4 d-flex flex-column">
+                        <div class="mx-auto mb-4 mt-n5 bg-white rounded-circle p-1 border border-dark-subtle shadow-sm"
+                             style="width: 150px; height: 150px;">
+                            <img src="@Url.Content(panel.Logo)"
+                                 class="img-fluid rounded-circle w-100 h-100 object-fit-cover" alt="Panel Logo">
                         </div>
                         <span class="d-none panelId">@panel.Id</span>
                         <h3 class="card-title text-dark mb-3">@panel.Name</h3>
@@ -48,16 +50,25 @@
                             {
                                 <a class="btn btn-primary rounded-pill shadow"
                                    asp-area="" asp-controller="PanelPage" asp-action="Index"
-                                   asp-route-panelId="@panel.Id">Bekijken <i class="fas fa-arrow-right ms-1"></i>
+                                   asp-route-panelId="@panel.Id">Bekijken<i class="fas fa-arrow-right ms-1"></i>
                                 </a>
                             }
                             else
                             {
-                                @if (!User.IsInRole("organization") || !User.IsInRole("admin"))
+                                @if (User.IsInRole("organization") || User.IsInRole("admin"))
                                 {
-                                    <div class="d-flex mb-1 align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
+                                    <a class="btn btn-success btn-lg px-3 rounded-pill"
+                                       asp-area="" asp-controller="PanelPage" asp-action="AddPanelPage"
+                                       asp-route-panelId="@panel.Id"><i class="fas fa-edit ms-1">Maak Pagina</i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <div
+                                        class="d-flex mb-1 align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
                                         <i class="fas fa-info-circle text-primary me-2 fs-4"></i>
-                                        <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit panel.</p>
+                                        <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit
+                                            panel.</p>
                                     </div>
                                 }
                             }

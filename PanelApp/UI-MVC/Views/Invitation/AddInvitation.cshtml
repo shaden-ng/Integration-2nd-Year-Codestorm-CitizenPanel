@@ -1,0 +1,50 @@
+﻿@model PanelApp.UI.Web.Models.Dto.NewInvitationDto
+
+@{
+    ViewBag.Title = "Create Invitation";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2>Uitnodigingen Aanmaken</h2>
+
+    <form id="invitationForm" asp-controller="Invitation" asp-action="DownloadInvitationsPdf"
+          asp-route-panelId="@ViewBag.PanelId" method="post" target="_blank">
+        <input type="hidden" id="panelId" value="@ViewBag.PanelId"/>
+        <div class="mb-3">
+            <label asp-for="CandidateAmount" class="form-label">Aantal Uitnodigingen</label>
+            <div>
+                <input id="candidateAmount" type="number" class="form-control" asp-for="CandidateAmount" required>
+                <span asp-validation-for="CandidateAmount" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="mb-3" id="characteristicsList">
+            <!-- Dynamic items will be added here -->
+            
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Period.StartDate" class="form-label">Start Datum:</label>
+            <input id="startDate" type="date" class="form-control" asp-for="Period.StartDate" required>
+            <div class="invalid-feedback">
+                Geef een geldige startdatum op.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Period.EndDate" class="form-label">Eind Datum:</label>
+
+            <div>
+                <input id="endDate" type="date" class="form-control" asp-for="Period.EndDate" required>
+                <span asp-validation-for="Period.EndDate" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Aanmaken</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/dist/invitation.entry.js" type="module"></script>
+}

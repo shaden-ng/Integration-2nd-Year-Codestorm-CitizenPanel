@@ -21,6 +21,7 @@ public class PanelManager: IPanelManager
 
     public Panel AddPanel(string name, string description, int size, string logo, Organization organization, PanelCriteria panelCriteria)
     {
+        
         Panel panel = new Panel
             {
                 Name = name,
@@ -130,13 +131,23 @@ public class PanelManager: IPanelManager
         return _repository.ReadAdminPlatform(adminPlatformId);
     }
 
-    public Panel GetPanelWithPanelCriteria(int id)
+    public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)
     {
-        return _repository.ReadPanelWithPanelCriteria(id);
+        return _repository.ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(id);
     }
 
     public IEnumerable<Meeting> GetPanelMeetings(int id)
     {
         return _repository.ReadPanelMeetings(id);
+    }
+
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadKnownCharacteristicsByPanel(panelId);
+    }
+    
+    public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadUnknownCharacteristicsByPanel(panelId);
     }
 }

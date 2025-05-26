@@ -32,14 +32,10 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over Burgerpanels</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende Panels</a>
-                    </li>
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
-                    {
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Invitation" asp-action="CreateInvitation">QRCode Generator</a>
-                        </li>
-                    }                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
+                            Panels</a>
+                    </li>   
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
                     {
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-dark" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">

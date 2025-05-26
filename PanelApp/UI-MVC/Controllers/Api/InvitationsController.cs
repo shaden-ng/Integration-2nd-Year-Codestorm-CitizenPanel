@@ -2,63 +2,47 @@
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.EmailManager;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models.Dto;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
 [Route("/api/[controller]")]
 [ApiController]
+[Authorize(Roles = "organization")]
 public class InvitationsController : ControllerBase
 {
-    private readonly IInvitationManager _invitationManager;
-    private readonly ILogger<InvitationsController> _logger;
-    private readonly IEmailManager _emailManager;
+    private readonly IPanelManager _panelManager;
 
-    public InvitationsController(IInvitationManager invitationManager, ILogger<InvitationsController> logger, IEmailManager emailManager)
+    public InvitationsController(IPanelManager panelManager)
     {
-        _invitationManager = invitationManager;
-        _logger = logger;
-        _emailManager = emailManager;
+        _panelManager = panelManager;
+    }
+
+
+    [HttpGet("{panelId}/CitizenCharacteristics")]
+    public IActionResult GetCitizenCharacteristics(long panelId)
+    {
+        var characteristics = _panelManager.GetKnownCharacteristicsByPanel(panelId);
+
+        return Ok(characteristics.Select(cc => new CitizenCharacteristicDto
+        {
+            CharacteristicKey = cc.CharacteristicKey,
+            CharacteristicValue = cc.CharacteristicValue
+        }));
     }
     
-    [Authorize(Roles = "organization")]
-    [HttpPost]
-    public async Task<IActionResult> CreateInvitation(NewInvitationDto newInvitationDto)
+    [HttpGet("{panelId}/UnknownCitizenCharacteristics")]
+    public IActionResult GetUnknownCitizenCharacteristics(long panelId)
     {
-        // Add new Invitation using data from body
-        var createdInvitation = _invitationManager.AddInvitation(newInvitationDto.CandidateId,
-            newInvitationDto.PanelId, newInvitationDto.Period.StartDate, newInvitationDto.Period.EndDate, newInvitationDto.Status);
-            
-        // string recipientEmail1 = "partybeast690@gmail.com";
-        string recipientEmail2 = "ka.leung@student.kdg.be";
-        await _emailManager.SendEmail(recipientEmail2, createdInvitation);
+        var characteristics = _panelManager.GetUnknownCharacteristicsByPanel(panelId);
 
-        return CreatedAtAction("GetOneInvitation"
-            , new InvitationDto 
-            {
-                Id = createdInvitation.Id,
-                SecurityCode = createdInvitation.SecurityCode,
-                Url = createdInvitation.Url,
-                Status = createdInvitation.Status.ToString(),
-                QrCode = createdInvitation.QrCode
-            });
-    }
-    
-    [HttpGet]
-    public ActionResult<InvitationDto> GetOneInvitation(int invitationId)
-    {
-        var invitation = _invitationManager.GetInvitation(invitationId);
-        if (invitation == null)
+        return Ok(characteristics.Select(cc => new CitizenCharacteristicDto
         {
-            return NotFound();   
-        }
-        // Map to a PerformanceDto object
-        return Ok(new InvitationDto
-        {
-            Id = invitation.Id,
-            SecurityCode = invitation.SecurityCode,
-            Url = invitation.Url,
-            QrCode = invitation.QrCode,
-        });
+            CharacteristicKey = cc.CharacteristicKey,
+            CharacteristicValue = cc.CharacteristicValue
+        }));
     }
 }
