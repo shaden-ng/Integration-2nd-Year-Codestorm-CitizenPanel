@@ -12,7 +12,6 @@ public interface IMeetingRepository
     public Recommendation UpdateRecommendation(Recommendation recommendation);
     public PanelPage ReadPanelPage(long panelPageId);
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id);
-
     void CreateVoteOption(VoteOption voteOption);
     void CreateVote(Vote vote);
     public void UpdateMeeting(Meeting meeting);
