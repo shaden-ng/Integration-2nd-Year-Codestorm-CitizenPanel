@@ -102,7 +102,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
          /*modelBuilder.Entity<Timeline>()
              .HasOne(timeline => timeline.PanelPage)
-             .WithOne(panelPage => panelPage.Timeline)
+             .WithOne(panelpage => panelpage.Timeline)
              .HasForeignKey<Timeline>(timeline => timeline.Id)
              .IsRequired();*/
 

@@ -609,9 +609,9 @@ public class PanelPageController : Controller
             {
                 var folder = contentItem.Type switch
                 {
-                    InformationType.IMAGE => "uploads/panelPage/images",
-                    InformationType.VIDEO => "uploads/panelPage/videos",
-                    InformationType.DOCUMENT => "uploads/panelPage/documents",
+                    InformationType.IMAGE => "uploads/panelpage/images",
+                    InformationType.VIDEO => "uploads/panelpage/videos",
+                    InformationType.DOCUMENT => "uploads/panelpage/documents",
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
@@ -715,9 +715,9 @@ public class PanelPageController : Controller
             {
                 var folder = contentItem.Type switch
                 {
-                    InformationType.IMAGE => "uploads/panelPage/images",
-                    InformationType.VIDEO => "uploads/panelPage/videos",
-                    InformationType.DOCUMENT => "uploads/panelPage/documents",
+                    InformationType.IMAGE => "uploads/panelpage/images",
+                    InformationType.VIDEO => "uploads/panelpage/videos",
+                    InformationType.DOCUMENT => "uploads/panelpage/documents",
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
