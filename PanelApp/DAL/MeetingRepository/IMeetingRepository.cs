@@ -36,4 +36,5 @@ public interface IMeetingRepository
     public PanelPage ReadPanelPageWithContents(long panelPageId);
     public void CreateContent(Content content);
     public void UpdateContent(Content content);
+    public Meeting ReadMeetingWithFiles(long meetingId);
 }

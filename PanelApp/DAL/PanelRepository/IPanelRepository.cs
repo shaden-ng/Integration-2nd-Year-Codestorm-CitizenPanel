@@ -18,6 +18,7 @@ public interface IPanelRepository
     public Panel ReadPanelWithPanelPage(long id);
     public Panel ReadPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id);
     public Panel ReadPanel(long panelId);
+
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
 
     /*

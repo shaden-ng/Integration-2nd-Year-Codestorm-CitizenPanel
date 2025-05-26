@@ -228,4 +228,12 @@ public class MeetingRepository : IMeetingRepository
         _context.Contents.Update(content);
         _context.SaveChanges();
     }
+
+    public Meeting ReadMeetingWithFiles(long meetingId)
+    {
+        return _context.Meetings
+            .Include(m => m.Files)
+            .FirstOrDefault(m => m.Id == meetingId);
+    }
+
 }
