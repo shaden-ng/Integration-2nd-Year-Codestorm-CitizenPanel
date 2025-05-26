@@ -30,6 +30,8 @@ export default defineConfig({
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
+                summary: resolve(__dirname, 'src/ts/panelPage/summary.ts'),
+                upload: resolve(__dirname,'src/ts/panelPage/upload.ts'),
                 startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
                 addPanelPageContent: resolve(__dirname, 'src/ts/panelpage/addPanelpageContent.ts'),
                 editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/editPanelpageContent.ts'),
