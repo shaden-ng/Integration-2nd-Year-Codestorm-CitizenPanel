@@ -91,12 +91,6 @@ public class ParticipateController : Controller
             }
         }
         
-        // ✅ Voeg dit hier toe vóór je database-update doet
-        if (candidate.DateOfBirth.Kind == DateTimeKind.Unspecified)
-        {
-            candidate.DateOfBirth = DateTime.SpecifyKind(candidate.DateOfBirth, DateTimeKind.Utc);
-        }
-        
         _userManager.UpdateCandidate(candidate, securityCode);
         _criteriaManager.ChangeCandidateCriteria(candidate.Id, unknownCharacteristics);
 
