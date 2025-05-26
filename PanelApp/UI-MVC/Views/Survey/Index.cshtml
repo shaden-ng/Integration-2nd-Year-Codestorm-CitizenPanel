@@ -1,0 +1,86 @@
+@model PanelApp.UI.Web.Models.ViewModels.SurveyListViewModel
+
+@{
+    ViewData["Title"] = $"Enquêtes voor {Model.PanelName}";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h4 mb-0">
+                        <i class="bi bi-clipboard2-check me-2"></i>Enquêtes voor @Model.PanelName
+                    </h2>
+                    <a asp-controller="Survey" asp-action="Create" asp-route-panelId="@Model.PanelId" class="btn btn-sm btn-light">
+                        <i class="bi bi-plus-circle me-1"></i>Nieuwe Enquête Aanmaken
+                    </a>
+                </div>
+                <div class="card-body p-4">
+                    @if (!Model.Surveys.Any())
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>Er zijn nog geen enquêtes aangemaakt voor dit panel.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <th>Titel</th>
+                                    <th>Beschrijving</th>
+                                    <th>Status</th>
+                                    <th>Acties</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var survey in Model.Surveys)
+                                {
+                                    <tr>
+                                        <td>@survey.Title</td>
+                                        <td>@(survey.Description?.Length > 50 ? survey.Description.Substring(0, 47) + "..." : survey.Description)</td>
+                                        <td>
+                                            @if (survey.IsCompleted)
+                                            {
+                                                <span class="badge bg-success">Voltooid</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">Lopend</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a asp-controller="Survey" asp-action="Details" asp-route-id="@survey.Id" class="btn btn-outline-primary">
+                                                    <i class="bi bi-info-circle me-1"></i>Details
+                                                </a>
+                                                <a asp-controller="Survey" asp-action="ViewGoogleForm" asp-route-id="@survey.Id" class="btn btn-outline-success" target="_blank">
+                                                    <i class="bi bi-box-arrow-up-right me-1"></i>Bekijk Formulier
+                                                </a>
+                                                <a asp-controller="Survey" asp-action="EditGoogleForm" asp-route-id="@survey.Id" class="btn btn-outline-warning" target="_blank">
+                                                    <i class="bi bi-pencil me-1"></i>Bewerk Formulier
+                                                </a>
+                                                <a asp-controller="Survey" asp-action="Responses" asp-route-id="@survey.Id" class="btn btn-outline-info">
+                                                    <i class="bi bi-card-list me-1"></i>Reacties
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-light">
+                    <a asp-controller="PanelPage" asp-action="Index" asp-route-panelId="@Model.PanelId" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Terug naar Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

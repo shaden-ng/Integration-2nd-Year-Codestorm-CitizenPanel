@@ -1,0 +1,72 @@
+@model PanelApp.UI.Web.Models.ViewModels.CreateSurveyViewModel
+
+@{
+    ViewData["Title"] = "Enquête Aanmaken";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h4 mb-0">
+                        <i class="bi bi-clipboard2-plus me-2"></i>Enquête Aanmaken voor @Model.PanelName
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="bi bi-info-circle-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <p class="mb-1"><strong>Google Forms Gebruiken om Enquêtes te Maken</strong></p>
+                                <p class="mb-0">
+                                    Dit zal een Google Formulier voor uw enquête aanmaken. Na het aanmaken kunt u:
+                                </p>
+                                <ul class="mb-0 mt-2">
+                                    <li>De formulierlink delen met uw panelleden</li>
+                                    <li>Het formulier bewerken om uw eigen vragen toe te voegen</li>
+                                    <li>Reacties in real-time bekijken</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" asp-for="PanelId" />
+                        <input type="hidden" asp-for="PanelName" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Enquêtetitel</label>
+                            <input asp-for="Title" class="form-control" placeholder="Voer een titel in voor uw enquête" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Enquêtebeschrijving</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Voer een beschrijving in die het doel van deze enquête uitlegt aan deelnemers"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-controller="Survey" asp-action="Index" asp-route-panelId="@Model.PanelId" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Annuleren
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-clipboard2-plus me-1"></i>Enquête Aanmaken
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

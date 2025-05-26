@@ -38,6 +38,8 @@ using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.ExplorationManager;
 using PanelApp.BL.ProcessPhaseTypeManager;
 using PanelApp.DAL.ExplorationRepository;
+using PanelApp.BL.SurveyManager;
+using PanelApp.DAL.SurveyRepository;
 
 Env.Load();
 
@@ -138,6 +140,11 @@ builder.Services.AddScoped<IExplorationRepository, ExplorationRepository>();
 builder.Services.AddScoped<IExplorationManager, ExplorationManager>();
 builder.Services.AddScoped<ICloudStorageService, CloudStorageService>();
 
+
+// Register Google Forms and Survey services
+builder.Services.AddScoped<IGoogleFormsManager, GoogleFormsManager>();
+builder.Services.AddScoped<ISurveyRepository, SurveyRepository>();
+builder.Services.AddScoped<ISurveyManager, SurveyManager>();
 
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()

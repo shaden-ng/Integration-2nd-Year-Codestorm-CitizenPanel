@@ -9,14 +9,26 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\DAL\DAL.csproj"/>
-        <ProjectReference Include="..\Domain\Domain.csproj"/>
+        <ProjectReference Include="..\DAL\DAL.csproj" />
+        <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="Google.Apis.Drive.v3" Version="1.69.0.3783" />
+        <PackageReference Include="Google.Apis.Forms.v1" Version="1.69.0.3764" />
+        <PackageReference Include="Google.OrTools" Version="9.12.4544" />
+        <PackageReference Include="Resend" Version="0.1.0" />
+
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.13.0" />
         <PackageReference Include="Google.OrTools" Version="9.12.4544"/>
         <PackageReference Include="Resend" Version="0.1.0"/>
+
+        <ProjectReference Include="..\DAL\DAL.csproj" />
+        <ProjectReference Include="..\Domain\Domain.csproj" />
+        <PackageReference Include="Google.Apis.Drive.v3" Version="1.69.0.3783" />
+        <PackageReference Include="Google.Apis.Forms.v1" Version="1.69.0.3764" />
+        <PackageReference Include="Google.OrTools" Version="9.12.4544" />
+        <PackageReference Include="Resend" Version="0.1.0" />
     </ItemGroup>
 
 

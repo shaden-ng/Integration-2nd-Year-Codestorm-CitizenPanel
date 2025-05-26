@@ -44,4 +44,9 @@ public class EmailManager : IEmailManager
         await Execute(recipientEmail, subject, htmlMessage);
 
     }
+
+    public async Task SendEmailAsync(string recipientEmail, string subject, string body)
+    {
+        await Execute(recipientEmail, subject, body);
+    }
 }

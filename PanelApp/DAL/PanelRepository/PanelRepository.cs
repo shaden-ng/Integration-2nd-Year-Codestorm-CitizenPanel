@@ -44,7 +44,9 @@ public class PanelRepository: IPanelRepository
 
     public Panel ReadPanelWithPanelManager(long panelId)
     {
-        return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
+        return _context.Panels
+            .Include(p => p.PanelManager)
+            .Single(p => p.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage()
@@ -52,15 +54,19 @@ public class PanelRepository: IPanelRepository
         return _context.Panels
             .Include(p => p.PanelPage).ToList();
     }
-
-
+    
+    
     /*
      * Users
      */
 
     public Panel ReadPanel(long panelId)
     {
-        return _context.Panels.Single(panel => panel.Id == panelId);
+        return _context.Panels
+            .Include(p => p.PanelManager) // Include the Organization
+            .Include(p => p.Surveys) // Include the Surveys
+            .Include(p => p.Members) // Include the PanelMembers
+            .SingleOrDefault(panel => panel.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
@@ -76,7 +82,7 @@ public class PanelRepository: IPanelRepository
         // return _context.Users.Find(userId); 
         throw new NotImplementedException();
     }
-
+    
     /*
      * Organizations
      */
@@ -88,7 +94,6 @@ public class PanelRepository: IPanelRepository
         {
             // CreateOrganization(); TODO
         }
-
         return org;
     }
 
@@ -117,7 +122,8 @@ public class PanelRepository: IPanelRepository
     
     public Organization ReadOrgByUserName(string userId)
     {
-        return _context.Organizations.SingleOrDefault(org => org.Username == userId);
+        return _context.Organizations
+            .SingleOrDefault(org => org.Username == userId);
     }
 
     public void CreateOrg(Organization organization)
@@ -125,16 +131,17 @@ public class PanelRepository: IPanelRepository
         _context.Organizations.Add(organization);
         _context.SaveChanges();
     }
-    
+
     public async Task CreateOrganizationAsync(Organization organization)
     {
         _context.Organizations.Add(organization);
         await _context.SaveChangesAsync();
     }
-    
+
     public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
-        return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
+        return _context.AdminPlatform
+            .Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
 
     public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)

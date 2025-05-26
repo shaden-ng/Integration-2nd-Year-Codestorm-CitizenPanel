@@ -1369,5 +1369,88 @@ public class DataSeeder
         
         context.SaveChanges();
         Console.WriteLine("✅ Critical Burgerpanel rules ensured/updated.");
+        
+        // Create PanelMember if it doesn't exist
+        if (!context.PanelMembers.Any(pm => pm.Email == "said.khalaf@student.kdg.be" || 
+                                           pm.Email == "lid2@example.com" || 
+                                           pm.Email == "lid3@example.com"))
+        {
+            var members = new List<PanelMember>
+            {
+                new PanelMember
+                {
+                    Email = "said.khalaf@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1990, 1, 15), DateTimeKind.Utc),
+                    Name = new FullName { FirstName = "Said", LastName = "Khalaf" },
+                    Gender = Gender.MALE,
+                    Municipality = "Antwerpen",
+                    Username = "said.khalaf",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    SecurityCode = "SEC123",
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "ka.leung@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1985, 5, 20), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Ka", LastName = "Leung"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Gent",
+                    SecurityCode = "SEC456",
+                    Username = "ka.leung",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "anass.elhamdoeui@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1995, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Anass", LastName = "Elhamdaoui"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "anass.elhamdaoui",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                }
+            };
+
+            context.PanelMembers.AddRange(members);
+            // Also add to Panel's Members collection
+            var neededPanel = context.Panels.Include(p => p.Members).FirstOrDefault(p => p.Id == 4);
+            if (neededPanel != null)
+            {
+                if (neededPanel.Members == null)
+                {
+                    neededPanel.Members = new List<PanelMember>();
+                }
+        
+                foreach (var member in members)
+                {
+                    neededPanel.Members.Add(member);
+                }
+            }
+            else
+            {
+                Console.WriteLine("⚠️ Panel with ID 4 not found.");
+            }
+    
+            context.SaveChanges();
+            Console.WriteLine("✅ PanelMembers saved and added to Panel.");
+        }
+        else
+        {
+            Console.WriteLine("ℹ️ PanelMembers already exist.");
+        }
+        
     }
 }
