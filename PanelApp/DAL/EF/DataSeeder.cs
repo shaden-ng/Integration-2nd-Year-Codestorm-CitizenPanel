@@ -338,7 +338,7 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                InformationType = type,
+                // InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
                 Panel = panels[i]

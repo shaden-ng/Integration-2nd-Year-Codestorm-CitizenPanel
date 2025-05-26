@@ -395,4 +395,39 @@ public class MeetingManager : IMeetingManager
     {
         return _meetingRepository.ReadRecommendation(recommendationId);
     }
+    
+    public void UpdatePanelPage(PanelPage panelPage)
+    {
+        _meetingRepository.UpdatePanelPage(panelPage);
+    }
+    
+    public PanelPage GetPanelPageWithContents(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPageWithContents(panelPageId);
+    }
+    
+    public Content AddContentToPanelPage(long panelPageId, InformationType informationType, string value, VisibilityType visibility)
+    {
+        var panelPage = _meetingRepository.ReadPanelPageWithContents(panelPageId);
+    
+        if (panelPage == null)
+            throw new Exception("Panel page not found");
+
+        Content content = new Content
+        {
+            PanelPage = panelPage,
+            Type = informationType,
+            Value = value,
+            Visibility = visibility
+        };
+        
+        _meetingRepository.CreateContent(content);
+    
+        return content;
+    }
+
+    public void UpdateContent(Content content)
+    {
+        _meetingRepository.UpdateContent(content);
+    }
 }
