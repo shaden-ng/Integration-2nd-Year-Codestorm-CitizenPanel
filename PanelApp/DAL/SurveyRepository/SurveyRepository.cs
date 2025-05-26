@@ -23,8 +23,8 @@ public class SurveyRepository : ISurveyRepository
     {
         return _context.Surveys
             .Include(s => s.Panel)
+            .ThenInclude(p => p.Members)
             .Include(s => s.Organization)
-            .Include(s => s.PanelMembers)
             .SingleOrDefault(s => s.Id == id);
     }
 
@@ -33,7 +33,6 @@ public class SurveyRepository : ISurveyRepository
         return _context.Surveys
             .Include(s => s.Panel)
             .Include(s => s.Organization)
-            .Include(s => s.PanelMembers)
             .Where(s => s.Panel.Id == panelId)
             .ToList();
     }
@@ -43,7 +42,6 @@ public class SurveyRepository : ISurveyRepository
         return _context.Surveys
             .Include(s => s.Panel)
             .Include(s => s.Organization)
-            .Include(s => s.PanelMembers)
             .Where(s => s.Organization.Id == organizationId)
             .ToList();
     }

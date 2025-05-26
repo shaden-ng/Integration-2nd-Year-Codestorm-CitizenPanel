@@ -150,6 +150,24 @@ public class SurveyController : Controller
         return Redirect(url);
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ShareSurvey(long surveyId, long panelId)
+    {
+        try
+        {
+            await _surveyManager.ShareSurveyWithPanelMembersAsync(surveyId);
+            TempData["SuccessMessage"] = "Enquête succesvol gedeeld met panelleden.";
+            _logger.LogInformation($"Survey {surveyId} shared with panel members.");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, $"Error sharing survey {surveyId}.");
+            TempData["ErrorMessage"] = "Er is een fout opgetreden bij het delen van de enquête.";
+        }
+        return RedirectToAction("Details", new { id = surveyId });
+    }
+
     [HttpGet]
     [Authorize(Roles = "panelmember")]
     public async Task<IActionResult> PanelMemberSurveys(long panelId)

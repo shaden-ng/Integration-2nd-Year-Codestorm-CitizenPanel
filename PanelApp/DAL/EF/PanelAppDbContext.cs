@@ -218,12 +218,18 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Invitation>()
             .OwnsOne(i => i.Period);
-        
 
-            modelBuilder.Entity<PanelMember>()
-                .HasOne(panelMember => panelMember.Survey)
-                .WithMany(survey => survey.PanelMembers)
-            // .HasForeignKey(panelMember => panelMember.SurveyId)  
+
+        modelBuilder.Entity<Survey>()
+            .HasOne(s => s.Panel)
+            .WithMany(p => p.Surveys) 
+            .HasForeignKey("PanelId")
+            .IsRequired(); 
+            
+        modelBuilder.Entity<PanelMember>()
+            .HasOne(pm => pm.Panel)
+            .WithMany(p => p.Members) // A Panel has many PanelMembers
+            .HasForeignKey(pm => pm.PanelId) // PanelMember has a PanelId foreign key
             .IsRequired();
 
             modelBuilder.Entity<AdminPlatform>()

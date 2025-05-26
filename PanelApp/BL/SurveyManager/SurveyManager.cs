@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
-using PanelApp.BL.Domain.User;
-using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.EmailManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.UserManager;
 using PanelApp.DAL.SurveyRepository;
@@ -15,19 +14,22 @@ public class SurveyManager : ISurveyManager
     private readonly IGoogleFormsManager _googleFormsManager;
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
+    private readonly IEmailManager _emailManager;
 
     public SurveyManager(
         ILogger<SurveyManager> logger,
         ISurveyRepository surveyRepository,
         IGoogleFormsManager googleFormsManager,
         IPanelManager panelManager,
-        IUserManager userManager)
+        IUserManager userManager,
+        IEmailManager emailManager)
     {
         _logger = logger;
         _surveyRepository = surveyRepository;
         _googleFormsManager = googleFormsManager;
         _panelManager = panelManager;
         _userManager = userManager;
+        _emailManager = emailManager;
     }
 
     public async Task<Survey> CreateSurveyAsync(long panelId, string title, string description)
@@ -51,8 +53,7 @@ public class SurveyManager : ISurveyManager
             GoogleFormUrl = formUrl,
             GoogleFormId = formId,
             GoogleFormEditUrl = editUrl,
-            IsCompleted = false,
-            PanelMembers = new List<PanelMember>()
+            IsCompleted = false
         };
 
         // Save the survey
@@ -199,43 +200,44 @@ public class SurveyManager : ISurveyManager
         if (survey.Panel == null)
         {
             _logger.LogError($"Survey with ID {surveyId} is not associated with any panel.");
-            throw new InvalidOperationException($"Survey {surveyId} has no associated panel.");
+            throw new InvalidOperationException($"Survey {surveyId} is not linked to a panel or panel data is missing.");
         }
         
         var panelMembers = survey.Panel.Members;
-        if (panelMembers == null || !panelMembers.Any())
-        {
-            _logger.LogInformation($"No panel members found for panel {survey.Panel.Id} associated with survey {surveyId}.");
-            return;
-        }
 
-        if (string.IsNullOrEmpty(survey.GoogleFormUrl))
+        if (panelMembers == null || panelMembers.Count == 0)
         {
-            _logger.LogError($"Survey {surveyId} does not have a GoogleFormUrl set. Cannot share.");
-            throw new InvalidOperationException($"GoogleFormUrl is not set for survey {surveyId}.");
+            _logger.LogWarning($"No panel members found for panel ID {survey.Panel.Id} associated with survey {surveyId}.");
+            return; // No members to send emails to
         }
 
         foreach (var member in panelMembers)
         {
-            if (!string.IsNullOrEmpty(member.Email))
+            if (string.IsNullOrWhiteSpace(member.Email))
             {
-                string subject = $"New Survey Available: {survey.Title}";
-                string body = $"<p>Dear {member.Name?.FirstName ?? "Panel Member"},</p>"
-                            + $"<p>A new survey titled \"{survey.Title}\" is available for you to complete.</p>"
-                            + $"<p>Description: {survey.Description}</p>"
-                            + $"<p>Please click the link below to access the survey:</p>"
-                            + $"<p><a href=\"{survey.GoogleFormUrl}\">{survey.GoogleFormUrl}</a></p>"
-                            + "<p>Thank you for your participation!</p>";
-
-                // TODO: Replace with actual EmailManager call once its interface is updated
-                // await _emailManager.SendEmailAsync(member.Email, subject, body);
-                _logger.LogInformation($"Simulated sending survey email to {member.Email} for survey {survey.Id} with URL {survey.GoogleFormUrl}");
+                _logger.LogWarning($"Panel member with ID {member.Id} has no email address. Skipping.");
+                continue;
             }
-            else
+
+            var subject = $"Nieuwe Enquête Beschikbaar: {survey.Title}";
+            var body = $"Beste {member.Name.FirstName ?? "lid"},<br><br>"
+                     + $"Er is een nieuwe enquête beschikbaar: \"{survey.Title}\".<br>"
+                     + $"Beschrijving: {survey.Description}<br><br>"
+                     + $"U kunt deelnemen via de volgende link: <a href=\"{survey.GoogleFormUrl}\">{survey.GoogleFormUrl}</a><br><br>"
+                     + "Bedankt voor uw deelname!<br><br>Met vriendelijke groeten,<br>Het PanelApp Team";
+
+            try
             {
-                _logger.LogWarning($"Panel member with ID {member.Id} in panel {survey.Panel.Id} has no email address.");
+                await _emailManager.SendEmailAsync(member.Email, subject, body); // Changed
+                _logger.LogInformation($"Successfully sent survey email to {member.Email} for survey {survey.Id}.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Failed to send survey email to {member.Email} for survey {survey.Id}.");
+                // Optionally, collect failures to report or retry
             }
         }
-        await Task.CompletedTask; 
+
+        _logger.LogInformation($"Finished attempting to share survey {surveyId} with panel members of panel {survey.Panel.Id}.");
     }
 }
