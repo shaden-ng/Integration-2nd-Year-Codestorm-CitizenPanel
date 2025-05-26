@@ -48,9 +48,9 @@ public class PanelPageController : Controller
     }
     
     [HttpGet]
-    public IActionResult PanelPage(long id)
+    public IActionResult PanelPage(long candidateId)
     {
-        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(candidateId);
         return View(panelPage);
     }
     
@@ -159,11 +159,11 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization,admin")]
     [HttpDelete]
-    public IActionResult DeleteRecommendation(long id)
+    public IActionResult DeleteRecommendation(long candidateId)
     {
         try
         {
-            _meetingManager.DeleteRecommendation(id);
+            _meetingManager.DeleteRecommendation(candidateId);
             return Ok();
         }
         catch (Exception ex)
@@ -175,9 +175,9 @@ public class PanelPageController : Controller
     
     [Authorize(Roles = "organization,admin")]
     [HttpGet]
-    public IActionResult EditRecommendation(long id)
+    public IActionResult EditRecommendation(long candidateId)
     {
-        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(id);;
+        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(candidateId);;
         if (recommendation == null)
         {
             return NotFound();

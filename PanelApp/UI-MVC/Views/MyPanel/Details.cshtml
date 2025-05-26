@@ -24,34 +24,35 @@
         <span class="col-sm-2 fw-bold">Logo</span>
         <span class="col-sm-10"><img src="@Model.Logo" width="300" height="300" alt="logo van de panel"></span>
     </div>
-    @* <div class="row mb-3"> *@
-    @*     <span class="col-sm-2 fw-bold">PanelCriteria</span> *@
-    @*     <span class="col-sm-10">@Model.PanelCriteria</span> *@
-    @* </div> *@
-    <div class="row mb-3">
-        <span class="col-sm-2 fw-bold">PanelCriteria Id</span>
-        <span class="col-sm-10">@Model.PanelCriteria.Id</span>
-    </div>
-    <div class="row mb-3">
-        <span class="col-sm-2 fw-bold">PanelCriteria Crossed</span>
-        <span class="col-sm-10">@Model.PanelCriteria.Crossed</span>
-    </div>
     <div class="row mb-3">
         <span class="col-sm-2 fw-bold">PanelCriteria Criteria</span>
-        <span class="col-sm-10">@foreach (var criteria in Model.PanelCriteria.Criterias)
+        <span class="col-sm-10">
+            @foreach (var criteria in Model.PanelCriteria.Criterias)
             {
-                <div class="mb-3">
-                    <h5>@criteria.CitizenCharacteristic.CharacteristicKey</h5>
-                                        <ul>
-                                            @foreach (var option in criteria.AnswerOptions)
-                                            {
-                                                <li>
-                                                    Beschrijving: @option.Description,
-                                                    Percentage: @option.Weight%
-                                                </li>
-                                            }
-                                        </ul>
-                                    </div>
-            }</span>
+                <div class="mb-3 p-2 border rounded">
+                    <h5>Citizen Characteristics:</h5>
+                    <ul>
+                        @foreach (var characteristic in criteria.CitizenCharacteristic)
+                        {
+                            <li>
+                                <strong>Key:</strong> @characteristic.CharacteristicKey <br />
+                                <strong>Value:</strong> @characteristic.CharacteristicValue
+                            </li>
+                        }
+                    </ul>
+
+                    <h5>Answer Options:</h5>
+                    <ul>
+                        @foreach (var option in criteria.AnswerOptions)
+                        {
+                            <li>
+                                <strong>Beschrijving:</strong> @option.Description <br />
+                                <strong>Percentage:</strong> @option.Weight%
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </span>
     </div>
 </section>

@@ -5,7 +5,7 @@ using PanelApp.DAL.UserRepository;
 
 namespace PanelApp.BL.UserManager;
 
-public class UserManager: IUserManager
+public class UserManager : IUserManager
 {
     private readonly IUserRepository _userRepository;
 
@@ -18,11 +18,16 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadCandidate(id);
     }
-    
+
+    public Candidate GetCandidateWithCharacteristics(long id)
+    {
+        return _userRepository.ReadCandidateWithCharacteristics(id);
+    }
+
     public Candidate AddCandidate(long id)
     {
         var candidate = _userRepository.ReadCandidate(id);
-        
+
         var criteria = Enum.GetName(typeof(SurveyType), candidate.Id);
 
         var cand = new Candidate
@@ -34,30 +39,29 @@ public class UserManager: IUserManager
             },
             Email = candidate.Email,
             DateOfBirth = candidate.DateOfBirth,
-            Gender = candidate.Gender,
+            // Gender = candidate.Gender,
             Municipality = candidate.Municipality,
             //Characteristics = 
-            
         };
 
         _userRepository.CreateCandidate(cand);
         return cand;
     }
-    
+
     public IEnumerable<Candidate> GetAllCandidates()
     {
         return _userRepository.ReadAllCandidates();
     }
-    
-    public IEnumerable<Candidate> GetAllCandidatesWithName()
+
+    public IEnumerable<Candidate> GetAllCandidatesWithNameAndCharacteristics()
     {
-        return _userRepository.ReadAllCandidatesWithName();
+        return _userRepository.ReadAllCandidatesWithNameAndCharacteristics();
     }
 
     public void UpdateCandidate(Candidate candidate, string securityCode)
     {
-        candidate.AccessCode.Url = securityCode;
-        _userRepository.UpdateCandidate(candidate, securityCode);
+        candidate.SecurityCode = securityCode;
+        _userRepository.UpdateCandidate(candidate);
     }
 
     public PanelMember GetPanelMember(long id)
@@ -69,7 +73,7 @@ public class UserManager: IUserManager
     {
         return _userRepository.ReadCandidatesByCharacteristics(characteristics);
     }
-    
+
     public PanelMember GetPanelMemberByUserName(string userName)
     {
         if (string.IsNullOrEmpty(userName)) return null;

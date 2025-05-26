@@ -33,6 +33,7 @@
       <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.2" />
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+      <PackageReference Include="QuestPDF" Version="2025.5.0" />
       <PackageReference Include="ScottPlot" Version="5.0.55" />
       <PackageReference Include="StackExchange.Redis" Version="2.8.31" />
     </ItemGroup>

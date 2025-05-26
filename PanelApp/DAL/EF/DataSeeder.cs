@@ -27,13 +27,15 @@ public class DataSeeder
                 {
                     SectionKey = "WhatIsCitizenPanel",
                     SectionTitle = "Wat is een burgerpanel?",
-                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken."
+                    SectionContent =
+                        "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken."
                 },
                 new HomePageContent
                 {
                     SectionKey = "ParticipateNow",
                     SectionTitle = "Doe nu mee!",
-                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!"
+                    SectionContent =
+                        "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!"
                 }
             };
 
@@ -41,7 +43,7 @@ public class DataSeeder
             context.SaveChanges();
             Console.WriteLine("✅ HomePageContent saved.");
         }
-        
+
         FullName fullNameKa = new FullName
         {
             FirstName = "Ka",
@@ -59,13 +61,13 @@ public class DataSeeder
             FirstName = "Shaden",
             LastName = "Ng"
         };
-        
+
         FullName fullNameMark = new FullName
         {
             FirstName = "Mark",
             LastName = "Ng"
         };
-        
+
         Admin admin = new Admin
         {
             Password = "123456",
@@ -83,7 +85,7 @@ public class DataSeeder
         context.SaveChanges();
         admin.AdminPlatform = adminPlatform;
         adminPlatform.Admins.Add(admin);
-        
+
         Organization markOrganization = new Organization
         {
             Username = "mark@kdg.be",
@@ -91,7 +93,7 @@ public class DataSeeder
             OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
-        
+
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
@@ -118,7 +120,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-        
+
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -130,6 +132,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -147,7 +150,8 @@ public class DataSeeder
                 Size = 120,
                 Logo = "/images/citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = kaOrganization
+                PanelManager = kaOrganization,
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -156,7 +160,8 @@ public class DataSeeder
                 Size = 90,
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -165,12 +170,54 @@ public class DataSeeder
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = new List<Criteria>
+                    {
+                        new Criteria
+                        {
+                            CriteriaDescription = "VERVOER",
+                            AskCandidate = true,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "AUTO"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "FIETS"
+                                }
+                            }
+                        },
+                        new Criteria
+                        {
+                            CriteriaDescription = "HOBBY",
+                            AskCandidate = false,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "BASKETBAL"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "VOETBAL"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         };
 
         context.Panels.AddRange(panels);
-        
+
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
 
@@ -189,15 +236,16 @@ public class DataSeeder
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
             LotteryCategory = lotteryCategory,
-            PanelManager = saidOrganization
+            PanelManager = saidOrganization,
+            PanelCriteria = new PanelCriteria()
         };
-        
+
         Recommendation recommendation1 = new Recommendation
         {
             Title = "Aanbeveling voor duurzame energie",
             Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
             Status = Status.ACTIVE,
-            SelectedVoteOptionType = VoteOptionType.OPINION, 
+            SelectedVoteOptionType = VoteOptionType.OPINION,
             Period = new Period
             {
                 StartDate = DateTime.UtcNow,
@@ -214,7 +262,7 @@ public class DataSeeder
                 }
             }
         };
-        
+
         context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
@@ -256,203 +304,262 @@ public class DataSeeder
 
         // 3. Create and save Posts linked to PanelPages
         foreach (var panelPage in panelPages)
-{
-    var posts = new List<Post>
-    {
-        new Post
         {
-            Title = "Kick-off bijeenkomst succesvol verlopen",
-            Content = "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-3),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Belangrijke documenten beschikbaar",
-            Content = "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-7),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Tussenstand: eerste aanbevelingen",
-            Content = "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
-            IsPublic = false,
-            CreatedAt = DateTime.UtcNow.AddDays(-10),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Inspirerende gastspreker bevestigd",
-            Content = "Voor onze volgende sessie hebben we een expert op het gebied van " + panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-14),
-            PanelPageId = panelPage.Id
-        },
-        new Post
-        {
-            Title = "Terugblik vorige sessie",
-            Content = "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
-            IsPublic = true,
-            CreatedAt = DateTime.UtcNow.AddDays(-21),
-            PanelPageId = panelPage.Id
+            var posts = new List<Post>
+            {
+                new Post
+                {
+                    Title = "Kick-off bijeenkomst succesvol verlopen",
+                    Content =
+                        "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-3),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Belangrijke documenten beschikbaar",
+                    Content =
+                        "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-7),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Tussenstand: eerste aanbevelingen",
+                    Content =
+                        "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
+                    IsPublic = false,
+                    CreatedAt = DateTime.UtcNow.AddDays(-10),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Inspirerende gastspreker bevestigd",
+                    Content = "Voor onze volgende sessie hebben we een expert op het gebied van " +
+                              panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-14),
+                    PanelPageId = panelPage.Id
+                },
+                new Post
+                {
+                    Title = "Terugblik vorige sessie",
+                    Content =
+                        "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
+                    IsPublic = true,
+                    CreatedAt = DateTime.UtcNow.AddDays(-21),
+                    PanelPageId = panelPage.Id
+                }
+            };
+
+            // Add panel-specific posts
+            switch (panelPage.Panel.Name)
+            {
+                case "Duurzaamheid en Klimaat":
+                    posts.Add(new Post
+                    {
+                        Title = "Excursie naar duurzaam bedrijf",
+                        Content =
+                            "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-5),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+
+                case "Federale Partijfinanciering":
+                    posts.Add(new Post
+                    {
+                        Title = "Nieuwe cijfers beschikbaar",
+                        Content =
+                            "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-2),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+
+                case "Toekomst van Mobiliteit":
+                    posts.Add(new Post
+                    {
+                        Title = "Verkeersmetingen in uw buurt",
+                        Content =
+                            "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-4),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+
+                case "Sociale Inclusie en Gemeenschap":
+                    posts.Add(new Post
+                    {
+                        Title = "Community activiteit gepland",
+                        Content =
+                            "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow.AddDays(-1),
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+
+                case "Participatie bij Stedelijke Planning":
+                    posts.Add(new Post
+                    {
+                        Title = "Plattegronden nieuwe ontwikkeling",
+                        Content =
+                            "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
+                        IsPublic = true,
+                        CreatedAt = DateTime.UtcNow,
+                        PanelPageId = panelPage.Id
+                    });
+                    break;
+            }
+
+            context.Posts.AddRange(posts);
         }
-    };
-
-    // Add panel-specific posts
-    switch (panelPage.Panel.Name)
-    {
-        case "Duurzaamheid en Klimaat":
-            posts.Add(new Post {
-                Title = "Excursie naar duurzaam bedrijf",
-                Content = "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-5),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Federale Partijfinanciering":
-            posts.Add(new Post {
-                Title = "Nieuwe cijfers beschikbaar",
-                Content = "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-2),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Toekomst van Mobiliteit":
-            posts.Add(new Post {
-                Title = "Verkeersmetingen in uw buurt",
-                Content = "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-4),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Sociale Inclusie en Gemeenschap":
-            posts.Add(new Post {
-                Title = "Community activiteit gepland",
-                Content = "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow.AddDays(-1),
-                PanelPageId = panelPage.Id
-            });
-            break;
-            
-        case "Participatie bij Stedelijke Planning":
-            posts.Add(new Post {
-                Title = "Plattegronden nieuwe ontwikkeling",
-                Content = "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
-                IsPublic = true,
-                CreatedAt = DateTime.UtcNow,
-                PanelPageId = panelPage.Id
-            });
-            break;
-    }
-
-    context.Posts.AddRange(posts);
-}
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
-                
+
         //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
-        
+        CitizenCharacteristic male = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "ka@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate said = new Candidate
         {
             Name = fullNameSaid,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "said@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc),
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics= new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate shaden = new Candidate
         {
             Name = fullNameShaden,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "shaden@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, biker}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, biker }
         };
 
         /*
          * Database seeding
          */
-        
+
         context.Panels.Add(panel);
 
         context.Selections.AddRange(male, female, driver, biker);
-                
+
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
-        
+
         //Seeding to test lottery
         context.Candidates.AddRange(
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Priya",
+                    LastName = "Ng"
+                },
                 Characteristics = new List<CitizenCharacteristic> { female, biker }
             },
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Rayan",
+                    LastName = "Boufker"
+                },
                 Characteristics = new List<CitizenCharacteristic> { female, driver }
             },
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Abir",
+                    LastName = "Belhadj"
+                },
                 Characteristics = new List<CitizenCharacteristic> { male, biker }
             },
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Emelie",
+                    LastName = "Klougbo"
+                },
                 Characteristics = new List<CitizenCharacteristic> { male, biker }
             },
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Luna",
+                    LastName = "Molina"
+                },
                 Characteristics = new List<CitizenCharacteristic> { male, driver }
             },
             new Candidate
             {
+                Name = new FullName
+                {
+                    FirstName = "Sky",
+                    LastName = "Leon"
+                },
                 Characteristics = new List<CitizenCharacteristic> { male, driver }
             },
             new Candidate
             {
-                Characteristics = new List<CitizenCharacteristic>{female, driver}
+                Name = new FullName
+                {
+                    FirstName = "Sean",
+                    LastName = "Delim"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
             },
             new Candidate
             {
-                Characteristics = new List<CitizenCharacteristic>{female, biker}
+                Name = new FullName
+                {
+                    FirstName = "Ryan",
+                    LastName = "Van Den Bossche"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
             });
-        
+
         context.SaveChanges();
 
         /*
@@ -470,7 +577,7 @@ public class DataSeeder
                         FirstName = "John",
                         LastName = "Doe"
                     },
-                    Gender = Gender.MALE
+                    // Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -479,7 +586,7 @@ public class DataSeeder
                         FirstName = "Jane",
                         LastName = "Smith"
                     },
-                    Gender = Gender.FEMALE
+                    // Gender = Gender.FEMALE
                 }
             );
         }
@@ -592,7 +699,7 @@ public class DataSeeder
                 new Suggestion
                 {
                     Links = "https://www.innovatiepleingemeenten.nl/toolkits/co-creatie",
-                        SuggestedPolicy = "Co-creatieproces met stakeholders",
+                    SuggestedPolicy = "Co-creatieproces met stakeholders",
                     SuggestedProcess = "Diepgaand traject met workshops en iteraties",
                     Budget = 3500,
                     MinAverageWeight = 15

@@ -2,14 +2,15 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
+using PanelApp.BL.Domain.citizenPanel;
 using PanelApp.BL.Domain.selection;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
-    
-[Authorize (Roles = "organization")]
+
+[Authorize(Roles = "organization")]
 public class MyPanelController : Controller
 {
     private readonly IPanelManager _manager;
@@ -24,7 +25,6 @@ public class MyPanelController : Controller
         _userManager = userManager;
         _webHostEnvironment = webHostEnvironment;
         _criteriaManager = criteriaManager;
-
     }
 
     [HttpGet]
@@ -39,11 +39,12 @@ public class MyPanelController : Controller
         var panel = _manager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
         return View(panel);
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
-        if (!ModelState.IsValid) //check if the object is not valid using the validation set by validation keywords and costun
+        if (!ModelState
+                .IsValid) //check if the object is not valid using the validation set by validation keywords and costun
         {
             return View();
         }
@@ -53,23 +54,25 @@ public class MyPanelController : Controller
         var userEmail = await _userManager.GetEmailAsync(user);
 
         var org = _manager.GetOrgByUsername(userEmail);
-        
+
+
         var criterias = new List<Criteria>();
         foreach (var c in panel.Criterias)
         {
             criterias.Add(new Criteria
             {
                 AskCandidate = c.AskCandidate,
+                CriteriaDescription = c.CriteriaDescription.ToUpper(),
                 CitizenCharacteristic = c.CitizenCharacteristic,
                 AnswerOptions = c.AnswerOptions
             });
         }
-        
-        //TODO add key value to criteria.characteristic map for each
+
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
-        
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
-        return RedirectToAction("AddPanelPage", "PanelPage", new {panelId = addedPanel.Id});
+
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
+            Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
+        return RedirectToAction("AddPanelPage", "PanelPage", new { panelId = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)
@@ -78,13 +81,13 @@ public class MyPanelController : Controller
         if (file != null)
         {
             string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-            
+
             // Ensure the uploads directory exists
             if (!Directory.Exists(uploadDir))
             {
                 Directory.CreateDirectory(uploadDir);
             }
-            
+
             string fileExtension = Path.GetExtension(file.FileName);
             fileName = Guid.NewGuid().ToString() + fileExtension; // Generate unique file name
 
@@ -94,6 +97,7 @@ public class MyPanelController : Controller
                 file.CopyTo(fileStream);
             }
         }
+
         return fileName;
     }
 }

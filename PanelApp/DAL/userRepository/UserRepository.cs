@@ -19,7 +19,15 @@ public class UserRepository : IUserRepository
             .Include(c => c.Name)
             .Single(c => c.Id == id);
     }
-    
+
+    public Candidate ReadCandidateWithCharacteristics(long id)
+    {
+        return _context.Candidates
+            .Include(c => c.Name)
+            .Include(c => c.Characteristics)
+            .Single(c => c.Id == id);
+    }
+
     public Candidate CreateCandidate(Candidate candidate)
     {
         _context.Candidates.Add(candidate);
@@ -32,12 +40,12 @@ public class UserRepository : IUserRepository
         return _context.Candidates.ToList();
     }
 
-    public IEnumerable<Candidate> ReadAllCandidatesWithName()
+    public IEnumerable<Candidate> ReadAllCandidatesWithNameAndCharacteristics()
     {
-        return _context.Candidates.Include(c => c.Name);
+        return _context.Candidates.Include(c => c.Name).Include(c=> c.Characteristics);
     }
 
-    public void UpdateCandidate(Candidate candidate, string securityCode)
+    public void UpdateCandidate(Candidate candidate)
     {
         _context.Candidates.Update(candidate);
         _context.SaveChanges();

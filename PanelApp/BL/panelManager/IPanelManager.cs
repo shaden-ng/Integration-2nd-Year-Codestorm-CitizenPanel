@@ -37,4 +37,7 @@ public interface IPanelManager
     public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
     public IEnumerable<Meeting> GetPanelMeetings(int id);
 
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
+    public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
+
 }

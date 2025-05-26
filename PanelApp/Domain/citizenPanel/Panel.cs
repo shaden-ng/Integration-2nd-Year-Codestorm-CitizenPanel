@@ -32,5 +32,5 @@ public class Panel
     public PanelPage PanelPage { get; set; }
     public ICollection<Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCharacteristic CitizenCharacteristic { get; set; }
+    // public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }

@@ -7,5 +7,5 @@ public class NewInvitationDto
     public long CandidateAmount { get; set; }
     // public long PanelId { get; set; }
     public Period Period { get; set; }
-    public string Status { get; set; }
+    public string KnownCharacteristic { get; set; }
 }

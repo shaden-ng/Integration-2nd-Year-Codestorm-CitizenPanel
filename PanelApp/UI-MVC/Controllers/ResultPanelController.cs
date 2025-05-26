@@ -20,9 +20,9 @@ public class ResultPanelController : Controller
     }
 
     [HttpGet]
-    public IActionResult Result(long id)
+    public IActionResult Result(long candidateId)
     {
-        var panel = _panelManager.GetPanelWithPanelPage(id);
+        var panel = _panelManager.GetPanelWithPanelPage(candidateId);
         return View(panel);
     }
 }

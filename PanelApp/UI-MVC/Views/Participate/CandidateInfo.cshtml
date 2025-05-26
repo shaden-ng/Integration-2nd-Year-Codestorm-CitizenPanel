@@ -16,12 +16,26 @@
                 <div class="col-md-4 mb-4">
                     <div class="card shadow-sm p-3">
                         <input type="hidden" id="candidateId" name="candidateId" value="@candidate.Id"/>
-                        <h5 class="card-title">@candidate.Name.FirstName @candidate.Name.LastName</h5>
+                        <h5 class="card-title">
+                            @(candidate.Name != null ? $"{candidate.Name}" : "niet geregistreerd")
+                        </h5>
                         <p class="mb-1"><strong>Leeftijd:</strong> @candidate.Age</p>
-                        <p class="mb-1"><strong>Geslacht:</strong> @candidate.Gender.ToString()</p>
                         <p class="mb-1"><strong>Locatie:</strong> @candidate.Municipality</p>
-                        <p class="mb-1"><strong>Criteria:</strong> @candidate.Characteristics</p>
-                    </div>
+                        <p class="mb-1"><strong>Criteria:</strong>
+                            @if (candidate.Characteristics != null && candidate.Characteristics.Any())
+                            {
+                                foreach (var characteristic in candidate.Characteristics)
+                                {
+                                    <span class="badge bg-secondary me-1">
+                                        @characteristic.CharacteristicKey: @characteristic.CharacteristicValue
+                                    </span>
+                                }
+                            }
+                            else
+                            {
+                                <span>Geen kenmerken</span>
+                            }
+                        </p></div>
                 </div>
             }
         </div>

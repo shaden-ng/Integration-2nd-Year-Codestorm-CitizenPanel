@@ -66,9 +66,9 @@ public class AdminQuizController : Controller
     }
 
     [HttpGet]
-    public IActionResult EditQuestion(long id)
+    public IActionResult EditQuestion(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(id);
+        var question = _quizManager.GetQuestionById(candidateId);
         if (question == null)
         {
             return NotFound();
@@ -152,11 +152,11 @@ public class AdminQuizController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteQuestion(long id)
+    public IActionResult DeleteQuestion(long candidateId)
     {
         try
         {
-            _quizManager.DeleteQuestion(id);
+            _quizManager.DeleteQuestion(candidateId);
             TempData["SuccessMessage"] = "Question deleted successfully.";
         }
         catch (Exception ex)
@@ -166,9 +166,9 @@ public class AdminQuizController : Controller
         return RedirectToAction(nameof(Index));
     }
     
-    public IActionResult DeleteConfirmation(long id)
+    public IActionResult DeleteConfirmation(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(id);
+        var question = _quizManager.GetQuestionById(candidateId);
         if (question == null)
         {
             return NotFound();

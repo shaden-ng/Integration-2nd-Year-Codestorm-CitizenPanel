@@ -117,4 +117,14 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanelMeetings(id);
     }
+
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadKnownCharacteristicsByPanel(panelId);
+    }
+    
+    public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadUnknownCharacteristicsByPanel(panelId);
+    }
 }

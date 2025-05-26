@@ -1,11 +1,27 @@
-﻿using PanelApp.BL.Domain.selection;
+﻿using System.ComponentModel.DataAnnotations;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.suggestion;
 
 namespace PanelApp.UI.Web.Models;
 
-public class NewCriteriaViewModel
+public class NewCriteriaViewModel : IValidatableObject
 {
     public bool AskCandidate { get; set; }
-    public CitizenCharacteristic CitizenCharacteristic { get; set; }
+    public string CriteriaDescription { get; set; }
+    public List<CitizenCharacteristic> CitizenCharacteristic { get; set; } = new List<CitizenCharacteristic>();
     public List<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        List<ValidationResult> errors = new List<ValidationResult>();
+        float totalWeight = AnswerOptions.Sum(a => a.Weight);
+        if (totalWeight != 100)
+        {
+            string errorMessage =
+                $"De som van alle percentages voor '{CriteriaDescription ?? "onbekende criteria"}' moet 100 zijn. Momenteel: {totalWeight}.";
+            errors.Add(new ValidationResult(errorMessage));
+        }
+
+        return errors;
+    }
 }

@@ -1,5 +1,7 @@
 ﻿using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.user;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.UserManager;
 using PanelApp.DAL.CriteriaRepository;
 
 namespace PanelApp.BL.InvitationManager;
@@ -7,10 +9,12 @@ namespace PanelApp.BL.InvitationManager;
 public class CriteriaManager : ICriteriaManager
 {
     private readonly ICriteriaRepository _criteriaRepository;
+    private readonly IUserManager _userManager;
 
-    public CriteriaManager(ICriteriaRepository criteriaRepository)
+    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager)
     {
         _criteriaRepository = criteriaRepository;
+        _userManager = userManager;
     }
 
     // public ICollection<PanelCriteria> AddPanelCriteria(ICollection<Criteria> criterias, bool crossed/*, int target*/)
@@ -42,33 +46,41 @@ public class CriteriaManager : ICriteriaManager
             Crossed = crossed,
             Criterias = criterias
         };
-        ICollection<CitizenCharacteristic> citizenCharacteristics = new List<CitizenCharacteristic>();
 
         foreach (var criteria in criterias)
         {
-            var optionsList = criteria.AnswerOptions.ToList();
-            for (int i = 0; i < optionsList.Count; i++)
+            foreach (var answerOption in criteria.AnswerOptions)
             {
-                citizenCharacteristics.Add(new CitizenCharacteristic
+                var citizenCharacteristic = new CitizenCharacteristic
                 {
-                    CharacteristicKey = criteria.CitizenCharacteristic.CharacteristicKey, 
-                    CharacteristicValue = optionsList[i].Description
-                });
-                
+                    CharacteristicKey = criteria.CriteriaDescription.ToUpper(),
+                    CharacteristicValue = answerOption.Description.ToUpper()
+                };
+
+                // Link it to the current criteria
+                criteria.CitizenCharacteristic.Add(citizenCharacteristic);
             }
         }
 
-        foreach (var cc in citizenCharacteristics)
-        {
-            _criteriaRepository.CreateCitizenCharacteristics(cc);
-        }
-        
         _criteriaRepository.CreatePanelCriteria(panelCriteria);
-        
-        foreach (var criteria in criterias)
-        {
-            _criteriaRepository.DeleteEmptyValueCitizenCharacteristicsByKey(criteria.CitizenCharacteristic.CharacteristicKey);
-        }
         return panelCriteria;
+    }
+
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacterics(long candidateId)
+    {
+        return _criteriaRepository.GetKnownCharacterics(candidateId);
+    }
+
+    public Candidate ChangeCandidateCriteria(long candidateId, List<CitizenCharacteristic> unknownCharacteristics)
+    {
+        Candidate outdatedCandidate = _userManager.GetCandidate(candidateId);
+        
+        foreach (var charToLink in unknownCharacteristics)
+        {
+            var existingChar = _criteriaRepository.ReadCharacteristic(charToLink.CharacteristicKey, charToLink.CharacteristicValue);
+            outdatedCandidate.Characteristics.Add(existingChar);
+        }
+        
+        return _criteriaRepository.UpdateCandidateCriteria(outdatedCandidate);
     }
 }

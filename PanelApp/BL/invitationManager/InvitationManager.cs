@@ -7,127 +7,147 @@ using PanelApp.DAL.SelectionRepository;
 using QRCoder;
 
 namespace PanelApp.BL.InvitationManager;
+
 using Domain.selection;
 using System;
 using System.Collections.Generic;
 
 public class InvitationManager : IInvitationManager
+{
+    private readonly IInvitationRepository _invitationRepository;
+    private readonly IPanelManager _panelManager;
+    private readonly ILotteryManager _lotteryManager;
+
+    public InvitationManager(IInvitationRepository invitationRepository, ILotteryManager lotteryManager,
+        IPanelManager panelManager)
     {
-        private readonly IInvitationRepository _invitationRepository;
-        private readonly IPanelManager _panelManager;
-        private readonly ILotteryManager _lotteryManager;
-        public InvitationManager(IInvitationRepository invitationRepository, ILotteryManager lotteryManager, IPanelManager panelManager)
+        _invitationRepository = invitationRepository;
+        _panelManager = panelManager;
+        _lotteryManager = lotteryManager;
+    }
+
+    public Invitation AddInvitation(long panelId, DateTime periodStartDate, DateTime periodEndDate, string knownCharacteristic)
+    {
+        Panel panel =
+            _panelManager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
+        Candidate candidate = new Candidate();
+        foreach (var criteria in panel.PanelCriteria.Criterias)
         {
-            _invitationRepository = invitationRepository;
-            _panelManager = panelManager;
-            _lotteryManager = lotteryManager;
+            foreach (var cc in criteria.CitizenCharacteristic)
+            {
+                if (criteria.AskCandidate == true)
+                {
+                    if (cc.CharacteristicValue == knownCharacteristic)
+                    {
+                        candidate.Characteristics.Add(cc);
+                    }
+                }
+            }
         }
 
-        public Invitation AddInvitation(long candidateAmount, long panelId, DateTime periodStartDate, DateTime periodEndDate, string status )
+        Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
+        Invitation invitation = new Invitation
         {
-            Panel panel = _panelManager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
-            //TODO haal bekende criteria van panel en filter aan de hand van die
-            // PanelCriteria panelCriteria = panel
-            Candidate candidate =  GetCandidateById(panelId);
-            Period period = new Period { StartDate = periodStartDate, EndDate = periodEndDate };
-            Invitation invitation = new Invitation { Candidate = candidate, Panel = panel , Period = period, Status = Enum.Parse<Status>(status.ToUpper()) }; // TODO kan zijn enum parse fout (casting string to enum) or maybe dates
-            
+            Candidate = candidate, Panel = panel, Period = period, Status = Status.ACTIVE
+        };
+
         // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-        string invitationUrl = "https://localhost:5097/Participate/SecurityCheck";
-        // string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
-        invitation.QrCode = GenerateQrCode(invitationUrl);
+        string invitationUrl = "https://localhost:5097/Participate/SecurityCheck"; //TODO vevang voor deployment
+        string qrCodeUrl = $"https://codestorm.be/Participate/SecurityCheck/{invitation.SecurityCode}";
+        
+        invitation.QrCode = GenerateQrCode(qrCodeUrl);
         invitation.Url = invitationUrl;
-            
+        invitation.Candidate = candidate;
+        
         _invitationRepository.CreateInvitation(invitation);
         return invitation;
     }
 
-        private Candidate GetCandidateById(long candidateId)
+    private Candidate GetCandidate(long candidateId)
+    {
+        return _invitationRepository.ReadCandidate(candidateId);
+    }
+
+    public byte[] GenerateQrCode(string url)
+    {
+        using var qrGenerator = new QRCodeGenerator();
+        using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+        using var qrCode = new PngByteQRCode(qrCodeData);
+        return qrCode.GetGraphic(10); // 10px per module
+    }
+
+    public Invitation GetInvitationWithCandidateAndPanelBySecurityCode(string securityCode)
+    {
+        return _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
+    }
+
+    public bool VerifyCode(string securityCode)
+    {
+        var invitation = _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
+
+        if (invitation == null)
         {
-            return _invitationRepository.ReadCandidateById(candidateId);
+            return false;
         }
 
-        public byte[] GenerateQrCode(string url)
+        // Controleer of de uitnodiging al is gebruikt
+        if (invitation.Status == Status.USED)
         {
-            using var qrGenerator = new QRCodeGenerator();
-            using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
-            using var qrCode = new PngByteQRCode(qrCodeData);
-            return qrCode.GetGraphic(10);  // 10px per module
+            return false;
         }
 
-        public Invitation GetInvitationWithCandidateBySecurityCode(string securityCode)
+        // Controleer de geldigheidsperiode
+        var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
+        if (now < invitation.Period.StartDate)
         {
-            return _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
+            return false;
         }
 
-        public bool VerifyCode(string securityCode)
+        if (now > invitation.Period.EndDate)
         {
-            var invitation = _invitationRepository.ReadInvitationWithCandidateBySecurityCode(securityCode);
+            return false;
+        }
 
-                if (invitation == null)
-                {
-                    return false;
-                }
-                
-                // Controleer of de uitnodiging al is gebruikt
-                if (invitation.Status == Status.USED)
-                {
-                    return false;
-                }
-                
-                // Controleer de geldigheidsperiode
-                var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
-                if (now < invitation.Period.StartDate)
-                {
-                    return false;
-                }
-
-                if (now > invitation.Period.EndDate)
-                {
-                    return false;
-                }
-                
         if (!invitation.IsValid()) return false;
         _invitationRepository.UpdateInvitation(invitation);
         return true;
-                
     }
 
-        public Invitation GetInvitation(long id)
-        {
-            return _invitationRepository.ReadInvitationWithPeriod(id);
-        }
+    public Invitation GetInvitation(long id)
+    {
+        return _invitationRepository.ReadInvitationWithPeriod(id);
+    }
 
-        public IEnumerable<Invitation> GetAllInvitations()
-        {
-            return _invitationRepository.ReadAllInvitations();
-        }
+    public IEnumerable<Invitation> GetAllInvitations()
+    {
+        return _invitationRepository.ReadAllInvitations();
+    }
 
-        public void ChangeInvitation(Invitation invitation)
-        {
-            if (invitation == null) throw new ArgumentNullException(nameof(invitation));
+    public void ChangeInvitation(Invitation invitation)
+    {
+        if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
         if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
         _invitationRepository.UpdateInvitation(invitation);
     }
 
-        public void RemoveInvitation(long id)
-        {
-            var invitation = _invitationRepository.ReadInvitationWithPeriod(id);
-            if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
+    public void RemoveInvitation(long id)
+    {
+        var invitation = _invitationRepository.ReadInvitationWithPeriod(id);
+        if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
 
         _invitationRepository.DeleteInvitation(id);
     }
 
-        public Invitation GetInvitationByCandidate(Candidate candidate)
-        {
-            return _invitationRepository.ReadInvitationByCandidate(candidate);
-        }
+    public Invitation GetInvitationByCandidate(Candidate candidate)
+    {
+        return _invitationRepository.ReadInvitationByCandidate(candidate);
+    }
 
-        public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
-        {
-            if (invitation == null) throw new ArgumentNullException(nameof(invitation));
+    public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
+    {
+        if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
         if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 

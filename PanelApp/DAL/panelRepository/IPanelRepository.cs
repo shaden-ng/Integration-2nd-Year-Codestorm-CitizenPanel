@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.meeting;
 using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 namespace PanelApp.DAL.PanelRepository;
 
@@ -35,4 +36,6 @@ public interface IPanelRepository
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
     public IEnumerable<Meeting> ReadPanelMeetings(int id);
+    public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);
+    public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId);
 }

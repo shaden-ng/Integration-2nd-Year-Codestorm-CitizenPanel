@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Domain.selection;
 using PanelApp.BL.Domain.user;
 using PanelApp.BL.Domain.util;
 using PanelApp.BL.PanelManager;
@@ -11,69 +12,100 @@ namespace PanelApp.UI.Web.Controllers;
 
 public class ParticipateController : Controller
 {
-    
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
     private readonly UserManager<IdentityUser> _identityUser;
     private readonly IInvitationManager _invitationManager;
-
-    public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager, IUserManager userManager, UserManager<IdentityUser> user)
+    private readonly ICriteriaManager _criteriaManager;
+    
+    public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager,
+        IUserManager userManager, UserManager<IdentityUser> user, ICriteriaManager criteriaManager)
     {
         _invitationManager = invitationManager;
         _panelManager = panelManager;
         _userManager = userManager;
         _identityUser = user;
+        _criteriaManager = criteriaManager;
     }
-    
+
     public IActionResult Index()
     {
         return View();
     }
-    
-    public IActionResult AcceptedByUser(long id, string securityCode)
+
+    public IActionResult AcceptedByUser(long panelId, long candidateId, string securityCode)
     {
-        ViewBag.Code = securityCode;
-        var panelMember = _userManager.GetCandidate(id);
-        return View(panelMember);   
+        ViewBag.Code = securityCode; 
+        ViewBag.PanelId = panelId;
+
+        // var knownCharacteristics = _criteriaManager.GetKnownCharacterics(candidateId);
+        var candidate = _userManager.GetCandidateWithCharacteristics(candidateId);
+        
+        return View(candidate);
     }
-    
+
     public IActionResult RejectedByUser()
     {
         return View();
     }
-    
+
     [HttpPost]
     public IActionResult SubmitParticipation(ParticipateViewModel model)
     {
-        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(model.SecurityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateAndPanelBySecurityCode(model.SecurityCode);
         _invitationManager.CloseInvitation(invitation);
         if (model.WantsToParticipate)
         {
-            var panelMember = _userManager.GetCandidate(invitation.Candidate.Id); //TODO kan zn null
-            
-            return RedirectToAction("AcceptedByUser", new { id = panelMember.Id, securityCode = model.SecurityCode });
+            var candidate = _userManager.GetCandidate(invitation.Candidate.Id);
+
+            return RedirectToAction("AcceptedByUser",
+                new { panelId = invitation.Panel.Id, candidateId = invitation.Candidate.Id, securityCode = model.SecurityCode });
         }
-        else
-        {
-            return View("RejectedByUser");
-        }
+
+        return View("RejectedByUser");
     }
 
-    
+
     [HttpPost]
     public IActionResult ConfirmParticipation(Candidate candidate, string securityCode)
     {
+        var formValues = Request.Form;
+        // Extract unknown characteristics from the form
+        var unknownCharacteristics = new List<CitizenCharacteristic>();
+        
+        foreach (var key in formValues.Keys)
+        {
+            if (key.StartsWith("UnknownCharacteristics["))
+            {
+                var characteristicKey = key.Substring("UnknownCharacteristics[".Length);
+                characteristicKey = characteristicKey.TrimEnd(']');
+
+                var value = formValues[key];
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    unknownCharacteristics.Add(new CitizenCharacteristic
+                    {
+                        CharacteristicKey = characteristicKey,
+                        CharacteristicValue = value
+                    });
+                }
+            }
+        }
+        
         _userManager.UpdateCandidate(candidate, securityCode);
+        _criteriaManager.ChangeCandidateCriteria(candidate.Id, unknownCharacteristics);
+
         return View("ConfirmParticipation", candidate);
     }
 
-    [HttpPost]
+    //TODO verkorten volgens lars commentaar
+    [HttpPost("SecurityCheck")]
     public IActionResult VerifySecurityCode(string securityCode)
     {
         if (string.IsNullOrWhiteSpace(securityCode))
             return Error("Please enter a security code.");
 
-        var invitation = _invitationManager.GetInvitationWithCandidateBySecurityCode(securityCode);
+        var invitation = _invitationManager.GetInvitationWithCandidateAndPanelBySecurityCode(securityCode);
         if (invitation == null || !_invitationManager.VerifyCode(securityCode))
             return Error("Invalid security code. Please check and try again.");
 
@@ -82,7 +114,8 @@ public class ParticipateController : Controller
 
         var now = DateTime.UtcNow;
         if (now < invitation.Period.StartDate)
-            return Error($"This invitation is not yet valid. It will be active from {invitation.Period.StartDate:dd/MM/yyyy}.");
+            return Error(
+                $"This invitation is not yet valid. It will be active from {invitation.Period.StartDate:dd/MM/yyyy}.");
 
         if (now > invitation.Period.EndDate)
             return Error($"This invitation has expired since {invitation.Period.EndDate:dd/MM/yyyy}.");
@@ -95,7 +128,7 @@ public class ParticipateController : Controller
             return View("SecurityCheck");
         }
     }
-    
+
     [HttpGet]
     public IActionResult Index(string code)
     {
@@ -114,11 +147,11 @@ public class ParticipateController : Controller
     {
         return View();
     }
-    
+
     [HttpGet]
     public IActionResult CandidateInfo()
     {
-        var candidate = _userManager.GetAllCandidatesWithName();
+        var candidate = _userManager.GetAllCandidatesWithNameAndCharacteristics();
         return View(candidate);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.user;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.CriteriaRepository;
@@ -24,12 +25,20 @@ public class CriteriaRepository : ICriteriaRepository
         _context.SaveChanges();
     }
 
-    public void DeleteEmptyValueCitizenCharacteristicsByKey(string citizenCharacteristicKey)
-    {
-        var citizenCharacteristicToRemove = _context.Selections.Single(cc =>
-            cc.CharacteristicKey == citizenCharacteristicKey && cc.CharacteristicValue == null);
-        
-        _context.Selections.Remove(citizenCharacteristicToRemove);
-        _context.SaveChanges();
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacterics(long candidateId)
+    { 
+        return _context.Invitations.Where(inv => inv.Candidate.Id == candidateId)
+            .SelectMany(inv => inv.Candidate.Characteristics);
     }
+
+    public Candidate UpdateCandidateCriteria(Candidate candidate)
+    {
+        _context.Candidates.Update(candidate);
+        _context.SaveChanges();
+        return candidate;
+    }
+
+    public CitizenCharacteristic ReadCharacteristic(string key, string value)
+    {
+        return _context.Selections.Single(c => c.CharacteristicKey == key && c.CharacteristicValue == value);    }
 }
