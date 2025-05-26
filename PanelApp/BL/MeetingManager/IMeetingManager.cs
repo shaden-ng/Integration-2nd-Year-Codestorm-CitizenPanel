@@ -45,5 +45,9 @@ public interface IMeetingManager
     public File AddFileToStep(long stepId, File file);
     public void DeleteStep(long stepId);
     public Recommendation GetRecommendation(long recommendationId);
-    // public Vote GetVoteByPanelMemberAndVoteOption(long voteOptionId, long panelMemberId);
+    public void UpdatePanelPage(PanelPage panelPage);
+    public PanelPage GetPanelPageWithContents(long panelPageId);
+    public Content AddContentToPanelPage(long panelPageId, InformationType informationType, string value,
+        VisibilityType visibility);
+    public void UpdateContent(Content content);
 }

@@ -1,0 +1,47 @@
+@model PanelApp.UI.Web.Models.ProgressPostViewModel
+
+@{
+    ViewBag.Title = "Voortgangsbericht Bewerken";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Voortgangsbericht Bewerken</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="EditProgressPost" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="PanelPageId" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label"></label>
+                    <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SelectedRecommendationId" class="form-label"></label>
+                    <select asp-for="SelectedRecommendationId" class="form-select" asp-items="Model.Recommendations">
+                        <option value="">-- Geen aanbeveling --</option>
+                    </select>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="ShowChart" class="form-check-input" />
+                    <label asp-for="ShowChart" class="form-check-label">Toon grafiek</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Opslaan</button>
+                <a asp-action="Index" asp-route-panelId="@Model.PanelPageId" class="btn btn-secondary">Annuleren</a>
+            </form>
+        </div>
+    </div>
+</div>

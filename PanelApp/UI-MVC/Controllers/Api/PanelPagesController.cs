@@ -1,4 +1,5 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
@@ -19,7 +20,8 @@ public class PanelPagesController : ControllerBase
         _userManager = userManager;
         _meetingManager = meetingManager;
     }
-
+    
+    [Authorize(Roles = "panelmember")]
     [HttpPost]
     public IActionResult AddVote(VoteDto voteDto)
     {
