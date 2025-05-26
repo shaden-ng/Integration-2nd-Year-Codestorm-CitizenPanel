@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.selection;
+namespace PanelApp.BL.Domain.Selection;
 
 public class Invitation : IValidatableObject
 {
@@ -19,7 +19,7 @@ public class Invitation : IValidatableObject
     
     public bool IsValid()
     {
-        return Status == Status.ACTIVE && Period != null && Period.EndDate > DateTime.UtcNow;
+        return Status == Status.ACTIVE && Period != null && Period.EndDate > Period.StartDate;
     }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

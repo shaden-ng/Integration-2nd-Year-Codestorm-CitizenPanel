@@ -64,7 +64,7 @@
                             <div class="mb-3">
                                 <label>Selecteer aanbevelingen</label>
                                 <button type="button" class="btn btn-secondary btn-sm deselect-all-btn mb-2 ms-2">Deselecteer alles</button>
-                                <select class="form-select" multiple name="Steps[@i].Recommendations">
+                                <select class="form-select" multiple name="Steps[@i].RecommendationResults">
                                     @foreach (var rec in ViewBag.Recommendations)
                                     {
                                         <option value="@rec.Id">@rec.Title</option>

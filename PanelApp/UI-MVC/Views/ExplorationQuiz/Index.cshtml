@@ -1,0 +1,73 @@
+@model PanelApp.BL.Domain.Suggestion.Quiz
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Verkenning Concept";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0 text-white ">@ViewData["Title"]</h2>
+        </div>
+        <div class="card-body">
+
+            @if (Model.Questions == null || !Model.Questions.Any())
+            {
+                <p>Er zijn geen vragen beschikbaar voor deze verkenning.</p>
+                <div class="text-center mt-4">
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left mr-2"></i>Terug naar home
+                    </a>
+                </div>
+            }
+            else
+            {
+                <form asp-action="Submit" asp-route-quizId="@Model.Id" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    @for (int i = 0; i < Model.Questions.Count; i++)
+                    {
+                        var question = Model.Questions.ElementAt(i); // Using ElementAt for ICollection
+                        <div class="mb-4 p-3 border rounded bg-light">
+                            <h3 class="mb-3">@(i + 1). @question.Description</h3>
+
+                            @if (question.Options == null || !question.Options.Any())
+                            {
+                                <p class="text-muted">Geen antwoordopties beschikbaar voor deze vraag.</p>
+                            }
+                            else
+                            {
+                                @foreach (var option in question.Options)
+                                {
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" 
+                                               type="radio" 
+                                               name="questionAnswers[@question.Id]" 
+                                               id="q@(question.Id)_opt_@(option.Value?.Replace(" ", "_").Replace("(", "").Replace(")", "").Replace(".", ""))" 
+                                               value="@option.Value" 
+                                               required />
+                                        <label class="form-check-label" for="q@(question.Id)_opt_@(option.Value?.Replace(" ", "_").Replace("(", "").Replace(")", "").Replace(".", ""))">
+                                            @option.Description
+                                        </label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-arrow-left mr-2"></i>Annuleren
+                        </a>
+                        <button type="submit" class="btn btn-primary">Verstuur Antwoorden</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

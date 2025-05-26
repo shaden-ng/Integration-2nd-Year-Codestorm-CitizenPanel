@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.HomePage;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.EmailManager;
 using PanelApp.BL.HomePageManager;
 using PanelApp.UI.Web.Models;

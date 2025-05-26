@@ -1,18 +1,21 @@
 using Microsoft.AspNetCore.Identity;
-using PanelApp.BL.Domain.citizenPanel;
+using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.HomePage;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.Util;
+using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.DAL.EF;
 
 public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
-    {        // Check if HomePageContent already exists
+    {
+        // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
             var homePageContents = new List<HomePageContent>
@@ -65,7 +68,7 @@ public class DataSeeder
             context.SaveChanges();
             Console.WriteLine("✅ HomePageContent saved.");
         }
-        
+
         FullName fullNameKa = new FullName
         {
             FirstName = "Ka",
@@ -96,12 +99,13 @@ public class DataSeeder
             FirstName = "Mark",
             LastName = "Ng"
         };
-        
+
         Admin admin = new Admin
         {
             Password = "123456",
             Username = "mark@kdg.be",
-            Name = fullNameMark
+            Name = fullNameMark,
+            AdminPlatform = new AdminPlatform()
         };
 
         AdminPlatform adminPlatform = null;
@@ -126,6 +130,8 @@ public class DataSeeder
         }
 
         admin.AdminPlatform = adminPlatform;
+        adminPlatform.Admins.Add(admin);
+
         admin2.AdminPlatform = adminPlatform;
         
         Organization markOrganization = new Organization
@@ -136,7 +142,7 @@ public class DataSeeder
             OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
-        
+
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
@@ -165,7 +171,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-        
+
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -177,7 +183,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
+                PanelCriteria = new PanelCriteria(),
             },
             new Panel
             {
@@ -187,7 +193,6 @@ public class DataSeeder
                 Logo = "/images/citizenPanel4.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
             },
             new Panel
             {
@@ -197,7 +202,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
+                PanelCriteria = new PanelCriteria(),
             },
             new Panel
             {
@@ -206,7 +211,8 @@ public class DataSeeder
                 Size = 90,
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -215,12 +221,54 @@ public class DataSeeder
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = new List<Criteria>
+                    {
+                        new Criteria
+                        {
+                            CriteriaDescription = "VERVOER",
+                            AskCandidate = true,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "AUTO"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "FIETS"
+                                }
+                            }
+                        },
+                        new Criteria
+                        {
+                            CriteriaDescription = "HOBBY",
+                            AskCandidate = false,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "BASKETBAL"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "VOETBAL"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         };
 
         context.Panels.AddRange(panels);
-        
+
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
 
@@ -239,10 +287,11 @@ public class DataSeeder
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
             LotteryCategory = lotteryCategory,
-            PanelManager = saidOrganization
+            PanelManager = saidOrganization,
+            PanelCriteria = new PanelCriteria()
         };
         
-        // Recommendation recommendation1 = new Recommendation
+        // RecommendationResult recommendation1 = new RecommendationResult
         // {
         //     Title = "Aanbeveling voor duurzame energie",
         //     Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
@@ -289,7 +338,7 @@ public class DataSeeder
 
             var panelPage = new PanelPage
             {
-                InformationType = type,
+                // InformationType = type,
                 Status = Status.ACTIVE,
                 Recommendations = new List<Recommendation>(),
                 Panel = panels[i]
@@ -410,99 +459,143 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
-                
+
         //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
-        
+        CitizenCharacteristic male = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "ka@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate said = new Candidate
         {
             Name = fullNameSaid,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "said@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc),
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics= new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate shaden = new Candidate
         {
             Name = fullNameShaden,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "shaden@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, biker}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, biker }
         };
 
         /*
          * Database seeding
          */
-        
+
         context.Panels.Add(panel);
 
         context.Characteristics.AddRange(male, female, driver, biker);
-                
+
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
-        
+
         //Seeding to test lottery
-        // context.Candidates.AddRange(
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, driver}
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, biker}
-        //     });
-        
+        context.Candidates.AddRange(
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Priya",
+                    LastName = "Ng"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Rayan",
+                    LastName = "Boufker"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Abir",
+                    LastName = "Belhadj"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Emelie",
+                    LastName = "Klougbo"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Luna",
+                    LastName = "Molina"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Sky",
+                    LastName = "Leon"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Sean",
+                    LastName = "Delim"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Ryan",
+                    LastName = "Van Den Bossche"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            });
+
         context.SaveChanges();
 
         /*
@@ -520,7 +613,7 @@ public class DataSeeder
                         FirstName = "John",
                         LastName = "Doe"
                     },
-                    Gender = Gender.MALE
+                    // Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -529,7 +622,7 @@ public class DataSeeder
                         FirstName = "Jane",
                         LastName = "Smith"
                     },
-                    Gender = Gender.FEMALE
+                    // Gender = Gender.FEMALE
                 }
             );
         }
@@ -591,46 +684,122 @@ public class DataSeeder
 
         context.SaveChanges();
 
-        // Add Questions, AnswerOptions, and Quiz
-        if (!context.Questions.Any())
+        var quiz1 = new Quiz
         {
-            var answerOptions1 = new List<AnswerOption>
+            Title = "Verkenning Burgerpanels",
+            Description = "Eerste set vragen voor de verkenning.",
+            // Questions = questionsForQuiz1
+        };
+        context.Quizzes.Add(quiz1);
+        Console.WriteLine("✅ Quiz1 with original questions saved.");
+            
+        var quiz2 = new Quiz
+        {
+            Title = "Ambitieniveau Bepaling Quiz",
+            Description = "Vragen ter bepaling van het ambitieniveau.",
+            // Questions = questionsForQuiz2
+        };
+        context.Quizzes.Add(quiz2);
+        Console.WriteLine("✅ Quiz2 with new questions saved.");
+            
+        context.SaveChanges();
+        
+        // Add Questions, AnswerOptions
+        // Seed original questions for Quiz1
+        if (!context.Questions.Any(q => q.Description == "Wat is je voorkeur aanpak?" || q.Description == "Wat is je budget?"))
+        {
+            var answerOptionsOriginal1 = new List<AnswerOption>
             {
                 new AnswerOption { Description = "Burgerpanel", Weight = 5 },
                 new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 12 },
                 new AnswerOption { Description = "Co-creatieproces met stakeholders", Weight = 20 }
             };
 
-            var answerOptions2 = new List<AnswerOption>
+            var answerOptionsOriginal2 = new List<AnswerOption>
             {
                 new AnswerOption { Description = "2500 of minder", Weight = 5 },
                 new AnswerOption { Description = "tussen 3500 en 4500", Weight = 12 },
                 new AnswerOption { Description = "meer dan 4500", Weight = 20 }
             };
 
-            var questions = new List<Question>
+            var originalQuestions = new List<Question>
             {
-                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptions1 },
-                new Question { Description = "Wat is je budget?", Options = answerOptions2 }
+                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptionsOriginal1, QuizId = 2},
+                new Question { Description = "Wat is je budget?", Options = answerOptionsOriginal2, QuizId = 2}
             };
 
-            context.Questions.AddRange(questions);
+            context.Questions.AddRange(originalQuestions);
             context.SaveChanges();
-            Console.WriteLine("✅ Questions and AnswerOptions saved.");
+            Console.WriteLine("✅ Original Questions and AnswerOptions saved for Quiz1.");
         }
+        
+        // Seed new questions for Quiz2
+        var newQuestion1Description = "Beschik je als organisator nog over minstens 6 maanden voordat de input van de participatie klaar moet zijn voor de politieke besluitvorming?";
+        var newQuestion2Description = "Is de gemeente bereid om de realisatie van de voorstellen van het burgerpanel ernstig te overwegen en minstens publiek te motiveren waarom dat niet is gebeurd?";
+        var newQuestion3Description = "Wat is de bedoeling van het participatieproces bij dit vraagstuk?";
 
-        if (!context.Quizzes.Any())
+        if (!context.Questions.Any(q => q.Description == newQuestion1Description))
         {
-            var quiz = new Quiz
+            var answerOptionsNew1 = new List<AnswerOption>
             {
-                TotalWeight = 0,
-                Questions = context.Questions.ToList()
+                new AnswerOption { Description = "JA", Value = "JA", Weight = 10 },
+                new AnswerOption { Description = "NEE", Value = "NEE", Weight = 0 }
             };
-
-            context.Quizzes.Add(quiz);
-            context.SaveChanges();
-            Console.WriteLine("✅ Quiz saved.");
+            context.Questions.Add(new Question { Description = newQuestion1Description, Options = answerOptionsNew1, QuizId = 1});
+            Console.WriteLine($"✅ Question '{newQuestion1Description}' saved for Quiz2.");
         }
+
+        if (!context.Questions.Any(q => q.Description == newQuestion2Description))
+        {
+            var answerOptionsNew2 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "JA", Value = "JA", Weight = 10 },
+                new AnswerOption { Description = "NEE", Value = "NEE", Weight = 0 }
+            };
+            context.Questions.Add(new Question { Description = newQuestion2Description, Options = answerOptionsNew2, QuizId = 1});
+            Console.WriteLine($"✅ Question '{newQuestion2Description}' saved for Quiz2.");
+        }
+
+        if (!context.Questions.Any(q => q.Description == newQuestion3Description))
+        {
+            var answerOptionsNew3 = new List<AnswerOption>
+            {
+                new AnswerOption { Description = "We willen de mening horen van al wie vrijwillig wil deelnemen aan het debat. Iedereen moet kunnen deelnemen.", Value = "A", Weight = 0 },
+                new AnswerOption { Description = "We willen de mening horen van doelgroepen die vaak afwezig blijven bij participatie.", Value = "B", Weight = 5 },
+                new AnswerOption { Description = "We willen de mening horen een representatief staal van participanten horen.", Value = "E", Weight = 10 }
+            };
+            context.Questions.Add(new Question { Description = newQuestion3Description, Options = answerOptionsNew3, QuizId = 1});
+            Console.WriteLine($"✅ Question '{newQuestion3Description}' saved for Quiz2.");
+        }
+        context.SaveChanges();
+        
+        // if (!context.Quizzes.Any())
+        // {
+        //     var newQuestionDescriptions = new List<string> { newQuestion1Description, newQuestion2Description, newQuestion3Description };
+        //     var questionsForQuiz1 = context.Questions
+        //                                    .Where(q => newQuestionDescriptions.Contains(q.Description))
+        //                                    .ToList();
+        //
+        //     var originalQuestionDescriptions = new List<string> { "Wat is je voorkeur aanpak?", "Wat is je budget?" };
+        //     var questionsForQuiz2 = context.Questions
+        //                                    .Where(q => originalQuestionDescriptions.Contains(q.Description))
+        //                                    .ToList();
+        //     
+        //     
+        // }
+        // Seed Quiz1 with original questions
+        quiz2.Questions =
+            context.Questions
+                .Where(q => q.Description == "Wat is je voorkeur aanpak?" || q.Description == "Wat is je budget?")
+                .ToList();
+        context.SaveChanges();
+        
+        // Seed Quiz2 with new questions
+        quiz1.Questions =
+            context.Questions
+                .Where(q => q.Description == newQuestion1Description || q.Description == newQuestion2Description || q.Description == newQuestion3Description)
+                .ToList();
+        context.SaveChanges();
 
         // Seed ProcessPhaseTypes if they don't exist
         if (!context.ProcessPhaseTypes.Any())
@@ -648,7 +817,7 @@ public class DataSeeder
             Console.WriteLine("✅ ProcessPhaseTypes saved.");
         }
 
-// Seed AmbitionLevels and ProcessPhaseDetails
+        // Seed AmbitionLevels and ProcessPhaseDetails
         if (!context.AmbitionLevels.Any())
         {
             var processPhaseTypes = context.ProcessPhaseTypes.ToList();
@@ -757,5 +926,361 @@ public class DataSeeder
                 Console.WriteLine("✅ AmbitionLevels and ProcessPhaseDetails saved.");
             }
         }
+
+        // Seed PolicyResource and PolicyResourceRule for testing
+        if (!context.Set<PolicyResource>().Any())
+        {
+            // Create policy resources
+            var openDialogue = new PolicyResource
+            {
+                Name = "Open Dialoog",
+                Description = "Een methode waarbij burgers vrijwillig kunnen deelnemen aan open discussies over beleidskwesties.",
+                SuitabilityFeedback = "Dit methode is geschikt voor open participatie en informele discussies.",
+                UnsuitabilityFeedback = "Dit methode past minder goed bij uw doelstellingen."
+            };
+            
+            var citizenPanel = new PolicyResource
+            {
+                Name = "Burgerpanel",
+                Description = "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
+                SuitabilityFeedback = "Dit methode is geschikt voor een grondig deliberatief proces.",
+                UnsuitabilityFeedback = "Dit methode past minder goed bij uw voorwaarden of doelstellingen."
+            };
+            
+            var focusGroup = new PolicyResource
+            {
+                Name = "Focusgroep",
+                Description = "Kleinschalige discussiegroepen gericht op specifieke doelgroepen of onderwerpen.",
+                SuitabilityFeedback = "Dit methode is geschikt voor gerichte discussies met specifieke groepen.",
+                UnsuitabilityFeedback = "Dit methode past minder goed bij uw doelstellingen."
+            };
+            
+            context.Add(openDialogue);
+            context.Add(citizenPanel);
+            context.Add(focusGroup);
+            context.SaveChanges();
+            
+            // Get the actual question IDs from the database
+            var timeQuestion = context.Questions.FirstOrDefault(q => 
+                q.Description.Contains("voldoende vrije tijd") || 
+                q.Description.Contains("minstens 6 maanden"));
+        
+            var commitmentQuestion = context.Questions.FirstOrDefault(q => 
+                q.Description.Contains("engageren") || 
+                q.Description.Contains("gemeente bereid"));
+        
+            var goalQuestion = context.Questions.FirstOrDefault(q => 
+                q.Description.Contains("belangrijkste doel") || 
+                q.Description.Contains("bedoeling van het participatieproces"));
+    
+            if (timeQuestion == null || commitmentQuestion == null || goalQuestion == null)
+            {
+                Console.WriteLine("❌ Error: Required questions not found in database!");
+                return;
+            }
+    
+            Console.WriteLine($"Using questions - Time: {timeQuestion.Id}, Commitment: {commitmentQuestion.Id}, Goal: {goalQuestion.Id}");
+            
+            // Create rules with correct question IDs
+            var citizenPanelTimeRule = new PolicyResourceRule
+            {
+                PolicyResourceId = citizenPanel.Id,
+                PolicyResource = citizenPanel,
+                RuleName = "Voldoende voorbereidingstijd",
+                AdviceIfConditionMet = "Er is onvoldoende voorbereidingstijd voor een burgerpanel.",
+                AdviceIfConditionNotMet = "Er is voldoende tijd voor een goed burgerpanel proces.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = timeQuestion.Id, // Question 1 about time availability
+                        RequiredAnswerValue = "NEE" // "NEE" means not enough time, and we want this to trigger unsuitability
+                    }
+                }
+            };
+            
+            var citizenPanelCommitmentRule = new PolicyResourceRule
+            {
+                PolicyResourceId = citizenPanel.Id,
+                PolicyResource = citizenPanel,
+                RuleName = "Voldoende commitment",
+                AdviceIfConditionMet = "Er is onvoldoende commitment om de resultaten van het burgerpanel serieus te nemen.",
+                AdviceIfConditionNotMet = "Er is voldoende commitment van de gemeente om de resultaten serieus te nemen.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = commitmentQuestion.Id, // Question 2 about commitment
+                        RequiredAnswerValue = "NEE" // "NEE" means not enough commitment
+                    }
+                }
+            };
+            
+            var citizenPanelGoalRule = new PolicyResourceRule
+            {
+                PolicyResourceId = citizenPanel.Id,
+                PolicyResource = citizenPanel,
+                RuleName = "Passend participatiedoel",
+                AdviceIfConditionMet = "Het participatiedoel (open deelname voor iedereen) past minder goed bij de methodiek van burgerpanels.",
+                AdviceIfConditionNotMet = "Het burgerpanel past goed bij uw participatiedoel.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = goalQuestion.Id, // Question 3 about participation goal
+                        RequiredAnswerValue = "A" // Option A is about open participation for everyone
+                    }
+                }
+            };
+            
+            // Rules for Open Dialogue - suitable when goal is open participation
+            var openDialogueGoalRule = new PolicyResourceRule
+            {
+                PolicyResourceId = openDialogue.Id,
+                PolicyResource = openDialogue,
+                RuleName = "Geschikt voor open participatie",
+                AdviceIfConditionMet = "Open Dialoog past uitstekend bij uw doel om iedereen te laten deelnemen aan het debat.",
+                LeadsToUnsuitability = false,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = goalQuestion.Id, // Question 3 about participation goal
+                        RequiredAnswerValue = "A" // Option A is about open participation for everyone
+                    }
+                }
+            };
+            
+            // Rules for Open Dialogue - unsuitable when goal is NOT open participation
+            var openDialogueUnsuitabilityRuleB = new PolicyResourceRule
+            {
+                PolicyResourceId = openDialogue.Id,
+                PolicyResource = openDialogue,
+                RuleName = "Minder geschikt voor specifieke doelgroepen",
+                AdviceIfConditionMet = "Open Dialoog is minder geschikt wanneer uw doel is om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
+                AdviceIfConditionNotMet = "Open Dialoog kan passen bij uw participatiedoel.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = 3,
+                        RequiredAnswerValue = "B" // Option B is about reaching underrepresented groups
+                    }
+                }
+            };
+            
+            var openDialogueUnsuitabilityRuleC = new PolicyResourceRule
+            {
+                PolicyResourceId = openDialogue.Id,
+                PolicyResource = openDialogue,
+                RuleName = "Minder geschikt voor leren over beleidsproces",
+                AdviceIfConditionMet = "Open Dialoog is minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
+                AdviceIfConditionNotMet = "Open Dialoog kan passen bij uw participatiedoel.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = 3,
+                        RequiredAnswerValue = "C" // Option C is about learning about policy process
+                    }
+                }
+            };
+            
+            // Rules for Focus Group - suitable when goal is to hear from underrepresented groups
+            var focusGroupGoalRule = new PolicyResourceRule
+            {
+                PolicyResourceId = focusGroup.Id,
+                PolicyResource = focusGroup,
+                RuleName = "Geschikt voor specifieke doelgroepen",
+                AdviceIfConditionMet = "Focusgroepen zijn zeer geschikt voor uw doel om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
+                LeadsToUnsuitability = false,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = 3, // Question 3 about participation goal
+                        RequiredAnswerValue = "B" // Option B is about reaching underrepresented groups
+                    }
+                }
+            };
+            
+            // Rules for Focus Group - unsuitable for other goals
+            var focusGroupUnsuitabilityRuleA = new PolicyResourceRule
+            {
+                PolicyResourceId = focusGroup.Id,
+                PolicyResource = focusGroup,
+                RuleName = "Minder geschikt voor open participatie",
+                AdviceIfConditionMet = "Focusgroepen zijn minder geschikt wanneer uw doel is om iedereen te laten deelnemen aan het debat.",
+                AdviceIfConditionNotMet = "Focusgroepen kunnen passen bij uw participatiedoel.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = 3,
+                        RequiredAnswerValue = "A" // Option A is about open participation for everyone
+                    }
+                }
+            };
+            
+            var focusGroupUnsuitabilityRuleC = new PolicyResourceRule
+            {
+                PolicyResourceId = focusGroup.Id,
+                PolicyResource = focusGroup,
+                RuleName = "Minder geschikt voor leren over beleidsproces",
+                AdviceIfConditionMet = "Focusgroepen zijn minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
+                AdviceIfConditionNotMet = "Focusgroepen kunnen passen bij uw participatiedoel.",
+                LeadsToUnsuitability = true,
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition
+                    {
+                        QuestionId = 3,
+                        RequiredAnswerValue = "C" // Option C is about learning about policy process
+                    }
+                }
+            };
+            
+            context.Add(citizenPanelTimeRule);
+            context.Add(citizenPanelCommitmentRule);
+            context.Add(citizenPanelGoalRule);
+            context.Add(openDialogueGoalRule);
+            context.Add(openDialogueUnsuitabilityRuleB);
+            context.Add(openDialogueUnsuitabilityRuleC);
+            context.Add(focusGroupGoalRule);
+            context.Add(focusGroupUnsuitabilityRuleA);
+            context.Add(focusGroupUnsuitabilityRuleC);
+            
+            context.SaveChanges();
+            Console.WriteLine("✅ PolicyResources and Rules seeded.");
+        }
+        else
+        {
+            Console.WriteLine("ℹ️ PolicyResources already exist.");
+        }
+        
+        // Ensure Questions for the Exploration Quiz exist
+        const string timeQuestionText = "Heeft u voldoende vrije tijd om deel te nemen aan meerdere sessies en voorbereidend werk?";
+        const string commitmentQuestionText = "Bent u bereid om u te engageren voor de volledige duur van het panelproces?";
+        const string goalQuestionText = "Wat is uw belangrijkste doel om deel te nemen aan een burgerpanel?";
+        
+        var qTime = context.Questions.FirstOrDefault(q => q.Description == timeQuestionText);
+        if (qTime == null)
+        {
+            qTime = new Question { Description = timeQuestionText, QuizId = 1,Options = new List<AnswerOption> { new AnswerOption { Value = "JA", Description = "Ja" }, new AnswerOption { Value = "NEE", Description = "Nee" }} };
+            context.Questions.Add(qTime);
+        }
+        
+        var qCommitment = context.Questions.FirstOrDefault(q => q.Description == commitmentQuestionText);
+        if (qCommitment == null)
+        {
+            qCommitment = new Question { Description = commitmentQuestionText, QuizId = 1,Options = new List<AnswerOption> { new AnswerOption { Value = "JA", Description = "Ja" }, new AnswerOption { Value = "NEE", Description = "Nee" }} };
+            context.Questions.Add(qCommitment);
+        }
+        
+        var qGoal = context.Questions.FirstOrDefault(q => q.Description == goalQuestionText);
+        if (qGoal == null)
+        {
+            qGoal = new Question { Description = goalQuestionText, QuizId = 1,Options = new List<AnswerOption> {
+                new AnswerOption { Value = "A", Description = "A. Ik wil mijn mening delen en gehoord worden." },
+                new AnswerOption { Value = "B", Description = "B. Ik wil bijdragen aan concrete oplossingen." },
+                new AnswerOption { Value = "C", Description = "C. Ik wil leren over het beleidsproces." }
+            }};
+            context.Questions.Add(qGoal);
+        }
+        context.SaveChanges();
+        Console.WriteLine("✅ Exploration Quiz questions ensured/updated.");
+        
+        // Ensure "Burgerpanel" PolicyResource exists
+        var burgerpanelResource = context.PolicyResources.FirstOrDefault(pr => pr.Name == "Burgerpanel");
+        if (burgerpanelResource == null)
+        {
+            burgerpanelResource = new PolicyResource
+            {
+                Name = "Burgerpanel",
+                Description = "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
+                SuitabilityFeedback = "Dit methode is geschikt voor een grondig deliberatief proces.",
+                UnsuitabilityFeedback = "Dit methode past minder goed bij uw voorwaarden of doelstellingen."
+            };
+            context.PolicyResources.Add(burgerpanelResource);
+            context.SaveChanges();
+            Console.WriteLine("✅ Burgerpanel PolicyResource ensured/updated.");
+        }
+        
+        // Explicitly define/update critical rules for Burgerpanel
+        
+        // Rule 1: Time (Question: qTime, Answer: "NEE" => Unsuitable)
+        var ruleTimeName = "Burgerpanel Specifieke Tijdsvereiste (NEE Ongeschikt)";
+        var ruleTime = context.PolicyResourceRules
+            .Include(r => r.Conditions)
+            .FirstOrDefault(r => r.PolicyResourceId == burgerpanelResource.Id && r.RuleName == ruleTimeName);
+        if (ruleTime == null)
+        {
+            ruleTime = new PolicyResourceRule
+            {
+                PolicyResourceId = burgerpanelResource.Id,
+                RuleName = ruleTimeName,
+                LeadsToUnsuitability = true,
+                AdviceIfConditionMet = "Burgerpanels vereisen doorgaans een significant tijdsengagement. Dit lijkt momenteel niet overeen te komen met uw beschikbaarheid.",
+                AdviceIfConditionNotMet = "Uw beschikbaarheid lijkt voldoende voor deelname aan een burgerpanel.",
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition { QuestionId = qTime.Id, RequiredAnswerValue = "NEE" }
+                }
+            };
+            context.PolicyResourceRules.Add(ruleTime);
+        }
+        
+        // Rule 2: Commitment (Question: qCommitment, Answer: "NEE" => Unsuitable)
+        var ruleCommitmentName = "Burgerpanel Specifieke Commitmentvereiste (NEE Ongeschikt)";
+        var ruleCommitment = context.PolicyResourceRules
+            .Include(r => r.Conditions)
+            .FirstOrDefault(r => r.PolicyResourceId == burgerpanelResource.Id && r.RuleName == ruleCommitmentName);
+        if (ruleCommitment == null)
+        {
+            ruleCommitment = new PolicyResourceRule
+            {
+                PolicyResourceId = burgerpanelResource.Id,
+                RuleName = ruleCommitmentName,
+                LeadsToUnsuitability = true,
+                AdviceIfConditionMet = "Deelname aan een burgerpanel vraagt om een zeker commitment. Als u aangeeft dit niet te kunnen/willen opbrengen, is dit methode minder geschikt.",
+                AdviceIfConditionNotMet = "Uw commitment lijkt passend voor een burgerpanel.",
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition { QuestionId = qCommitment.Id, RequiredAnswerValue = "NEE" }
+                }
+            };
+            context.PolicyResourceRules.Add(ruleCommitment);
+        }
+        
+        // Rule 3: Goal (Question: qGoal, Answer: "A" => Unsuitable)
+        var ruleGoalAName = "Burgerpanel Specifiek Doel A (A Ongeschikt)";
+        var ruleGoalA = context.PolicyResourceRules
+            .Include(r => r.Conditions)
+            .FirstOrDefault(r => r.PolicyResourceId == burgerpanelResource.Id && r.RuleName == ruleGoalAName);
+        if (ruleGoalA == null)
+        {
+            ruleGoalA = new PolicyResourceRule
+            {
+                PolicyResourceId = burgerpanelResource.Id,
+                RuleName = ruleGoalAName,
+                LeadsToUnsuitability = true,
+                AdviceIfConditionMet = "Hoewel uw mening waardevol is, is het primaire doel van een burgerpanel vaak breder dan enkel meningsuiting en kan een ander type engagement vereisen als dit uw enige doel is.",
+                AdviceIfConditionNotMet = "Uw doelstelling voor deelname kan passen binnen een burgerpanel, mits het niet conflicteert met andere vereisten.",
+                Conditions = new List<RuleCondition>
+                {
+                    new RuleCondition { QuestionId = qGoal.Id, RequiredAnswerValue = "A" }
+                }
+            };
+            context.PolicyResourceRules.Add(ruleGoalA);
+        }
+        
+        context.SaveChanges();
+        Console.WriteLine("✅ Critical Burgerpanel rules ensured/updated.");
     }
 }

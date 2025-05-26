@@ -1,5 +1,5 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model NewPanelPageViewModel
+@model NewRecommendationViewModel
 
 @{
     ViewBag.Title = "Aanbeveling toevoegen";
@@ -18,7 +18,7 @@
                 <div class="card-body p-4">
                     <form asp-controller="PanelPage" asp-action="AddRecommendation" method="post">
                         <input type="hidden" asp-for="PanelId" />
-                        <input type="hidden" asp-for="PanelPageId" />
+                        <input type="hidden" asp-for="PanelPageId"/>
 
                         <section class="mb-4">
                             <h3 class="h5 text-primary mb-3 border-bottom pb-2">

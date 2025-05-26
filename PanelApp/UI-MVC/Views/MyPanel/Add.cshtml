@@ -1,4 +1,4 @@
-﻿@model PanelApp.BL.Domain.citizenPanel.Panel
+﻿@model PanelApp.BL.Domain.CitizenPanel.Panel
 
 @{
     ViewBag.Title = "Panel Toevoegen";
@@ -14,6 +14,8 @@
 
         <div class="card-body">
             <form asp-controller="MyPanel" asp-action="Add" method="post" enctype="multipart/form-data">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+                
                 <div class="mb-4 row">
                     <label class="col-sm-3 col-form-label fw-bold" asp-for="Name">Naam</label>
                     <div class="col-sm-9">

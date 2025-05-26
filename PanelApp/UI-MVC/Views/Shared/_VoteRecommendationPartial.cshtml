@@ -1,5 +1,5 @@
-@using PanelApp.BL.Domain.util
-@model IEnumerable<PanelApp.BL.Domain.meeting.Recommendation>
+@using PanelApp.BL.Domain.Util
+@model IEnumerable<PanelApp.BL.Domain.Meeting.Recommendation>
 
 <section class="recommendation-section">
     <h3 class="h5">
@@ -11,9 +11,11 @@
         <div class="list-group scrollable-list">
             @foreach (var recommendation in Model)
             {
-                @if (recommendation.IsPublic || User.IsInRole("admin") || User.IsInRole("organization"))
+                @if (recommendation.IsPublic || User.IsInRole("organization"))
                 {
-                    <div class="list-group-item recommendation-item">
+                    <div class="list-group-item recommendation-item"
+                         data-status="@recommendation.Status.ToString()"
+                         data-recommendation-id="@recommendation.Id">
                         <div class="recommendation-meta">
                             <span class="label">Titel:</span>
                             <span>@recommendation.Title</span>
@@ -22,21 +24,24 @@
                             <span class="label">Beschrijving:</span>
                             <span>@recommendation.Description</span>
                         </div>
-                        
-                        
-                        @if (recommendation.IsActive() && recommendation.IsPublic || User.IsInRole("admin") || User.IsInRole("organization"))
+
+
+                        @if (recommendation.IsActive() && recommendation.IsPublic || User.IsInRole("organization") || User.IsInRole("panelmember"))
                         {
                             <div class="mb-2">
-                                @if (recommendation.IsActive())
+                                @if (!recommendation.IsActive())
                                 {
-                                    <span class="badge bg-success countdown-badge"
-                                          data-enddate="@recommendation.Period.EndDate.ToString("o")">
-                                        @recommendation.TimeRemaining
+                                    <span class="badge bg-info countdown-start-badge"
+                                          data-startdate="@recommendation.Period.StartDate.ToString("o")">
+                                        Opent over: ...
                                     </span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-secondary">Gesloten</span>
+                                    <span class="badge bg-success countdown-badge"
+                                          data-enddate="@recommendation.Period.EndDate.ToString("o")">
+                                        @recommendation.TimeRemaining()
+                                    </span>
                                 }
                             </div>
                         }
@@ -75,7 +80,7 @@
 
                                 <div class="vote-result" id="vote-result-@voteOption.Id"></div>
                             }
-                            else if (User.IsInRole("admin") || User.IsInRole("organization"))
+                            else if (User.IsInRole("organization"))
                             {
                                 <div class="vote-totals mt-2">
                                     <p class="text-muted mb-1">Totaal aantal stemmen:</p>
@@ -95,6 +100,27 @@
                                         </ul>
                                     }
                                 </div>
+
+                                @if (recommendation.IsExecuted)
+                                {
+                                    <div class="alert alert-success mt-2">
+                                        <i class="bi bi-check-circle-fill me-2"></i>
+                                        <strong>Deze aanbeveling is uitgevoerd.</strong>
+                                        @if (!string.IsNullOrEmpty(recommendation.Explanation))
+                                        {
+                                            <div class="mt-1">@recommendation.Explanation</div>
+                                        }
+                                    </div>
+                                }
+                                else if (!string.IsNullOrEmpty(recommendation.Explanation))
+                                {
+                                    <div class="alert alert-info mt-2">
+                                        <i class="bi bi-info-circle-fill me-2"></i>
+                                        <strong>Niet uitgevoerd:</strong>
+                                        <div class="mt-1">@recommendation.Explanation</div>
+                                    </div>
+                                }
+
                                 <a href="@Url.Action("EditRecommendation", "PanelPage", new { id = recommendation.Id })"
                                    class="btn btn-outline-primary">
                                     <i class="bi bi-pencil"></i> Bewerken

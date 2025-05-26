@@ -7,5 +7,4 @@ public class EditPostViewModel
     public string Content { get; set; }
     public bool IsPublic { get; set; }
     public long PanelPageId { get; set; }
-    public long PanelId { get; set; }
 }

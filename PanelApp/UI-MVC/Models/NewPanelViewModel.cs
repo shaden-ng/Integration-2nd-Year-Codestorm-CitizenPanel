@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.Util;
 using PanelApp.UI.Web.Models.Dto;
 
 namespace PanelApp.UI.Web.Models;
@@ -16,8 +16,7 @@ public class NewPanelViewModel
     public string Description { get; set; }
     [Required]
     public int Size { get; set; }
-    public IFormFile Logo { get; set; } 
+    public IFormFile Logo { get; set; }
     
-    // public PanelCriteria PanelCriterias { get; set; }
-    public List<Criteria> Criterias { get; set; } = new List<Criteria>();
+    public List<NewCriteriaViewModel> Criterias { get; set; } = new List<NewCriteriaViewModel>();
 }

@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.AmbitionLevelRepository;
 using PanelApp.BL.ProcessPhaseTypeManager;
 

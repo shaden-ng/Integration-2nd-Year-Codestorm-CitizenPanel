@@ -1,9 +1,8 @@
-using System.Net;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
 using PanelApp.DAL.EF;
-using File = PanelApp.BL.Domain.meeting.File;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.DAL.MeetingRepository;
 
@@ -51,28 +50,23 @@ public class MeetingRepository : IMeetingRepository
             .Include(p => p.Posts)
             .SingleOrDefault(p => p.Id == id);
     }
-    /*public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id)
-    {
-        return _context.PanelPages
-            .Include(pp => pp.Recommendations)
-            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
-            .Include(pp=> pp.Panel.Meetings)
-            .SingleOrDefault(pp => pp.Id == id);
-    }*/
+    
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
+            .Include(pp => pp.ProgressPosts)
+            .Include(c => c.Contents)
             .Include(pp => pp.Recommendations)
-            .ThenInclude(r => r.VoteOptions).Include(pp => pp.Panel)
-            .Include(pp=> pp.Panel.Meetings)
+            .ThenInclude(r => r.VoteOptions)
+            .Include(pp => pp.Panel)
+            .ThenInclude(pp=> pp.Meetings)
             .ThenInclude(m=> m.Files)
             .Include(pp => pp.Posts)
             .Include(t => t.Timeline)
             .ThenInclude(s => s.Steps)
             .SingleOrDefault(pp => pp.Id == id);
     }
-
-
+    
     public PanelPage ReadPanelPage(long panelPageId)
     {
         return _context.PanelPages.Find(panelPageId);
@@ -126,6 +120,7 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
+    //find ipv firstordefault
     public Meeting ReadMeeting(long id)
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);
@@ -135,7 +130,7 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Meetings
             .Include(m => m.Panel)
-            //.ThenInclude(p => p.PanelPage)
+            // .ThenInclude(p => p.PanelPage)
             .FirstOrDefault(m => m.Id == id);
     }
 
@@ -159,46 +154,22 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(pp => pp.Panel)
             .SingleOrDefault(t => t.Id == id);
     }
-    
-    public void CreateRecommendationToStep(long stepId, long recommendationId)
+
+    public Recommendation ReadRecommendation(long recommendationId)
     {
-        var step = _context.Steps.Include(s => s.Recommendations).FirstOrDefault(s => s.Id == stepId);
-        var recommendation = _context.Recommendations.Find(recommendationId);
-    
-        if (step != null && recommendation != null)
-        {
-            step.Recommendations.Add(recommendation);
-            _context.SaveChanges();
-        }
+        return _context.Recommendations.Find(recommendationId);
     }
 
-public Step ReadStepWithRecommendations(long stepId)
-{
-    return _context.Steps
-        .Include(f => f.Files)
-        .Include(s => s.Timeline)
+    public Step ReadStepWithRecommendations(long stepId)
+    {
+        return _context.Steps
+            .Include(f => f.Files)
+            .Include(s => s.Timeline)
             .ThenInclude(t => t.PanelPage)
-        .Include(s => s.Recommendations)
+            .Include(s => s.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .ThenInclude(v => v.Votes)
-        .FirstOrDefault(s => s.Id == stepId);
-}
-
-//manager?
-    public List<Recommendation> ReadUnassignedRecommendations(long panelPageId)
-    {
-        var panelPage = ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
-
-        var assignedIds = (panelPage.Timeline?.Steps != null)
-            ? panelPage.Timeline.Steps
-                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
-                .Select(r => r.Id)
-                .ToHashSet()
-            : new HashSet<long>();
-
-        return panelPage.Recommendations?
-            .Where(r => !assignedIds.Contains(r.Id))
-            .ToList() ?? new List<Recommendation>();
+            .SingleOrDefault(s => s.Id == stepId);
     }
     
     public Timeline UpdateTimeline(Timeline timeline)
@@ -208,28 +179,21 @@ public Step ReadStepWithRecommendations(long stepId)
         return timeline;
     }
     
-    public void DeleteTimeline(Timeline timeline)
-    {
-        _context.Timelines.Remove(timeline);
-        _context.SaveChanges();
-    }
-    
     public void UpdateStep(Step step)
     {
         _context.Steps.Update(step);
         _context.SaveChanges();
     }
-    //ander manier zoeken
+    
     public void CreateFileToStep(long stepId, File file)
     {
-        var step = ReadStepWithFile(stepId);
-        step.Files.Add(file);
+        _context.Files.Add(file);
         _context.SaveChanges();
     }
     
     public Step ReadStepWithFile(long stepId)
     {
-       return _context.Steps
+        return _context.Steps
             .Include(s => s.Files)
             .FirstOrDefault(s => s.Id == stepId);
     }
@@ -237,6 +201,31 @@ public Step ReadStepWithRecommendations(long stepId)
     public void DeleteStep(Step step)
     {
         _context.Steps.Remove(step);
+        _context.SaveChanges();
+    }
+    
+    public void UpdatePanelPage(PanelPage panelPage)
+    {
+        _context.PanelPages.Update(panelPage);
+        _context.SaveChanges();
+    }
+    
+    public PanelPage ReadPanelPageWithContents(long panelPageId)
+    {
+        return _context.PanelPages
+            .Include(p => p.Contents)
+            .FirstOrDefault(p => p.Id == panelPageId);
+    }
+
+    public void CreateContent(Content content)
+    {
+        _context.Contents.Add(content);
+        _context.SaveChanges();
+    }
+    
+    public void UpdateContent(Content content)
+    {
+        _context.Contents.Update(content);
         _context.SaveChanges();
     }
 

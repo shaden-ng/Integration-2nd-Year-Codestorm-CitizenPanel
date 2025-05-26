@@ -1,0 +1,82 @@
+@model PanelApp.BL.Domain.Suggestion.PolicyResourceRule
+
+@{
+    ViewData["Title"] = "Rule Details";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Regel Details</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>@Model.RuleName</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Regel Naam</dt>
+                <dd class="col-sm-8">@Model.RuleName</dd>
+
+                <dt class="col-sm-4">Voor beleidsmiddel</dt>
+                <dd class="col-sm-8">@Model.PolicyResource?.Name</dd>
+
+                <dt class="col-sm-4">Leidt tot ongeschiktheid</dt>
+                <dd class="col-sm-8">
+                    @if (Model.LeadsToUnsuitability)
+                    {
+                        <span class="badge bg-danger">Ja</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Nee</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-4">Advies indien aan de voorwaarde is voldaan</dt>
+                <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.AdviceIfConditionMet) ? "-" : Model.AdviceIfConditionMet)</dd>
+
+                <dt class="col-sm-4">Advies indien aan de voorwaarde niet is voldaan</dt>
+                <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.AdviceIfConditionNotMet) ? "-" : Model.AdviceIfConditionNotMet)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Regel Voorwaarden</h4>
+        </div>
+        <div class="card-body">
+            @if (Model.Conditions.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Vraag ID</th>
+                                <th>Vereiste antwoordwaarde</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var condition in Model.Conditions)
+                            {
+                                <tr>
+                                    <td>@condition.QuestionId</td>
+                                    <td>@condition.RequiredAnswerValue</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">Er zijn geen voorwaarden gedefinieerd voor deze regel. De regel is altijd van toepassing.</p>
+            }
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Bewerken</a>
+        <a asp-action="Index" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-secondary">Terug naar lijst</a>
+    </div>
+</div>

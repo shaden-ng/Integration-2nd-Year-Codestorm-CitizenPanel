@@ -1,8 +1,6 @@
-using System.ComponentModel.DataAnnotations.Schema;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
 
-namespace PanelApp.BL.Domain.meeting;
+namespace PanelApp.BL.Domain.Meeting;
 
 public class Meeting
 {

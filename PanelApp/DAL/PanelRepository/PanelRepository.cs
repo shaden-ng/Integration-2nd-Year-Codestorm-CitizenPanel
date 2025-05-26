@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User.Role;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.PanelRepository;
@@ -15,7 +16,7 @@ public class PanelRepository: IPanelRepository
     {
         _context = context;
     }
-    
+
     /*
      * Managing panels
      */
@@ -29,7 +30,7 @@ public class PanelRepository: IPanelRepository
     public void DeletePanel(long panelId)
     {
         Panel panel = _context.Panels.Find(panelId);
-        
+
         _context.Panels.Remove(panel);
         _context.SaveChanges();
     }
@@ -42,25 +43,23 @@ public class PanelRepository: IPanelRepository
 
     public Panel ReadPanelWithPanelManager(long panelId)
     {
-        return _context.Panels
-            .Include(p => p.PanelManager)
-            .Single(p => p.Id == panelId);
+        return _context.Panels.Include(p => p.PanelManager).Single(p => p.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage()
     {
-        return _context.Panels.Include(p => p.PanelPage).ToList();
+        return _context.Panels
+            .Include(p => p.PanelPage).ToList();
     }
-    
-    
+
+
     /*
      * Users
      */
 
-    public Panel ReadPanel(long id)
+    public Panel ReadPanel(long panelId)
     {
-        return _context.Panels
-            .Single(panel => panel.Id == id);
+        return _context.Panels.Single(panel => panel.Id == panelId);
     }
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail)
@@ -76,7 +75,7 @@ public class PanelRepository: IPanelRepository
         // return _context.Users.Find(userId); 
         throw new NotImplementedException();
     }
-    
+
     /*
      * Organizations
      */
@@ -88,6 +87,7 @@ public class PanelRepository: IPanelRepository
         {
             // CreateOrganization(); TODO
         }
+
         return org;
     }
 
@@ -97,11 +97,11 @@ public class PanelRepository: IPanelRepository
         _context.SaveChanges();
     }
 
-    public Panel ReadPanelWithPanelPage(long id)
+    public Panel ReadPanelWithPanelPage(long panelId)
     {
         return _context.Panels
             .Include(p => p.PanelPage)
-            .Single(panel => panel.Id == id);
+            .Single(panel => panel.Id == panelId);
     }
 
     public Panel ReadPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id)
@@ -116,8 +116,7 @@ public class PanelRepository: IPanelRepository
     
     public Organization ReadOrgByUserName(string userId)
     {
-        return _context.Organizations
-            .SingleOrDefault(org => org.Username == userId);
+        return _context.Organizations.SingleOrDefault(org => org.Username == userId);
     }
 
     public void CreateOrg(Organization organization)
@@ -125,30 +124,51 @@ public class PanelRepository: IPanelRepository
         _context.Organizations.Add(organization);
         _context.SaveChanges();
     }
-
+    
     public async Task CreateOrganizationAsync(Organization organization)
     {
         _context.Organizations.Add(organization);
         await _context.SaveChangesAsync();
     }
-
+    
     public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
-        return _context.AdminPlatform
-            .Single(adminPlatform => adminPlatform.Id == adminPlatformId);
+        return _context.AdminPlatform.Single(adminPlatform => adminPlatform.Id == adminPlatformId);
     }
-    
-    public Panel ReadPanelWithPanelCriteria(long id)
+
+    public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)
     {
-        return _context.Panels.Include(p => p.PanelCriteria)
+        return _context.Panels
+            .Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.CitizenCharacteristic)
+            .Include(p => p.PanelCriteria)
             .ThenInclude(pc => pc.Criterias)
             .ThenInclude(c => c.AnswerOptions)
-            .Single(panel => panel.Id == id);
+            .SingleOrDefault(panel => panel.Id == id);
     }
 
     public IEnumerable<Meeting> ReadPanelMeetings(int id)
     {
         return _context.Meetings
             .Where(m => m.Panel == ReadPanel(id));
+    }
+
+    public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId)
+    {
+        return _context.Panels
+            .Where(p => p.Id == panelId)
+            .SelectMany(p => p.PanelCriteria.Criterias)
+            .Where(c => c.AskCandidate)
+            .SelectMany(c => c.CitizenCharacteristic);
+    }
+    
+    public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId)
+    {
+        return _context.Panels
+            .Where(p => p.Id == panelId)
+            .SelectMany(p => p.PanelCriteria.Criterias)
+            .Where(c => c.AskCandidate == false)
+            .SelectMany(c => c.CitizenCharacteristic);
     }
 }

@@ -1,10 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PanelApp.BL.Domain.util;
+namespace PanelApp.BL.Domain.Util;
 
 public class FullName
 {
-    public long Id { get; set; }
     [Required]
     public string FirstName { get; set; }
     [Required]

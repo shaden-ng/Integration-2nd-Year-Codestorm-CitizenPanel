@@ -3,21 +3,23 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.HomePage;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
-using File = PanelApp.BL.Domain.meeting.File;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.Domain.Util;
+using File = PanelApp.BL.Domain.Meeting.File;
+using Meeting = PanelApp.BL.Domain.Meeting.Meeting;
 
 namespace PanelApp.DAL.EF;
 
 public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 {
     public DbSet<HomePageContent> HomePageContents { get; set; }
-    public DbSet<AccessCode> AccessCodes { get; set; }
+    // public DbSet<AccessCode> AccessCodes { get; set; }
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelPage> PanelPages { get; set; }
@@ -37,20 +39,18 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
     public DbSet<Lottery> Lotteries { get; set; }
-    // public DbSet<Selection> Selections { get; set; }
-    // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
-    // public DbSet<SpreadData> SpreadDatas { get; set; }
+
     public DbSet<Criteria> Criteria { get; set; }
     public DbSet<PanelCriteria> PanelCriteria { get; set; }
-    // public DbSet<SelectionLottery> SelectionLotteries { get; set; }
-    // public DbSet<SpreadData> SpreadDatas { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<Quiz> Quizzes { get; set; }
     public DbSet<AnswerOption> AnswerOptions { get; set; }
     public DbSet<AmbitionLevel> AmbitionLevels { get; set; }
     public DbSet<ProcessPhaseType> ProcessPhaseTypes { get; set; }
     public DbSet<ProcessPhase> ProcessPhaseDetails { get; set; }
-
+    public DbSet<PolicyResource> PolicyResources { get; set; }
+    public DbSet<PolicyResourceRule> PolicyResourceRules { get; set; }
+    public DbSet<RuleCondition> RuleConditions { get; set; }
     public DbSet<Admin> Admins { get; set; }
     public DbSet<Organization> Organizations { get; set; }
     public DbSet<PanelMember> PanelMembers { get; set; }
@@ -62,6 +62,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<File> Files { get; set; }
     
     public DbSet<Contact> Contacts { get; set; }
+    public DbSet<Content> Contents { get; set; }
+    public DbSet<ProgressPost> ProgressPosts { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
@@ -92,15 +94,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         base.OnModelCreating(modelBuilder);
         
         
-        // Check de gebruikte provider
-        /*if (Database.IsNpgsql())
-        {
-            modelBuilder.Entity<Invitation>(entity =>
-            {
-                entity.Property(e => e.QrCode)
-                    .HasColumnType("bytea");
-            });
-        }*/
+      
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .Property<long>("adminId");
         // modelBuilder.Entity<OrganizationAdmin>()
@@ -121,9 +115,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .Property(pp => pp.Status)
             .HasConversion<string>();
         
-        modelBuilder.Entity<PanelPage>()
-            .Property(pp => pp.InformationType)
-            .HasConversion<string>();
+        // modelBuilder.Entity<PanelPage>()
+        //     .Property(pp => pp.InformationType)
+        //     .HasConversion<string>();
         
         modelBuilder.Entity<Post>()
             .HasOne(post => post.PanelPage)
@@ -131,6 +125,14 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasForeignKey(post => post.PanelPageId)
             .IsRequired();
         
+        modelBuilder.Entity<Candidate>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
         modelBuilder.Entity<Timeline>()
             .HasOne(t => t.PanelPage)
             .WithOne(pp => pp.Timeline)
@@ -233,7 +235,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .IsRequired();
 
             // modelBuilder.Entity<Chart>()
-            //     .HasOne(c => c.Recommendation)
+            //     .HasOne(c => c.RecommendationResult)
             //     .WithOne(r => r.Chart)
             //     .HasForeignKey<Chart>(chart => chart.Id)
             //     .IsRequired();
@@ -250,9 +252,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Recommendation>()
             .OwnsOne(r => r.Period);
-        
-        modelBuilder.Entity<AccessCode>()
-            .OwnsOne(ac => ac.Period);
         
         modelBuilder.Entity<Candidate>()
             .OwnsOne(c => c.Name);
@@ -275,6 +274,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasMany(ch => ch.Candidates)
             .WithMany(c => c.Characteristics);
 
+        modelBuilder.Entity<Criteria>()
+            .HasMany(c => c.CitizenCharacteristic)
+            .WithOne(cc => cc.Criteria);
+
         // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
         modelBuilder.Entity<AmbitionLevel>()
             .HasMany(al => al.PhaseDetails)
@@ -291,11 +294,16 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<ProcessPhase>()
             .Property(pd => pd.EstimatedBudget)
             .HasColumnType("decimal(18,2)");
+        
+        modelBuilder.Entity<Question>()
+            .HasOne(q => q.Quiz)
+            .WithMany(q => q.Questions)
+            .HasForeignKey(q => q.QuizId);
 
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);
         // modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
-        
+
         //uitbreiden later...
     }
 }

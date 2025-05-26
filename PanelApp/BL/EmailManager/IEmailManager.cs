@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
 
 namespace PanelApp.BL.EmailManager;
 

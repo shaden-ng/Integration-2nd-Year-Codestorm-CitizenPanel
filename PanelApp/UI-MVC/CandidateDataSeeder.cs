@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 using PanelApp.BL;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.UI.Web;

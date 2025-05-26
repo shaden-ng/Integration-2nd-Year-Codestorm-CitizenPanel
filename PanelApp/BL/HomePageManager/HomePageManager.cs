@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using PanelApp.BL.Domain.HomePage;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.DAL.HomePageRepository;
 
 namespace PanelApp.BL.HomePageManager;

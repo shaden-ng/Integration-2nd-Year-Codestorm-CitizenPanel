@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.QuizManager;
 using PanelApp.UI.Web.Models;
 
@@ -17,12 +17,19 @@ public class AdminQuizController : Controller
         _quizManager = quizManager;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string searchTerm)
     {
-        var questions = _quizManager.GetAllQuestions();
-        var viewModel = new QuestionListViewModel
+        var quizzes = _quizManager.GetAllQuizzes();
+    
+        if (!string.IsNullOrEmpty(searchTerm))
         {
-            Questions = questions,
+            quizzes = quizzes.Where(q => q.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+        }
+    
+        var viewModel = new QuizListModel
+        {
+            Quizzes = quizzes,
+            SearchTerm = searchTerm,
             SuccessMessage = TempData["SuccessMessage"]?.ToString(),
             ErrorMessage = TempData["ErrorMessage"]?.ToString()
         };
@@ -30,9 +37,13 @@ public class AdminQuizController : Controller
     }
 
     [HttpGet]
-    public IActionResult CreateQuestion()
+    public IActionResult CreateQuestion(long quizId)
     {
-        return View(new QuestionAdminViewModel());
+        var viewModel = new QuestionAdminViewModel
+        {
+            QuizId = quizId
+        };
+        return View(viewModel);
     }
 
     [HttpPost]
@@ -44,9 +55,18 @@ public class AdminQuizController : Controller
         }
 
         try
-        {            var question = new Question
+        {        
+            var quiz = _quizManager.GetQuiz(model.QuizId);
+            if (quiz == null)
+            {
+                ModelState.AddModelError("", "The specified quiz does not exist.");
+                return View(model);
+            }
+            
+            var question = new Question
             {
                 Description = model.Description,
+                QuizId = model.QuizId,
                 Options = model.Options.Select(o => new AnswerOption
                 {
                     Description = o.Description,
@@ -66,9 +86,9 @@ public class AdminQuizController : Controller
     }
 
     [HttpGet]
-    public IActionResult EditQuestion(long id)
+    public IActionResult EditQuestion(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(id);
+        var question = _quizManager.GetQuestionById(candidateId);
         if (question == null)
         {
             return NotFound();
@@ -152,11 +172,11 @@ public class AdminQuizController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteQuestion(long id)
+    public IActionResult DeleteQuestion(long candidateId)
     {
         try
         {
-            _quizManager.DeleteQuestion(id);
+            _quizManager.DeleteQuestion(candidateId);
             TempData["SuccessMessage"] = "Question deleted successfully.";
         }
         catch (Exception ex)
@@ -166,9 +186,9 @@ public class AdminQuizController : Controller
         return RedirectToAction(nameof(Index));
     }
     
-    public IActionResult DeleteConfirmation(long id)
+    public IActionResult DeleteConfirmation(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(id);
+        var question = _quizManager.GetQuestionById(candidateId);
         if (question == null)
         {
             return NotFound();

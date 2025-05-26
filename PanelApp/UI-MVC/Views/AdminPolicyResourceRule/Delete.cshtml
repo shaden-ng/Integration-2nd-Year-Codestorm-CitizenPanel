@@ -1,0 +1,52 @@
+@model PanelApp.BL.Domain.Suggestion.PolicyResourceRule
+
+@{
+    ViewData["Title"] = "Delete Rule";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Regel verwijderen</h1>
+    
+    <div class="alert alert-danger">
+        <h3>Weet u zeker dat u deze regel wilt verwijderen?</h3>
+        <p>Deze actie kan niet ongedaan worden gemaakt. Alle bijbehorende voorwaarden worden ook verwijderd.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>@Model.RuleName</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Regel Naam</dt>
+                <dd class="col-sm-8">@Model.RuleName</dd>
+
+                <dt class="col-sm-4">Voor beleidsmiddel</dt>
+                <dd class="col-sm-8">@Model.PolicyResource?.Name</dd>
+
+                <dt class="col-sm-4">Leidt tot ongeschiktheid</dt>
+                <dd class="col-sm-8">
+                    @if (Model.LeadsToUnsuitability)
+                    {
+                        <span class="badge bg-danger">Ja</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Nee</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-4">Aantal voorwaarden</dt>
+                <dd class="col-sm-8">@(Model.Conditions?.Count ?? 0)</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Verwijderen</button>
+                <a asp-action="Index" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-secondary">Annuleren</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 
 namespace PanelApp.DAL.AmbitionLevelRepository;
 public interface IAmbitionLevelRepository

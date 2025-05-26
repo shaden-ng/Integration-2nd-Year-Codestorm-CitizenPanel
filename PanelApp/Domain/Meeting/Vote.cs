@@ -1,7 +1,7 @@
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.meeting;
+namespace PanelApp.BL.Domain.Meeting;
 
 public class Vote
 {

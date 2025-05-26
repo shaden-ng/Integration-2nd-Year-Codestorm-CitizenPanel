@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.AmbitionLevelRepository;

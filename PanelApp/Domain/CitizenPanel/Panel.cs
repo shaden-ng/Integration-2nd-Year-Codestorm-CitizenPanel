@@ -1,11 +1,12 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.citizenPanel;
+namespace PanelApp.BL.Domain.CitizenPanel;
 
 public class Panel
 {
@@ -25,13 +26,11 @@ public class Panel
     public long InvitationAmount { get; set; }
     public ICollection<PanelMember> ReserveesList { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
-    public ICollection<Question> Questions { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public PanelPage PanelPage { get; set; }
-    public ICollection<Meeting> Meetings { get; set; }
+    public ICollection<Meeting.Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCharacteristic CitizenCharacteristic { get; set; }
-    public bool IsPublic { get; set; }
+    // public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }
