@@ -1,4 +1,4 @@
-﻿
+
 @* tijdlijn requirements plaatsen (bv tijd niet in het verleden)? panelmanager en repo opkuisen later *@
 @* tijdlijn en aanbevelingen kunnen door panelmembers ook gemaakt worden??? neen, denk ik toch *@
 @* de aanbevelingen onderscheiden tussen => als niet uitgevoerd is dan aanbeveling uitzetten en dan status op niet uitgevoerd zetten, alsook zetten wanneer een aanbeveling begint *@
@@ -192,6 +192,19 @@
             </div>
         </div>
     </div>
+    
+    <!-- TODO: Maak kleine sectie aan voor panelmembers te zien -->
+    <h3><a asp-controller="PanelPage" asp-action="PanelMembers" asp-route-panelId="@Model.Panel.Id">ZIE PANELMEMBERS</a></h3>
+                <!-- Bijeenkomstsectie -->
+                <div class="mb-5">
+                    <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
+                    {
+                        <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3">
+                            Tijdlijn aanmaken
+                        </a>
+                    }
+                </div>
 
     <div class="card shadow-sm rounded-4 border-0 mb-5 mt-5">
         <div class="card-header bg-light py-3 border-0 d-flex justify-content-between align-items-center">

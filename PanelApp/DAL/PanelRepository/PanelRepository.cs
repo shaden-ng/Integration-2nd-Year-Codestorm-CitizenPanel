@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.User.Role;
 using PanelApp.DAL.EF;
 
@@ -16,7 +17,7 @@ public class PanelRepository: IPanelRepository
     {
         _context = context;
     }
-
+    
     /*
      * Managing panels
      */
@@ -147,12 +148,36 @@ public class PanelRepository: IPanelRepository
             .ThenInclude(c => c.AnswerOptions)
             .SingleOrDefault(panel => panel.Id == id);
     }
+    
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
+    {
+        return _context.Panels.Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.CitizenCharacteristic)
+            .Include(p=>p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
+            .Single(panel => panel.Id == id);
+    }
 
-    public IEnumerable<Meeting> ReadPanelMeetings(int id)
+    public IEnumerable<Meeting> ReadPanelMeetings(long id)
     {
         return _context.Meetings
             .Where(m => m.Panel == ReadPanel(id));
     }
+
+    public Panel ReadPanelWithReservees(long id)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Single(panel => panel.Id == id);
+    }
+
+    public IEnumerable<Candidate> ReadPanelReservees(long id)
+    {
+        var panel = ReadPanelWithReservees(id);
+        return panel.ReserveesList;
+    }
+
 
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId)
     {
