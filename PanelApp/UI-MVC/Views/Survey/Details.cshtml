@@ -1,0 +1,139 @@
+@model PanelApp.UI.Web.Models.ViewModels.SurveyDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h4 mb-0">
+                        <i class="bi bi-clipboard2-check me-2"></i>@Model.Title
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-4 fw-bold">Panel:</div>
+                        <div class="col-md-8">@Model.PanelName</div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4 fw-bold">Organisatie:</div>
+                        <div class="col-md-8">@Model.OrganizationName</div>
+                    </div>
+                      <div class="row mb-4">
+                        <div class="col-md-4 fw-bold">Status:</div>
+                        <div class="col-md-8">
+                            @if (Model.IsCompleted)
+                            {
+                                <span class="badge bg-success">Voltooid</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Lopend</span>
+                            }
+                            
+                            <form asp-action="UpdateSurveyStatus" method="post" class="d-inline-block ms-3">
+                                <input type="hidden" name="surveyId" value="@Model.Id" />
+                                <input type="hidden" name="isCompleted" value="@(!Model.IsCompleted)" />
+                                <button type="submit" class="btn btn-sm @(Model.IsCompleted ? "btn-warning" : "btn-success")">
+                                    @(Model.IsCompleted ? "Markeer als Lopend" : "Markeer als Voltooid")
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4 fw-bold">Beschrijving:</div>
+                        <div class="col-md-8">@Model.Description</div>
+                    </div>
+                    
+                    <hr class="my-4" />
+                    
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-google me-2"></i>Google Formulier Links
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-4 fw-bold">Formulier URL:</div>
+                                <div class="col-md-8">
+                                    <a href="@Model.GoogleFormUrl" target="_blank" class="text-break">
+                                        @Model.GoogleFormUrl
+                                        <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 fw-bold">Bewerk URL:</div>
+                                <div class="col-md-8">
+                                    <a href="@Model.GoogleFormEditUrl" target="_blank" class="text-break">
+                                        @Model.GoogleFormEditUrl
+                                        <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="bi bi-info-circle-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <p class="mb-1"><strong>Hoe uw Google Formulier enquête te gebruiken:</strong></p>
+                                <ol class="mb-0">
+                                    <li>Klik op de Bewerk URL om uw enquêtevragen aan te passen</li>
+                                    <li>Deel de Formulier URL met uw panelleden</li>
+                                    <li>Bekijk reacties door op de knop "Bekijk Reacties" hieronder te klikken</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex justify-content-between">
+                    <div>
+                        <a asp-action="Index" asp-route-panelId="@Model.PanelId" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left-circle me-1"></i>Terug naar Enquêtes
+                        </a>
+                        <a asp-action="Responses" asp-route-id="@Model.Id" class="btn btn-info ms-2">
+                            <i class="bi bi-bar-chart-line me-1"></i>Bekijk Reacties
+                        </a>
+                    </div>
+                    <div>
+                        <form asp-action="ShareSurvey" asp-controller="Survey" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="surveyId" value="@Model.Id" />
+                            <input type="hidden" name="panelId" value="@Model.PanelId" />
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-envelope-fill me-1"></i>Deel met Panelleden
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

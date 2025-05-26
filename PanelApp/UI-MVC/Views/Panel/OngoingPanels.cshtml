@@ -5,8 +5,8 @@
     Layout = "_Layout";
 }
 
-<div class="container mt-5">
-    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+<div class="container mt-5 mb-3">
+    @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization"))
     {
         <div class="mb-4 text-end">
             <a asp-controller="myPanel" asp-action="Add"
