@@ -191,7 +191,6 @@
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
->>>>>>> 0302088a83e120e6a5010478100f591506fc1f24
       <_ContentIncludedByDefault Remove="wwwroot\uploads\content\1ae1b6a3-e1de-4512-b1b5-7ef61df6518f.txt" />
       <_ContentIncludedByDefault Remove="wwwroot\uploads\content\3b6b403e-83d1-4acf-ad65-0455d5c70f53.txt" />
       <_ContentIncludedByDefault Remove="wwwroot\uploads\content\3d70cc91-a363-4825-aa82-a47abe84ba15.jpg" />

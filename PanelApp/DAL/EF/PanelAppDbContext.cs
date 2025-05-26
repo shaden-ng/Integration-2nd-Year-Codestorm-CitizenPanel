@@ -265,8 +265,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Admin>()
             .OwnsOne(c => c.Name);
 
-        /*modelBuilder.Entity<PanelMember>()
-            .OwnsOne(c => c.Name);*/
+        modelBuilder.Entity<PanelMember>()
+            .OwnsOne(c => c.Name);
         
         modelBuilder.Entity<PlanningGroupMember>()
             .OwnsOne(c => c.Name);
