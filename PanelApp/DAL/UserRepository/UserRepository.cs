@@ -104,6 +104,13 @@ public class UserRepository : IUserRepository
             .FirstOrDefault(a => a.Id == adminId);
     }
 
+    public void CreatePanelMember(PanelMember panelMember)
+    {
+        _context.PanelMembers.Add(panelMember);
+        _context.SaveChanges();
+    }
+
+
     public AdminPlatform ReadAdminPlatform(long adminPlatformId)
     {
         return _context.AdminPlatform

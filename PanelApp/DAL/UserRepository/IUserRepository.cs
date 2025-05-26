@@ -18,4 +18,6 @@ public interface IUserRepository
     public PanelMember ReadPanelMemberByEmail(string email);
     
     
+
+    public void CreatePanelMember(PanelMember panelMember);
 }

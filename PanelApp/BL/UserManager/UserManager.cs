@@ -88,4 +88,17 @@ public class UserManager : IUserManager
     {
         return _userRepository.ReadPanelMemberByEmail(email);
     }
+
+    public PanelMember AddPanelMember(Candidate candidate, Panel panel)
+    {
+        //TODO : Validation
+        var panelMember = new PanelMember
+        {
+            Candidate = candidate,
+            Username = candidate.Name.ToString() ?? ("").ToLower(),
+            Panel = panel
+        };
+        _userRepository.CreatePanelMember(panelMember);
+        return panelMember;
+    }
 }
