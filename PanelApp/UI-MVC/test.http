@@ -1,0 +1,6 @@
+﻿POST https://localhost:5097/api/PanelPages/Vote
+Content-Type: application/json
+
+{
+  "Id": 3
+}
