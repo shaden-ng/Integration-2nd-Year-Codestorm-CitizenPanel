@@ -584,4 +584,11 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
             return NotFound();
         return View(step.Files);
     }
+
+    [HttpGet]
+    public IActionResult GetFiles([FromQuery] long meetingId)
+    {
+        Meeting meeting = _meetingManager.GetMeetingWithFiles(meetingId);
+        return PartialView("Partials/Files",meeting);
+    }
 }

@@ -60,6 +60,7 @@
       <_ContentIncludedByDefault Remove="Views\Policy\Details.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Policy\Edit.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Policy\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\reports\b362a41b-8d9a-435a-8918-118ebdfb0519.txt" />
     </ItemGroup>
     
     <ItemGroup>

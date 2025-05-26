@@ -38,15 +38,10 @@ public class PanelPagesController : ControllerBase
                 Amount = vote.Amount });
     }
     
-    //[Authorize(Roles = "organization,panelmember")]
+    [Authorize(Roles = "organization")]
     [HttpPost("Upload")]
-    public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
+    public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
     {
-        Console.WriteLine("UPLOAD CALLED");
-        Console.WriteLine(meetingId);
-        meetingId = 1;
-        var combinedContent = new StringBuilder();
-        //var i = 0;
         Meeting meeting = _meetingManager.GetMeeting(meetingId);
         if (meeting.Files == null)
         {
@@ -57,15 +52,6 @@ public class PanelPagesController : ControllerBase
             if (file.Length > 0)
             {
                 Console.WriteLine(file.FileName);
-                //i++;
-                //using var reader = new StreamReader(file.OpenReadStream());
-                //string content = await reader.ReadToEndAsync();
-                
-                //Turning files into strings for summarizing
-                //combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
-                //combinedContent.AppendLine(content + "\n\n");
-                
-                //Saving files to a reports directory
                 string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
                 if (!Directory.Exists(uploadDir))
                 {
@@ -84,25 +70,25 @@ public class PanelPagesController : ControllerBase
                 meeting.Files.Add(uploadedFile);
             }
         }
-        //DISABLE THE SUMMARIZE WHEN TESTING.
-        //meeting.Summary = "# Conpositum longum est deum et reque remittant\n\n## Prosecta nil silvas aetas seque fugiamus iuvere\n\nLorem markdownum Achivis. Et solutis matris.\n\n> Suis tota quam in Venus maris furori feror. *Meta quos vivatis*; et trahit\n> nomen veste locus! Nec ut motu erit pueri videnda, rege, mariti nec **qui**,\n> equos tua, igitur. Cohors et posset *quidquid coniectum omnibus* maxima:\n> inscriptum ego. Vidit voce, atras sine, Memnonis Phrygia honore inmunitamque\n> Venus vera sis aut cuspis vanam.\n\n## Odoriferae cumulum nempe extremum caruerunt erat";
-        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
         _meetingManager.UpdateMeeting(meeting);
-        var panel = _meetingManager.GetPanelFromMeeting(meetingId);
         return Ok();
     }
     
-    //[Authorize (Roles = "organization")]
+    [Authorize (Roles = "organization")]
     [HttpPost("Summarize")]
     public async Task<IActionResult> Summarize(long meetingId)
     {
         Meeting meeting = _meetingManager.GetMeetingWithFiles(meetingId);
-        var combinedContent = new StringBuilder();
-        var i = 0;
+        if (!meeting.Summary.IsNullOrEmpty())
+        {
+            return Ok("Summary already exists. No action taken.");
+        }
         if (meeting.Files.IsNullOrEmpty())
         {
             return NoContent();
         }
+        var combinedContent = new StringBuilder();
+        var i = 0;
         foreach (var filePath in meeting.Files)
         {
             if (!System.IO.File.Exists(filePath.Path))
@@ -117,8 +103,8 @@ public class PanelPagesController : ControllerBase
                 combinedContent.AppendLine(content + "\n\n");
             }
         }
-        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
-        meeting.Summary = "# Conpositum longum est deum et reque remittant\n\n## Prosecta nil silvas aetas seque fugiamus iuvere\n\nLorem markdownum Achivis. Et solutis matris.\n\n> Suis tota quam in Venus maris furori feror. *Meta quos vivatis*; et trahit\n> nomen veste locus! Nec ut motu erit pueri videnda, rege, mariti nec **qui**,\n> equos tua, igitur. Cohors et posset *quidquid coniectum omnibus* maxima:\n> inscriptum ego. Vidit voce, atras sine, Memnonis Phrygia honore inmunitamque\n> Venus vera sis aut cuspis vanam.\n\n## Odoriferae cumulum nempe extremum caruerunt erat";
+        meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        //meeting.Summary = "# Conpositum longum est deum et reque remittant\n\n## Prosecta nil silvas aetas seque fugiamus iuvere\n\nLorem markdownum Achivis. Et solutis matris.\n\n> Suis tota quam in Venus maris furori feror. *Meta quos vivatis*; et trahit\n> nomen veste locus! Nec ut motu erit pueri videnda, rege, mariti nec **qui**,\n> equos tua, igitur. Cohors et posset *quidquid coniectum omnibus* maxima:\n> inscriptum ego. Vidit voce, atras sine, Memnonis Phrygia honore inmunitamque\n> Venus vera sis aut cuspis vanam.\n\n## Odoriferae cumulum nempe extremum caruerunt erat";
         _meetingManager.UpdateMeeting(meeting);
         return Ok(meeting.Summary);
     }
