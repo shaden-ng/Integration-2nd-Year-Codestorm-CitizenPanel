@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.User.Role;
 using PanelApp.DAL.EF;
 

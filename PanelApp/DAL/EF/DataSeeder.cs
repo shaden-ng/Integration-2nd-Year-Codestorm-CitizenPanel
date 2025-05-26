@@ -239,22 +239,22 @@ public class DataSeeder
         //Creating criteria for lottery
         Criteria maleCriteria = new Criteria
         {
-            CitizenCharacteristic = male,
+            CitizenCharacteristic = new List<CitizenCharacteristic>{male},
             Percentage = 50
         };
         Criteria femaleCriteria = new Criteria
         {
-            CitizenCharacteristic = female,
+            CitizenCharacteristic = new List<CitizenCharacteristic>{female},
             Percentage = 50
         };
         Criteria bikerCriteria = new Criteria
         {
-            CitizenCharacteristic = biker,
+            CitizenCharacteristic = new List<CitizenCharacteristic>{biker},
             Percentage = 50
         };
         Criteria driverCriteria = new Criteria
         {
-            CitizenCharacteristic = driver,
+            CitizenCharacteristic = new List<CitizenCharacteristic>{driver},
             Percentage = 25
         };
         context.Criteria.AddRange(maleCriteria,femaleCriteria,bikerCriteria,driverCriteria);
@@ -598,7 +598,7 @@ public class DataSeeder
 
         context.Panels.Add(panel);
 
-        context.Characteristics.AddRange(male, female, driver, biker);
+        //context.Characteristics.AddRange(male, female, driver, biker);
 
         context.Candidates.Add(ka);
         context.Candidates.Add(said);

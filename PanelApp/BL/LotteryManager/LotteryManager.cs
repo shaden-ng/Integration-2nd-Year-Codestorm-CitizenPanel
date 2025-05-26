@@ -1,6 +1,6 @@
+using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User;
-using PanelApp.BL.lotteryManager;
 using PanelApp.BL.UserManager;
 using PanelApp.DAL.LotteryRepository;
 
@@ -94,18 +94,21 @@ public class LotteryManager : ILotteryManager
         //return matchingCandidates;
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
     }
-    public IEnumerable<Candidate> DrawCandidatesFromPanel(
-        Panel panel)
+    public IEnumerable<Candidate> DrawCandidatesFromPanel(Panel panel)
     {
         var groups = new List<(Dictionary<string,string>,double)>();
         var criteria = panel.PanelCriteria;
         var totalToSelect = panel.MembersAmount;
         foreach (var criterium in criteria.Criterias)
         {
-            var characteristics = criterium.CitizenCharacteristic;
-            var dict = new Dictionary<string,string>{[characteristics.CharacteristicKey] = characteristics.CharacteristicValue};
-            var percent = criterium.Percentage/100;
-            groups.Add((dict,percent));
+            foreach (var characteristic in criterium.CitizenCharacteristic)
+            {
+                var dict = new Dictionary<string,string>{[characteristic.CharacteristicKey] = characteristic.CharacteristicValue};
+                var percent = criterium.Percentage/100;
+                var characteristics = criterium.CitizenCharacteristic;
+                groups.Add((dict,percent));
+
+            }
         }
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(panel.ReserveesList.ToList(),groups,totalToSelect);
     }

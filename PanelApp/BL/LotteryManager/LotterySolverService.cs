@@ -1,7 +1,7 @@
 ﻿using Google.OrTools.Sat;
 using PanelApp.BL.Domain.User;
 
-namespace PanelApp.BL.lotteryManager;
+namespace PanelApp.BL.LotteryManager;
 
 public class LotterySolverService
 {

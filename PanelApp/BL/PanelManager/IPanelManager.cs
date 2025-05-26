@@ -1,6 +1,7 @@
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.User.Role;
 
 namespace PanelApp.BL.PanelManager;
@@ -37,13 +38,12 @@ public interface IPanelManager
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
-    public Panel GetPanelWithPanelCriteria(long id);
+    //public Panel GetPanelWithPanelCriteria(long id);
 
     public IEnumerable<Meeting> GetPanelMeetings(long id);
     public Panel GetPanelWithReservees(long id);
     public IEnumerable<Candidate> GetPanelReservees(long id);
     public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
-    public IEnumerable<Meeting> GetPanelMeetings(int id);
 
     public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
