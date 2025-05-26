@@ -14,7 +14,8 @@ namespace PanelApp.DAL.EF;
 public class DataSeeder
 {
     public static void Seed(PanelAppDbContext context)
-    {        // Check if HomePageContent already exists
+    {
+        // Check if HomePageContent already exists
         if (!context.HomePageContents.Any())
         {
             var homePageContents = new List<HomePageContent>
@@ -67,7 +68,7 @@ public class DataSeeder
             context.SaveChanges();
             Console.WriteLine("✅ HomePageContent saved.");
         }
-        
+
         FullName fullNameKa = new FullName
         {
             FirstName = "Ka",
@@ -98,12 +99,13 @@ public class DataSeeder
             FirstName = "Mark",
             LastName = "Ng"
         };
-        
+
         Admin admin = new Admin
         {
             Password = "123456",
             Username = "mark@kdg.be",
-            Name = fullNameMark
+            Name = fullNameMark,
+            AdminPlatform = new AdminPlatform()
         };
 
         AdminPlatform adminPlatform = null;
@@ -128,6 +130,8 @@ public class DataSeeder
         }
 
         admin.AdminPlatform = adminPlatform;
+        adminPlatform.Admins.Add(admin);
+
         admin2.AdminPlatform = adminPlatform;
         
         Organization markOrganization = new Organization
@@ -138,7 +142,7 @@ public class DataSeeder
             OrganizationName = "CodeStorm",
             AdminPlatform = adminPlatform
         };
-        
+
         Organization saidOrganization = new Organization
         {
             Username = "saidOrganization@kdg.be",
@@ -167,7 +171,7 @@ public class DataSeeder
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
-        
+
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -179,7 +183,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
+                PanelCriteria = new PanelCriteria(),
             },
             new Panel
             {
@@ -189,7 +193,6 @@ public class DataSeeder
                 Logo = "/images/citizenPanel4.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
             },
             new Panel
             {
@@ -199,7 +202,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel6.jpg",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                IsPublic = true
+                PanelCriteria = new PanelCriteria(),
             },
             new Panel
             {
@@ -208,7 +211,8 @@ public class DataSeeder
                 Size = 90,
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -217,12 +221,54 @@ public class DataSeeder
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
                 LotteryCategory = lotteryCategory,
-                PanelManager = saidOrganization
+                PanelManager = saidOrganization,
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = new List<Criteria>
+                    {
+                        new Criteria
+                        {
+                            CriteriaDescription = "VERVOER",
+                            AskCandidate = true,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "AUTO"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "VERVOER",
+                                    CharacteristicValue = "FIETS"
+                                }
+                            }
+                        },
+                        new Criteria
+                        {
+                            CriteriaDescription = "HOBBY",
+                            AskCandidate = false,
+                            CitizenCharacteristic = new List<CitizenCharacteristic>
+                            {
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "BASKETBAL"
+                                },
+                                new CitizenCharacteristic
+                                {
+                                    CharacteristicKey = "HOBBY",
+                                    CharacteristicValue = "VOETBAL"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         };
 
         context.Panels.AddRange(panels);
-        
+
         context.SaveChanges(); // ✅ Save to get IDs
         Console.WriteLine("✅ Panels saved.");
 
@@ -241,7 +287,8 @@ public class DataSeeder
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
             LotteryCategory = lotteryCategory,
-            PanelManager = saidOrganization
+            PanelManager = saidOrganization,
+            PanelCriteria = new PanelCriteria()
         };
         
         // RecommendationResult recommendation1 = new RecommendationResult
@@ -412,99 +459,143 @@ public class DataSeeder
 
         context.SaveChanges(); // ✅ Final save
         Console.WriteLine("✅ Posts saved.");
-                
+
         //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
-        
+        CitizenCharacteristic male = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "ka@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate said = new Candidate
         {
             Name = fullNameSaid,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "said@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(1997,06,21),DateTimeKind.Utc),
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics= new List<CitizenCharacteristic>{male, driver}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
-        
+
         Candidate shaden = new Candidate
         {
             Name = fullNameShaden,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Email = "shaden@kdg.be",
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            AccessCode = new AccessCode(),
-            Characteristics = new List<CitizenCharacteristic>{male, biker}
+            // AccessCode = new AccessCode(),
+            Characteristics = new List<CitizenCharacteristic> { male, biker }
         };
 
         /*
          * Database seeding
          */
-        
+
         context.Panels.Add(panel);
 
         context.Characteristics.AddRange(male, female, driver, biker);
-                
+
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
-        
+
         //Seeding to test lottery
-        // context.Candidates.AddRange(
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { female, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, biker }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic> { male, driver }
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, driver}
-        //     },
-        //     new Candidate
-        //     {
-        //         Characteristics = new List<CitizenCharacteristic>{female, biker}
-        //     });
-        
+        context.Candidates.AddRange(
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Priya",
+                    LastName = "Ng"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Rayan",
+                    LastName = "Boufker"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Abir",
+                    LastName = "Belhadj"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Emelie",
+                    LastName = "Klougbo"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, biker }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Luna",
+                    LastName = "Molina"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Sky",
+                    LastName = "Leon"
+                },
+                Characteristics = new List<CitizenCharacteristic> { male, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Sean",
+                    LastName = "Delim"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, driver }
+            },
+            new Candidate
+            {
+                Name = new FullName
+                {
+                    FirstName = "Ryan",
+                    LastName = "Van Den Bossche"
+                },
+                Characteristics = new List<CitizenCharacteristic> { female, biker }
+            });
+
         context.SaveChanges();
 
         /*
@@ -522,7 +613,7 @@ public class DataSeeder
                         FirstName = "John",
                         LastName = "Doe"
                     },
-                    Gender = Gender.MALE
+                    // Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -531,7 +622,7 @@ public class DataSeeder
                         FirstName = "Jane",
                         LastName = "Smith"
                     },
-                    Gender = Gender.FEMALE
+                    // Gender = Gender.FEMALE
                 }
             );
         }

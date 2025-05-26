@@ -77,7 +77,10 @@
 
                                     <div class="form-group">
                                         <label>Vereiste antwoordwaarde</label>
-                                        <select class="form-control answer-select" name="Conditions[@i].RequiredAnswerValue" required>
+                                        <select class="form-control answer-select" 
+                                                name="Conditions[@i].RequiredAnswerValue"
+                                                required
+                                                data-original-value="@Model.Conditions[i].RequiredAnswerValue">
                                             <option value="">-- Selecteer een antwoord --</option>
                                             @{
                                                 var selectedQuestion = Model.AvailableQuestions.FirstOrDefault(q => q.Id == Model.Conditions[i].QuestionId);
@@ -124,99 +127,10 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     
-    <script>
-        $(document).ready(function() {
-            let conditionCounter = @(Model.Conditions?.Count ?? 0);
+    <script src="~/dist/adminPolicyResourceRule.entry.js" type="module"></script>
 
-            // Function to update answer options based on selected question
-            function updateAnswerOptions(questionSelect) {
-                const questionId = $(questionSelect).val();
-                const answerSelect = $(questionSelect).closest('.card-body').find('.answer-select');
-
-                // Clear current options
-                answerSelect.empty();
-                answerSelect.append('<option value="">-- Selecteer een antwoord --</option>');
-
-                if (questionId) {
-                    // Get the options for this question from the server
-                    $.getJSON(`/Admin/GetQuestionOptions/${questionId}`, function(options) {
-                        if (options && options.length > 0) {
-                            options.forEach(option => {
-                                answerSelect.append(`<option value="${option.value}">${option.description} (${option.value})</option>`);
-                            });
-                        }
-                    });
-                }
-            }
-
-            // Handle question selection change for existing and future elements
-            $(document).on('change', '.question-select', function() {
-                updateAnswerOptions(this);
-            });
-
-            // Initialize answer dropdowns for existing conditions
-            $('.question-select').each(function() {
-                if ($(this).val()) {
-                    updateAnswerOptions(this);
-                }
-            });
-
-            // Add condition button handler with updated HTML template
-            $("#addConditionBtn").click(function() {
-                const conditionHtml = `
-            <div class="card mb-3 condition-card">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h6 class="mb-0">Voorwaarde ${conditionCounter + 1}</h6>
-                        <button type="button" class="btn btn-sm btn-danger remove-condition">Verwijderen</button>
-                    </div>
-                    <input type="hidden" name="Conditions[${conditionCounter}].Id" value="0" />
-                    
-                    <div class="form-group mb-2">
-                        <label>Vraag</label>
-                        <select class="form-control question-select" name="Conditions[${conditionCounter}].QuestionId" required>
-                            <option value="">-- Selecteer een vraag --</option>
-                            @foreach (var question in Model.AvailableQuestions)
-                {
-                    <option value="@question.Id">@question.Description</option>
-                }
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Vereiste antwoordwaarde</label>
-                        <select class="form-control answer-select" name="Conditions[${conditionCounter}].RequiredAnswerValue" required>
-                            <option value="">-- Selecteer een antwoord --</option>
-                        </select>
-                        <small class="form-text text-muted">Selecteer het antwoord dat moet voldoen aan deze voorwaarde.</small>
-                    </div>
-                </div>
-            </div>
-        `;
-
-                $("#conditionsContainer").append(conditionHtml);
-
-                // Remove the "no conditions" message if it exists
-                $("#conditionsContainer .alert-info").remove();
-
-                conditionCounter++;
-            });
-            
-            // Remove condition button handler (using event delegation for dynamically added elements)
-            $("#conditionsContainer").on("click", ".remove-condition", function() {
-                $(this).closest(".condition-card").remove();
-                
-                // Display the "no conditions" message if no conditions remain
-                if ($("#conditionsContainer .condition-card").length === 0) {
-                    $("#conditionsContainer").html('<div class="alert alert-info">No conditions added yet. Click "Add Condition" to define when this rule should apply.</div>');
-                }
-                
-                // Renumber the remaining conditions
-                $(".condition-card").each(function(index) {
-                    $(this).find("h6").text(`Condition ${index + 1}`);
-                });
-            });
-        });
+    <script id="all-questions-data" type="application/json" style="display: none;">
+    @Html.Raw(Json.Serialize(Model.AvailableQuestions.Select(q => new { q.Id, q.Description, Options = q.Options.Select(o => new { o.Id, o.Value, o.Description }) })))
     </script>
 }
 

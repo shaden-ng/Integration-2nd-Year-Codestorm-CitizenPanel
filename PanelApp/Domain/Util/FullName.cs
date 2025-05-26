@@ -4,7 +4,6 @@ namespace PanelApp.BL.Domain.Util;
 
 public class FullName
 {
-    public long Id { get; set; }
     [Required]
     public string FirstName { get; set; }
     [Required]

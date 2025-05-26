@@ -35,7 +35,10 @@ public interface IPanelManager
      */
     public AdminPlatform GetAdminPlatform(long adminPlatformId);
 
-    public Panel GetPanelWithPanelCriteria(int id);
+    public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
     public IEnumerable<Meeting> GetPanelMeetings(int id);
+
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
+    public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
 
 }

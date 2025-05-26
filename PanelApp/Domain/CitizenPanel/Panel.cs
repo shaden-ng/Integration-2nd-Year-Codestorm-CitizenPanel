@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
-using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.Suggestion;
 using PanelApp.BL.Domain.User;
@@ -33,6 +32,5 @@ public class Panel
     public PanelPage PanelPage { get; set; }
     public ICollection<Meeting.Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
-    public CitizenCharacteristic CitizenCharacteristic { get; set; }
-    public bool IsPublic { get; set; }
+    // public CitizenCharacteristic CitizenCharacteristic { get; set; }
 }

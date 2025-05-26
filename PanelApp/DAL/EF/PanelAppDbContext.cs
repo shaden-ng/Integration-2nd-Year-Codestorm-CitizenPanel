@@ -19,7 +19,7 @@ namespace PanelApp.DAL.EF;
 public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 {
     public DbSet<HomePageContent> HomePageContents { get; set; }
-    public DbSet<AccessCode> AccessCodes { get; set; }
+    // public DbSet<AccessCode> AccessCodes { get; set; }
     public DbSet<AdminPlatform> AdminPlatform { get; set; }
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelPage> PanelPages { get; set; }
@@ -55,7 +55,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<Organization> Organizations { get; set; }
     public DbSet<PanelMember> PanelMembers { get; set; }
     public DbSet<PlanningGroupMember> PlanningGroupMembers { get; set; }
-    public new DbSet<User> Users { get; set; }
+    public DbSet<User> Users { get; set; }
     public DbSet<CitizenCharacteristic> Characteristics { get; set; }
 
     public DbSet<Period> Periods { get; set; }
@@ -125,6 +125,14 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .HasForeignKey(post => post.PanelPageId)
             .IsRequired();
         
+        modelBuilder.Entity<Candidate>(entity =>
+        {
+            entity.OwnsOne(c => c.Name, name =>
+            {
+                name.Property(n => n.FirstName).HasColumnName("FirstName");
+                name.Property(n => n.LastName).HasColumnName("LastName");
+            });
+        });
         modelBuilder.Entity<Timeline>()
             .HasOne(t => t.PanelPage)
             .WithOne(pp => pp.Timeline)
@@ -245,9 +253,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Recommendation>()
             .OwnsOne(r => r.Period);
         
-        modelBuilder.Entity<AccessCode>()
-            .OwnsOne(ac => ac.Period);
-        
         modelBuilder.Entity<Candidate>()
             .OwnsOne(c => c.Name);
         
@@ -268,6 +273,10 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<CitizenCharacteristic>()
             .HasMany(ch => ch.Candidates)
             .WithMany(c => c.Characteristics);
+
+        modelBuilder.Entity<Criteria>()
+            .HasMany(c => c.CitizenCharacteristic)
+            .WithOne(cc => cc.Criteria);
 
         // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
         modelBuilder.Entity<AmbitionLevel>()
@@ -294,7 +303,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         // modelBuilder.Entity<OrganizationAdmin>()
         //     .OwnsOne(oa => oa.Period);
         // modelBuilder.Entity<OrganizationAdmin>().HasKey("adminId", "organizationId");
-        
+
         //uitbreiden later...
     }
 }

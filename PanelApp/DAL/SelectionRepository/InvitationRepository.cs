@@ -45,10 +45,11 @@ public class InvitationRepository : IInvitationRepository
         }
     }
 
-    public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
+    public Invitation ReadInvitationWithCandidateAndPanelBySecurityCode(string securityCode)
     {
         return _context.Invitations
             .Include(i=> i.Candidate)
+            .Include(inv => inv.Panel)
             .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
@@ -63,7 +64,7 @@ public class InvitationRepository : IInvitationRepository
             .SingleOrDefault(i => i.Candidate == candidate);
     }
 
-    public Candidate ReadCandidateById(long candidateId)
+    public Candidate ReadCandidate(long candidateId)
     {
         return _context.Candidates.Find(candidateId);
     }

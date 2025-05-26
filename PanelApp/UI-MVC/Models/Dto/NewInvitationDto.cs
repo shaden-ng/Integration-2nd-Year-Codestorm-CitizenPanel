@@ -4,8 +4,8 @@ namespace PanelApp.UI.Web.Models.Dto;
 
 public class NewInvitationDto
 {
-    public int CandidateId { get; set; }
-    public int PanelId { get; set; }
+    public long CandidateAmount { get; set; }
+    // public long PanelId { get; set; }
     public Period Period { get; set; }
-    public string Status { get; set; }
+    public string KnownCharacteristic { get; set; }
 }

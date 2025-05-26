@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.LotteryManager;
@@ -33,6 +34,7 @@ using PanelApp.BL.lotteryManager;
 using PanelApp.DAL.ProcessPhaseTypeRepository;
 using PanelApp.DAL.AmbitionLevelRepository;
 using PanelApp.BL.AmbitionLevelManager;
+using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.ExplorationManager;
 using PanelApp.BL.ProcessPhaseTypeManager;
 using PanelApp.DAL.ExplorationRepository;
@@ -134,6 +136,8 @@ builder.Services.AddScoped<IAmbitionLevelManager, AmbitionLevelManager>();
 builder.Services.AddScoped<IProcessPhaseTypeManager, ProcessPhaseTypeManager>();
 builder.Services.AddScoped<IExplorationRepository, ExplorationRepository>();
 builder.Services.AddScoped<IExplorationManager, ExplorationManager>();
+builder.Services.AddScoped<ICloudStorageService, CloudStorageService>();
+
 
 builder.Services.AddControllersWithViews()
     .AddXmlDataContractSerializerFormatters()
@@ -265,8 +269,8 @@ using (var scope = app.Services.CreateScope())
  } else
  
  {
-     // In productie — enkel migraties toepassen
-     panelAppDbContext.Database.Migrate();
+     // In productie: NIET deleten, maar wel aanmaken als niet bestaat
+     panelAppDbContext.Database.EnsureCreated();
  }
   {
         // identity seeding

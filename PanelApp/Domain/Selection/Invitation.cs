@@ -19,7 +19,7 @@ public class Invitation : IValidatableObject
     
     public bool IsValid()
     {
-        return Status == Status.ACTIVE && Period != null && Period.EndDate > DateTime.UtcNow;
+        return Status == Status.ACTIVE && Period != null && Period.EndDate > Period.StartDate;
     }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

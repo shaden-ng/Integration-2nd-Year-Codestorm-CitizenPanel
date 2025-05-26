@@ -125,98 +125,10 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
-    <script>
-        $(document).ready(function() {
-            let conditionCounter = @(Model.Conditions?.Count ?? 0);
-
-            // Store questions data for JavaScript access
-            const questions = @Html.Raw(Json.Serialize(Model.AvailableQuestions));
-
-            // Function to update answer options based on selected question
-            function updateAnswerOptions(questionSelect) {
-                const questionId = $(questionSelect).val();
-                const answerSelect = $(questionSelect).closest('.card-body').find('.answer-select');
-
-                // Clear current options
-                answerSelect.empty();
-                answerSelect.append('<option value="">-- Selecteer een antwoord --</option>');
-
-                if (questionId) {
-                    // Find the selected question and its options
-                    const question = questions.find(q => q.id == questionId);
-                    if (question && question.options) {
-                        // Add options to the select
-                        question.options.forEach(option => {
-                            answerSelect.append(`<option value="${option.value}">${option.description} (${option.value})</option>`);
-                        });
-                    }
-                }
-            }
-
-            // Handle question selection change
-            $(document).on('change', '.question-select', function() {
-                updateAnswerOptions(this);
-            });
-
-            // Add condition button handler
-            $("#addConditionBtn").click(function() {
-                const conditionHtml = `
-                    <div class="card mb-3 condition-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="mb-0">Voorwaarde ${conditionCounter + 1}</h6>
-                                <button type="button" class="btn btn-sm btn-danger remove-condition">Verwijderen</button>
-                            </div>
-                            <input type="hidden" name="Conditions[${conditionCounter}].Id" value="0" />
-
-                            <div class="form-group mb-2">
-                                <label>Vraag</label>
-                                <select class="form-control question-select" name="Conditions[${conditionCounter}].QuestionId" required>
-                                    <option value="">-- Selecteer een vraag --</option>
-                                    ${questions.map(q => `<option value="${q.id}">${q.description}</option>`).join('')}
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Vereiste antwoordwaarde</label>
-                                <select class="form-control answer-select" name="Conditions[${conditionCounter}].RequiredAnswerValue" required>
-                                    <option value="">-- Selecteer een antwoord --</option>
-                                </select>
-                                <small class="form-text text-muted">Selecteer het antwoord dat moet voldoen aan deze voorwaarde.</small>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                $("#conditionsContainer").append(conditionHtml);
-
-                // Remove the "no conditions" message if it exists
-                $("#conditionsContainer .alert-info").remove();
-
-                conditionCounter++;
-            });
-
-            // Remove condition button handler (using event delegation for dynamically added elements)
-            $("#conditionsContainer").on("click", ".remove-condition", function() {
-                $(this).closest(".condition-card").remove();
-
-                // Display the "no conditions" message if no conditions remain
-                if ($("#conditionsContainer .condition-card").length === 0) {
-                    $("#conditionsContainer").html('<div class="alert alert-info">Er zijn nog geen voorwaarden toegevoegd. Klik op \'Voorwaarde toevoegen\' om te bepalen wanneer deze regel van toepassing moet zijn.</div>');
-                }
-
-                // Renumber the remaining conditions
-                $(".condition-card").each(function(index) {
-                    $(this).find("h6").text(`Voorwaarde ${index + 1}`);
-                });
-            });
-
-            // Initialize existing question-select elements
-            $('.question-select').each(function() {
-                // Add the class for event handling
-                $(this).addClass('question-select');
-            });
-        });
+    <script id="all-questions-data" type="application/json" style="display: none;">
+        @Html.Raw(Json.Serialize(Model.AvailableQuestions))
     </script>
+    
+    <script src="~/dist/adminPolicyResourceRule.entry.js" type="module"></script>
 }
 

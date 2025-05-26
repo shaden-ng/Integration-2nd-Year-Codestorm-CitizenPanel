@@ -14,9 +14,12 @@ public class PanelMember : IAccountDetails
     public int Age { get; }
     public FullName Name { get; set; }
     public Gender Gender { get; set; }
+
     public string Municipality { get; set; }
-    public AccessCode AccessCode { get; set; }
-        public string Criteria { get; set; }
+
+    // public AccessCode AccessCode { get; set; }
+    public string SecurityCode { get; set; }
+    public string Criteria { get; set; }
     public Survey Survey { get; set; }
     public ICollection<Vote> Votes { get; set; }
     public long SurveyId { get; set; }
@@ -25,7 +28,8 @@ public class PanelMember : IAccountDetails
     {
     }
 
-    public PanelMember(long id, FullName name, string lastName, Gender gender, string email, string password, string municipality, DateTime dateOfBirth)
+    public PanelMember(long id, FullName name, string lastName, Gender gender, string email, string password,
+        string municipality, DateTime dateOfBirth)
     {
         Id = id;
         Name = name;
