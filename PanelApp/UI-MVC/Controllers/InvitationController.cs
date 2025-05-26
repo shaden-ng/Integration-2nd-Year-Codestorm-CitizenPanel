@@ -48,13 +48,15 @@ public class InvitationController : Controller
         // var panel = _panelManager.GetPanel(newInvitationDto.PanelId); 
         // string recipientEmail2 = "mark.ng@student.kdg.be";
         var createdInvitations = new List<InvitationDto>();
-
+        var periodStartUtc = DateTime.SpecifyKind(newInvitationDto.Period.StartDate, DateTimeKind.Utc);
+        var periodEndUtc = DateTime.SpecifyKind(newInvitationDto.Period.EndDate, DateTimeKind.Utc);
+        
         for (int i = 0; i < newInvitationDto.CandidateAmount; i++)
         {
             var createdInvitation = _invitationManager.AddInvitation(
                 panelId,
-                newInvitationDto.Period.StartDate,
-                newInvitationDto.Period.EndDate,
+                periodStartUtc,
+                periodEndUtc,
                 newInvitationDto.KnownCharacteristic);
             // await _emailManager.SendEmail(recipientEmail2, createdInvitation);
 
