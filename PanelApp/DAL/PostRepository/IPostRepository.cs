@@ -1,4 +1,4 @@
-﻿using PanelApp.BL.Domain.citizenPanel;
+﻿using PanelApp.BL.Domain.CitizenPanel;
 
 namespace PanelApp.DAL.PostRepository;
 
@@ -9,4 +9,9 @@ public interface IPostRepository
     public void UpdatePost(Post post);
     public Post ReadPost(long id);
     public void DeletePost(Post post);
+    public ProgressPost CreateProgressPost(ProgressPost post);
+    public IEnumerable<ProgressPost> ReadProgressPostsByPanelPage(long panelPageId);
+    public ProgressPost ReadProgressPost(long id);
+    public void UpdateProgressPost(ProgressPost post);
+    public void DeleteProgressPost(ProgressPost post);
 }

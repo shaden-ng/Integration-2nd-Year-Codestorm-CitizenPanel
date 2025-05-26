@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 using PanelApp.DAL.EF;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
-using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.CitizenPanel;
 
 namespace PanelApp.DAL.UserRepository;
 
@@ -27,7 +27,15 @@ public class UserRepository : IUserRepository
             .Include(c => c.Name)
             .Single(c => c.Id == id);
     }
-    
+
+    public Candidate ReadCandidateWithCharacteristics(long id)
+    {
+        return _context.Candidates
+            .Include(c => c.Name)
+            .Include(c => c.Characteristics)
+            .Single(c => c.Id == id);
+    }
+
     public Candidate CreateCandidate(Candidate candidate)
     {
         _context.Candidates.Add(candidate);
@@ -40,12 +48,12 @@ public class UserRepository : IUserRepository
         return _context.Candidates.ToList();
     }
 
-    public IEnumerable<Candidate> ReadAllCandidatesWithName()
+    public IEnumerable<Candidate> ReadAllCandidatesWithNameAndCharacteristics()
     {
-        return _context.Candidates.Include(c => c.Name);
+        return _context.Candidates.Include(c => c.Name).Include(c=> c.Characteristics);
     }
 
-    public void UpdateCandidate(Candidate candidate, string securityCode)
+    public void UpdateCandidate(Candidate candidate)
     {
         _context.Candidates.Update(candidate);
         _context.SaveChanges();
@@ -109,5 +117,10 @@ public class UserRepository : IUserRepository
             .Include(ap => ap.Admins)
             .Include(ap => ap.Organizations)
             .SingleOrDefault(ap => ap.Id == adminPlatformId);
+    }
+    
+    public PanelMember ReadPanelMemberByEmail(string email)
+    {
+        return _context.PanelMembers.Single(p => p.Email == email);
     }
 }

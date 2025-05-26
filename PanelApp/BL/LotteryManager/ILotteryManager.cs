@@ -1,7 +1,7 @@
-﻿using System.Collections;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.user;
+using System.Collections;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.BL.LotteryManager;
 

@@ -25,11 +25,17 @@ export default defineConfig({
                 countdown: resolve(__dirname, 'src/ts/countdown.ts'),
                 resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
+                acceptedByUser: resolve(__dirname, 'src/ts/participate/acceptedByUser.ts'),
                 ambitionLevel: resolve(__dirname, 'src/ts/ambitionLevel/ambitionLevel.ts'),
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
                 panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmembers.ts')
+                startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
+                addPanelPageContent: resolve(__dirname, 'src/ts/panelpage/addPanelpageContent.ts'),
+                editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/editPanelpageContent.ts'),
+                progressChart: resolve(__dirname, 'src/ts/progressChart.ts'),
+                adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

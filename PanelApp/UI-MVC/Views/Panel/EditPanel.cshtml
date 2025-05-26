@@ -11,8 +11,16 @@
             <div class="card shadow-lg border-0 rounded-4">
                 <div class="card-header bg-primary text-white py-3 rounded-top-4">
                     <h1 class="h4 mb-0 text-center">
-                        <i class="bi bi-pencil-square me-2"></i>Panel Bewerken
+                        <i class="bi bi-pencil-square me-2">Panel Bewerken</i>
                     </h1>
+                </div>
+                <!-- Deelnemers uitnodigen button -->
+                <div class="text-end px-4 pt-4">
+                    <a asp-controller="Invitation" asp-action="AddInvitation" asp-route-panelId="@Model.Id"
+                       class="btn btn-success btn-lg rounded-pill d-inline-flex align-items-center gap-2 shadow-sm">
+                        <i class="bi bi-person-plus-fill fs-5"></i>
+                        <span class="fw-semibold">Deelnemers uitnodigen</span>
+                    </a>
                 </div>
                 <div class="card-body p-4 p-md-5">
                     <form asp-action="EditPanel" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
@@ -47,10 +55,10 @@
 
                         <div class="d-flex justify-content-between mt-5 pt-3 border-top">
                             <a asp-controller="Panel" asp-action="OngoingPanels" class="btn btn-outline-secondary rounded-pill px-4">
-                                <i class="bi bi-x-circle me-1"></i>Annuleren
+                                <i class="bi bi-x-circle me-1"> Annuleren</i>
                             </a>
                             <button type="submit" class="btn btn-primary rounded-pill px-4">
-                                <i class="bi bi-check-circle me-1"></i>Opslaan
+                                <i class="bi bi-check-circle me-1"> Opslaan</i>
                             </button>
                         </div>
                     </form>

@@ -33,6 +33,7 @@
       <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.2" />
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+      <PackageReference Include="QuestPDF" Version="2025.5.0" />
       <PackageReference Include="ScottPlot" Version="5.0.55" />
       <PackageReference Include="StackExchange.Redis" Version="2.8.31" />
     </ItemGroup>
@@ -60,6 +61,61 @@
       <_ContentIncludedByDefault Remove="Views\Policy\Details.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Policy\Edit.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Policy\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Recommendation\RecommendationResult.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Recommendation\RecommendationResultOverview.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\1ae1b6a3-e1de-4512-b1b5-7ef61df6518f.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\3b6b403e-83d1-4acf-ad65-0455d5c70f53.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\3d70cc91-a363-4825-aa82-a47abe84ba15.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\4a97d0b0-6192-4c3a-9b47-c50b9adeb620.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\66f7918b-5939-4a47-90f4-af8e4587caab.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\74160f59-7ae4-465b-bbd9-d44fcbd2a329.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\7b6a2edf-e0d1-40b8-83fd-51dbc9126024.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\a2c5ae6b-de58-45a8-ba76-991079f4caa3.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\afbe0ea2-dfba-4897-849e-3675fd56b3df.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\b1797e4d-19e5-4edd-b07f-ed963116c4c4.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\b3d0a86c-a278-4e8d-b929-907a295ada7b.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\b67d842a-0393-44e5-b773-2786b4d026dd.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\bad2611e-c56a-4fd3-aeb6-b810d16d7eba.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\cd09d50f-6c38-480c-99c6-cd17b42a22a2.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\content\f2631369-888b-4dac-a3d7-eeecac1d2ad1.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\helpvideos\51f3cabe-d1bd-4349-bb4e-8d7c74e4581d.mp4" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\helpvideos\825421ca-011f-42bb-856a-a16243837853.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\helpvideos\f8ae0c18-3414-45d0-b8c6-49a525653251.mov" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\helpvideos\bb59f467-c798-4902-919f-5d81e115c4bc.mp4" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\0b99b2f2-bf88-4004-a003-bed13b0f7848.pdf" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\350f713e-fb22-40ee-9573-31355005ff7f.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\3712dbbd-88df-40da-ba22-e984a1ac8c0b.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\4265f988-865a-4a04-84da-97c02d9e2008.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\4614ad6f-4280-41e8-92bf-287e41d59823.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\4f82aaf9-4e54-479d-acda-bc2691e575a2.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\6c8ee207-5106-432e-b0b8-d231548c9977.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\7abd4def-7a95-4815-b922-8cbdf031b3cf.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\80951254-2f00-4a91-b334-221df011855b.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\8cbe4e0c-cc2f-490e-9ac8-0f0c73294b18.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\9608d3b7-fdcb-4759-b0eb-38061d13a4ae.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\b2763ac0-b03f-474d-9a0a-df6bddccdd78.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\b3a35d77-d3f7-4ec2-b373-740f194d7172.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\cb6af56c-7207-442b-9b09-566b3736e0d0.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\f838ea41-34b4-4b34-ae6a-c9bf453cab5c.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\fa56da1e-2b24-42c3-b457-5da0629d3f59.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\documents\fc085f0f-e623-4f4c-971b-444519c4e1da.txt" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\29ab129f-66b3-4c4a-a6bf-b153c57823c5.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\380aff71-d186-4a2e-85fd-4a5a5356a9ae.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\6856884a-c041-4bca-a721-286701131c7a.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\694a5451-ecc1-46b2-8193-6ea227dcb86b.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\8e013f78-822c-40e8-9c2c-6a56d5266daa.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\93970e37-061f-47b6-b5d6-6fdeb26351ea.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\a225a0f6-da73-4880-89c6-8c4926fd1ab0.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\c0147f4f-0069-479b-9d21-d29bfbc4b8df.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\c97b7419-4043-40ce-96dd-48b7e6c590bf.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\e78ee8be-b5ba-412c-819b-dd433c8d4cf0.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\eef3a95b-e055-477e-a212-caf699c6fc58.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\images\faa07119-954e-499d-afcc-097021594225.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\1937716e-7ec9-49f8-83fc-fc8756d03c34.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\33c73679-22c3-4d11-9778-1f7e4428e681.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\4fd36691-861f-45ef-becd-81296e113d84.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\75e35e4b-396f-40f6-89db-deccc83238e3.webm" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\e484bb8d-ee43-45d9-9e1b-173a61f02078.webm" />
     </ItemGroup>
     
     <ItemGroup>
@@ -73,7 +129,7 @@
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
       <Folder Include="wwwroot\images\archive\" />
-      <Folder Include="wwwroot\uploads\stepfiles\" />
+      <Folder Include="wwwroot\uploads\panelpage\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />

@@ -60,7 +60,7 @@
                             </div>
                             <div class="mb-3">
                                 <label>Selecteer aanbevelingen</label>
-                                <select class="form-select" multiple name="Steps[@i].Recommendations">
+                                <select class="form-select" multiple name="Steps[@i].RecommendationResults">
                                     @foreach (var rec in ViewBag.Recommendations)
                                     {
                                         <option value="@rec.Id">@rec.Title</option>

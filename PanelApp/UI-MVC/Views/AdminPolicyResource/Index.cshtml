@@ -1,0 +1,77 @@
+@model IEnumerable<PanelApp.BL.Domain.Suggestion.PolicyResource>
+
+@{
+    ViewData["Title"] = "Beleidsmiddelen";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Beleidsmiddelen</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Nieuw maken</a>
+    </p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Description)
+                    </th>
+                    <th>Regels</th>
+                    <th>Acties</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </td>
+                        <td>
+                            <a asp-controller="AdminPolicyResourceRule" asp-action="Index" asp-route-policyResourceId="@item.Id" class="btn btn-outline-info btn-sm">
+                                Regels beheren
+                            </a>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Bewerk</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">Details</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Verwijderen</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <h4>Over beleidsmiddelen</h4>
+        <p>
+            Beleidsmiddelen zijn methoden die aan gebruikers kunnen worden voorgesteld op basis van hun antwoorden op de verkennende quiz.
+            Elke beleidsmiddel kan meerdere regels bevatten die bepalen wanneer deze moet worden voorgesteld.
+        </p>
+    </div>
+</div>

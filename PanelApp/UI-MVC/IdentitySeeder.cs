@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Identity;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.UI.Web;
 
@@ -35,7 +35,7 @@ public class IdentitySeeder
             Email = "shaden@kdg.be",
             EmailConfirmed = true
         };
-        _userManager.CreateAsync(mark, "Ng2004*").Wait();
+        _userManager.CreateAsync(mark, "Password123*").Wait();
         await _userManager.AddToRoleAsync(mark, CustomIdentityConstants.AdminRole);
         
         var adminKa = new IdentityUser

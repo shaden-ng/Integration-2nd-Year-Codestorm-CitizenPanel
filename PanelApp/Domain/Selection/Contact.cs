@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PanelApp.BL.Domain.selection;
+namespace PanelApp.BL.Domain.Selection;
 
 public class Contact
 {

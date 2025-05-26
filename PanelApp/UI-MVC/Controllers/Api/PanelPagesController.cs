@@ -1,5 +1,7 @@
+
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;
@@ -18,17 +20,28 @@ public class PanelPagesController : ControllerBase
         _userManager = userManager;
         _meetingManager = meetingManager;
     }
-
+    
+    [Authorize(Roles = "panelmember")]
     [HttpPost]
     public IActionResult AddVote(VoteDto voteDto)
     {
-        if (!Enum.TryParse(voteDto.VoteType, out VoteDetailType voteDetailType)) return BadRequest("Ongeldig stemtype");
+        if (!Enum.TryParse(voteDto.VoteType, out VoteDetailType voteDetailType)) 
+            return BadRequest("Ongeldig stemtype");
 
-        var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
-        var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDetailType);
-        return Ok(
-            new VoteDto { 
-                VoteType = vote.VoteDetailType.ToString(), 
-                Amount = vote.Amount });
+        try
+        {
+            var voteOption = _meetingManager.GetVoteOptionWithVotes(voteDto.Id);
+            var vote = _meetingManager.AddVote(voteDto.PanelMember, voteOption, voteDto.Amount, voteDetailType);
+            return Ok(
+                new VoteDto
+                {
+                    VoteType = vote.VoteDetailType.ToString(),
+                    Amount = vote.Amount
+                });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, "Je hebt al gestemd op deze aanbeveling.");
+        }
     }
 }

@@ -111,7 +111,6 @@ function updateAanbevelingOpties() {
 function voegStapToe() {
     const container = document.getElementById('steps');
     if (!container) return;
-
     const optiesTemplate = document.getElementById('recommendation-options-template');
     const aanbevelingsOpties = optiesTemplate ? optiesTemplate.innerHTML : '';
 
@@ -119,12 +118,22 @@ function voegStapToe() {
     nieuwElement.className = 'step-item card mb-3 p-3 bg-light bg-opacity-10';
     nieuwElement.innerHTML = `
         <div class="form-floating mb-3">
-            <input type="text" name="Steps[${stapIndex}].Title" class="form-control" placeholder="Titel van de stap" required />
+            <input type="text" name="Steps[${stapIndex}].Title" class="form-control" 
+                   data-val="true" data-val-required="Titel is verplicht." 
+                   placeholder="Titel van de stap"/>
             <label>Titel van de stap</label>
+            <span class="text-danger field-validation-valid" 
+                  data-valmsg-for="Steps[${stapIndex}].Title" 
+                  data-valmsg-replace="true"></span>
         </div>
         <div class="form-floating mb-3">
-            <textarea name="Steps[${stapIndex}].Description" class="form-control" placeholder="Beschrijving" required></textarea>
+            <textarea name="Steps[${stapIndex}].Description" class="form-control"
+                      data-val="true" data-val-required="Beschrijving is verplicht."
+                      placeholder="Beschrijving"></textarea>
             <label>Beschrijving</label>
+            <span class="text-danger field-validation-valid" 
+                  data-valmsg-for="Steps[${stapIndex}].Description" 
+                  data-valmsg-replace="true"></span>
         </div>
         <div class="row g-2 mb-3">
             <div class="col">
@@ -155,6 +164,7 @@ function voegStapToe() {
     `;
     container.appendChild(nieuwElement);
 
+    // Voeg event listeners toe
     nieuwElement.querySelector('.deselect-all-btn')?.addEventListener('click', function () {
         const select = nieuwElement.querySelector('select.form-select[multiple][name^="Steps"]') as HTMLSelectElement;
         if (select) {
@@ -171,3 +181,4 @@ function voegStapToe() {
     stapIndex++;
     updateAanbevelingOpties();
 }
+

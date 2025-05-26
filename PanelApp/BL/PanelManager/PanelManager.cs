@@ -1,10 +1,11 @@
 using System.Collections;
-using PanelApp.BL.Domain.meeting;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
 using PanelApp.DAL.PanelRepository;
+using PanelApp.BL.Domain.User.Role;
 using SQLitePCL;
 
 namespace PanelApp.BL.PanelManager;
@@ -20,6 +21,7 @@ public class PanelManager: IPanelManager
 
     public Panel AddPanel(string name, string description, int size, string logo, Organization organization, PanelCriteria panelCriteria)
     {
+        
         Panel panel = new Panel
             {
                 Name = name,
@@ -30,7 +32,7 @@ public class PanelManager: IPanelManager
                 PanelCriteria = panelCriteria
             };
             //TODO validation
-
+            
             _repository.CreatePanel(panel);
         return panel;
     }
@@ -135,13 +137,14 @@ public class PanelManager: IPanelManager
         return _repository.ReadAdminPlatform(adminPlatformId);
     }
 
+    public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id)
+    {
+        return _repository.ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(id);
+    }
+    
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
     {
         return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
-    }
-    public Panel GetPanelWithPanelCriteria(long id)
-    {
-        return _repository.ReadPanelWithPanelCriteria(id);
     }
 
     public IEnumerable<Meeting> GetPanelMeetings(long id)
@@ -157,5 +160,15 @@ public class PanelManager: IPanelManager
     public IEnumerable<Candidate> GetPanelReservees(long id)
     {
         return _repository.ReadPanelReservees(id);
+    }
+
+    public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadKnownCharacteristicsByPanel(panelId);
+    }
+    
+    public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId)
+    {
+        return _repository.ReadUnknownCharacteristicsByPanel(panelId);
     }
 }

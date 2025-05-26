@@ -2,13 +2,14 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
 namespace PanelApp.UI.Web.Controllers;
-    
-[Authorize (Roles = "organization")]
+
+[Authorize(Roles = "organization")]
 public class MyPanelController : Controller
 {
     private readonly IPanelManager _manager;
@@ -35,18 +36,18 @@ public class MyPanelController : Controller
         return View();
     }
 
-    [HttpGet]
-    public IActionResult Details(int id)
+    [HttpGet] //todo VERWIJDEREN
+    public IActionResult Details(long panelId)
     {
-        var panel = _manager.GetPanelWithPanelCriteria(id);
+        var panel = _manager.GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(panelId);
         return View(panel);
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> Add(NewPanelViewModel panel)
     {
         if (!ModelState
-                .IsValid) //check if the object is not valid using the validation set by validation keywords and costum
+                .IsValid) //check if the object is not valid using the validation set by validation keywords and costun
         {
             var dropDownItems = await _geoDataService.GetMunicipalities();
             ViewBag.DropdownOptions = dropDownItems;
@@ -59,34 +60,51 @@ public class MyPanelController : Controller
         var userEmail = await _userManager.GetEmailAsync(user);
 
         var org = _manager.GetOrgByUsername(userEmail);
-        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(panel.Criterias, true); //TODO default waarde veranderen adhv hoe de gebruiker het wilt (crossed of niet)
-        
-        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size, Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
-        return RedirectToAction("AddPanelPage", "PanelPage", new {panelId = addedPanel.Id});
+
+
+        var criterias = new List<Criteria>();
+        foreach (var c in panel.Criterias)
+        {
+            criterias.Add(new Criteria
+            {
+                AskCandidate = c.AskCandidate,
+                CriteriaDescription = c.CriteriaDescription.ToUpper(),
+                CitizenCharacteristic = c.CitizenCharacteristic,
+                AnswerOptions = c.AnswerOptions
+            });
+        }
+
+        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
+
+        var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
+            Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);
+        return RedirectToAction("AddPanelPage", "PanelPage", new { panelId = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)
     {
-        string fileName = "CodeStormLogo.png";
-        if (file != null)
+        if (file == null)
         {
-            string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-            
-            // Ensure the uploads directory exists
-            if (!Directory.Exists(uploadDir))
-            {
-                Directory.CreateDirectory(uploadDir);
-            }
-            
-            string fileExtension = Path.GetExtension(file.FileName);
-            fileName = Guid.NewGuid().ToString() + fileExtension; // Generate unique file name
-
-            string filePath = Path.Combine(uploadDir, fileName);
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                file.CopyTo(fileStream);
-            }
+            // Fallback als geen bestand gekozen
+            return "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
         }
-        return fileName;
+
+        string fileExtension = Path.GetExtension(file.FileName);
+        string fileName = $"{Guid.NewGuid()}{fileExtension}";
+
+        // ➕ Je kan ook lokaal opslaan als back-up of voor debug
+        string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+        if (!Directory.Exists(uploadDir))
+            Directory.CreateDirectory(uploadDir);
+
+        string filePath = Path.Combine(uploadDir, fileName);
+        using (var fileStream = new FileStream(filePath, FileMode.Create))
+        {
+            file.CopyTo(fileStream);
+        }
+
+        // 🔁 Stuur een publieke GCS-link terug (de app verwacht een URL)
+        return $"https://storage.googleapis.com/burgerpanel-bucket/{fileName}";
     }
+
 }

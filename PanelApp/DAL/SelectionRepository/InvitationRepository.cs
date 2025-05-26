@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.user;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.SelectionRepository;
@@ -45,10 +45,11 @@ public class InvitationRepository : IInvitationRepository
         }
     }
 
-    public Invitation ReadInvitationWithCandidateBySecurityCode(string securityCode)
+    public Invitation ReadInvitationWithCandidateAndPanelBySecurityCode(string securityCode)
     {
         return _context.Invitations
             .Include(i=> i.Candidate)
+            .Include(inv => inv.Panel)
             .SingleOrDefault(i => i.SecurityCode == securityCode);
     }
 
@@ -63,7 +64,7 @@ public class InvitationRepository : IInvitationRepository
             .SingleOrDefault(i => i.Candidate == candidate);
     }
 
-    public Candidate ReadCandidateById(long candidateId)
+    public Candidate ReadCandidate(long candidateId)
     {
         return _context.Candidates.Find(candidateId);
     }

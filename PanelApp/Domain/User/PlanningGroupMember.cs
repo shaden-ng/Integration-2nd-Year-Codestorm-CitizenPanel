@@ -1,7 +1,7 @@
-using PanelApp.BL.Domain.user.role;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.User.Role;
+using PanelApp.BL.Domain.Util;
 
-namespace PanelApp.BL.Domain.user;
+namespace PanelApp.BL.Domain.User;
 
 public class PlanningGroupMember: IRole, IAccountDetails
 {
