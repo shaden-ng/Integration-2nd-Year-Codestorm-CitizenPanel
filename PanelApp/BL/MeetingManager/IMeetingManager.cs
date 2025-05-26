@@ -44,6 +44,7 @@ public interface IMeetingManager
     public void UpdateStep(Step step);
     public File AddFileToStep(long stepId, File file);
     public void DeleteStep(long stepId);
+    public Meeting GetMeetingWithFiles(long meetingId);
     public Recommendation GetRecommendation(long recommendationId);
     public void UpdatePanelPage(PanelPage panelPage);
     public PanelPage GetPanelPageWithContents(long panelPageId);

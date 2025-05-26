@@ -16,6 +16,7 @@
     "jquery": "^3.7.1",
     "jquery-validation": "^1.21.0",
     "jquery-validation-unobtrusive": "^4.0.0",
+    "marked": "^15.0.12",
     "sass": "^1.72.0",
     "typescript": "^5.4.3",
     "vite": "^6.2.0"
