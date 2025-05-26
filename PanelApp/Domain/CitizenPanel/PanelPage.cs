@@ -1,13 +1,16 @@
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Util;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.BL.Domain.CitizenPanel;
 
 public class PanelPage
 {
     public long Id { get; set; }
-    public InformationType InformationType { get; set; }
+    public ICollection<Content> Contents { get; set; } = new List<Content>();
+    public ICollection<ProgressPost> ProgressPosts { get; set; }
+    // public InformationType InformationType { get; set; }
     public Status Status { get; set; }
     public ICollection<Recommendation> Recommendations { get; set; }
     // public ICollection<Report> Report { get; set; }
@@ -16,4 +19,5 @@ public class PanelPage
     public ICollection<Post> Posts { get; set; }
     public Panel Panel { get; set; }
     public Timeline Timeline { get; set; }
+    public ICollection<File> Files { get; set; } = new List<File>();
 }

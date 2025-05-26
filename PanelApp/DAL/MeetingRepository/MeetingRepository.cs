@@ -54,6 +54,8 @@ public class MeetingRepository : IMeetingRepository
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
+            .Include(pp => pp.ProgressPosts)
+            .Include(c => c.Contents)
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions)
             .Include(pp => pp.Panel)
@@ -199,6 +201,31 @@ public class MeetingRepository : IMeetingRepository
     public void DeleteStep(Step step)
     {
         _context.Steps.Remove(step);
+        _context.SaveChanges();
+    }
+    
+    public void UpdatePanelPage(PanelPage panelPage)
+    {
+        _context.PanelPages.Update(panelPage);
+        _context.SaveChanges();
+    }
+    
+    public PanelPage ReadPanelPageWithContents(long panelPageId)
+    {
+        return _context.PanelPages
+            .Include(p => p.Contents)
+            .FirstOrDefault(p => p.Id == panelPageId);
+    }
+
+    public void CreateContent(Content content)
+    {
+        _context.Contents.Add(content);
+        _context.SaveChanges();
+    }
+    
+    public void UpdateContent(Content content)
+    {
+        _context.Contents.Update(content);
         _context.SaveChanges();
     }
 }
