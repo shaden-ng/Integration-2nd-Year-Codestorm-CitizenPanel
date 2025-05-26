@@ -12,20 +12,20 @@ public class SurveyManager : ISurveyManager
 {
     private readonly ILogger<SurveyManager> _logger;
     private readonly ISurveyRepository _surveyRepository;
-    private readonly IGoogleFormsService _googleFormsService;
+    private readonly IGoogleFormsManager _googleFormsManager;
     private readonly IPanelManager _panelManager;
     private readonly IUserManager _userManager;
 
     public SurveyManager(
         ILogger<SurveyManager> logger,
         ISurveyRepository surveyRepository,
-        IGoogleFormsService googleFormsService,
+        IGoogleFormsManager googleFormsManager,
         IPanelManager panelManager,
         IUserManager userManager)
     {
         _logger = logger;
         _surveyRepository = surveyRepository;
-        _googleFormsService = googleFormsService;
+        _googleFormsManager = googleFormsManager;
         _panelManager = panelManager;
         _userManager = userManager;
     }
@@ -39,7 +39,7 @@ public class SurveyManager : ISurveyManager
         }
 
         // Create the Google Form
-        var (formUrl, formId, editUrl) = await _googleFormsService.CreateGoogleFormAsync(title, description);
+        var (formUrl, formId, editUrl) = await _googleFormsManager.CreateGoogleFormAsync(title, description);
 
         // Create the survey
         var survey = new Survey
@@ -108,7 +108,7 @@ public class SurveyManager : ISurveyManager
             throw new ArgumentException($"Survey with ID {surveyId} does not exist", nameof(surveyId));
         }
 
-        return await _googleFormsService.GetFormResponses(survey.GoogleFormId);
+        return await _googleFormsManager.GetFormResponses(survey.GoogleFormId);
     }
 
     public async Task<bool> HasPanelMemberCompletedSurvey(long surveyId, long panelMemberId)
@@ -128,7 +128,7 @@ public class SurveyManager : ISurveyManager
             throw new ArgumentException($"Panel member with ID {panelMemberId} does not exist in panel {panel.Id}", nameof(panelMemberId));
         }
 
-        return await _googleFormsService.HasPanelMemberCompletedForm(survey.GoogleFormId, panelMember.Email);
+        return await _googleFormsManager.HasPanelMemberCompletedForm(survey.GoogleFormId, panelMember.Email);
     }
 
     public async Task<bool> MarkSurveyAsCompletedByPanelMember(long surveyId, long panelMemberId)
@@ -149,7 +149,7 @@ public class SurveyManager : ISurveyManager
         }
 
         // Mark the survey as completed by the panel member
-        return await _googleFormsService.MarkPanelMemberCompletedForm(survey.GoogleFormId, panelMember.Email);
+        return await _googleFormsManager.MarkPanelMemberCompletedForm(survey.GoogleFormId, panelMember.Email);
     }
 
     public Survey UpdateSurveyCompletionStatus(long surveyId, bool isCompleted)

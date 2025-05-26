@@ -138,7 +138,7 @@ builder.Services.AddScoped<IExplorationRepository, ExplorationRepository>();
 builder.Services.AddScoped<IExplorationManager, ExplorationManager>();
 
 // Register Google Forms and Survey services
-builder.Services.AddScoped<IGoogleFormsService, GoogleFormsService>();
+builder.Services.AddScoped<IGoogleFormsManager, GoogleFormsManager>();
 builder.Services.AddScoped<ISurveyRepository, SurveyRepository>();
 builder.Services.AddScoped<ISurveyManager, SurveyManager>();
 
