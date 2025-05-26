@@ -30,8 +30,14 @@ export default defineConfig({
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
+                summary: resolve(__dirname, 'src/ts/panelpage/summary.ts'),
+                upload: resolve(__dirname,'src/ts/panelpage/upload.ts'),
                 startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
+                addPanelPageContent: resolve(__dirname, 'src/ts/panelpage/addPanelPageContent.ts'),
+                editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/editPanelPageContent.ts'),
+                progressChart: resolve(__dirname, 'src/ts/progressChart.ts'),
                 adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule.ts'),
+                panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmembers.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

@@ -62,6 +62,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
     public DbSet<File> Files { get; set; }
     
     public DbSet<Contact> Contacts { get; set; }
+    public DbSet<Content> Contents { get; set; }
+    public DbSet<ProgressPost> ProgressPosts { get; set; }
     
     public PanelAppDbContext(DbContextOptions<PanelAppDbContext> options) : base(options)
     {
@@ -113,9 +115,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .Property(pp => pp.Status)
             .HasConversion<string>();
         
-        modelBuilder.Entity<PanelPage>()
-            .Property(pp => pp.InformationType)
-            .HasConversion<string>();
+        // modelBuilder.Entity<PanelPage>()
+        //     .Property(pp => pp.InformationType)
+        //     .HasConversion<string>();
         
         modelBuilder.Entity<Post>()
             .HasOne(post => post.PanelPage)
@@ -262,9 +264,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Admin>()
             .OwnsOne(c => c.Name);
-        
-        modelBuilder.Entity<PanelMember>()
-            .OwnsOne(c => c.Name);
+
+        /*modelBuilder.Entity<PanelMember>()
+            .OwnsOne(c => c.Name);*/
         
         modelBuilder.Entity<PlanningGroupMember>()
             .OwnsOne(c => c.Name);

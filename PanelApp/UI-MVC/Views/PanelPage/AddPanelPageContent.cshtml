@@ -1,0 +1,22 @@
+@model PanelApp.UI.Web.Models.AddPanelPageContentViewModel
+@{
+    ViewBag.Title = "Hulpmiddelen Bewerken";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2>Hulpmiddelen Bewerken</h2>
+    <form asp-action="AddPanelPageContent" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="PanelPageId" />
+
+        <div id="contentContainer"></div>
+
+        <button type="button" id="addContentBtn" class="btn btn-secondary">Voeg Content Toe</button>
+        <button type="submit" class="btn btn-primary">Opslaan</button>
+    </form>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/addPanelPageContent.entry.js" type="module"></script>
+} 

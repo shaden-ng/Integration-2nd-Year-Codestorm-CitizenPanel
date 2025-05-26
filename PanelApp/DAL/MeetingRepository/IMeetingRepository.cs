@@ -12,7 +12,6 @@ public interface IMeetingRepository
     public Recommendation UpdateRecommendation(Recommendation recommendation);
     public PanelPage ReadPanelPage(long panelPageId);
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id);
-
     void CreateVoteOption(VoteOption voteOption);
     void CreateVote(Vote vote);
     public void UpdateMeeting(Meeting meeting);
@@ -33,4 +32,9 @@ public interface IMeetingRepository
     public void CreateFileToStep(long stepId, File file);
     public Step ReadStepWithFile(long stepId);
     public void DeleteStep(Step step);
+    public void UpdatePanelPage(PanelPage panelPage);
+    public PanelPage ReadPanelPageWithContents(long panelPageId);
+    public void CreateContent(Content content);
+    public void UpdateContent(Content content);
+    public Meeting ReadMeetingWithFiles(long meetingId);
 }

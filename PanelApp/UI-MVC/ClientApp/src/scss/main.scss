@@ -92,3 +92,18 @@ blockquote {
     box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
   }
 }
+
+.card-double-height {
+  min-height: 400px; /* Pas deze waarde aan naar wens */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.card-double-height .card-body {
+  padding: 2rem;
+}
+@media (max-width: 768px) {
+  .card-double-height {
+    min-height: auto;
+  }
+}

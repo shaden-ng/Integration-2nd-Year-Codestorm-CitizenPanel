@@ -1,0 +1,386 @@
+using System.Text;
+using System.Text.Json;
+using Microsoft.Extensions.Configuration;
+using System.ComponentModel.DataAnnotations;
+using PanelApp.BL.Domain.citizenPanel;
+using PanelApp.BL.Domain.meeting;
+using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.util;
+using PanelApp.DAL.MeetingRepository;
+using PanelApp.DAL.UserRepository;
+using PanelApp.DAL.PanelRepository;
+using File = PanelApp.BL.Domain.meeting.File;
+
+namespace PanelApp.BL.MeetingManager;
+
+public class MeetingManager : IMeetingManager
+{
+    private readonly IMeetingRepository _meetingRepository;
+    private readonly IPanelRepository _panelRepository;
+    private readonly string _apiKey;
+    
+    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository, IConfiguration configuration)
+    {
+        _meetingRepository = meetingRepository;
+        _panelRepository = panelRepository;
+        _apiKey = configuration["OpenAI:ApiKey"];
+    }   
+    
+    public PanelPage AddPanelPage(long panelId, Status status)
+    {
+        var panel = _panelRepository.ReadPanel(panelId);
+        PanelPage panelPage = new PanelPage
+        {
+            Panel = panel,
+            Status = status
+        };
+        
+        _meetingRepository.CreatePanelPage(panelPage);
+        
+        return panelPage;
+    }
+    
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
+    {
+        Recommendation recommendation = new Recommendation
+        {
+            Title = title,
+            Description = description,
+            Status = status,
+            VoteOptions = voteOption,
+            PanelPage = panelPage,
+            SelectedVoteOptionType = selectedVoteOptionType,
+            Period = period,
+            IsPublic = isPublic
+        };
+ 
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors,
+            validateAllProperties: true);
+
+        if (!isValid)
+        {
+            IEnumerable<string> errorMessages = errors.Select(error => error.ErrorMessage); 
+            string errorMessageCombined = string.Join("|", errorMessages);
+
+            throw new ValidationException(errorMessageCombined);
+        }
+        
+        _meetingRepository.CreateRecommendation(recommendation);
+        
+        return recommendation;
+    }
+    
+    public void DeleteRecommendation(long id)
+    {
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
+        _meetingRepository.DeleteRecommendation(recommendation);
+    }
+
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
+        PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
+    {
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
+
+        recommendation.Title = title;
+        recommendation.Description = description;
+        recommendation.Status = status;
+        recommendation.PanelPage = panelPage;
+        recommendation.Period = period;
+        recommendation.IsPublic = isPublic;
+        recommendation.IsExecuted = isExecuted;
+        recommendation.Explanation = explanation;
+
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);
+        if (!isValid)
+        {
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
+        }
+
+        return _meetingRepository.UpdateRecommendation(recommendation);
+    }
+    
+    public VoteOption AddVoteOption(long recommendationId)
+    {
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(recommendationId);
+
+        VoteOption voteOption;
+        
+        if (recommendation.SelectedVoteOptionType == VoteOptionType.MAJORITY)
+        {
+            voteOption = new VoteOption
+            {
+                VoteOptionType = VoteOptionType.MAJORITY,
+                Recommendation = recommendation
+            };
+        }
+        else if (recommendation.SelectedVoteOptionType == VoteOptionType.OPINION)
+        {
+            voteOption = new VoteOption
+            {
+                VoteOptionType = VoteOptionType.OPINION,
+                Recommendation = recommendation
+            };
+        }
+        else
+        {
+            throw new Exception("Unknown vote option type");
+        }
+
+        _meetingRepository.CreateVoteOption(voteOption);
+        return voteOption;
+    }
+
+    public VoteOption GetVoteOptionWithVotes(long id)
+    {
+        return _meetingRepository.ReadVoteOptionWithVotes(id); 
+    }
+    
+    public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
+    {
+        var vote = new Vote
+        {
+            PanelMember = panelMember,
+            VoteOption = voteOption,
+            Amount = amount,
+            VoteDetailType = voteDetailType
+        };
+
+        switch (voteOption.VoteOptionType)
+        {
+            case VoteOptionType.MAJORITY:
+                if (voteDetailType == VoteDetailType.SUPPORTER)
+                    voteOption.SupporterCount += amount;
+                else if (voteDetailType == VoteDetailType.OPPOSITION)
+                    voteOption.OppositionCount += amount;
+                break;
+
+            case VoteOptionType.OPINION:
+                if (voteDetailType == VoteDetailType.AGREE)
+                    voteOption.AgreeCount += amount;
+                else if (voteDetailType == VoteDetailType.NEUTRAL)
+                    voteOption.NeutralCount += amount;
+                else if (voteDetailType == VoteDetailType.DISAGREE)
+                    voteOption.DisagreeCount += amount;
+                break;
+        }
+        
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(vote, new ValidationContext(vote), errors, true);
+        if (!isValid)
+        {
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
+        }
+
+        _meetingRepository.CreateVote(vote);
+        return vote;
+    }
+    
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
+    }
+    
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
+    }
+
+    public PanelPage GetPanelPage(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPage(panelPageId);
+    }
+
+    public Recommendation GetRecommendationByPanelAndPanelPage(long id)
+    {
+        return _meetingRepository.ReadRecommendationByPanelAndPanelPage(id);
+    }
+    
+    public void DeleteVoteOption(long id)
+    {
+        var voteOption = _meetingRepository.ReadVoteOptionWithVotes(id);
+        if (voteOption != null)
+        {
+            _meetingRepository.DeleteVoteOption(voteOption);
+        }
+    }
+
+    public void UpdateMeetingSummary(long meetingId, string summary)
+    {
+        var meeting = _meetingRepository.ReadMeeting(meetingId);
+        meeting.Summary = summary;
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    
+    public void UpdateMeeting(Meeting meeting)
+    {
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    
+    public async Task<String> SummarizeTextFilesWithAi(string textToSummarize)
+    {
+        using var client = new HttpClient();
+        client.DefaultRequestHeaders.Add("Authorization",$"Bearer {_apiKey}");
+
+        var body = new
+        {
+            model = "gpt-4o-mini",
+            messages = new[]
+            {
+                new { role = "system", content = "U bent een nuttige assistent." },
+                new { role = "user", content = $"Som de inhoud van de volgende rapporten samen in één overzichtelijke samenvatting: \n\n{textToSummarize}" }
+            }
+        };
+        var json = JsonSerializer.Serialize(body);
+        var contentPayload = new StringContent(json, Encoding.UTF8, "application/json");
+        var response = await (client.PostAsync("https://api.openai.com/v1/chat/completions", contentPayload));
+        var result = await response.Content.ReadAsStringAsync();
+        using var doc = JsonDocument.Parse(result);
+        var message = doc.RootElement
+            .GetProperty("choices")[0]
+            .GetProperty("message")
+            .GetProperty("content");
+        return message.ToString();
+    }
+
+    public Panel GetPanelFromMeeting(long meetingId)
+    {
+        var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
+        return _panelRepository.ReadPanel(meeting.Panel.Id);
+    }
+
+    public Meeting GetMeeting(long meetingId)
+    {
+        return _meetingRepository.ReadMeeting(meetingId);
+    }
+
+    public Timeline AddTimeline(long panelPageId, string title, List<Step> steps)
+    {
+        var panelPage = _meetingRepository.ReadPanelPage(panelPageId);
+        var timeline = new Timeline
+        {
+            Title = title,
+            PanelPage = panelPage,
+            Steps = new List<Step>()
+        };
+        
+        _meetingRepository.CreateTimeline(timeline);
+        return timeline;
+    }
+    
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
+    {
+        var step = new Step
+        {
+            Title = title,
+            Description = description,
+            Period = period,
+            Timeline = timeline
+        };
+        
+        _meetingRepository.CreateSteps(step);
+        return step;
+    }
+    
+    public Timeline GetTimelineWithSteps(long id)
+    {
+        return _meetingRepository.ReadTimelineWithSteps(id);
+    }
+    
+    public Step AddRecommendationToStep(long stepId, long recommendationId)
+    {
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        var recommendation = _meetingRepository.ReadRecommendation(recommendationId);
+
+        if (recommendation != null)
+        {
+            step.Recommendations.Add(recommendation); 
+            _meetingRepository.UpdateStep(step);   
+        }
+
+        return step;
+    }
+
+
+    public Step GetStepWithRecommendations(long stepId)
+    {
+        return _meetingRepository.ReadStepWithRecommendations(stepId);
+    }
+    
+    public List<Recommendation> GetUnassignedRecommendations(long panelPageId)
+    {
+        var panelPage = _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+    
+        var assignedIds = (panelPage.Timeline?.Steps != null)
+            ? panelPage.Timeline.Steps
+                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
+                .Select(r => r.Id)
+                .ToHashSet()
+            : new HashSet<long>();
+    
+        return panelPage.Recommendations?
+            .Where(r => !assignedIds.Contains(r.Id))
+            .ToList() ?? new List<Recommendation>();
+    }
+    
+    public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps)
+    {
+        var timeline = _meetingRepository.ReadTimelineWithSteps(timelineId);
+        if (timeline == null)
+            return;
+
+        timeline.Title = title;
+
+        foreach (var updatedStep in updatedSteps)
+        {
+            var existingStep = _meetingRepository.ReadStepWithRecommendations(updatedStep.Id);
+            if (existingStep != null)
+            {
+                existingStep.Title = updatedStep.Title;
+                existingStep.Description = updatedStep.Description;
+                existingStep.Period = updatedStep.Period;
+
+                if (updatedStep.Recommendations != null)
+                {
+                    var recs = updatedStep.Recommendations
+                        .Select(r => _meetingRepository.ReadRecommendationWithVoteOptions(r.Id))
+                        .Where(r => r != null)
+                        .ToList();
+                    existingStep.Recommendations = recs;
+                }
+                else
+                {
+                    existingStep.Recommendations = new List<Recommendation>();
+                }
+            }
+        }
+
+        _meetingRepository.UpdateTimeline(timeline);
+    }
+    
+    public void UpdateStep(Step step)
+    {
+        _meetingRepository.UpdateStep(step);
+    }
+    
+    public File AddFileToStep(long stepId, File file) {
+        var step = _meetingRepository.ReadStepWithFile(stepId);
+
+        file.Step = step;
+        _meetingRepository.CreateFileToStep(stepId, file);
+        
+        return file;
+    }
+
+    public void DeleteStep(long stepId)
+    {
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        _meetingRepository.DeleteStep(step);
+    }
+
+    public Recommendation GetRecommendation(long recommendationId)
+    {
+        return _meetingRepository.ReadRecommendation(recommendationId);
+    }
+}

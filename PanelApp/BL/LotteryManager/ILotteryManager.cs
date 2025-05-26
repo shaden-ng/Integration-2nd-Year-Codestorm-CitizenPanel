@@ -1,4 +1,6 @@
-﻿using PanelApp.BL.Domain.Selection;
+using System.Collections;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User;
 
 namespace PanelApp.BL.LotteryManager;
@@ -13,4 +15,7 @@ public interface ILotteryManager
 
     public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect);
+
+    public IEnumerable<Candidate> DrawCandidatesFromPanel(
+        Panel panel);
 }

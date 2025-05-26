@@ -17,4 +17,5 @@ public interface IUserManager
     Admin GetCurrentAdmin();
     AdminPlatform GetAdminPlatform(long adminPlatformId);
     public PanelMember GetPanelMemberByEmail(string email);
+    public PanelMember AddPanelMember(Candidate candidate, Panel panel);
 }

@@ -4,7 +4,7 @@ using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.BL.Domain.User;
 
-public class PanelMember : IAccountDetails
+public class PanelMember
 {
     public long Id { get; set; }
     public string Username { get; set; }
@@ -23,7 +23,8 @@ public class PanelMember : IAccountDetails
     
     public long PanelId { get; set; }
     public Panel Panel { get; set; }
-
+    public Candidate Candidate { get; set; }
+    
     public PanelMember()
     {
     }

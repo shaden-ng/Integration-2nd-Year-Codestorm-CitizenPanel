@@ -1,9 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.User.Role;
-namespace PanelApp.DAL.PanelRepository;
 using PanelApp.BL.Domain.Selection;
+namespace PanelApp.DAL.PanelRepository;
 
 public interface IPanelRepository
 {
@@ -18,6 +19,7 @@ public interface IPanelRepository
     public Panel ReadPanelWithPanelPage(long id);
     public Panel ReadPanelWithPanelPageAndRecommendationsAndVoteOptionsAndVotes(long id);
     public Panel ReadPanel(long panelId);
+
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
 
     /*
@@ -37,8 +39,12 @@ public interface IPanelRepository
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
-    public IEnumerable<Meeting> ReadPanelMeetings(int id);
+    public IEnumerable<Meeting> ReadPanelMeetings(long id);
+    
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
+    public Panel ReadPanelWithReservees(long id);
+
+    public IEnumerable<Candidate> ReadPanelReservees(long id);
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId);
-    // public Panel ReadPanelWithPanelCriteria(long id);
 }
