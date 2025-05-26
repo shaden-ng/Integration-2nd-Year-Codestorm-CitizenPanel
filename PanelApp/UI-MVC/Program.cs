@@ -40,7 +40,7 @@ using PanelApp.BL.ProcessPhaseTypeManager;
 using PanelApp.DAL.ExplorationRepository;
 
 Env.Load();
-
+/*
 var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
 
 var builder = WebApplication.CreateBuilder(args);
@@ -69,8 +69,8 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
     
 }  
- 
-/*
+ */
+
 var builder = WebApplication.CreateBuilder(args);
 
 // // // // // // // // Haal de connection string op uit de environment variable
@@ -85,7 +85,7 @@ var builder = WebApplication.CreateBuilder(args);
               });
 // // // // // // // //  // // //
             }
-   */
+   
 /*
  if(!string.IsNullOrEmpty(connectionString))
  {
@@ -147,7 +147,7 @@ builder.Services.AddControllersWithViews()
     });
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
-
+/*
 if (env == "Development")
 {
 
@@ -180,8 +180,8 @@ else
         options.Cookie.IsEssential = true;
     });
 }
+*/
 
-/*
 var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                       ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
 // // // // // //
@@ -204,7 +204,7 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 }); 
-*/
+
 
 // Add the HTTP context accessor
 builder.Services.AddHttpContextAccessor();
@@ -261,13 +261,14 @@ using (var scope = app.Services.CreateScope())
   //  {
  // if (panelAppDbContext.CreateDatabase(dropDatabase:true))
  
+ /*
  if (env == "Development")
  {
      // Alleen lokaal gebruiken — verwijder en hercreëer database
      panelAppDbContext.Database.EnsureDeleted();
      panelAppDbContext.Database.EnsureCreated();
  } else
- 
+ */
  {
      // In productie: NIET deleten, maar wel aanmaken als niet bestaat
      panelAppDbContext.Database.EnsureCreated();
@@ -306,7 +307,8 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-if (env != "Development")
+
+//if (env != "Development")
 {
     var client = StorageClient.Create(); // gebruikt automatisch GOOGLE_APPLICATION_CREDENTIALS
 }
