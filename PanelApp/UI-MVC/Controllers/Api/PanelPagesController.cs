@@ -1,10 +1,13 @@
+using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PanelApp.BL.Domain.Meeting
+using Microsoft.IdentityModel.Tokens;
+using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;
-using File = PanelApp.BL.Domain.meeting.File;
+using File = PanelApp.BL.Domain.Meeting.File;
 
 
 namespace PanelApp.UI.Web.Controllers.Api;

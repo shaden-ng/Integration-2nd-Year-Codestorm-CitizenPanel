@@ -117,7 +117,6 @@
       <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\4fd36691-861f-45ef-becd-81296e113d84.webm" />
       <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\75e35e4b-396f-40f6-89db-deccc83238e3.webm" />
       <_ContentIncludedByDefault Remove="wwwroot\uploads\panelpage\videos\e484bb8d-ee43-45d9-9e1b-173a61f02078.webm" />
->>>>>>> origin/main
     </ItemGroup>
     
     <ItemGroup>

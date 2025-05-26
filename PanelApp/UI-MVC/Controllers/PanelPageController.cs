@@ -565,7 +565,6 @@ public class PanelPageController : Controller
         Meeting meeting = _meetingManager.GetMeetingWithFiles(meetingId);
         return PartialView("Partials/Files",meeting);
     }
-}
 
     [Authorize(Roles = "organization")]
     [HttpGet]
