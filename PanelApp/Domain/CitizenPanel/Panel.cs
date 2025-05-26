@@ -24,7 +24,7 @@ public class Panel
     
     //invitation
     public long InvitationAmount { get; set; }
-    public ICollection<PanelMember> ReserveesList { get; set; }
+    public ICollection<PanelMember> Members { get; set; }
     public LotteryCategory LotteryCategory { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }

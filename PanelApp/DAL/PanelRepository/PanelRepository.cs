@@ -64,7 +64,7 @@ public class PanelRepository: IPanelRepository
         return _context.Panels
             .Include(p => p.PanelManager) // Include the Organization
             .Include(p => p.Surveys) // Include the Surveys
-            .Include(p => p.ReserveesList) // Include the PanelMembers
+            .Include(p => p.Members) // Include the PanelMembers
             .SingleOrDefault(panel => panel.Id == panelId);
     }
 

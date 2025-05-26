@@ -121,7 +121,7 @@ public class SurveyManager : ISurveyManager
 
         // Find the panel member in the panel's member list
         var panel = survey.Panel;
-        var panelMember = panel.ReserveesList?.FirstOrDefault(pm => pm.Id == panelMemberId);
+        var panelMember = panel.Members?.FirstOrDefault(pm => pm.Id == panelMemberId);
         
         if (panelMember == null)
         {
@@ -141,7 +141,7 @@ public class SurveyManager : ISurveyManager
 
         // Find the panel member in the panel's member list
         var panel = survey.Panel;
-        var panelMember = panel.ReserveesList?.FirstOrDefault(pm => pm.Id == panelMemberId);
+        var panelMember = panel.Members?.FirstOrDefault(pm => pm.Id == panelMemberId);
         
         if (panelMember == null)
         {
@@ -202,7 +202,7 @@ public class SurveyManager : ISurveyManager
             throw new InvalidOperationException($"Survey {surveyId} has no associated panel.");
         }
         
-        var panelMembers = survey.Panel.ReserveesList;
+        var panelMembers = survey.Panel.Members;
         if (panelMembers == null || !panelMembers.Any())
         {
             _logger.LogInformation($"No panel members found for panel {survey.Panel.Id} associated with survey {surveyId}.");
