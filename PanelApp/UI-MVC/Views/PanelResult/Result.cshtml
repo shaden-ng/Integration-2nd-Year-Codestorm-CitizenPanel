@@ -1,0 +1,72 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using PanelApp.BL.Domain.Util
+@model PanelApp.BL.Domain.CitizenPanel.Panel
+
+@{
+    ViewBag.Title = "Resultaten van panel";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">@Model.Name</h2>
+        <a class="btn btn-outline-secondary" asp-controller="PanelResult" asp-action="ResultOverview">
+            <i class="bi bi-arrow-left"></i> Terug naar overzicht
+        </a>
+    </div>
+
+    @if (Model.PanelPage.Recommendations != null && Model.PanelPage.Recommendations.Any())
+    {
+        <div class="row">
+            @foreach (var recommendation in Model.PanelPage.Recommendations)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">@recommendation.Title</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text mb-3">@recommendation.Description</p>
+                            @foreach (var voteOption in recommendation.VoteOptions)
+                            {
+                                <div class="mb-4">
+                                
+                                    @if (voteOption.VoteOptionType == VoteOptionType.OPINION)
+                                    {
+                                        <span class="badge bg-success me-1">Eens: @voteOption.AgreeCount</span>
+                                        <span class="badge bg-secondary me-1">Neutraal: @voteOption.NeutralCount</span>
+                                        <span class="badge bg-danger me-1">Oneens: @voteOption.DisagreeCount</span>
+                                    }
+                                    else if (voteOption.VoteOptionType == VoteOptionType.MAJORITY)
+                                    {
+                                        <span class="badge bg-info text-dark me-1">Voor: @voteOption.SupporterCount</span>
+                                        <span class="badge bg-warning text-dark">Tegen: @voteOption.OppositionCount</span>
+                                    }
+                                    <div class="chart-container">
+                                        <canvas id="chart-@recommendation.Id-@voteOption.Id"
+                                                class="chart-canvas"
+                                                data-votetype="@voteOption.VoteOptionType.ToString()"
+                                                data-agree="@voteOption.AgreeCount"
+                                                data-neutral="@voteOption.NeutralCount"
+                                                data-disagree="@voteOption.DisagreeCount"
+                                                data-supporter="@voteOption.SupporterCount"
+                                                data-opposition="@voteOption.OppositionCount">
+                                        </canvas>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4">Geen aanbevelingen beschikbaar.</div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/dist/resultChart.entry.js" type="module"></script>
+}

@@ -1,0 +1,26 @@
+@model IEnumerable<PanelApp.BL.Domain.Meeting.File>
+
+@{
+    ViewBag.Title = "Bestanden bij stap";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">Bestanden bij stap</h2>
+
+    <div class="list-group">
+        @foreach (var file in Model)
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <i class="bi bi-file-earmark me-2"></i>
+                    @file.Name
+                </div>
+                <a href="@Url.Action("Download", "PanelPage", new { filePath = file.Path, fileName = file.Name })"
+                   class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-download"></i> Downloaden
+                </a>
+            </div>
+        }
+    </div>
+</div>

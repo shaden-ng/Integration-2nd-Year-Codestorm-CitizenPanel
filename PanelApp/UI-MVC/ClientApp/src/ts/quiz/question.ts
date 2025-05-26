@@ -53,7 +53,7 @@ function createQuestionFormManager(containerId: string = 'answerOptionsContainer
             </div>`;
     }
 
-    return { addAnswerOption, removeAnswerOption };
+    return {addAnswerOption, removeAnswerOption};
 }
 
 type DeleteQuestionManager = {};

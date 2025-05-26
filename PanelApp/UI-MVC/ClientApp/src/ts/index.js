@@ -9,4 +9,5 @@ import './criteria';
 import './votes';
 import './countdown';
 import './resultChart';
+
 console.log('The \"index\" bundle has been loaded!');

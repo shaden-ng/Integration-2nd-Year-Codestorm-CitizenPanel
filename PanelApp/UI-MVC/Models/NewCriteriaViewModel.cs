@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.selection;
-using PanelApp.BL.Domain.suggestion;
+using PanelApp.BL.Domain.Selection;
+using PanelApp.BL.Domain.Suggestion;
 
 namespace PanelApp.UI.Web.Models;
 

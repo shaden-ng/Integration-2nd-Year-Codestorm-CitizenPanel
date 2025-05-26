@@ -24,38 +24,193 @@
                 </div>
             }
 
-            @foreach (var item in Model.HomePageContents)
+            <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary mb-4">
+                <i class="bi bi-arrow-left"></i> Terug naar Homepage
+            </a>
+
+            @{
+                // Split content into carousel slides and regular content
+                var carouselSlides = Model.HomePageContents.Where(c => c.SectionKey.StartsWith("Carousel")).ToList();
+                var regularContent = Model.HomePageContents.Where(c => !c.SectionKey.StartsWith("Carousel")).ToList();
+                
+                // Get the first item (Welcome section)
+                var firstItem = regularContent.FirstOrDefault(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform");
+                
+                // Remove the first item from regularContent to avoid duplication
+                if (firstItem != null)
+                {
+                    regularContent = regularContent.Where(c => c.SectionKey != "WelkomBijHetBurgerpanelPlatform").ToList();
+                }
+            }
+
+            @* First card with welcome section and carousel images *@
+            @if (firstItem != null)
+            {
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h3 class="card-title mb-0">@firstItem.SectionTitle</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Regular content editing -->
+                        <form asp-action="Edit" method="post">
+                            <input type="hidden" name="SectionKey" value="@firstItem.SectionKey" />
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Titel</label>
+                                <input class="form-control" name="SectionTitle" value="@firstItem.SectionTitle" />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Inhoud</label>
+                                <textarea class="form-control" rows="6" name="SectionContent">@firstItem.SectionContent</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <button type="submit" class="btn btn-primary px-4">
+                                    <i class="bi bi-save me-1"></i> Tekst Opslaan
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Carousel slides -->
+                        <h4 class="mb-3 mt-4">Afbeeldingen Beheer</h4>
+                        <div class="alert alert-info mb-3">
+                            <i class="bi bi-info-circle me-2"></i> Beheer hier alle afbeeldingen voor de homepage, inclusief de welkomafbeelding en carousel. Aanbevolen formaat: 1920x600 pixels.
+                        </div>
+
+                        <div class="row">
+                            @foreach (var slide in carouselSlides.OrderBy(s => s.SectionKey))
+                            {
+                                <div class="col-lg-3 mb-3">
+                                    <div class="card">
+                                        <div class="card-header bg-light">
+                                            <h5 class="mb-0">Sectie Afbeelding @slide.SectionKey.Replace("Carousel", "")</h5>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            @if (!string.IsNullOrEmpty(slide.ImagePath))
+                                            {
+                                                <img src="@slide.ImagePath" alt="@slide.SectionKey" class="img-fluid rounded mb-2" style="max-height: 150px;" />
+                                                <form asp-action="RemoveImage" method="post" class="mt-2">
+                                                    <input type="hidden" name="sectionKey" value="@slide.SectionKey" />
+                                                    <button type="submit" class="btn btn-sm btn-danger mb-3">
+                                                        <i class="bi bi-trash me-1"></i> Verwijderen
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <p class="text-muted mb-3">Geen afbeelding</p>
+                                            }
+
+                                            <form asp-action="UploadImage" method="post" enctype="multipart/form-data">
+                                                <input type="hidden" name="sectionKey" value="@slide.SectionKey" />
+                                                <div class="input-group">
+                                                    <input type="file" class="form-control" name="imageFile"
+                                                           accept="image/jpeg, image/png, image/gif"
+                                                           onchange="previewImage(this, 'preview_@slide.SectionKey')" />
+                                                    <button type="submit" class="btn btn-success">
+                                                        <i class="bi bi-cloud-arrow-up"></i>
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            <!-- Other content sections -->
+            @foreach (var item in regularContent)
             {
                 <div class="card mb-4 shadow-sm">
                     <div class="card-header bg-light">
                         <h3 class="card-title mb-0">@item.SectionTitle</h3>
                     </div>
                     <div class="card-body">
-                        <form asp-action="Edit" method="post">
-                            <input type="hidden" asp-for="@item.SectionKey" name="SectionKey" value="@item.SectionKey" />
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <!-- Text Content Form -->
+                                <form asp-action="Edit" method="post">
+                                    <input type="hidden" name="SectionKey" value="@item.SectionKey" />
 
-                            <div class="mb-3">
-                                <label asp-for="@item.SectionTitle" class="form-label fw-bold">Titel</label>
-                                <input asp-for="@item.SectionTitle" class="form-control" name="SectionTitle" value="@item.SectionTitle" />
-                            </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Titel</label>
+                                        <input class="form-control" name="SectionTitle" value="@item.SectionTitle" />
+                                    </div>
 
-                            <div class="mb-4">
-                                <label asp-for="@item.SectionContent" class="form-label fw-bold">Inhoud</label>
-                                <textarea asp-for="@item.SectionContent" class="form-control" rows="6" name="SectionContent">@item.SectionContent</textarea>
-                            </div>
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Inhoud</label>
+                                        <textarea class="form-control" rows="6" name="SectionContent">@item.SectionContent</textarea>
+                                    </div>
 
-                            <div class="d-flex justify-content-between">
-                                <button type="submit" class="btn btn-primary px-4">
-                                    Opslaan
-                                </button>
-                                <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary">
-                                    Annuleren
-                                </a>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-save me-1"></i> Tekst Opslaan
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
-                        </form>
+                            
+                            <!-- Image Upload Section -->
+                            <div class="col-lg-4">                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0">Sectie Afbeelding</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                                        {
+                                            <div class="mb-3 text-center">
+                                                <p class="fw-bold">Huidige afbeelding:</p>
+                                                <img src="@item.ImagePath" alt="@item.SectionTitle" class="img-fluid rounded mb-2" style="max-height: 200px" />
+                                                
+                                                <form asp-action="RemoveImage" method="post" class="mt-2">
+                                                    <input type="hidden" name="sectionKey" value="@item.SectionKey" />
+                                                    <button type="submit" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash me-1"></i> Verwijderen
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted mb-3">Geen afbeelding</p>
+                                        }
+                                        
+                                        <!-- Preview Image -->
+                                        <div class="mb-3 text-center">
+                                            <img id="preview_@item.SectionKey" src="#" alt="Preview" class="img-fluid rounded mb-2" style="max-height: 200px; display: none;" />
+                                        </div>
+                                        
+                                        <!-- Upload Form -->
+                                        <form asp-action="UploadImage" method="post" enctype="multipart/form-data">
+                                            <input type="hidden" name="sectionKey" value="@item.SectionKey" />
+                                            
+                                            <div class="mb-3">
+                                                <label for="imageFile_@item.SectionKey" class="form-label">Kies een afbeelding</label>
+                                                <input type="file" class="form-control" id="imageFile_@item.SectionKey" name="imageFile" 
+                                                       accept="image/jpeg, image/png, image/gif" 
+                                                       onchange="previewImage(this, 'preview_@item.SectionKey')" />
+                                                <div class="form-text">Toegestane formaten: JPG, PNG, GIF. Max 5MB.</div>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn btn-success w-100">
+                                                <i class="bi bi-cloud-arrow-up me-1"></i> Afbeelding Uploaden
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             }
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/dist/home.entry.js" type="module"></script>
+}

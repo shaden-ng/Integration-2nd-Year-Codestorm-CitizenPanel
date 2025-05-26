@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Identity;
-using PanelApp.BL.Domain.user;
+using PanelApp.BL.Domain.User;
 
 namespace PanelApp.UI.Web;
 

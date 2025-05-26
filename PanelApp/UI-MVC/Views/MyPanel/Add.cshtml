@@ -1,8 +1,9 @@
-﻿@model PanelApp.BL.Domain.citizenPanel.Panel
+﻿@model PanelApp.BL.Domain.CitizenPanel.Panel
 
 @{
     ViewBag.Title = "Panel Toevoegen";
     Layout = "_Layout";
+    var dropdownOptions = ViewBag.DropdownOptions as List<(string Name, string Code)>;
 }
 
 <div class="container mt-5">
@@ -53,6 +54,42 @@
                     </div>
                 </div>
 
+                <h3>Ideaalmodel</h3>
+
+                <div class="mb-4 row">
+                    <label class="col-sm-3 col-form-label fw-bold" for="municipalities">Kies uw gemeente</label>
+                    <div class="col-sm-9">
+                        <select name="municipalities" id="municipalities" class="form-control">
+                            @foreach (var option in dropdownOptions)
+                            {
+                                <option value="@option.Code">@option.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4 row" id="submunicipalities">
+                    <div class="col-sm-3">
+                        <label class="col-form-label fw-bold" id="submunicipalitiesLabel" style="display: none;">Deelgemeentes</label>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="submunicipalitiesListContainer" class="bg-light p-3 border rounded" style="max-height: 250px; overflow-y: auto;">
+                            <!-- Submunicipalities (e.g., checkboxes like 'Antwerpen (Dg.)', 'Berchem (Antwerpen)', etc.) will be dynamically loaded here by JavaScript -->
+                            <em id="submunicipalitiesPlaceholder" class="form-text text-muted d-block text-center">Selecteer een gemeente hierboven om deelgemeentes te tonen.</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4 row">
+                    <div class="col-sm-9 offset-sm-3">
+                        <div id="ideal">
+                            <!-- Ideal model goes here -->
+                        </div>
+                    </div>
+                </div>
+
+
+
                 <h3>Panel Criteria</h3>
 
                 <div class="mb-3 row">
@@ -70,7 +107,7 @@
                     <div class="col-sm-9 offset-sm-3">
                         <button type="submit" class="btn btn-primary px-4 me-2">
                             <i class="fas fa-save me-1">Panel Aanmaken</i>
-                        </button>
+                        </button>   
                         <a asp-controller="Panel" asp-action="OngoingPanels"
                            class=" btn btn-outline-secondary">
                             <i class="fas fa-save me-1">Annuleren</i>
@@ -84,5 +121,6 @@
 
 @section Scripts
 {
+    <script src="~/dist/myPanel.entry.js" type="module"></script>
     <script src="~/dist/criteria.entry.js" type="module"></script>
 }

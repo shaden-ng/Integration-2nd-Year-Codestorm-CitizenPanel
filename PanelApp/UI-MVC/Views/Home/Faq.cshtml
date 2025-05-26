@@ -1,8 +1,163 @@
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "FAQ - Burgerpanels";
     Layout = "_Layout";
 }
 
-<div class="m-4">
-    <h2>FAQ</h2>
+<div class="container my-5">
+    <h1 class="text-center mb-5">Veelgestelde Vragen over Burgerpanels</h1>
+
+    <div class="accordion" id="faqAccordion">
+
+        @* Vraag 1 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1"
+                        aria-expanded="false" aria-controls="collapse1">
+                    Wat is een burgerpanel?
+                </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Een burgerpanel is een groep willekeurig geselecteerde burgers die samen nadenken over maatschappelijke of beleidsvraagstukken en hierover aanbevelingen formuleren.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 2 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2"
+                        aria-expanded="false" aria-controls="collapse2">
+                    Hoe word ik geselecteerd voor een burgerpanel?
+                </button>
+            </h2>
+            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Deelnemers worden meestal via loting gekozen, zodat het panel een representatieve afspiegeling vormt van de bevolking.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 3 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3"
+                        aria-expanded="false" aria-controls="collapse3">
+                    Moet ik voorkennis hebben om deel te nemen?
+                </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Nee, je krijgt alle nodige informatie en ondersteuning om actief en geïnformeerd mee te kunnen denken.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 4 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4"
+                        aria-expanded="false" aria-controls="collapse4">
+                    Word ik betaald voor mijn deelname?
+                </button>
+            </h2>
+            <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    In veel gevallen ontvang je een vergoeding voor je tijd en inzet. Dit kan variëren per project of organisatie.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 5 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5"
+                        aria-expanded="false" aria-controls="collapse5">
+                    Hoe lang duurt een burgerpanel?
+                </button>
+            </h2>
+            <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Dit hangt af van het onderwerp. Sommige panels komen enkele dagen bijeen, anderen verspreid over meerdere weken of maanden.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 6 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6"
+                        aria-expanded="false" aria-controls="collapse6">
+                    Wat gebeurt er met de aanbevelingen van een burgerpanel?
+                </button>
+            </h2>
+            <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    De aanbevelingen worden overhandigd aan beleidsmakers of organisaties en kunnen daadwerkelijk invloed hebben op beleid of beslissingen.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 7 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading7">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7"
+                        aria-expanded="false" aria-controls="collapse7">
+                    Wat is het verschil tussen een burgerpanel en een referendum?
+                </button>
+            </h2>
+            <div id="collapse7" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Een referendum is een volksstemming over één onderwerp, terwijl een burgerpanel bestaat uit overleg, discussie en samenwerking over een thema, vaak met diepgang en nuance.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 8 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading8">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8"
+                        aria-expanded="false" aria-controls="collapse8">
+                    Is deelname verplicht als ik geselecteerd word?
+                </button>
+            </h2>
+            <div id="collapse8" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Nee, deelname is volledig vrijwillig. Je kunt zelf beslissen of je wil meedoen nadat je bent uitgenodigd.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 9 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading9">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9"
+                        aria-expanded="false" aria-controls="collapse9">
+                    Wat zijn de voordelen van burgerpanels?
+                </button>
+            </h2>
+            <div id="collapse9" class="accordion-collapse collapse" aria-labelledby="heading9" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Ze zorgen voor meer betrokkenheid van burgers, brengen diverse stemmen samen, en kunnen leiden tot meer gedragen en doordacht beleid.
+                </div>
+            </div>
+        </div>
+
+        @* Vraag 10 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading10">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse10"
+                        aria-expanded="false" aria-controls="collapse10">
+                    Kan ik meerdere keren deelnemen aan een burgerpanel?
+                </button>
+            </h2>
+            <div id="collapse10" class="accordion-collapse collapse" aria-labelledby="heading10" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    In principe wel, maar vaak wordt geprobeerd om telkens nieuwe deelnemers te betrekken om diversiteit en representativiteit te behouden.
+                </div>
+            </div>
+        </div>
+
+    </div>
 </div>
+

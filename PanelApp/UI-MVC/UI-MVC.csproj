@@ -13,8 +13,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\BL\BL.csproj" />
-        <ProjectReference Include="..\Domain\Domain.csproj" />
+        <ProjectReference Include="..\BL\BL.csproj"/>
+        <ProjectReference Include="..\Domain\Domain.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -56,6 +56,13 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.css" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap-icons.woff2" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Policy\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Recommendation\RecommendationResult.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Recommendation\RecommendationResultOverview.cshtml" />
     </ItemGroup>
     
     <ItemGroup>
@@ -68,6 +75,8 @@
     <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
+      <Folder Include="wwwroot\images\archive\" />
+      <Folder Include="wwwroot\uploads\stepfiles\" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.15" />
       <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />

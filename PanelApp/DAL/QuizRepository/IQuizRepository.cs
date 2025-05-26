@@ -1,5 +1,5 @@
-﻿using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
+﻿using PanelApp.BL.Domain.Suggestion;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.DAL.QuizRepository;
 
@@ -19,8 +19,11 @@ public interface IQuizRepository
     AnswerOption CreateAnswerOption(AnswerOption option);
     void UpdateAnswerOption(AnswerOption option);
     void DeleteAnswerOption(long id);
+
+    // Method to read a Quiz by its ID
+    Quiz ReadQuiz(long quizId); 
     
-    // Basic read for Suggestions
-    IEnumerable<Suggestion> ReadAllSuggestions();
-    Suggestion ReadSuggestionById(long id);
+    // Method to read all Quizzes
+    IEnumerable<Quiz> ReadAllQuizzes();
+    IEnumerable<Question> ReadQuestionsByQuizId(long quizId);
 }

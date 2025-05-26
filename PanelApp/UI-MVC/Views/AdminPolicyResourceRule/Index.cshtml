@@ -1,0 +1,101 @@
+@model PanelApp.UI.Web.Models.PolicyResourceRuleListViewModel
+
+@{
+    ViewData["Title"] = "Rules for " + Model.PolicyResourceName;
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Rules for @Model.PolicyResourceName</h1>
+    <p>
+        <a asp-action="Create" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-primary">Nieuwe regel maken</a>
+        <a asp-controller="AdminPolicyResource" asp-action="Index" class="btn btn-secondary">Terug naar beleidsmiddelen</a>
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">
+            @Model.SuccessMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (!Model.Rules.Any())
+    {
+        <div class="alert alert-info">
+            Er zijn geen regels gedefinieerd voor deze beleidsmiddel. Regels bepalen wanneer deze beleid wel of niet moet worden voorgesteld op basis van de antwoorden van gebruikers.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Regel Naam</th>
+                        <th>Leidt tot ongeschiktheid</th>
+                        <th>Voorwaarden</th>
+                        <th>Acties</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Rules)
+                    {
+                        <tr>
+                            <td>@item.RuleName</td>
+                            <td>
+                                @if (item.LeadsToUnsuitability)
+                                {
+                                    <span class="badge bg-danger">Ja</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Nee</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Conditions.Any())
+                                {
+                                    <ul class="list-unstyled">
+                                        @foreach (var condition in item.Conditions)
+                                        {
+                                            <li>Vraag ID: @condition.QuestionId, Vereist antwoord: @condition.RequiredAnswerValue</li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Geen voorwaarden</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Bewerk</a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">Details</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Verwijderen</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="mt-4">
+        <h4>Over beleidsmiddelregels</h4>
+        <p>
+            Regels bepalen wanneer een beleidsmiddel aan gebruikers moet worden voorgesteld op basis van hun antwoorden op verkenningsvragen.
+            Elke regel kan meerdere voorwaarden hebben, en aan alle voorwaarden moet worden voldaan om de regel toe te passen.
+        </p>
+        <p>
+            Als een regel is gemarkeerd als 'Leidt tot ongeschiktheid' en aan alle voorwaarden wordt voldaan, wordt de beleidsmiddel gemarkeerd als ongeschikt voor de gebruiker.
+        </p>
+    </div>
+</div>

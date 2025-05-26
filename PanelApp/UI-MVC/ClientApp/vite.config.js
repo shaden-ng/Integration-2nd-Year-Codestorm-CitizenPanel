@@ -1,16 +1,16 @@
-import { dirname, resolve } from 'path';
-import { defineConfig } from 'vite';
-import { fileURLToPath } from 'url';
+import {dirname, resolve} from 'path';
+import {defineConfig} from 'vite';
+import {fileURLToPath} from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
-    base: './',    build: {
+    base: './', build: {
         sourcemap: true,
         outDir: resolve(__dirname, '..', 'wwwroot', 'dist'),
         emptyOutDir: true,
-        rollupOptions: {           
+        rollupOptions: {
             input: {
                 index: resolve(__dirname, 'src/ts/index.ts'),
                 site: resolve(__dirname, 'src/ts/site.ts'),
@@ -26,6 +26,12 @@ export default defineConfig({
                 resultChart: resolve(__dirname, 'src/ts/resultChart.ts'),
                 question: resolve(__dirname, 'src/ts/quiz/question.ts'),
                 acceptedByUser: resolve(__dirname, 'src/ts/participate/acceptedByUser.ts'),
+                ambitionLevel: resolve(__dirname, 'src/ts/ambitionLevel/ambitionLevel.ts'),
+                home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
+                timeline: resolve(__dirname, 'src/ts/timeline/timeline.ts'),
+                myPanel: resolve(__dirname, 'src/ts/myPanel/myPanel.ts'),
+                startCountdown: resolve(__dirname, 'src/ts/startCountdown.ts'),
+                adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',

@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PanelApp.BL.Domain.suggestion;
-using PanelApp.BL.Domain.util;
+using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.EF;
 
 namespace PanelApp.DAL.QuizRepository;
@@ -89,14 +88,28 @@ public class QuizRepository : IQuizRepository
         }
     }
 
-    // Suggestion operations
-    public IEnumerable<Suggestion> ReadAllSuggestions()
+    public Quiz ReadQuiz(long quizId)
     {
-        return _context.Suggestions.ToList();
+        var quiz = _context.Quizzes
+                            .Include(q => q.Questions)
+                            .ThenInclude(qt => qt.Options)
+                            .FirstOrDefault(q => q.Id == quizId);
+        return quiz; 
+    }
+    
+    public IEnumerable<Quiz> ReadAllQuizzes()
+    {
+        return _context.Quizzes
+                      .Include(q => q.Questions)
+                      .ThenInclude(qt => qt.Options)
+                      .ToList();
     }
 
-    public Suggestion ReadSuggestionById(long id)
+    public IEnumerable<Question> ReadQuestionsByQuizId(long quizId)
     {
-        return _context.Suggestions.Find(id);
+        return _context.Questions
+                      .Include(q => q.Options)
+                      .Where(q => q.QuizId == quizId)
+                      .ToList();
     }
 }

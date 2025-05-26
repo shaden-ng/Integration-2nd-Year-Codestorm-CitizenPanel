@@ -1,0 +1,114 @@
+@model PanelApp.UI.Web.Models.Dto.AmbitionLevelEditDto
+@using System.Text.Json;
+
+@{
+    ViewData["Title"] = "Ambitieniveau Bewerken";
+    var processPhaseTypesJson = JsonSerializer.Serialize(ViewBag.ProcessPhaseTypes as IEnumerable<SelectListItem> ?? new List<SelectListItem>());
+    var initialPhaseCount = Model.PhaseDetails?.Count ?? 0;
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-edit me-2"></i> @ViewData["Title"]: @Model.Name</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="card mb-3">
+                    <div class="card-header">
+                        Ambitieniveau Details
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="control-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="MinScore" class="control-label"></label>
+                                    <input asp-for="MinScore" class="form-control" type="number" />
+                                    <span asp-validation-for="MinScore" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="MaxScore" class="control-label"></label>
+                                    <input asp-for="MaxScore" class="form-control" type="number" />
+                                    <span asp-validation-for="MaxScore" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        Procesfase Details
+                    </div>
+                    <div class="card-body">
+                        <div id="phaseDetailsContainer">
+                            @for (int i = 0; i < Model.PhaseDetails.Count; i++)
+                            {
+                                <div class="phase-detail-item card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Fase @(i + 1)</h5>
+                                        <input type="hidden" asp-for="PhaseDetails[i].Id" />
+                                        <div class="form-group mb-2">
+                                            <label asp-for="PhaseDetails[i].ProcessPhaseTypeId" class="control-label">Procesfase Type</label>
+                                            <select asp-for="PhaseDetails[i].ProcessPhaseTypeId" asp-items="ViewBag.ProcessPhaseTypes" class="form-select">
+                                                <option value="">-- Selecteer Type --</option>
+                                            </select>
+                                            <span asp-validation-for="PhaseDetails[i].ProcessPhaseTypeId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label asp-for="PhaseDetails[i].Description" class="control-label"></label>
+                                            <textarea asp-for="PhaseDetails[i].Description" class="form-control" rows="2"></textarea>
+                                            <span asp-validation-for="PhaseDetails[i].Description" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label asp-for="PhaseDetails[i].EstimatedBudget" class="control-label"></label>
+                                            <input asp-for="PhaseDetails[i].EstimatedBudget" class="form-control" type="number" step="0.01" />
+                                            <span asp-validation-for="PhaseDetails[i].EstimatedBudget" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group mb-2">
+                                            <label asp-for="PhaseDetails[i].PlatformFeatureLinks" class="control-label">Platform Feature Links (JSON)</label>
+                                            <textarea asp-for="PhaseDetails[i].PlatformFeatureLinks" class="form-control" rows="2"></textarea>
+                                            <span asp-validation-for="PhaseDetails[i].PlatformFeatureLinks" class="text-danger"></span>
+                                        </div>
+                                        <button type="button" class="btn btn-danger btn-sm remove-phase-detail mt-2">Verwijder Fase</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <button type="button" id="addPhaseDetail" class="btn btn-success btn-sm mt-2"><i class="fas fa-plus"></i> Fase Toevoegen</button>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Opslaan
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Terug naar Lijst
+                    </a>
+                </div>
+
+                <div id="ambitionLevelData" 
+                     data-page-type="Edit" 
+                     data-initial-count="@initialPhaseCount"
+                     data-process-phase-types='@processPhaseTypesJson'>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/dist/ambitionLevel.entry.js" type="module"></script>
+}

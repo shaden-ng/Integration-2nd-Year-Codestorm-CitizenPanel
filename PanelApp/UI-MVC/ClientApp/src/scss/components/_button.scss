@@ -1,0 +1,7 @@
+@use "../base/variables" as vars;
+
+.btn-primary {
+  color: vars.$secondary-color;
+  background-color: vars.$primary-color;
+  border-color: vars.$border-color;
+}

@@ -1,4 +1,4 @@
-@model IEnumerable<PanelApp.BL.Domain.suggestion.Question>
+@model IEnumerable<PanelApp.BL.Domain.Suggestion.Question>
 
 @{
     ViewData["Title"] = "Quiz Index";
@@ -7,7 +7,7 @@
 <div class="container mt-4">
     <div class="card shadow">
         <div class="card-header bg-primary text-white">
-            <h2 class="mb-0">Quiz Questions</h2>
+            <h2 class="mb-0 text-white">Quiz Questions</h2>
         </div>
         <div class="card-body">
             <form id="quiz-form-id">
@@ -31,7 +31,7 @@
                     </div>
                 }
                 <div class="text-center mt-4">
-                    <a href="#" class="btn btn-outline-secondary" onclick="history.back()">
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary me-2">
                         <i class="fas fa-arrow-left mr-2"></i>Terug naar home 
                     </a>
                     <button type="submit" class="btn btn-primary btn">Submit Answers</button>
@@ -44,5 +44,5 @@
 
 @section Scripts
 {
-    <script type="module" src="/js/submitAnswers.js"></script>
+    <script type="module" src="~/dist/submitAnswers.entry.js"></script>
 }

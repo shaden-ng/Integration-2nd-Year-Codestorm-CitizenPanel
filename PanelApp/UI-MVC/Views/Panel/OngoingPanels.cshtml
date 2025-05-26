@@ -1,13 +1,11 @@
-@model IEnumerable<PanelApp.BL.Domain.citizenPanel.Panel>
+@model IEnumerable<PanelApp.BL.Domain.CitizenPanel.Panel>
 
 @{
     ViewBag.Title = "Lopende Panels";
     Layout = "_Layout";
 }
 
-<div class="container m-4">
-    <h1 class="text-center mb-3 fw-bold">Lopende Panels</h1>
-
+<div class="container mt-5">
     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
     {
         <div class="mb-4 text-end">
@@ -16,8 +14,21 @@
                 +
             </a>
         </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center p-5 mb-4 bg-light rounded-3 shadow-sm">
+                <h2 class="display-5 fw-bold text-primary">Welkom bij uw Panel Dashboard!</h2>
+                <p class="fs-4 text-muted">Het ziet ernaar uit dat u nog geen panels heeft aangemaakt. Dit is uw kans om te starten!</p>
+                <p class="lead mb-4">
+                    Een burgerpanel is een krachtig methode om participatie te bevorderen en waardevolle inzichten te verzamelen.
+                    Klik op de <span class="badge bg-success fs-5 mx-1">+</span> knop hierboven om uw eerste panel te creëren en de dialoog met burgers aan te gaan.
+                </p>
+                <img src="/images/motivation_create_panel.jpeg" alt="Creëer uw eerste panel" style="max-width: 300px;" class="img-fluid my-3" />
+                <p class="text-muted"><em>Samen bouwen we aan betere betrokkenheid!</em></p>
+            </div>
+        }
     }
-
+    
     <div class="row g-4">
         @foreach (var panel in Model)
         {
@@ -37,10 +48,9 @@
                         <div>
                             @if (panel.PanelPage != null)
                             {
-                                <!-- Show 'Bekijken' button only if PanelPage exists -->
-                                <a class="btn btn-primary btn-lg px-4 rounded-pill"
+                                <a class="btn btn-primary rounded-pill shadow"
                                    asp-area="" asp-controller="PanelPage" asp-action="Index"
-                                   asp-route-panelId="@panel.Id"><i class="fas fa-arrow-right ms-1">Bekijken</i>
+                                   asp-route-panelId="@panel.Id">Bekijken<i class="fas fa-arrow-right ms-1"></i>
                                 </a>
                             }
                             else
@@ -66,9 +76,9 @@
                             {
                                 @if (panel.PanelPage != null)
                                 {
-                                    <a class="btn btn-warning btn-lg px-3 rounded-pill"
+                                    <a class="btn btn-warning rounded-pill shadow"
                                        asp-area="" asp-controller="Panel" asp-action="EditPanel"
-                                       asp-route-id="@panel.Id"><i class="fas fa-edit ms-1">Bewerk Panel</i>
+                                       asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
                                     </a>
                                 }
                             }

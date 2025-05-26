@@ -1,33 +1,62 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model PanelApp.UI.Web.Models.ContactViewModel
+
 @{
     ViewBag.Title = "Participation Declined";
     Layout = "_Layout";
 }
 
-<section>
-    <h2 class="text-center">Jammer</h2>
-    <div class="container mt-5">
-        <h3 class="text-center">Heeft u nog vragen? Neem contact met ons op!</h3>
+@section Scripts
+{
+    <script src="~/dist/validation.entry.js" defer></script>
+}
 
-        <div class="form-group mt-4">
-            <label for="Name">Naam</label>
-            <input type="text" id="Name" name="Name" class="form-control" placeholder="Vul je naam in" required/>
-        </div>
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-7 col-md-9 col-12">
+        <div class="card shadow mb-4">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-3">Jammer</h2>
+                <p class="text-center mb-4">
+                    Uw deelname is niet bevestigd.<br/>
+                    Heeft u nog vragen? Neem gerust contact met ons op via onderstaand formulier.
+                </p>
 
-        <div class="form-group mt-4">
-            <label for="Email">E-mail</label>
-            <input type="email" id="Email" name="Email" class="form-control" placeholder="Vul je e-mail in" required/>
-        </div>
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center mb-4">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
 
-        <div class="form-group mt-4">
-            <label for="Message">Bericht</label>
-            <textarea id="Message" name="Message" class="form-control" rows="4" placeholder="Schrijf je bericht" required></textarea>
-        </div>
+                <form asp-controller="Home" asp-action="Contact" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold">Naam</label>
+                        <input asp-for="Name" class="form-control" placeholder="Uw naam"/>
+                        <span asp-validation-for="Name" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                        <input asp-for="Email" class="form-control" placeholder="Uw e-mailadres"/>
+                        <span asp-validation-for="Email" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="form-label fw-semibold">Onderwerp</label>
+                        <input asp-for="Subject" class="form-control" placeholder="Vul het onderwerp in"/>
+                        <span asp-validation-for="Subject" class="small text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label fw-semibold">Bericht</label>
+                        <textarea asp-for="Message" class="form-control" rows="5" placeholder="Typ uw bericht"></textarea>
+                        <span asp-validation-for="Message" class="small text-danger"></span>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Verstuur bericht</button>
+                </form>
 
-        <div class="d-flex justify-content-between mt-4">
-
-            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Terug naar Home</a>
-
-            <button type="submit" class="btn btn-primary">Verstuur</button>
+                <hr class="my-4"/>
+                <div class="d-flex justify-content-center">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Terug naar Home</a>
+                </div>
+            </div>
         </div>
     </div>
-</section>
+</div>

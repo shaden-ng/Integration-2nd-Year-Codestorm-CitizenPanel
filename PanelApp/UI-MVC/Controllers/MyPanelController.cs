@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
-using PanelApp.BL.Domain.citizenPanel;
-using PanelApp.BL.Domain.selection;
+using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
@@ -17,19 +16,23 @@ public class MyPanelController : Controller
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IWebHostEnvironment _webHostEnvironment;
     private readonly ICriteriaManager _criteriaManager;
+    private readonly GeoDataService _geoDataService;
 
     public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
-        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager)
+        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService)
     {
         _manager = manager;
         _userManager = userManager;
         _webHostEnvironment = webHostEnvironment;
         _criteriaManager = criteriaManager;
+        _geoDataService = geoDataService;
     }
 
     [HttpGet]
-    public IActionResult Add()
+    public async Task<IActionResult> Add()
     {
+        var dropDownItems = await _geoDataService.GetMunicipalities();
+        ViewBag.DropdownOptions = dropDownItems;
         return View();
     }
 
@@ -46,10 +49,13 @@ public class MyPanelController : Controller
         if (!ModelState
                 .IsValid) //check if the object is not valid using the validation set by validation keywords and costun
         {
+            var dropDownItems = await _geoDataService.GetMunicipalities();
+            ViewBag.DropdownOptions = dropDownItems;
             return View();
         }
 
         string stringFileName = UploadFile(panel.Logo);
+        
         var user = await _userManager.GetUserAsync(User);
         var userEmail = await _userManager.GetEmailAsync(user);
 
@@ -71,33 +77,34 @@ public class MyPanelController : Controller
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
 
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
-            Path.Combine("/uploads", stringFileName), org, addedPanelCriteria);
+            Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);
         return RedirectToAction("AddPanelPage", "PanelPage", new { panelId = addedPanel.Id });
     }
 
     private string UploadFile(IFormFile file)
     {
-        string fileName = "CodeStormLogo.png";
-        if (file != null)
+        if (file == null)
         {
-            string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-
-            // Ensure the uploads directory exists
-            if (!Directory.Exists(uploadDir))
-            {
-                Directory.CreateDirectory(uploadDir);
-            }
-
-            string fileExtension = Path.GetExtension(file.FileName);
-            fileName = Guid.NewGuid().ToString() + fileExtension; // Generate unique file name
-
-            string filePath = Path.Combine(uploadDir, fileName);
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                file.CopyTo(fileStream);
-            }
+            // Fallback als geen bestand gekozen
+            return "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
         }
 
-        return fileName;
+        string fileExtension = Path.GetExtension(file.FileName);
+        string fileName = $"{Guid.NewGuid()}{fileExtension}";
+
+        // ➕ Je kan ook lokaal opslaan als back-up of voor debug
+        string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+        if (!Directory.Exists(uploadDir))
+            Directory.CreateDirectory(uploadDir);
+
+        string filePath = Path.Combine(uploadDir, fileName);
+        using (var fileStream = new FileStream(filePath, FileMode.Create))
+        {
+            file.CopyTo(fileStream);
+        }
+
+        // 🔁 Stuur een publieke GCS-link terug (de app verwacht een URL)
+        return $"https://storage.googleapis.com/burgerpanel-bucket/{fileName}";
     }
+
 }

@@ -10,7 +10,7 @@
     @await RenderSectionAsync("Scripts", required: false)
 </head>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-5 fixed-top">
+    <nav class="navbar navbar-expand-lg custom-navbar border-bottom box-shadow mb-5 fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BurgerPanel</a>
 
@@ -29,8 +29,7 @@
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="Participate">Deelnemen</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over
-                            Burgerpanels</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="AboutPanels">Over Burgerpanels</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende
@@ -38,29 +37,35 @@
                     </li>   
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("admin"))
                     {
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="AdminQuiz" asp-action="Index">
-                                <i class="bi bi-gear-fill"></i> Quiz Beheer
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-gear-fill"></i> Beheer
                             </a>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-controller="AdminQuiz" asp-action="Index">Quiz Beheer</a></li>
+                                <li><a class="dropdown-item" asp-controller="AmbitionLevel" asp-action="Index">Ambitieniveau Beheer</a></li>
+                                <li><a class="dropdown-item" asp-controller="AdminPolicyResource" asp-action="Index">Beleidsmiddelen Beheer</a></li>
+                            </ul>
                         </li>
                     }
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Candidate Info</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Participate" asp-action="CandidateInfo">Kandidaat Info</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="ResultPanel" asp-action="ResultOverview">Result</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="PanelResult" asp-action="ResultOverview">Resultaten Panels</a>
                         </li>
                     }
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Meer
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Faq">FAQ</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                        </ul>
                     </li>
                 </ul>
                 <div class="ms-auto d-flex align-items-center">
@@ -72,8 +77,8 @@
 </header>
 <body>
 
-<div class="container">
-    <main role="main" class="pb-3">
+<div class="wrapper">
+    <main role="main">
         @RenderBody()
     </main>
 </div>
@@ -100,7 +105,6 @@
                 <ul class="list-unstyled">
                     <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="Participate">Deelnemen</a></li>
                     <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="OngoingPanels">Lopende Panels</a></li>
-                    @* <li><a class="text-dark text-decoration-none" asp-area="" asp-controller="Panel" asp-action="EndedPanels">Afgeronde Panels</a></li> *@
                 </ul>
             </div>
             <div class="col-md-3 text-end">

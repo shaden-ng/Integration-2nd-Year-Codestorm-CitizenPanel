@@ -1,15 +1,82 @@
-@model PanelApp.UI.Web.Models.QuestionListViewModel
+@* @model QuestionListViewModel *@
+@* *@
+@* @{ *@
+@*     ViewData["Title"] = "Beheer Quizvragen"; *@
+@* } *@
+@* *@
+@* <div class="container mt-4"> *@
+@*     <div class="d-flex justify-content-between align-items-center mb-4"> *@
+@*         <h1>Beheer Quizvragen</h1> *@
+@*         <a asp-action="CreateQuestion" class="btn btn-primary"> *@
+@*             <i class="fas fa-plus"> Nieuwe Vraag Toevoegen</i> *@
+@*         </a> *@
+@*     </div> *@
+@* *@
+@*     @if (!string.IsNullOrEmpty(Model.SuccessMessage)) *@
+@*     { *@
+@*         <div class="alert alert-success alert-dismissible fade show" role="alert"> *@
+@*             @Model.SuccessMessage *@
+@*             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> *@
+@*         </div> *@
+@*     } *@
+@* *@
+@*     @if (!string.IsNullOrEmpty(Model.ErrorMessage)) *@
+@*     { *@
+@*         <div class="alert alert-danger alert-dismissible fade show" role="alert"> *@
+@*             @Model.ErrorMessage *@
+@*             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> *@
+@*         </div> *@
+@*     } *@
+@* *@
+@*     <div class="row"> *@
+@*         @foreach (var question in Model.Questions) *@
+@*         { *@
+@*             <div class="col-md-6 mb-4"> *@
+@*                 <div class="card h-100"> *@
+@*                     <div class="card-body"> *@
+@*                         <h5 class="card-title">@question.Description</h5> *@
+@* *@
+@*                         <div class="mt-3"> *@
+@*                             <h6>Antwoordopties:</h6> *@
+@*                             <ul class="list-group"> *@
+@*                                 @foreach (var option in question.Options) *@
+@*                                 { *@
+@*                                     <li class="list-group-item d-flex justify-content-between align-items-center"> *@
+@*                                         @option.Description *@
+@*                                         <span class="badge bg-primary rounded-pill">Gewicht @option.Weight</span> *@
+@*                                     </li> *@
+@*                                 } *@
+@*                             </ul> *@
+@*                         </div> *@
+@*                     </div> *@
+@*                     <div class="card-footer bg-transparent d-flex justify-content-end gap-2"> *@
+@*                         <a asp-action="EditQuestion" asp-route-id="@question.Id" class="btn btn-outline-primary"> *@
+@*                             <i class="fas fa-edit"></i> Bewerken *@
+@*                         </a> *@
+@*                         <a asp-action="DeleteConfirmation" asp-route-id="@question.Id" class="btn btn-outline-danger"> *@
+@*                             <i class="fas fa-trash"></i> Verwijderen *@
+@*                         </a> *@
+@* *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         } *@
+@*     </div> *@
+@* </div> *@
+@* *@
+@* @section Scripts { *@
+@*     <script type="module" src="~/dist/question.entry.js"></script> *@
+@* } *@
+
+@model QuizListModel
 
 @{
-    ViewData["Title"] = "Beheer Quizvragen";
+    ViewData["Title"] = "Beheer Quizzes";
 }
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Beheer Quizvragen</h1>
-        <a asp-action="CreateQuestion" class="btn btn-primary">
-            <i class="fas fa-plus"> Nieuwe Vraag Toevoegen</i>
-        </a>
+        <h1>Beheer Quizzes</h1>
     </div>
 
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
@@ -28,39 +95,74 @@
         </div>
     }
 
-    <div class="row">
-        @foreach (var question in Model.Questions)
-        {
-            <div class="col-md-6 mb-4">
-                <div class="card h-100">                    
-                    <div class="card-body">
-                        <h5 class="card-title">@question.Description</h5>
-                        
-                        <div class="mt-3">
-                            <h6>Antwoordopties:</h6>
-                            <ul class="list-group">
-                                @foreach (var option in question.Options)
-                                {
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        @option.Description
-                                        <span class="badge bg-primary rounded-pill">Gewicht @option.Weight</span>
-                                    </li>
-                                }
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
-                        <a asp-action="EditQuestion" asp-route-id="@question.Id" class="btn btn-outline-primary">
-                            <i class="fas fa-edit"></i> Bewerken
-                        </a>                        
-                        <a asp-action="DeleteConfirmation" asp-route-id="@question.Id" class="btn btn-outline-danger">
-                            <i class="fas fa-trash"></i> Verwijderen
-                        </a>
+    <div class="card mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="mb-3">
+                <div class="input-group">
+                    <input type="text" name="searchTerm" class="form-control" placeholder="Zoek Quiz op Naam" value="@Model.SearchTerm">
+                    <button class="btn btn-primary" type="submit">Zoeken</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
 
+    @foreach (var quiz in Model.Quizzes)
+    {
+        <div class="mb-5">
+            <div class="card mb-3">
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0 text-white">@quiz.Title</h3>
+                        <a asp-action="CreateQuestion" asp-route-quizId="@quiz.Id" class="btn btn-light">
+                            <i class="fas fa-plus"></i> Nieuwe Vraag Toevoegen
+                        </a>
                     </div>
                 </div>
             </div>
-        }    </div>
+
+            <div class="row">
+                @foreach (var question in quiz.Questions)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">@question.Description</h5>
+
+                                <div class="mt-3">
+                                    <h6>Antwoordopties:</h6>
+                                    <ul class="list-group">
+                                        @foreach (var option in question.Options)
+                                        {
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                @option.Description
+                                                <span class="badge bg-primary rounded-pill">Gewicht @option.Weight</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
+                                <a asp-action="EditQuestion" asp-route-id="@question.Id" class="btn btn-outline-primary">
+                                    <i class="fas fa-edit"></i> Bewerken
+                                </a>
+                                <a asp-action="DeleteConfirmation" asp-route-id="@question.Id" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Verwijderen
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (!Model.Quizzes.Any())
+    {
+        <div class="alert alert-info">
+            Geen quizzes gevonden. Maak een nieuwe quiz of pas je zoekopdracht aan.
+        </div>
+    }
 </div>
 
 @section Scripts {

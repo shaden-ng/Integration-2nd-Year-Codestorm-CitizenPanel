@@ -1,4 +1,5 @@
-import { Chart, registerables } from 'chart.js';
+import {Chart, registerables} from 'chart.js';
+
 Chart.register(...registerables);
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.chart-canvas').forEach(canvas => {
@@ -13,14 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 data: {
                     labels: ['Neutraal', 'Eens', 'Oneens'],
                     datasets: [{
-                            data: data.values,
-                            backgroundColor: [
-                                'rgba(169, 169, 169, 0.7)',
-                                'rgba(75, 192, 192, 0.7)',
-                                'rgba(255, 99, 132, 0.7)'
-                            ],
-                            borderWidth: 1
-                        }]
+                        data: data.values,
+                        backgroundColor: [
+                            'rgba(169, 169, 169, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
                 },
                 options: {
                     responsive: true,
@@ -33,21 +34,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             });
-        }
-        else if (voteType === 'Majority') {
+        } else if (voteType === 'Majority') {
             new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: ['Voorstander', 'Tegenstander'],
                     datasets: [{
-                            label: 'Aantal stemmen',
-                            data: data.values,
-                            backgroundColor: [
-                                'rgba(54, 162, 235, 0.7)',
-                                'rgba(255, 99, 132, 0.7)'
-                            ],
-                            borderWidth: 1
-                        }]
+                        label: 'Aantal stemmen',
+                        data: data.values,
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
                 },
                 options: {
                     responsive: true,

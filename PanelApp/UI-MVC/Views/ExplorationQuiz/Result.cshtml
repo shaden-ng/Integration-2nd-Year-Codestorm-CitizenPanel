@@ -1,0 +1,135 @@
+@model IEnumerable<PanelApp.BL.Domain.Suggestion.PolicySuggestion>
+
+@{
+    ViewData["Title"] = "Resultaten Verkenning";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0 h4">@ViewData["Title"]</h2>
+        </div>
+        <div class="card-body">
+            @if (Model == null || !Model.Any())
+            {
+                if (ViewBag.UnsuitabilityReason != null)
+                {
+                    <div class="alert alert-warning" role="alert">
+                        <h4 class="alert-heading">Advies</h4>
+                        <p>@ViewBag.UnsuitabilityReason</p>
+                        <hr>
+                        <p class="mb-0">Overweeg alternatieve participatiemethoden of pas de randvoorwaarden aan indien mogelijk.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info" role="alert">
+                        <p class="mb-0">Er zijn geen suggesties beschikbaar op basis van uw antwoorden, of er zijn geen beleidsmiddelen geconfigureerd.</p>
+                    </div>
+                }
+                <div class="text-center mt-4">                    <a asp-action="Index" asp-controller="ExplorationQuiz" asp-route-quizId="@ViewBag.QuizId" class="btn btn-primary me-2">Doe de verkenning opnieuw</a>
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Terug naar Home</a>
+                </div>
+            }
+            else
+            {
+                @* General advice section *@
+                
+                var generalAdvice = Model.Where(s => s.Resource == null).ToList();
+                var resourceSpecificAdvice = Model.Where(s => s.Resource != null).ToList();
+                
+                @if (generalAdvice.Any())
+                {
+                    <div class="mb-4">
+                        <h3 class="h5 mb-3">Algemeen advies</h3>
+                        @foreach (var advice in generalAdvice)
+                        {
+                            <div class="alert @(advice.IsSuitable ? "alert-success" : "alert-warning") mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="@(advice.IsSuitable ? "fas fa-check-circle text-success" : "fas fa-exclamation-triangle text-warning") me-2"></i>
+                                    <h5 class="alert-heading mb-0 fw-bold">
+                                        @(advice.IsSuitable ? "Geschikt" : "Minder Geschikt")
+                                    </h5>
+                                </div>
+                                <p>@advice.Feedback</p>
+                                
+                                @if (advice.ContributingRulesDescriptions != null && advice.ContributingRulesDescriptions.Any())
+                                {
+                                    <hr>
+                                    <h6>Beïnvloed door:</h6>
+                                    <ul class="mb-0">
+                                        @foreach (var ruleDescription in advice.ContributingRulesDescriptions)
+                                        {
+                                            <li>@ruleDescription</li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                
+                <!-- Policy resources section -->
+                @if (resourceSpecificAdvice.Any())
+                {
+                    <div>
+                        <h3 class="h5 mb-3">Suggesties voor beleidsmiddelen</h3>
+                        <div class="list-group">
+                            @foreach (var suggestion in resourceSpecificAdvice.OrderByDescending(s => s.IsSuitable))
+                            {
+                                <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 p-3 border @(suggestion.IsSuitable ? "border-success" : "border-danger")">
+                                    <div class="d-flex w-100 justify-content-between mb-2">
+                                        <h4 class="mb-1">@suggestion.Resource.Name</h4>
+                                        <span class="badge bg-@(suggestion.IsSuitable ? "success" : "danger") rounded-pill">
+                                            @(suggestion.IsSuitable ? "Geschikt" : "Minder Geschikt")
+                                        </span>
+                                    </div>
+                                    
+                                    @if (!string.IsNullOrEmpty(suggestion.Resource.Description))
+                                    {
+                                        <p class="mb-3 text-muted">@suggestion.Resource.Description</p>
+                                    }
+                                        
+                                    <div class="border-top pt-3 mt-2">
+                                        <h5 class="h6 mb-2">Toelichting:</h5>
+                                        @if (!string.IsNullOrEmpty(suggestion.Feedback))
+                                        {
+                                            <p>@suggestion.Feedback</p>
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted fst-italic">Geen specifieke toelichting beschikbaar.</p>
+                                        }
+                    
+                                        @if (suggestion.ContributingRulesDescriptions != null && suggestion.ContributingRulesDescriptions.Any())
+                                        {
+                                            <h6 class="mt-3 mb-2">Beïnvloed door de volgende regels:</h6>
+                                            <ul>
+                                                @foreach (var ruleDescription in suggestion.ContributingRulesDescriptions)
+                                                {
+                                                    <li>@ruleDescription</li>
+                                                }
+                                            </ul>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-1"></i>Terug naar Home
+                    </a>
+                    <a asp-action="Index" asp-controller="Quiz" asp-route-quizId="@ViewBag.QuizId" class="btn btn-primary me-2">
+                        <i class="fas fa-redo me-1"></i>Bepaal jouw ambitieniveau
+                    </a>
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-2"></i> Account Aanmaken / Inloggen
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

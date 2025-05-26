@@ -1,5 +1,4 @@
-@using PanelApp.BL.Domain.user
-@model IEnumerable<PanelApp.BL.Domain.user.Candidate>
+@model IEnumerable<PanelApp.BL.Domain.User.Candidate>
 
 @{
     ViewBag.Title = "Kandidaat Informatie";
@@ -9,7 +8,7 @@
 <section>
     <input type="hidden" name="SecurityCode" value="@ViewBag.Code"/>
     <div class="container">
-        <h2 class="mb-4">Kandidaat Informatie</h2>
+        <h2 class="mb-4 mt-5">Kandidaat Informatie</h2>
         <div class="row">
             @foreach (var candidate in Model)
             {

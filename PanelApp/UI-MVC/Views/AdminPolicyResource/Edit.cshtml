@@ -1,0 +1,48 @@
+@model PanelApp.UI.Web.Models.PolicyResourceViewModel
+
+@{
+    ViewData["Title"] = "Bewerk Beleidsmiddel";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h1>Bewerk Beleidsmiddel</h1>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        
+        <div class="form-group mb-3">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label asp-for="Description" class="control-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label asp-for="SuitabilityFeedback" class="control-label"></label>
+            <textarea asp-for="SuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback to display when this resource is suitable"></textarea>
+            <span asp-validation-for="SuitabilityFeedback" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label asp-for="UnsuitabilityFeedback" class="control-label"></label>
+            <textarea asp-for="UnsuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback to display when this resource is unsuitable"></textarea>
+            <span asp-validation-for="UnsuitabilityFeedback" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mt-4">
+            <button type="submit" class="btn btn-primary">Opslaan</button>
+            <a asp-action="Index" class="btn btn-secondary">Terug naar lijst</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

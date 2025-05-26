@@ -1,4 +1,4 @@
-@model PanelApp.BL.Domain.user.Candidate
+@model PanelApp.BL.Domain.User.Candidate
 
 @{
     ViewBag.Title = "Participate in the Panel";
@@ -12,7 +12,6 @@
             <form asp-action="ConfirmParticipation" method="post">
                 <input type="hidden" name="Id" value="@Model.Id"/>
                 <input type="hidden" name="SecurityCode" value="@ViewBag.Code"/>
-                @* <input type="hidden" name="PanelId" value="@ViewBag.PanelId"/> *@
 
                 <div class="form-group">
                     <label asp-for="Name.FirstName" class="form-label d-block">Voornaam</label>

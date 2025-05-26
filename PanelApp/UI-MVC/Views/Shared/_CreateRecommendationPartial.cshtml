@@ -1,5 +1,5 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model NewPanelPageViewModel
+@model NewRecommendationViewModel
 
 <section class="mb-4">
     <h3 class="h5 text-primary mb-3 border-bottom pb-2">
@@ -24,31 +24,43 @@
             <div class="form-floating mb-3" id="majorityVoteOptions_0">
                 <div class="form-group mt-3">
                     <label asp-for="Period">Type stemoptie</label>
-                    <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
+                    <select name="RecommendationResults[0].SelectedVoteOptionType" class="form-control">
                         <option value="Majority">Meerderheid (Voor/Tegen)</option>
                         <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
                     </select>
                 </div>
             </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" name="Recommendations[${recommendationIndex}].MajorityThresholdPercentage"
+                       class="form-control" placeholder="Meerderheidspercentage" min="0" max="100" step="0.1" />
+                <label>Percentage om akkoord te zijn met een aanbeveling (%)</label>
+                <small class="text-muted">Laat leeg voor standaardwaarde (bijv. 50%)</small>
+                <span class="text-danger field-validation-valid"
+                      data-valmsg-for="Recommendations[${recommendationIndex}].MajorityThresholdPercentage"
+                      data-valmsg-replace="true"></span>
+            </div>
+            
             <div class="form-floating mb-3">
                 <div class="col-md-6">
                     <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label>
-                    <input type="date" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
+                    <input type="datetime-local" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
                 </div>
                 <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
                 <div class="col-md-6">
                     <label asp-for="Recommendations[0].Period.EndDate" class="form-label">Einddatum</label>
-                    <input type="date" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
+                    <input type="datetime-local" asp-for="Recommendations[0].Period.EndDate" class="form-control"/>
                 </div>
                 <span asp-validation-for="Recommendations[0].Period.EndDate" class="text-danger"></span>
             </div>
             <div class="mb-4">
                 <div class="form-check form-switch">
-                    <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input" />
+                    <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input"/>
                     <label asp-for="Recommendations[0].IsPublic" class="form-check-label">Publiek zichtbaar</label>
                 </div>
+                <small class="text-muted">Publieke aanbevelingen zijn zichtbaar voor alle panelleden</small>
             </div>
         </div>
     </div>
@@ -57,3 +69,8 @@
     </button>
 </section>
 
+@section Scripts
+{
+    <script src="~/dist/votes.entry.js" type="module"></script>
+    <script src="~/dist/recommendation.entry.js" type="module"></script>
+} 

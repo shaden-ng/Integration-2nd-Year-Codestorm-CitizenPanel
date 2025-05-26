@@ -1,32 +1,58 @@
 ﻿@model EditPostViewModel
 
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Post Bewerken";
     Layout = "_Layout";
 }
 
-<h1 class="mb-4">Post Bewerken</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-warning text-dark py-3 rounded-top-3">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Post Bewerken
+                    </h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-controller="PanelPage" asp-action="EditPost" method="post" novalidate>
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="PanelPageId" />
 
-<form asp-action="EditPost" method="post">
-    <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="PanelPageId" />
+                        <div class="mb-4">
+                            <label asp-for="Title" class="form-label fw-bold">Titel <span class="text-danger">*</span></label>
+                            <input asp-for="Title" class="form-control form-control-lg rounded-2"
+                                   placeholder="Geef je post een duidelijke titel" required />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
 
-    <div class="form-group">
-        <label asp-for="Title" class="form-label">Titel</label>
-        <input asp-for="Title" class="form-control" />
-        <span asp-validation-for="Title" class="text-danger"></span>
+                        <div class="mb-4">
+                            <label asp-for="Content" class="form-label fw-bold">Inhoud <span class="text-danger">*</span></label>
+                            <textarea asp-for="Content" class="form-control rounded-2" rows="6"
+                                      placeholder="Schrijf hier je bericht..." required></textarea>
+                            <span asp-validation-for="Content" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsPublic" class="form-check-input" type="checkbox"/>
+                                <label asp-for="IsPublic" class="form-check-label">Publiek zichtbaar</label>
+                            </div>
+                            <small class="text-muted">Publieke posts zijn zichtbaar voor alle panelleden</small>
+                            <span asp-validation-for="IsPublic" class="text-danger small d-block"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a asp-controller="PanelPage" asp-action="Index" asp-route-panelId="@Model.PanelId" class="btn btn-outline-secondary me-md-2 rounded-pill">
+                                <i class="bi bi-x-circle me-1"></i>Annuleren
+                            </a>
+                            <button type="submit" class="btn btn-warning rounded-pill px-4">
+                                <i class="bi bi-save me-1"></i>Opslaan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label asp-for="Content" class="form-label">Inhoud</label>
-        <textarea asp-for="Content" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Content" class="text-danger"></span>
-    </div>
-
-    <div class="form-check">
-        <input asp-for="IsPublic" class="form-check-input" type="checkbox" />
-        <label asp-for="IsPublic" class="form-check-label">Publiek maken</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary mt-3">Opslaan</button>
-</form>
+</div>

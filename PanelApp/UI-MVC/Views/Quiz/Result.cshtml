@@ -1,4 +1,4 @@
-@model PanelApp.UI_MVC.Models.QuizResultViewModel
+@model PanelApp.UI.Web.Models.QuizResultViewModel
 
 @{
     ViewData["Title"] = "Quizresultaat";
@@ -9,48 +9,44 @@
         <div class="col-lg-8">
             <div class="text-center mb-4">
                 <h1 class="display-4 text-primary">Quizresultaten</h1>
-                <p class="lead">Hier is jouw persoonlijke aanbeveling</p>
+                <p class="lead">Hier is jouw persoonlijke aanbeveling op basis van je score van <strong>@Model.TotalScore</strong>.</p>
             </div>
 
             <!-- Suggestiekaart -->
-            <div class="card shadow-lg mb-4 border-primary">
-                <div class="card-header bg-primary text-white">
-                    <h2 class="h4 mb-0"><i class="fas fa-lightbulb mr-2"></i>Aanbevolen Beleid & Proces</h2>
-                </div>
-                <div class="card-body">
-                    <!-- Aanbevolen beleid -->
-                    <div class="mb-3">
-                        <h4 class="text-secondary">Aanbevolen Beleid</h4>
-                        <h3 class="mb-0">@Model.Suggestion.SuggestedPolicy</h3>
+            @if (Model.SuggestedAmbitionLevel != null)
+            {
+                <div class="card shadow-lg mb-4 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0"><i class="fas fa-lightbulb me-2"></i>Aanbevolen Ambitieniveau</h2>
                     </div>
+                    <div class="card-body">
+                        <h3 class="card-title mb-1">@Model.SuggestedAmbitionLevel.Name</h3>
+                        <p class="text-muted">Scorebereik: @Model.SuggestedAmbitionLevel.MinScore - @Model.SuggestedAmbitionLevel.MaxScore</p>
+                        
+                        <p class="card-text mb-4">
+                            Op basis van je antwoorden en een totale score van <strong>@Model.TotalScore</strong>, 
+                            is dit het ambitieniveau dat het beste bij jouw situatie past.
+                        </p>
 
-                    <!-- Aanbevolen proces -->
-                    <div class="mb-3">
-                        <h4 class="text-secondary">Aanbevolen Proces</h4>
-                        <h3 class="card-title mb-0">@Model.Suggestion.SuggestedProcess</h3>
-                    </div>
-
-                    <!-- Budget label -->
-                    <div class="mb-4">
-                        <span class="badge bg-success p-2" style="font-size: 1rem;">
-                            Geschat Budget: €@Model.Suggestion.Budget
-                        </span>
-                    </div>
-
-                    <p class="card-text text-muted mb-4">Op basis van je antwoorden is dit de meest geschikte aanbeveling.</p>
-
-                    <div class="text-center">
-                        <a href="@Model.Suggestion.Links" class="btn btn-primary btn-lg px-4">
-                            <i class="fas fa-external-link-alt mr-2"></i>Meer informatie
-                        </a>
+                        <div class="text-center">
+                            <a asp-action="ProcessVisualization" asp-controller="Quiz" class="btn btn-info btn-lg px-4 mb-2">
+                                <i class="fas fa-project-diagram me-2"></i>Bekijk Proces Details
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="alert alert-warning" role="alert">
+                    Er kon geen passend ambitieniveau worden gevonden voor uw score van @Model.TotalScore.
+                </div>
+            }
 
             <!-- Antwoorden sectie -->
             <div class="card shadow-sm">
                 <div class="card-header bg-light">
-                    <h2 class="h4 mb-0"><i class="fas fa-check-circle mr-2 text-primary"></i>Jouw Geselecteerde Antwoorden</h2>
+                    <h2 class="h4 mb-0"><i class="fas fa-check-circle me-2 text-primary"></i>Jouw Geselecteerde Antwoorden</h2>
                 </div>
                 <div class="card-body">
                     <div class="list-group">
@@ -62,15 +58,23 @@
                             </div>
                         }
                     </div>
+                    <div class="text-end mt-3">
+                        <strong>Totaalscore: @Model.TotalScore</strong>
+                    </div>
                 </div>
             </div>
 
             <!-- Terugknop -->
             <div class="text-center mt-4">
-                <a href="#" class="btn btn-outline-secondary" onclick="history.back()">
-                    <i class="fas fa-arrow-left mr-2"></i>Terug naar de quiz
+                <a asp-action="Index" asp-controller="Quiz" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Terug naar de quiz
                 </a>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts
+{
+    <script src="~/dist/submitAnswers.entry.js" type="module"></script>
+}

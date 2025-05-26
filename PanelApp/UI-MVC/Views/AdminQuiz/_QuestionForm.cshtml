@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.QuestionAdminViewModel
+@model QuestionAdminViewModel
 
 <div class="form-group mb-3">
     <label asp-for="Description" class="form-label">Vraagbeschrijving</label>
@@ -22,19 +22,18 @@
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <input type="hidden" asp-for="Options[i].Id" />
+                <input type="hidden" asp-for="Options[i].Id"/>
                 <div class="form-group mb-2">
                     <label asp-for="Options[i].Description" class="form-label">Optiebeschrijving</label>
-                    <input asp-for="Options[i].Description" class="form-control" />
+                    <input asp-for="Options[i].Description" class="form-control"/>
                     <span asp-validation-for="Options[i].Description" class="text-danger"></span>
                 </div>
                 <div class="form-group">
                     <label asp-for="Options[i].Weight" class="form-label">Gewicht (0-100)</label>
-                    <input asp-for="Options[i].Weight" class="form-control" type="number" min="0" max="100" />
+                    <input asp-for="Options[i].Weight" class="form-control" type="number" min="0" max="100"/>
                     <span asp-validation-for="Options[i].Weight" class="text-danger"></span>
                 </div>
             </div>
         }
     </div>
 </div>
-

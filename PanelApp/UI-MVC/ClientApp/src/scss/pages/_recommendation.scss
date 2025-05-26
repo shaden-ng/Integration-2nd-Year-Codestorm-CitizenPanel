@@ -1,0 +1,71 @@
+@use "../base/variables" as vars;
+
+.recommendation-section {
+  margin-top: 1rem;
+
+  h3 {
+    color: vars.$primary-color;
+    border-bottom: 1px solid vars.$recommendation-border-color;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .scrollable-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .recommendation-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: vars.$background-color;
+    border: none;
+  }
+
+  .recommendation-meta {
+    display: flex;
+    align-items: start;
+    margin-bottom: 0.5rem;
+
+    .label {
+      font-weight: 600;
+      color: vars.$recommendation-color;
+      margin-right: 0.5rem;
+    }
+  }
+
+  .vote-buttons {
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+
+    .vote-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+  }
+
+  .vote-result {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: vars.$recommendation-color;
+  }
+
+  .countdown-badge {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.custom-btn-width {
+  width: 100px;
+}
+
+.recommendation-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

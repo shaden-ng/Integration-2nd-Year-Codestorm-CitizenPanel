@@ -7,8 +7,6 @@ function addAnswerOption(index: number): void {
         optionIndexes[index] = 0;
     }
 
-    // const characteristicKey = document.querySelector(`input[name="Criterias[${index}].CitizenCharacteristic.CharacteristicKey"]`).value;
-
     const answerContainer = document.getElementById(`answerOptionsList_${index}`)!;
     const optionIdx = optionIndexes[index];
 
