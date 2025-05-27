@@ -672,27 +672,6 @@ public class PanelPageController : Controller
         }
     }
 
-
-    //al gebruikt bovenaan
-    [HttpGet]
-    public IActionResult DownloadDocument(string filePath, string fileName)
-    {
-        if (string.IsNullOrEmpty(filePath) || string.IsNullOrEmpty(fileName))
-            return BadRequest("Ongeldige aanvraag");
-
-        filePath = filePath.TrimStart('/', '\\');
-
-        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        var fullPath = Path.Combine(root, filePath);
-
-        if (!System.IO.File.Exists(fullPath))
-            return NotFound();
-
-        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
-        var contentType = "application/octet-stream";
-        return File(fileBytes, contentType, fileName);
-    }
-
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult EditPanelPageContent(long panelPageId)
@@ -731,14 +710,12 @@ public class PanelPageController : Controller
             
             if (contentItem.IsDeleted)
             {
-                // Content verwijderen uit de database
                 panelPage.Contents.Remove(existingContent);
                 continue;
             }
 
             existingContent.Visibility = contentItem.Visibility;
-            
-            // Bestaande content updaten indien nodig
+
             if (contentItem.Type == InformationType.TEXT && !string.IsNullOrEmpty(contentItem.Data))
             {
                 existingContent.Type = contentItem.Type;
@@ -862,7 +839,6 @@ public class PanelPageController : Controller
     {
         if (!ModelState.IsValid)
         {
-            // Herlaad recommendations indien nodig
             var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
             model.Recommendations = panelPage.Recommendations?
                 .Select(r => new SelectListItem

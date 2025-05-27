@@ -1,12 +1,12 @@
-async function r(){const a=new URLSearchParams(window.location.search).get("panelId"),s=document.getElementById("unknownCharacteristicsList"),c=await(await fetch(`/api/invitations/${a}/UnknownCitizenCharacteristics`,{method:"GET",headers:{Accept:"application/json","Content-Type":"application/json"}})).json(),t={};c.forEach(e=>{t[e.characteristicKey]||(t[e.characteristicKey]=[]),t[e.characteristicKey].includes(e.characteristicValue)||t[e.characteristicKey].push(e.characteristicValue)});for(const[e,i]of Object.entries(t)){const o=`
-    <div class="col-md-6 mb-3">
+async function i(n){const e=await fetch(`/api/invitations/${n}/UnknownCitizenCharacteristics`,{method:"GET",headers:{Accept:"application/json","Content-Type":"application/json"}});if(!e.ok)throw new Error(`Error fetching characteristics: ${e.statusText}`);return await e.json()}async function o(){const e=new URLSearchParams(window.location.search).get("panelId");if(!e){console.error("Missing panelId in query parameters");return}const t=document.getElementById("unknownCharacteristicsList");if(!t){console.error("Container element not found");return}try{const r=await i(e),c=s(r);l(c,t)}catch(r){console.error("Failed to load unknown characteristics:",r)}}function s(n){const e={};return n.forEach(t=>{e[t.characteristicKey]||(e[t.characteristicKey]=[]),e[t.characteristicKey].includes(t.characteristicValue)||e[t.characteristicKey].push(t.characteristicValue)}),e}function l(n,e){for(const[t,r]of Object.entries(n)){const c=`
+      <div class="col-md-6 mb-3">
         <div class="border p-3 rounded bg-white shadow-sm">
-            <label for="${e}" class="form-label fw-bold">${e}</label>
-            <select name="UnknownCharacteristics[${e}]" id="${e}" class="form-select" required>
-                <option value="" disabled selected>Maak een keuze</option>
-                ${i.map(n=>`<option value="${n}">${n}</option>`).join("")}
-            </select>
+          <label for="${t}" class="form-label fw-bold">${t}</label>
+          <select name="UnknownCharacteristics[${t}]" id="${t}" class="form-select" required>
+            <option value="" disabled selected>Maak een keuze</option>
+            ${r.map(a=>`<option value="${a}">${a}</option>`).join("")}
+          </select>
         </div>
-    </div>
-`;s.insertAdjacentHTML("beforeend",o)}}document.addEventListener("DOMContentLoaded",r);
+      </div>
+    `;e.insertAdjacentHTML("beforeend",c)}}document.addEventListener("DOMContentLoaded",o);
 //# sourceMappingURL=acceptedByUser.entry.js.map

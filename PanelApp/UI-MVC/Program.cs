@@ -1,12 +1,10 @@
 using System.Text.Json.Serialization;
 using DotNetEnv;
 using Google.Cloud.Storage.V1;
-using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.LotteryManager;

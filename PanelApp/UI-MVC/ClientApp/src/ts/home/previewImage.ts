@@ -1,5 +1,4 @@
-﻿// Preview uploaded image before submission
-function previewImage(input: HTMLInputElement, previewId: string): void {
+﻿function previewImage(input: HTMLInputElement, previewId: string): void {
     if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = function (e: ProgressEvent<FileReader>) {

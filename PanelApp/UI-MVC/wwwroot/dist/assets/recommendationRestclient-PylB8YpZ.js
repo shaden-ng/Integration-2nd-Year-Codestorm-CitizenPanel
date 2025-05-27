@@ -1,0 +1,2 @@
+async function o(e){try{await fetch("/PanelPage/EditRecommendation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({Id:e,IsExecuted:!0,Explanation:"Aanbeveling is automatisch gesloten op basis van de einddatum."})})}catch(n){console.error("Error updating recommendation:",n)}}async function t(e){if(!(await fetch(`/PanelPage/DeleteRecommendation/${e}`,{method:"DELETE"})).ok)throw new Error("Verwijderen mislukt")}export{o as c,t as d};
+//# sourceMappingURL=recommendationRestclient-PylB8YpZ.js.map
