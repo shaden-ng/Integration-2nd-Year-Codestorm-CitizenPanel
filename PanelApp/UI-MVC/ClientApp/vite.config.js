@@ -18,7 +18,7 @@ export default defineConfig({
                 invitation: resolve(__dirname, 'src/ts/panelInvitation/invitation/invitation.ts'),
                 recommendation: resolve(__dirname, 'src/ts/recommendation/recommendationTimer/recommendation.ts'),
                 votes: resolve(__dirname, 'src/ts/voting/voting/votes.ts'),
-                submitAnswers: resolve(__dirname, 'src/ts/submitanswer/answer/submitAnswers.ts'),
+                submitAnswers: resolve(__dirname, 'src/ts/submitAnswer/answer/submitAnswers.ts'),
                 criteria: resolve(__dirname, 'src/ts/panelCriteria/criteria/criteria.ts'),
                 countdown: resolve(__dirname, 'src/ts/recommendation/recommendationTimer/secondCountdown.ts'),
                 resultChart: resolve(__dirname, 'src/ts/recommendationChart/chart/resultChart.ts'),
