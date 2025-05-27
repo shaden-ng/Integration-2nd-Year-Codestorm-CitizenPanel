@@ -171,6 +171,14 @@ public class PanelRepository: IPanelRepository
             .Include(p => p.ReserveesList)
             .Single(panel => panel.Id == id);
     }
+    public Panel ReadPanelWithReserveesAndCriteria(long id)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .Single(panel => panel.Id == id);
+    }
 
     public IEnumerable<Candidate> ReadPanelReservees(long id)
     {

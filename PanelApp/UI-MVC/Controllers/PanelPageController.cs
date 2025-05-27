@@ -65,7 +65,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult PanelMembers(long panelId)
     {
-        var panel = _panelManager.GetPanelWithReservees(panelId);
+        var panel = _panelManager.GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(panelId);
         return View(panel);
     }
     

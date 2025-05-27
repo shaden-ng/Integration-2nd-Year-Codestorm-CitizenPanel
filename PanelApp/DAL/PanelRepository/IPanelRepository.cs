@@ -42,7 +42,7 @@ public interface IPanelRepository
     public IEnumerable<Meeting> ReadPanelMeetings(long id);
     
     public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
-    public Panel ReadPanelWithReservees(long id);
+    public Panel ReadPanelWithReserveesAndCriteria(long id);
 
     public IEnumerable<Candidate> ReadPanelReservees(long id);
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);

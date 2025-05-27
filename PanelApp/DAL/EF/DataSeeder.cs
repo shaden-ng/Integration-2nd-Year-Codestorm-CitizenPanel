@@ -203,7 +203,7 @@ public class DataSeeder
         var cand4 = new Candidate
         {
             Name = new FullName { FirstName = "Joe", LastName = "Deer" },
-            Characteristics = new List<CitizenCharacteristic> { male, biker },
+            Characteristics = new List<CitizenCharacteristic> { male },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
 
         };
@@ -239,21 +239,25 @@ public class DataSeeder
         //Creating criteria for lottery
         Criteria maleCriteria = new Criteria
         {
+            CriteriaDescription = "Man",
             CitizenCharacteristic = new List<CitizenCharacteristic>{male},
             Percentage = 50
         };
         Criteria femaleCriteria = new Criteria
         {
+            CriteriaDescription = "Vrouw",
             CitizenCharacteristic = new List<CitizenCharacteristic>{female},
             Percentage = 50
         };
         Criteria bikerCriteria = new Criteria
         {
+            CriteriaDescription = "Fietser",
             CitizenCharacteristic = new List<CitizenCharacteristic>{biker},
             Percentage = 50
         };
         Criteria driverCriteria = new Criteria
         {
+            CriteriaDescription = "Autobestuurder",
             CitizenCharacteristic = new List<CitizenCharacteristic>{driver},
             Percentage = 25
         };
@@ -295,7 +299,7 @@ public class DataSeeder
             {
                 Name = "Sociale Inclusie en Gemeenschap",
                 Description = "Het panel streeft naar meer sociale cohesie...",
-                Size = 90,
+                Size = 4,
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,

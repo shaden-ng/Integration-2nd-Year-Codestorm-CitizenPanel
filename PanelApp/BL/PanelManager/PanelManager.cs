@@ -152,9 +152,9 @@ public class PanelManager: IPanelManager
         return _repository.ReadPanelMeetings(id);
     }
 
-    public Panel GetPanelWithReservees(long id)
+    public Panel GetPanelWithReserveesAndCriteria(long id)
     {
-        return _repository.ReadPanelWithReservees(id);
+        return _repository.ReadPanelWithReserveesAndCriteria(id);
     }
 
     public IEnumerable<Candidate> GetPanelReservees(long id)

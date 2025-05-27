@@ -5,6 +5,19 @@
     Layout = "_Layout";
 }
 
+<h2>Aanmeldingstatus</h2>
+    <div id="participantCard">
+        <div class="chart-container">
+            <canvas class="chart-canvas" id="canvas"
+                    data-total="@Model.Size"
+                    @foreach (var criteria in Model.PanelCriteria.Criterias)
+                    {
+                        <text>data-@criteria.CriteriaDescription ='@Json.Serialize(criteria)'</text>
+                    }
+                    data-reservees='@Json.Serialize(Model.ReserveesList)'>
+            </canvas>
+        </div>
+    </div>
 <h2>PanelMembers</h2>
 <h3>Reservees Lijst</h3>
 @foreach (var candidate in Model.ReserveesList)
@@ -19,4 +32,5 @@
 
 @section Scripts{
     <script src="~/dist/panelmember.entry.js" type="module"></script>
-}
+    <script src="~/dist/participantStatus.entry.js" type="module"></script>
+};

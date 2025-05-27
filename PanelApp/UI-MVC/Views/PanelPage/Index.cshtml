@@ -109,6 +109,13 @@
             </div>
         </div>
     </div>
+    
+    <!-- Panelmembers -->
+        <!-- TODO: Maak kleine sectie aan voor panelmembers te zien -->
+        <div class="card shadow-sm rounded-4 border-0 h-100">
+            <h3>Panelmembers</h3>
+            <a asp-controller="PanelPage" asp-action="PanelMembers" asp-route-panelId="@Model.Panel.Id">ZIE PANELMEMBERS</a>
+        </div>
 
     <!-- Aanbevelingen & Meetings naast elkaar -->
     <div class="row g-4 mt-3">
@@ -193,8 +200,6 @@
         </div>
     </div>
     
-    <!-- TODO: Maak kleine sectie aan voor panelmembers te zien -->
-    <h3><a asp-controller="PanelPage" asp-action="PanelMembers" asp-route-panelId="@Model.Panel.Id">ZIE PANELMEMBERS</a></h3>
                 <!-- Bijeenkomstsectie -->
                 <div class="mb-5">
                     <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
