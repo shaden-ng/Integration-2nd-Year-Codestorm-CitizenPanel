@@ -89,6 +89,11 @@ namespace PanelApp.UI.Web.Controllers
             {
                 ModelState.AddModelError("MaxScore", "Maximale score kan niet lager zijn dan minimale score.");
             }
+            
+            if (dto.MinScore == dto.MaxScore)
+            {
+                ModelState.AddModelError(string.Empty, "Minimale score mag niet gelijk zijn aan maximale score. De minimale score moet lager zijn dan de maximale score.");
+            }
 
             if (ModelState.IsValid)
             {
