@@ -33,7 +33,10 @@ public class CloudStorageService : ICloudStorageService
         try
         {
             var key = $"{Guid.NewGuid()}_{fileName}";
-            await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream);
+            await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream,   new UploadObjectOptions
+            {
+                PredefinedAcl = PredefinedObjectAcl.PublicRead // 👈 dit maakt het object automatisch publiek
+            });
             return key;
         }
         catch (Exception ex)
