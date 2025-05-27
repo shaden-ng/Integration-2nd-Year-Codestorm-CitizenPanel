@@ -1408,7 +1408,7 @@ public class DataSeeder
                 },
                 new PanelMember
                 {
-                    Email = "anass.elhamdoeui@student.kdg.be",
+                    Email = "anass.elhamdaoui@student.kdg.be",
                     DateOfBirth = DateTime.SpecifyKind(new DateTime(1995, 8, 10), DateTimeKind.Utc),
                     Name = new FullName
                     {
@@ -1418,6 +1418,38 @@ public class DataSeeder
                     Municipality = "Brussel",
                     SecurityCode = "SEC789",
                     Username = "anass.elhamdaoui",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                }, 
+                new PanelMember
+                {
+                    Email = "mark.ng@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Mark", LastName = "Ng"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "mark.ng",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "jori.roos@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Jori", LastName = "Roos"
+                    },
+                    Gender = Gender.ANONYMOUS,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "jori.roos",
                     Password = "Password123",
                     Votes = new List<Vote>(),
                     PanelId = 4

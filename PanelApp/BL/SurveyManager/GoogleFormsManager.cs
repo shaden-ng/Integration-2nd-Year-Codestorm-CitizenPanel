@@ -95,19 +95,30 @@ public class GoogleFormsManager : IGoogleFormsManager
                 ApplicationName = "PanelApp Survey Service"
             });
 
-            // 👇 Vul hier je eigen Google-account in (of die van een teamlid)
-            var permission = new Permission
+            // Adding editor permissions for all team members
+            var teamEmails = new[]
             {
-                Type = "user",
-                Role = "writer",
-                EmailAddress = "said.khalaf@student.kdg.be"
+                "said.khalaf@student.kdg.be",
+                "anass.elhamdaoui@student.kdg.be",
+                "ka.leung@student.kdg.be",
+                "mark.ng@student.kdg.be",
+                "jori.roos@student.kdg.be"
             };
 
-            await driveService.Permissions.Create(permission, createdForm.FormId)
-                .ExecuteAsync();
+            foreach (var email in teamEmails)
+            {
+                var permission = new Permission
+                {
+                    Type = "user",
+                    Role = "writer",
+                    EmailAddress = email
+                };
 
-            _logger.LogInformation($"Editorrechten toegekend aan {permission.EmailAddress} voor form ID {createdForm.FormId}");
-            
+                await driveService.Permissions.Create(permission, createdForm.FormId)
+                    .ExecuteAsync();
+
+                _logger.LogInformation($"Editor rights granted to {email} for form ID {createdForm.FormId}");
+            }
             _logger.LogInformation($"Successfully created Google Form with ID: {createdForm.FormId}");
             
             if (!string.IsNullOrEmpty(description))
