@@ -1,2 +1,2 @@
-
+import{i as d}from"./summary.entry.js";document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("uploadForm");e.addEventListener("submit",async i=>{i.preventDefault();const t=new FormData(e),n=Number(t.get("meetingId"));if((await fetch(`/api/PanelPages/Upload?meetingId=${encodeURIComponent(n)}`,{method:"POST",body:t})).ok){const o=await fetch(`/PanelPage/GetFiles?meetingId=${encodeURIComponent(n)}`);if(o.ok){const m=await o.text(),a=document.getElementById("partialFilesContainer");a&&(a.innerHTML=m,d())}}})});
 //# sourceMappingURL=upload.entry.js.map

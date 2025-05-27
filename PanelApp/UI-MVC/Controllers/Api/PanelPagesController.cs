@@ -58,7 +58,7 @@ public class PanelPagesController : ControllerBase
             return StatusCode(500, "Je hebt al gestemd op deze aanbeveling.");
         }
     }
-  /*  
+    
     [Authorize(Roles = "organization")]
     [HttpPost("Upload")]
     public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
@@ -94,7 +94,9 @@ public class PanelPagesController : ControllerBase
         _meetingManager.UpdateMeeting(meeting);
         return Ok();
     }
-    */
+    
+  
+  /*
   [Authorize(Roles = "organization")]
   [HttpPost("Upload")]
   public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
@@ -147,6 +149,7 @@ public class PanelPagesController : ControllerBase
       _meetingManager.UpdateMeeting(meeting);
       return Ok();
   }
+  */
 
     [Authorize (Roles = "organization")]
     [HttpPost("Summarize")]
