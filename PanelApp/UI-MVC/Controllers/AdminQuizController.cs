@@ -86,13 +86,15 @@ public class AdminQuizController : Controller
     }
 
     [HttpGet]
-    public IActionResult EditQuestion(long candidateId)
+    public IActionResult EditQuestion(long id) // Changed parameter name from questionId to id
     {
-        var question = _quizManager.GetQuestionById(candidateId);
+        var question = _quizManager.GetQuestion(id); // Use id
         if (question == null)
         {
             return NotFound();
-        }            var viewModel = new QuestionAdminViewModel
+        }            
+        
+        var viewModel = new QuestionAdminViewModel
             {
                 Id = question.Id,
                 Description = question.Description,
@@ -117,7 +119,7 @@ public class AdminQuizController : Controller
 
         try
         {
-            var question = _quizManager.GetQuestionById(model.Id);
+            var question = _quizManager.GetQuestion(model.Id);
             if (question == null)
             {
                 return NotFound();
@@ -172,11 +174,11 @@ public class AdminQuizController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteQuestion(long candidateId)
+    public IActionResult DeleteQuestion(long id) // Changed parameter name from candidateId to id
     {
         try
         {
-            _quizManager.DeleteQuestion(candidateId);
+            _quizManager.DeleteQuestion(id); // Use id
             TempData["SuccessMessage"] = "Question deleted successfully.";
         }
         catch (Exception ex)
@@ -186,9 +188,9 @@ public class AdminQuizController : Controller
         return RedirectToAction(nameof(Index));
     }
     
-    public IActionResult DeleteConfirmation(long candidateId)
+    public IActionResult DeleteConfirmation(long id) // Changed parameter name from candidateId to id
     {
-        var question = _quizManager.GetQuestionById(candidateId);
+        var question = _quizManager.GetQuestion(id); // Use id
         if (question == null)
         {
             return NotFound();
