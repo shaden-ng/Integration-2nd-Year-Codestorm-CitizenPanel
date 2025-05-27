@@ -1,9 +1,7 @@
-using System.Text;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using NuGet.ContentModel;
 using PanelApp.BL;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
@@ -16,11 +14,6 @@ using PanelApp.UI.Web.Models;
 using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.UI.Web.Controllers;
-
-//onnodige code weghalen later
-// als ik bij aanbevelingen bij tijdlijn toevoegd, bv 3 recommendations en 2 steps,
-// ik voeg 1 recommendaton bij stap 1 en 1 recommendation bij stap 2 dan =>
-// edittimeline ik voeg 1 recommendation toe bij 1 van de stappen dan zal de andere recommendation vrijgegeven worden
 public class PanelPageController : Controller
 {
     private readonly IMeetingManager _meetingManager;
