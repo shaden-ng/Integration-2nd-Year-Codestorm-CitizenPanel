@@ -47,4 +47,5 @@ public interface IPanelRepository
     public IEnumerable<Candidate> ReadPanelReservees(long id);
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId);
+    Panel ReadPanelWithReserveesAndMembers(long panelId);
 }

@@ -3,10 +3,11 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using NuGet.ContentModel;
+using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
@@ -871,5 +872,21 @@ public class PanelPageController : Controller
         _postManager.RemoveProgressPost(post);
 
         return RedirectToAction("Index", new { panelId = panelPageId });
+    }
+
+    [HttpGet]
+    public IActionResult GetCandidatePartial(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithReserveesAndMembers(panelId);
+        if (!panel.MembersList.IsNullOrEmpty())
+        {
+            var memberCandidates = new List<Candidate>();
+            foreach (var member in panel.MembersList)
+            {
+                memberCandidates.Add(member.Candidate);
+            }
+            return PartialView("Partials/CandidateInfo", memberCandidates);
+        }
+        return PartialView("Partials/CandidateInfo", panel.ReserveesList);
     }
 }

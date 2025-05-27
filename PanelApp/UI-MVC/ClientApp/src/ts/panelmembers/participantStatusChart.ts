@@ -1,5 +1,6 @@
 ﻿import { Chart, registerables } from 'chart.js';
 import {round} from "@popperjs/core/lib/utils/math";
+import {initDrawing} from "./drawPanelmembers";
 Chart.register(...registerables);
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -44,8 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-    console.log(data);
-    console.log(required);
+    checkStatus(data,required)
     
     new Chart(ctx, {
         type: 'bar',
@@ -99,3 +99,22 @@ interface Criteria{
     percentage:number;
 }
 
+function checkStatus(reservees:number[],required:number[]){
+    const allMatch = reservees.every((value, index) => value >= required[index]);
+    
+    if (allMatch){
+        const buttonContainer = document.getElementById("buttonContainer");
+        if (buttonContainer){
+            const modelId = document.getElementById("modelId").getAttribute("value");
+            if (modelId){
+                const drawButton = document.createElement("button");
+                drawButton.id="drawButton";
+                drawButton.value=modelId;
+                drawButton.setAttribute("class","btn btn-primary rounded-pill shadow-sm")
+                drawButton.innerText="Doe loting";
+                buttonContainer.appendChild(drawButton);
+                initDrawing(); //calls to drawPanelmembers.ts to add a listener to the button
+            }
+        }
+    }
+}

@@ -204,4 +204,13 @@ public class PanelRepository: IPanelRepository
             .Where(c => c.AskCandidate == false)
             .SelectMany(c => c.CitizenCharacteristic);
     }
+
+    public Panel ReadPanelWithReserveesAndMembers(long panelId)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Include(p => p.MembersList)
+            .Single(p => p.Id == panelId);
+    }
+
 }

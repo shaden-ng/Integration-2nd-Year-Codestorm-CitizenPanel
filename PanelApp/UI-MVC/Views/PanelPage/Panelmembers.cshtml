@@ -1,4 +1,5 @@
-﻿@model PanelApp.BL.Domain.CitizenPanel.Panel
+﻿@using Microsoft.IdentityModel.Tokens
+@model PanelApp.BL.Domain.CitizenPanel.Panel
 
 @{
     ViewBag.Title = "title";
@@ -8,7 +9,7 @@
 <div class="container py-4">
     <div class = "card shadow-leg border-0 rounded-4 align-items-center">
         
-    <h2>Aanmeldingstatus</h2>
+        <h2>Aanmeldingstatus</h2>
         <div id="participantCard" class="align-items-lg-center p-4">
             <div class="chart-container w-100">
                 <canvas class="chart-canvas w-100 h-100" id="canvas"
@@ -21,17 +22,14 @@
                 </canvas>
             </div>
         </div>
-        <div id="button-container">
-            
+        <div id="buttonContainer">
+            <input id="modelId" hidden value="@Model.Id">
         </div>
-        </div>
-    <h2>PanelMembers</h2>
-    <h3>Reservees Lijst</h3>
-    @foreach (var candidate in Model.ReserveesList)
-    {
-        <p>@candidate.Name</p>
-    }
-    <button id="drawButton" value=@Model.Id>Doe Loting</button>
+    </div>
+    <div id="partialContainer">
+        <h2 class="mb-4 mt-5">Kandidaat Informatie</h2>
+        <partial name="Partials/CandidateInfo" model="@Model.ReserveesList"/>
+    </div>
 
     <div id="drawnMembers">
         <!-- Panelmembers added to the panel will go here-->
