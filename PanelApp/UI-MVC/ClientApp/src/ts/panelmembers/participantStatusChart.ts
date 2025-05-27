@@ -13,8 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const reservees: Candidate[] = JSON.parse(raw);
     //console.log(reservees);
     
-    let labels:string[] = []
-    let data:number[] = []
+    let labels:string[] = [];
+    let data:number[] = [];
+    let required:number[] = [];
     var i = 0;
     for (const key in dataset){
         if (dataset.hasOwnProperty(key)){
@@ -36,11 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 })
                 data[i]=count;
+                
+                //count how many people are required
+                required[i] = round(parseInt(dataset["total"])*criteria.percentage/100)
                 i++;
             }
         }
     }
-    console.log(labels);
+    console.log(data);
+    console.log(required);
     
     new Chart(ctx, {
         type: 'bar',
@@ -48,8 +53,21 @@ document.addEventListener('DOMContentLoaded', () => {
             labels,
             datasets: [{
                 label: 'aanmeldingen',
-                data
-            }]
+                data,
+                backgroundColor: (ctx) => {
+                    const index = ctx.dataIndex;
+                    return data[index] >= required[index] ? 'rgba(40, 167, 69, 0.7)' : 'steelblue';
+                },
+            },
+                {
+                    label:'Nodig',
+                    type:'scatter',
+                    data: required,
+                    pointBackgroundColor: 'rgba(108, 117, 125,1)',
+                    pointRadius:5,
+                    clip:false,
+                    order:1
+                }]
         },
         options:{
             indexAxis: 'y',
@@ -78,5 +96,6 @@ interface Candidate{
 
 interface Criteria{
     citizenCharacteristic:Characteristic[];
+    percentage:number;
 }
 

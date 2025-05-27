@@ -203,7 +203,7 @@ public class DataSeeder
         var cand4 = new Candidate
         {
             Name = new FullName { FirstName = "Joe", LastName = "Deer" },
-            Characteristics = new List<CitizenCharacteristic> { male },
+            Characteristics = new List<CitizenCharacteristic> { male, biker },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
 
         };
