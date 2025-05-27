@@ -33,19 +33,23 @@
     }
 });
 
-function fillMembersList(list){
+function fillMembersList(list: any[]){
     const membersList = document.getElementById("drawnMembers")
     list.forEach(member => {
         console.log(member)
         const nameField = document.createElement("p");
         const ul = document.createElement("ul");
         nameField.innerText=member.name;
-        member.characteristics.forEach(characteristic => {
+        member.characteristics.forEach((characteristic: string) => {
             const listEntry = document.createElement("li");
             listEntry.innerText=characteristic;
             ul.appendChild(listEntry);
         });
-        membersList.appendChild(nameField);
-        membersList.appendChild(ul);
+        if (membersList) {
+            membersList.appendChild(nameField);
+            membersList.appendChild(ul);
+        } else {
+            console.error("Element with ID 'drawnMembers' not found.");
+        }
     });
 }

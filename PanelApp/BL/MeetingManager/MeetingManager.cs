@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices.JavaScript;
+using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.User;
@@ -19,14 +20,17 @@ public class MeetingManager : IMeetingManager
     private readonly IMeetingRepository _meetingRepository;
     private readonly IPanelRepository _panelRepository;
     private readonly string _apiKey;
-    
-    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository, IConfiguration configuration)
+    private readonly ILogger<MeetingManager> _logger;
+
+    public MeetingManager(IMeetingRepository meetingRepository, IPanelRepository panelRepository,
+        IConfiguration configuration, ILogger<MeetingManager> logger)
     {
         _meetingRepository = meetingRepository;
         _panelRepository = panelRepository;
-        _apiKey = configuration["OpenAI:ApiKey"];
-    }   
-    
+        _apiKey = configuration["OpenAi:ApiKey"];
+        _logger = logger;
+    }
+
     public PanelPage AddPanelPage(long panelId, Status status)
     {
         var panel = _panelRepository.ReadPanel(panelId);
