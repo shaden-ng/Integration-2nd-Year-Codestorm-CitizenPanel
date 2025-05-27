@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PanelApp.BL;
+using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Util;
@@ -22,9 +23,12 @@ public class PanelPageController : Controller
     private readonly ISurveyManager _surveyManager;
     private ILogger<PanelPageController> _logger;
     private readonly GeoDataService _geoDataService;
+    private readonly IWebHostEnvironment _webHostEnvironment;
+    private readonly ICloudStorageService _cloudStorageService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager)
+        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager, IWebHostEnvironment webHostEnvironment,
+        ICloudStorageService cloudStorageService)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
@@ -32,6 +36,8 @@ public class PanelPageController : Controller
         _logger = logger;
         _geoDataService = geoDataService;
         _surveyManager = surveyManager;
+        _webHostEnvironment = webHostEnvironment;
+        _cloudStorageService = cloudStorageService;
     }
 
     [HttpGet]
@@ -623,7 +629,7 @@ public class PanelPageController : Controller
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var path = await SaveFile(contentItem.File, folder);
+                var path = await UploadFileAsync(contentItem.File, folder);
                 _meetingManager.AddContentToPanelPage(panelPage.Id, contentItem.Type, path, contentItem.Visibility);
             }
         }
@@ -631,19 +637,41 @@ public class PanelPageController : Controller
         return RedirectToAction("Index", new { panelId = panelPage.Id });
     }
 
-    private async Task<string> SaveFile(IFormFile file, string folder)
+    private async Task<string> UploadFileAsync(IFormFile file, string folder)
     {
-        var uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", folder);
-        if (!Directory.Exists(uploadDir)) Directory.CreateDirectory(uploadDir);
+        if (file == null || file.Length == 0)
+            return null;
 
-        var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-        var filePath = Path.Combine(uploadDir, fileName);
+        var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
 
-        using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
+        if (isDevelopment)
+        {
+            // Lokaal opslaan
+            var uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, folder);
+            if (!Directory.Exists(uploadDir))
+                Directory.CreateDirectory(uploadDir);
 
-        return $"/{folder}/{fileName}";
+            var filePath = Path.Combine(uploadDir, fileName);
+            using var stream = new FileStream(filePath, FileMode.Create);
+            await file.CopyToAsync(stream);
+
+            return $"/{folder}/{fileName}"; // Dit is de URL naar wwwroot/...
+        }
+        else
+        {
+            // Uploaden naar GCS
+            using var memoryStream = new MemoryStream();
+            await file.CopyToAsync(memoryStream);
+            memoryStream.Position = 0;
+
+            var contentType = file.ContentType;
+            var objectKey = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
+
+            return _cloudStorageService.GetFileUrl(objectKey);
+        }
     }
+
 
     //al gebruikt bovenaan
     [HttpGet]
@@ -729,7 +757,7 @@ public class PanelPageController : Controller
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var path = await SaveFile(contentItem.File, folder);
+                var path = await UploadFileAsync(contentItem.File, folder);
                 existingContent.Type = contentItem.Type;
                 existingContent.Value = path;
             }

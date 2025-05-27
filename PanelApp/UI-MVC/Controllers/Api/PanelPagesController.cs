@@ -8,6 +8,9 @@ using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;
 using File = PanelApp.BL.Domain.Meeting.File;
+using Microsoft.AspNetCore.Hosting;
+using PanelApp.BL.CloudStorageManager;
+
 
 
 namespace PanelApp.UI.Web.Controllers.Api;
@@ -18,11 +21,16 @@ public class PanelPagesController : ControllerBase
 {
     private readonly IUserManager _userManager;
     private readonly IMeetingManager _meetingManager;
+    private readonly IWebHostEnvironment _env;
+    private readonly ICloudStorageService _cloudStorageService;
 
-    public PanelPagesController(IUserManager userManager, IMeetingManager meetingManager)
+    public PanelPagesController(IUserManager userManager, IMeetingManager meetingManager, IWebHostEnvironment env,
+        ICloudStorageService cloudStorageService)
     {
         _userManager = userManager;
         _meetingManager = meetingManager;
+        _env = env;
+        _cloudStorageService = cloudStorageService;
     }
 
     [HttpPost("Vote")]
@@ -50,7 +58,7 @@ public class PanelPagesController : ControllerBase
             return StatusCode(500, "Je hebt al gestemd op deze aanbeveling.");
         }
     }
-    
+  /*  
     [Authorize(Roles = "organization")]
     [HttpPost("Upload")]
     public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
@@ -86,7 +94,60 @@ public class PanelPagesController : ControllerBase
         _meetingManager.UpdateMeeting(meeting);
         return Ok();
     }
-    
+    */
+  [Authorize(Roles = "organization")]
+  [HttpPost("Upload")]
+  public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
+  {
+      Meeting meeting = _meetingManager.GetMeeting(meetingId);
+      if (meeting.Files == null)
+          meeting.Files = new List<File>();
+
+      foreach (var file in files)
+      {
+          if (file.Length > 0)
+          {
+              var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+              var contentType = file.ContentType;
+              string fileUrl;
+
+              var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
+              if (isDevelopment)
+              {
+                  // Lokale opslag
+                  var folder = "uploads/reports";
+                  var uploadDir = Path.Combine(_env.WebRootPath, folder);
+                  if (!Directory.Exists(uploadDir))
+                      Directory.CreateDirectory(uploadDir);
+
+                  var filePath = Path.Combine(uploadDir, fileName);
+                  using var stream = new FileStream(filePath, FileMode.Create);
+                  await file.CopyToAsync(stream);
+                  fileUrl = $"/{folder}/{fileName}";
+              }
+              else
+              {
+                  // Google Cloud Storage
+                  using var memoryStream = new MemoryStream();
+                  await file.CopyToAsync(memoryStream);
+                  memoryStream.Position = 0;
+                  var objectKey = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
+                  fileUrl = _cloudStorageService.GetFileUrl(objectKey);
+              }
+
+              var uploadedFile = new File
+              {
+                  Name = file.FileName,
+                  Path = fileUrl
+              };
+              meeting.Files.Add(uploadedFile);
+          }
+      }
+
+      _meetingManager.UpdateMeeting(meeting);
+      return Ok();
+  }
+
     [Authorize (Roles = "organization")]
     [HttpPost("Summarize")]
     public async Task<IActionResult> Summarize(long meetingId)

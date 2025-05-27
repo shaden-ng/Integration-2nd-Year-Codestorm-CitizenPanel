@@ -16,15 +16,24 @@ public class CloudStorageService : ICloudStorageService
 
         _bucketName = configuration["GoogleCloud:Storage:BucketName"];
 
-        try
+        var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+
+        if (env != "Development")
         {
-            _storageClient = StorageClient.Create(); // ✅ gebruikt GOOGLE_APPLICATION_CREDENTIALS
-            _logger.LogInformation("✔️ StorageClient succesvol geïnitialiseerd via GOOGLE_APPLICATION_CREDENTIALS");
+            try
+            {
+                _storageClient = StorageClient.Create(); // alleen in productie!
+                _logger.LogInformation("✔️ StorageClient succesvol geïnitialiseerd");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Fout bij initialisatie van Google Cloud Storage client");
+                throw; // in productie moet dit falen
+            }
         }
-        catch (Exception ex)
+        else
         {
-            _logger.LogError(ex, "❌ Fout bij initialisatie van Google Cloud Storage client");
-            throw;
+            _logger.LogWarning("⚠️ CloudStorageService: StorageClient niet geïnitialiseerd in Development");
         }
     }
 
@@ -33,7 +42,10 @@ public class CloudStorageService : ICloudStorageService
         try
         {
             var key = $"{Guid.NewGuid()}_{fileName}";
-            await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream);
+            await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream,   new UploadObjectOptions
+            {
+                PredefinedAcl = PredefinedObjectAcl.PublicRead // 👈 dit maakt het object automatisch publiek
+            });
             return key;
         }
         catch (Exception ex)
