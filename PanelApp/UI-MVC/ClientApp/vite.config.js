@@ -28,8 +28,7 @@ export default defineConfig({
                 home: resolve(__dirname, 'src/ts/home/previewImage.ts'),
                 timeline: resolve(__dirname, 'src/ts/timeline/timelineWithSteps/timelineWithSteps.ts'),
                 myPanel: resolve(__dirname, 'src/ts/myPanel/panel/myPanel.ts'),
-                summary: resolve(__dirname, 'src/ts/meeting/summary.ts'),
-                upload: resolve(__dirname,'src/ts/meeting/upload.ts'),
+                uploadAndSummary: resolve(__dirname, 'src/ts/meeting/uploadAndSummary.ts'),
                 startCountdown: resolve(__dirname, 'src/ts/recommendation/recommendationTimer/firstCountdown.ts'),
                 addPanelPageContent: resolve(__dirname, 'src/ts/panelpage/panelPageContents/addPanelPageContent.ts'),
                 editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/panelPageContents/editPanelPageContent.ts'),
@@ -54,7 +53,7 @@ export default defineConfig({
     css: {
         preprocessorOptions: {
             scss: {
-
+                // scss options if needed
             }
         }
     },
