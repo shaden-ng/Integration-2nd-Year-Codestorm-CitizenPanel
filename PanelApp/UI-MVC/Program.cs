@@ -28,7 +28,6 @@ using PanelApp.DAL.QuizRepository;
 using Microsoft.Extensions.FileProviders;
 using PanelApp.BL.EmailManager;
 using PanelApp.BL.HomePageManager;
-using PanelApp.BL.LotteryManager;
 using PanelApp.DAL.ProcessPhaseTypeRepository;
 using PanelApp.DAL.AmbitionLevelRepository;
 using PanelApp.BL.AmbitionLevelManager;
