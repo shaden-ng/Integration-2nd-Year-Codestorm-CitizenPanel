@@ -172,9 +172,9 @@ public class PanelManager: IPanelManager
         return _repository.ReadUnknownCharacteristicsByPanel(panelId);
     }
 
-    public Panel GetPanelWithReserveesAndMembers(long panelId)
+    public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId)
     {
-        return _repository.ReadPanelWithReserveesAndMembers(panelId);
+        return _repository.ReadPanelWithReserveesAndMembersWithCharacteristics(panelId);
     }
 
 }

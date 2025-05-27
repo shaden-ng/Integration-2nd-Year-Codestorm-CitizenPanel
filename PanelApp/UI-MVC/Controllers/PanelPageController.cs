@@ -877,7 +877,7 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult GetCandidatePartial(long panelId)
     {
-        var panel = _panelManager.GetPanelWithReserveesAndMembers(panelId);
+        var panel = _panelManager.GetPanelWithReserveesAndMembersWithCharacteristics(panelId);
         if (!panel.MembersList.IsNullOrEmpty())
         {
             var memberCandidates = new List<Candidate>();

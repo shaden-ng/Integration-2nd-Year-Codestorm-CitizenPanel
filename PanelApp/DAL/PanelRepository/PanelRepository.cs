@@ -205,10 +205,11 @@ public class PanelRepository: IPanelRepository
             .SelectMany(c => c.CitizenCharacteristic);
     }
 
-    public Panel ReadPanelWithReserveesAndMembers(long panelId)
+    public Panel ReadPanelWithReserveesAndMembersWithCharacteristics(long panelId)
     {
         return _context.Panels
             .Include(p => p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
             .Include(p => p.MembersList)
             .Single(p => p.Id == panelId);
     }
