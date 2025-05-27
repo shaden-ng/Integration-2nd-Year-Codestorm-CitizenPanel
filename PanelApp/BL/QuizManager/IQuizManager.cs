@@ -7,7 +7,7 @@ public interface
 {
     // Question management
     IEnumerable<Question> GetAllQuestions();
-    Question GetQuestionById(long questionId);
+    Question GetQuestion(long questionId);
     Question CreateQuestion(Question question);
     void UpdateQuestion(Question question);
     void DeleteQuestion(long questionId);
