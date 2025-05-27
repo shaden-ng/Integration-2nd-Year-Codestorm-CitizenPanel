@@ -63,6 +63,7 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
+    [Authorize(Roles="organization,admin")]
     [HttpGet]
     public IActionResult PanelMembers(long panelId)
     {
@@ -874,6 +875,7 @@ public class PanelPageController : Controller
         return RedirectToAction("Index", new { panelId = panelPageId });
     }
 
+    [Authorize(Roles="organization,admin")]
     [HttpGet]
     public IActionResult GetCandidatePartial(long panelId)
     {

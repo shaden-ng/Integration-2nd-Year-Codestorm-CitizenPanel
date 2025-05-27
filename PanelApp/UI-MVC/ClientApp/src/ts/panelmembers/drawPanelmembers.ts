@@ -22,6 +22,11 @@ export function initDrawing() {
                 
                 if (response.ok){
                     console.log("Panel members drawn successfully");
+                    const partialContainer = document.getElementById("partialContainer");
+                    const status = document.createElement("input");
+                    status.id="drawingStatus"
+                    status.setAttribute("hidden","hidden");
+                    partialContainer.appendChild(status);
                     await reloadPartial(panelId);
                 }
                 else{
@@ -38,11 +43,16 @@ export function initDrawing() {
 async function reloadPartial(panelId){
     const partialContainer = document.getElementById("partialContainer");
     const partial = await fetch(`/PanelPage/GetCandidatePartial?panelId=${encodeURIComponent(panelId)}`)
+    const status = document.getElementById("drawingStatus");
     partialContainer.innerHTML = await partial.text();
     
     const h2 = document.createElement("h2");
     h2.setAttribute("class","mb-4 mt-5");
-    h2.innerText="Panelleden Informatie";
+    if (status){
+        h2.innerText = "Panellid Informatie";
+        partialContainer.appendChild(status);
+    } 
+    else h2.innerText = "Kandidaat Informatie";
     partialContainer.insertBefore(h2,partialContainer.firstChild);
 }
 

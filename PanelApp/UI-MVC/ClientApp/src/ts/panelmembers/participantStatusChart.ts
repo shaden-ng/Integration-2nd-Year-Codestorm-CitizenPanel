@@ -45,7 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-    checkStatus(data,required)
+    if (required[0] != null){
+        checkStatus(data,required)
+    }
     
     new Chart(ctx, {
         type: 'bar',
