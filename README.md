@@ -30,7 +30,7 @@
 ### 🧰 Interactieve Elementen
 
 * **Quizzen:** Test kennis/mening. Quizbeheer voor admins. Resultaten koppelen aan ambitieniveaus.
-* **Enquêtes (Surveys):** Integratie met Google Forms voor feedback/data-verzameling.
+* **Enquêtes (Surveys):** Integratie met Google Forms voor het verzamelen van feedback en data. Om hiervan gebruik te maken, moet de applicatie gedeployed zijn en moet de meest recente versie van het service-account worden gebruikt.
 
 ### 🌐 Technologische Integraties
 
@@ -121,14 +121,17 @@ dotnet run
 
 ## 📂 Projectstructuur
 
-* `PanelApp.sln` — Visual Studio Solution
+* `PanelApp.sln` — Rider Solution
 * `BL/` — Business Logic (services, managers)
-* `DAL/` — Data Access Layer (EF, seeders)
+* `DAL/` — Data Access Layer (Repositories, EF en seeders)
 * `Domain/` — Domeinmodellen
 * `UI-MVC/` — Webapplicatie
 
     * `Controllers/Api/` — API controllers
     * `wwwroot/` — CSS, JS, afbeeldingen
+    * `clientApp/` — TS client-side code en vite configuratie
+    * `Views/` — Razor views
+    * `Models/` — ViewModels en DTO's
 * `Tests/` — Unit tests (indien aanwezig)
 
 ---

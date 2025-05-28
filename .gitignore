@@ -4,6 +4,10 @@ wwwroot/dist/
 wwwroot/images/archive/.*
 wwwroot/images/homePage/.*
 
+# Bestanden met gevoelige informatie
+.env
+service-account.json
+
 # test
 
 *.db

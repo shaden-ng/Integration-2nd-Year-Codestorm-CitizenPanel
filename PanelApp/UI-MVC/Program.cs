@@ -101,7 +101,9 @@ builder.Services.AddOptions();
 builder.Services.AddHttpClient<ResendClient>();
 builder.Services.Configure<ResendClientOptions>( o =>
 {
-    o.ApiToken = "re_iUb441fW_37JQAMwiT3AB4BoKQQj7KptR";
+    o.ApiToken = Environment.GetEnvironmentVariable("RESEND_API_KEY") 
+                 ?? throw new InvalidOperationException("Resend API key not found.");
+    //o.ApiToken = "re_iUb441fW_37JQAMwiT3AB4BoKQQj7KptR";
 } );
 builder.Services.AddTransient<IResend, ResendClient>();
 
