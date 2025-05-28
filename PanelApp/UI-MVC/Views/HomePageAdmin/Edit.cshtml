@@ -9,7 +9,6 @@
         <div class="col-12">
             <h1 class="mb-4">Bewerk Homepage Content</h1>
 
-            @* Meldingen *@
             @if (TempData["SuccessMessage"] != null)
             {
                 <div class="alert alert-success mb-4">
@@ -47,7 +46,6 @@
                         <h3 class="card-title mb-0">@firstItem.SectionTitle</h3>
                     </div>
                     <div class="card-body">
-                        <!-- Regular content editing -->
                         <form asp-action="Edit" method="post">
                             <input type="hidden" name="SectionKey" value="@firstItem.SectionKey" />
 
@@ -68,7 +66,6 @@
                             </div>
                         </form>
 
-                        <!-- Carousel slides -->
                         <h4 class="mb-3 mt-4">Afbeeldingen Beheer</h4>
                         <div class="alert alert-info mb-3">
                             <i class="bi bi-info-circle me-2"></i> Beheer hier alle afbeeldingen voor de homepage, inclusief de welkomafbeelding en carousel. Aanbevolen formaat: 1920x600 pixels.
@@ -127,7 +124,6 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-lg-8">
-                                <!-- Text Content Form -->
                                 <form asp-action="Edit" method="post">
                                     <input type="hidden" name="SectionKey" value="@item.SectionKey" />
 

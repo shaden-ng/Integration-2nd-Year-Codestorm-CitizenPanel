@@ -251,8 +251,7 @@
                                 </a>
 
                                 <form asp-controller="PanelPage" asp-action="DeleteProgressPost" asp-route-id="@post.Id" method="post">
-                                    <button type="submit" class="btn btn-danger btn-sm"
-                                            onclick="return confirm('Weet je zeker dat je dit bericht wilt verwijderen?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">
                                         <i class="bi bi-trash"></i> Verwijderen
                                     </button>
                                 </form>
@@ -460,8 +459,7 @@
                                                             <i class="bi bi-pencil-square"></i>
                                                         </a>
                                                         <a href="@Url.Action("DeletePost", "PanelPage", new { postId = post.Id, panelPageId = Model.Id })"
-                                                           class="btn btn-sm btn-outline-danger rounded-pill" style="font-size: 0.75rem;"
-                                                           onclick="return confirm('Weet je zeker dat je deze post wilt verwijderen?')">
+                                                           class="btn btn-sm btn-outline-danger rounded-pill">
                                                             <i class="bi bi-trash"></i>
                                                         </a>
                                                     </div>

@@ -47,8 +47,7 @@ public class PanelPageController : Controller
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
-        
-        // Get surveys for this panel
+
         var surveys = _surveyManager.GetSurveysByPanelId(panelId);
         ViewBag.Surveys = surveys;
         

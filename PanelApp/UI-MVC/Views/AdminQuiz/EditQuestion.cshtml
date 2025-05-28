@@ -16,7 +16,7 @@
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
                         <input type="hidden" asp-for="Id"/>
-                        @* @await Html.PartialAsync("_QuestionForm", Model) *@
+                        
                         <partial name="_QuestionForm" model="Model" />
                         
                         <div id="answerOptionsContainer"></div>
