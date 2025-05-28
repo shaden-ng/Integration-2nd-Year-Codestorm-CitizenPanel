@@ -178,6 +178,14 @@ public class PanelRepository: IPanelRepository
             .Include(p => p.ReserveesList)
             .Single(panel => panel.Id == id);
     }
+    public Panel ReadPanelWithReserveesAndCriteria(long id)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .Single(panel => panel.Id == id);
+    }
 
     public IEnumerable<Candidate> ReadPanelReservees(long id)
     {
@@ -203,4 +211,14 @@ public class PanelRepository: IPanelRepository
             .Where(c => c.AskCandidate == false)
             .SelectMany(c => c.CitizenCharacteristic);
     }
+
+    public Panel ReadPanelWithReserveesAndMembersWithCharacteristics(long panelId)
+    {
+        return _context.Panels
+            .Include(p => p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
+            .Include(p => p.Members)
+            .Single(p => p.Id == panelId);
+    }
+
 }

@@ -34,7 +34,8 @@ export default defineConfig({
                 editPanelPageContent: resolve(__dirname, 'src/ts/panelpage/panelPageContents/editPanelPageContent.ts'),
                 progressChart: resolve(__dirname, 'src/ts/recommendationChart/chart/progressChart.ts'),
                 adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule/policyResourceRule.ts'),
-                panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmember/drawPanelmembers.ts')
+                panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmembers.ts'),
+                participantStatus: resolve(__dirname,'src/ts/panelmembers/participantStatusChart.ts')
             },
             output: {
                 entryFileNames: '[name].entry.js',

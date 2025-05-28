@@ -241,17 +241,22 @@ public class MeetingManager : IMeetingManager
 
         var body = new
         {
-            model = "gpt-4o-mini",
+            model = "gpt-4.1-nano",
             messages = new[]
             {
                 new { role = "system", content = "U bent een nuttige assistent." },
-                new { role = "user", content = $"Som de inhoud van de volgende rapporten samen in één overzichtelijke samenvatting: \n\n{textToSummarize}" }
+                new { role = "user", content = $"Som de inhoud van de volgende rapporten kort samen in één overzichtelijke samenvatting.: \n\n{textToSummarize}" }
             }
         };
         var json = JsonSerializer.Serialize(body);
         var contentPayload = new StringContent(json, Encoding.UTF8, "application/json");
         var response = await (client.PostAsync("https://api.openai.com/v1/chat/completions", contentPayload));
         var result = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception($"OpenAI API Error: {response.StatusCode} - {result}");
+        }
         using var doc = JsonDocument.Parse(result);
         var message = doc.RootElement
             .GetProperty("choices")[0]

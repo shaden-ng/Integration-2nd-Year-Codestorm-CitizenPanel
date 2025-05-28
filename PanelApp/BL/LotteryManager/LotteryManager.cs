@@ -98,7 +98,7 @@ public class LotteryManager : ILotteryManager
     {
         var groups = new List<(Dictionary<string,string>,double)>();
         var criteria = panel.PanelCriteria;
-        var totalToSelect = panel.MembersAmount;
+        var totalToSelect = panel.Size;
         foreach (var criterium in criteria.Criterias)
         {
             foreach (var characteristic in criterium.CitizenCharacteristic)
