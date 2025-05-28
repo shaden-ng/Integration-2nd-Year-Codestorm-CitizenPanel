@@ -129,9 +129,9 @@ dotnet run
 
     * `Controllers/Api/` — API controllers
     * `wwwroot/` — CSS, JS, afbeeldingen
+    * `clientApp/` — TS client-side code en vite configuratie
     * `Views/` — Razor views
     * `Models/` — ViewModels en DTO's
-    * `clientApp/` — TS client-side code en vite configuratie
 * `Tests/` — Unit tests (indien aanwezig)
 
 ---
