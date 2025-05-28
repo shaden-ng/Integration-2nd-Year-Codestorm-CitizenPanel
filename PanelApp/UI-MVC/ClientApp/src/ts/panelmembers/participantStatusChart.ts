@@ -103,8 +103,8 @@ interface Criteria{
 
 function checkStatus(reservees:number[],required:number[]){
     const allMatch = reservees.every((value, index) => value >= required[index]);
-    
-    if (allMatch){
+    const status = document.getElementById("drawingStatus");
+    if (allMatch && !status){
         const buttonContainer = document.getElementById("buttonContainer");
         if (buttonContainer){
             const modelId = document.getElementById("modelId").getAttribute("value");

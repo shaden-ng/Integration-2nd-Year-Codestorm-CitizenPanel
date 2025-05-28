@@ -27,6 +27,7 @@ export function initDrawing() {
                     status.id="drawingStatus"
                     status.setAttribute("hidden","hidden");
                     partialContainer.appendChild(status);
+                    button.remove(); 
                     await reloadPartial(panelId);
                 }
                 else{
