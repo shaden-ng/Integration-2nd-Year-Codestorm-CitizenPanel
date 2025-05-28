@@ -10,34 +10,14 @@ public class CriteriaManager : ICriteriaManager
 {
     private readonly ICriteriaRepository _criteriaRepository;
     private readonly IUserManager _userManager;
+    private readonly ILotteryManager _lotteryManager;
 
-    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager)
+    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager, ILotteryManager lotteryManager)
     {
         _criteriaRepository = criteriaRepository;
         _userManager = userManager;
+        _lotteryManager = lotteryManager;
     }
-
-    // public ICollection<PanelCriteria> AddPanelCriteria(ICollection<Criteria> criterias, bool crossed/*, int target*/)
-    // {
-    //     List<PanelCriteria> panelCriteria = new List<PanelCriteria>();
-    //
-    //     foreach (var criteria in criterias)
-    //     {
-    //         PanelCriteria panelCrit = new PanelCriteria
-    //         {
-    //             Criterias = criterias,
-    //             Crossed = crossed,
-    //             // Target = target,
-    //             // CurrentAmount = 0
-    //         };
-    //     
-    //         //TODO validation
-    //         _criteriaRepository.CreatePanelCriteria(panelCriteria);
-    //     }
-    //     
-    //     return panelCriteria;
-    // }
-
 
     public PanelCriteria AddPanelCriteria(List<Criteria> criterias)
     {

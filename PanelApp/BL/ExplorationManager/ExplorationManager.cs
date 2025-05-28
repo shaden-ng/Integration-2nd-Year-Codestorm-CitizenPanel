@@ -74,11 +74,6 @@ namespace PanelApp.BL.ExplorationManager
 
         public List<PolicySuggestion> EvaluateUserAnswers(long quizId, List<UserAnswersInput> userAnswers)
         {
-            _logger.LogInformation($"Evaluating user answers for quiz ID: {quizId}");
-            foreach (var answer in userAnswers)
-            {
-                _logger.LogInformation($"Question ID: {answer.QuestionId}, Answer Value: {answer.AnswerValue}");
-            }
             var suggestions = new List<PolicySuggestion>();
             var quiz = _quizManager.GetQuiz(quizId); 
 

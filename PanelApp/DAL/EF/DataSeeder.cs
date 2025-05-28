@@ -1291,7 +1291,6 @@ public class DataSeeder
                     Email = "said.khalaf@student.kdg.be",
                     DateOfBirth = DateTime.SpecifyKind(new DateTime(1990, 1, 15), DateTimeKind.Utc),
                     Name = new FullName { FirstName = "Said", LastName = "Khalaf" },
-                    Gender = Gender.MALE,
                     Municipality = "Antwerpen",
                     Username = "said.khalaf",
                     Password = "Password123",
@@ -1307,7 +1306,6 @@ public class DataSeeder
                     {
                         FirstName = "Ka", LastName = "Leung"
                     },
-                    Gender = Gender.MALE,
                     Municipality = "Gent",
                     SecurityCode = "SEC456",
                     Username = "ka.leung",
@@ -1323,7 +1321,6 @@ public class DataSeeder
                     {
                         FirstName = "Anass", LastName = "Elhamdaoui"
                     },
-                    Gender = Gender.MALE,
                     Municipality = "Brussel",
                     SecurityCode = "SEC789",
                     Username = "anass.elhamdaoui",
@@ -1339,7 +1336,6 @@ public class DataSeeder
                     {
                         FirstName = "Mark", LastName = "Ng"
                     },
-                    Gender = Gender.MALE,
                     Municipality = "Brussel",
                     SecurityCode = "SEC789",
                     Username = "mark.ng",
@@ -1355,7 +1351,6 @@ public class DataSeeder
                     {
                         FirstName = "Jori", LastName = "Roos"
                     },
-                    Gender = Gender.ANONYMOUS,
                     Municipality = "Brussel",
                     SecurityCode = "SEC789",
                     Username = "jori.roos",
