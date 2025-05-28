@@ -6,7 +6,12 @@ namespace PanelApp.BL.InvitationManager;
 
 public interface ICriteriaManager
 {
-    public PanelCriteria AddPanelCriteria(List<Criteria> criterias, bool crossed);
+    public PanelCriteria AddPanelCriteria(List<Criteria> criterias);
     public IEnumerable<CitizenCharacteristic> GetKnownCharacterics(long candidateId);
     public Candidate ChangeCandidateCriteria(long candidateId, List<CitizenCharacteristic> unknownCharacteristics);
+    public void AddCharacteristicToCriteria(Criteria criteria, string key, string value);
+    public IEnumerable<Criteria> CrossCriteriaCharacteristics(List<Criteria> criterias);
+
+
+
 }
