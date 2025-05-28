@@ -2,14 +2,13 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
-using System.Runtime.InteropServices.JavaScript;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
 using PanelApp.DAL.MeetingRepository;
-using PanelApp.DAL.UserRepository;
+
 using PanelApp.DAL.PanelRepository;
 using File = PanelApp.BL.Domain.Meeting.File;
 
@@ -45,7 +44,7 @@ public class MeetingManager : IMeetingManager
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, double? majorityThresholdPercentage, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -56,8 +55,7 @@ public class MeetingManager : IMeetingManager
             PanelPage = panelPage,
             SelectedVoteOptionType = selectedVoteOptionType,
             Period = period,
-            IsPublic = isPublic,
-            MajorityThresholdPercentage = majorityThresholdPercentage
+            IsPublic = isPublic
         };
  
         var errors = new List<ValidationResult>();
@@ -77,14 +75,13 @@ public class MeetingManager : IMeetingManager
         return recommendation;
     }
     
-    public void DeleteRecommendation(long id)
+    public void RemoveRecommendation(long id)
     {
         var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
         _meetingRepository.DeleteRecommendation(recommendation);
     }
 
-    public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
-        double? majorityThresholdPercentage, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
     {
         var recommendation = _meetingRepository.ReadRecommendation(id);
 
@@ -96,7 +93,6 @@ public class MeetingManager : IMeetingManager
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;
         recommendation.Explanation = explanation;
-        recommendation.MajorityThresholdPercentage = majorityThresholdPercentage;
 
         var errors = new List<ValidationResult>();
         bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);
@@ -213,7 +209,7 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadRecommendationByPanelAndPanelPage(id);
     }
     
-    public void DeleteVoteOption(long id)
+    public void RemoveVoteOption(long id)
     {
         var voteOption = _meetingRepository.ReadVoteOptionWithVotes(id);
         if (voteOption != null)
@@ -389,7 +385,7 @@ public class MeetingManager : IMeetingManager
         return file;
     }
 
-    public void DeleteStep(long stepId)
+    public void RemoveStep(long stepId)
     {
         var step = _meetingRepository.ReadStepWithRecommendations(stepId);
         _meetingRepository.DeleteStep(step);

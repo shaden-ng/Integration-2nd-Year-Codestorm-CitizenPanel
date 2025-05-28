@@ -12,7 +12,7 @@ public interface IPanelRepository
      * Managing panels
      */
     public Panel UpdatePanel(Panel panel);
-    void DeletePanel(long panelId);
+    public void DeletePanel(Panel panel);
     public void CreatePanel(Panel panel);
     public Panel ReadPanelWithPanelManager(long panelId);
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage();
@@ -21,6 +21,7 @@ public interface IPanelRepository
     public Panel ReadPanel(long panelId);
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
+    public Panel ReadPanelsWithDetails(long panelId);
 
     /*
      * Users

@@ -77,7 +77,15 @@ public class PanelController: Controller
 
         return RedirectToAction("OngoingPanels");
     }
-
+    
+    [Authorize(Roles = "organization, admin")]
+    [HttpPost]
+    public IActionResult DeletePanel(long id)
+    {
+        _panelManager.RemovePanel(id); 
+        return RedirectToAction("OngoingPanels");
+    }
+    
     [HttpGet]
     public IActionResult AboutPanels()
     {
@@ -100,6 +108,7 @@ public class PanelController: Controller
     {
         return View();
     }
+    
     private string ProcessLogoUpload(IFormFile logoFile, string existingLogoPath)
     {
         if (logoFile == null)

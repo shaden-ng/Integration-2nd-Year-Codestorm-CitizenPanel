@@ -1,5 +1,5 @@
 import { formatCountdown } from '../utils/recommendationUtils';
-import { CountdownManager } from "./manager";
+import { CountdownManager } from "./recommendationManager";
 
 export function setupStartCountdown(element: HTMLElement): void {
     const badge = element.querySelector('.countdown-start-badge') as HTMLElement & { dataset: { startdate: string } };

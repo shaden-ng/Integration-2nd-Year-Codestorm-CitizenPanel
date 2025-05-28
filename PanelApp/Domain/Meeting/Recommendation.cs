@@ -23,8 +23,7 @@ public class Recommendation
     public bool IsPublic { get; set; }
     public bool IsExecuted { get; set; }
     public string Explanation { get; set; }
-    public double? MajorityThresholdPercentage { get; set; }
-
+    
     public bool IsActive()
     {
         var now = DateTime.Now;

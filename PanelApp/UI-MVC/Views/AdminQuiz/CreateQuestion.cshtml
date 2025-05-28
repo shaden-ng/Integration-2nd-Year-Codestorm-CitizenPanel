@@ -16,7 +16,9 @@
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
                         <input type="hidden" asp-for="QuizId" />
 
-                        @await Html.PartialAsync("_QuestionForm", Model)
+                        @* @await Html.PartialAsync("_QuestionForm", Model) *@
+
+                        <partial name="_QuestionForm" model="Model" />
 
                         <div class="d-flex justify-content-between">
                             <a asp-action="Index" class="btn btn-outline-secondary">
@@ -34,6 +36,7 @@
 </div>
 
 @section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <partial name="_ValidationScriptsPartial" />
+    @* @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } *@
     <script type="module" src="~/dist/question.entry.js"></script>
 }

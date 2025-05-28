@@ -118,15 +118,11 @@ public class PanelPageController : Controller
     [HttpPost]
     public IActionResult AddRecommendation(NewRecommendationViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            return View(model);
-        }
+        if (!ModelState.IsValid) return View(model);
 
         try
         {
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
-        
             foreach (var rec in model.Recommendations)
             {
                 var period = new Period
@@ -135,9 +131,12 @@ public class PanelPageController : Controller
                     EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
                 };
 
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, rec.MajorityThresholdPercentage, 
-                    new List<VoteOption>(), panelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
-                
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, new List<VoteOption>(), panelPage,
+                    rec.SelectedVoteOptionType,
+                    period,
+                    rec.IsPublic
+                );
+
                 _meetingManager.AddVoteOption(recommendation.Id);
             }
 
@@ -160,7 +159,7 @@ public class PanelPageController : Controller
     {
         try
         {
-            _meetingManager.DeleteRecommendation(id);
+            _meetingManager.RemoveRecommendation(id);
             return Ok();
         }
         catch (Exception ex)
@@ -183,7 +182,6 @@ public class PanelPageController : Controller
         var model = new RecommendationViewModel
         {
             Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
-            MajorityThresholdPercentage = recommendation.MajorityThresholdPercentage, 
             IsPublic = recommendation.IsPublic, IsExecuted = recommendation.IsExecuted, Explanation = recommendation.Explanation,
             Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
         };
@@ -210,7 +208,7 @@ public class PanelPageController : Controller
 
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
 
-            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, model.Status, model.MajorityThresholdPercentage,
+            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, model.Status,
                 panelPage, model.Period, model.IsPublic, model.IsExecuted, model.Explanation
             );
 
@@ -516,7 +514,7 @@ public class PanelPageController : Controller
             var ids = deletedStepIds.Split(',').Select(long.Parse).ToList();
             foreach (var id in ids)
             {
-                _meetingManager.DeleteStep(id);
+                _meetingManager.RemoveStep(id);
             }
         }
 
@@ -526,7 +524,7 @@ public class PanelPageController : Controller
             Title = s.Title,
             Description = s.Description,
             Period = s.Period,
-            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList()
+            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList() ?? new List<Recommendation>()
         }).ToList();
 
         _meetingManager.UpdateTimeline(model.Id, model.Title, updatedSteps);

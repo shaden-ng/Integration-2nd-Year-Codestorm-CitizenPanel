@@ -44,10 +44,12 @@
                 {
                     <tr>
                         <td>
-                            @Html.DisplayFor(modelItem => item.Name)
+                            @* @Html.DisplayFor(modelItem => item.Name) *@
+                            @item.Name
                         </td>
                         <td>
-                            @Html.DisplayFor(modelItem => item.Description)
+                            @* @Html.DisplayFor(modelItem => item.Description) *@
+                            @item.Description
                         </td>
                         <td>
                             <a asp-controller="AdminPolicyResourceRule" asp-action="Index" asp-route-policyResourceId="@item.Id" class="btn btn-outline-info btn-sm">

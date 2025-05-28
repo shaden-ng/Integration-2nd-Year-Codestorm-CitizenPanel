@@ -1,7 +1,9 @@
+@use "../base/variables" as vars;
+
 .timeline {
   position: relative;
   padding-left: 2.5rem;
-  border-left: 4px solid #0d6efd;
+  border-left: 4px solid vars.$color-primary-dark;
 }
 
 .timeline-item {
@@ -14,13 +16,13 @@
 .timeline-marker {
   width: 1.2rem;
   height: 1.2rem;
-  background: #0d6efd;
+  background: vars.$color-primary-dark;
   border-radius: 50%;
   position: absolute;
   left: calc(-0.6rem - 2px);
   top: 0.7rem;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px #0d6efd;
+  box-shadow: 0 0 0 2px vars.$color-primary-dark;
   z-index: 1;
 }
 
