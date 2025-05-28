@@ -40,11 +40,12 @@ public interface IPanelManager
     //public Panel GetPanelWithPanelCriteria(long id);
 
     public IEnumerable<Meeting> GetPanelMeetings(long id);
-    public Panel GetPanelWithReservees(long id);
+    public Panel GetPanelWithReserveesAndCriteria(long id);
     public IEnumerable<Candidate> GetPanelReservees(long id);
     public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
 
     public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
 
+    public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId);
 }

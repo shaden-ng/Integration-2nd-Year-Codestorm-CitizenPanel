@@ -98,6 +98,15 @@
         </div>
     </div>
 
+<!-- TODO: Maak kleine sectie aan voor panelmembers te zien -->
+@if (User.IsInRole("organization")||User.IsInRole("admin"))
+{
+    <div class="card shadow-sm rounded-4 border-0 h-100 align-items-center">
+        <h3>Panelmembers</h3>
+        <a asp-controller="PanelPage" asp-action="PanelMembers" asp-route-panelId="@Model.Panel.Id" class="btn btn-primary rounded-pill">Aanmeldingstatus</a>
+    </div>
+}
+
     <div class="row g-4 mt-3">
         <div class="col-md-6">
             <div class="card shadow-sm rounded-4 border-0 h-100">
