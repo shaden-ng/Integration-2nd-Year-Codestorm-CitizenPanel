@@ -1,10 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
-using PanelApp.BL.Domain.Suggestion;
 using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.User.Role;
-using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.BL.Domain.CitizenPanel;
 
@@ -27,7 +24,6 @@ public class Panel
     public int MembersAmount { get; set; } = 0;
     public ICollection<Candidate> ReserveesList { get; set; }
     public ICollection<PanelMember> Members { get; set; }
-    public LotteryCategory LotteryCategory { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
