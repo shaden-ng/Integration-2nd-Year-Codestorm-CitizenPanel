@@ -121,14 +121,17 @@ dotnet run
 
 ## 📂 Projectstructuur
 
-* `PanelApp.sln` — Visual Studio Solution
+* `PanelApp.sln` — Rider Solution
 * `BL/` — Business Logic (services, managers)
-* `DAL/` — Data Access Layer (EF, seeders)
+* `DAL/` — Data Access Layer (Repositories, EF en seeders)
 * `Domain/` — Domeinmodellen
 * `UI-MVC/` — Webapplicatie
 
     * `Controllers/Api/` — API controllers
     * `wwwroot/` — CSS, JS, afbeeldingen
+    * `Views/` — Razor views
+    * `Models/` — ViewModels en DTO's
+    * `clientApp/` — TS client-side code en vite configuratie
 * `Tests/` — Unit tests (indien aanwezig)
 
 ---
