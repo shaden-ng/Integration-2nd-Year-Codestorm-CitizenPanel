@@ -38,7 +38,7 @@ using PanelApp.BL.SurveyManager;
 using PanelApp.DAL.SurveyRepository;
 
 Env.Load();
-/*
+
 var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
 
 var builder = WebApplication.CreateBuilder(args);
@@ -67,24 +67,8 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
     
 }  
-*/
 
-var builder = WebApplication.CreateBuilder(args);
 
- //Haal de connection string op uit de environment variable
-             var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
-                                     ?? throw new InvalidOperationException("Environment variable 'DATABASE_URL' not found.");
-      if (!string.IsNullOrEmpty(connectionString))
-            {
-//Configureer de database met PostgreSQL
-               builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
-            {
-                     dbContextOptionsBuilder.UseNpgsql(connectionString); // Gebruik PostgreSQL in plaats van SQLite
-              });
-              var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
-
-            }
-   
 /*
  if(!string.IsNullOrEmpty(connectionString))
  {
@@ -152,7 +136,7 @@ builder.Services.AddControllersWithViews()
     });
 builder.Services.AddControllersWithViews()
      .AddSessionStateTempDataProvider(); // Use session for TempData
-/*
+
 if (env == "Development")
 {
 
@@ -160,23 +144,23 @@ builder.Services.AddSession(); // Enable session
 }
 else
 {
-// // // // // // // Redis connection uit environment
+// Redis connection uit environment
 
     var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
                           ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
-// // // // // //
+
     var redis = ConnectionMultiplexer.Connect(redisConnection);
-// // // // // //
-// // // // // //
-// // // // // // // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
+
+
+ // 🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
     builder.Services.AddDataProtection()
         .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
         .SetApplicationName("BurgerPanelApp");
-// // // // // //
-// // // // // // // Redis cache gebruiken voor sessie-opslag
+
+ // Redis cache gebruiken voor sessie-opslag
     builder.Services.AddStackExchangeRedisCache(options => { options.Configuration = redisConnection; });
-// // // // //
-// // // // // // Sessies correct configureren met Redis
+
+// Sessies correct configureren met Redis
     builder.Services.AddSession(options =>
     {
         options.Cookie.Name = ".BurgerPanel.Session";
@@ -185,30 +169,7 @@ else
         options.Cookie.IsEssential = true;
     });
 }
-*/
 
-var redisConnection = Environment.GetEnvironmentVariable("REDIS_CONNECTION")
-                      ?? throw new InvalidOperationException("REDIS_CONNECTION not set");
-
-var redis = ConnectionMultiplexer.Connect(redisConnection);
-
-
- //🔐 Voeg deze regel toe om sessies consistent te houden op alle VM's
-builder.Services.AddDataProtection()
-    .PersistKeysToStackExchangeRedis(redis, "DataProtection-Keys")
-    .SetApplicationName("BurgerPanelApp");
-
- //Redis cache gebruiken voor sessie-opslag
-builder.Services.AddStackExchangeRedisCache(options => { options.Configuration = redisConnection; });
-
- //Sessies correct configureren met Redis
-builder.Services.AddSession(options =>
-{
-    options.Cookie.Name = ".BurgerPanel.Session";
-    options.IdleTimeout = TimeSpan.FromHours(1);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-}); 
 
 
 // Add the HTTP context accessor
@@ -258,22 +219,16 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var panelAppDbContext = scope.ServiceProvider.GetService<PanelAppDbContext>();
-    //panelAppDbContext.Database.EnsureDeleted();
-     //panelAppDbContext.Database.Migrate(); // toepassen van bestaande migraties
-
-   // bool isDbCreated = panelAppDbContext.Database.EnsureCreated(); // Code First-trigger
-   // if (isDbCreated)
-  //  {
- // if (panelAppDbContext.CreateDatabase(dropDatabase:true))
+   
  
- /*
+ 
  if (env == "Development")
  {
      // Alleen lokaal gebruiken — verwijder en hercreëer database
      panelAppDbContext.Database.EnsureDeleted();
      panelAppDbContext.Database.EnsureCreated();
  } else
- */
+ 
  {
      // In productie: NIET deleten, maar wel aanmaken als niet bestaat
      panelAppDbContext.Database.EnsureCreated();
@@ -313,7 +268,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-//if (env != "Development")
+if (env != "Development")
 {
     var client = StorageClient.Create(); // gebruikt automatisch GOOGLE_APPLICATION_CREDENTIALS
 }
