@@ -4,73 +4,44 @@ using Google.Cloud.Storage.V1;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.CloudStorageManager;
+
 public class CloudStorageService : ICloudStorageService
 {
-      private readonly StorageClient _storageClient;
+    private readonly StorageClient _storageClient;
     private readonly string _bucketName;
-    private readonly ILogger<CloudStorageService> _logger;
 
-    public CloudStorageService(IConfiguration configuration, ILogger<CloudStorageService> logger)
+    public CloudStorageService(IConfiguration configuration)
     {
-        _logger = logger;
-
         _bucketName = configuration["GoogleCloud:Storage:BucketName"];
-
-        try
-        {
-            _storageClient = StorageClient.Create(); // ✅ gebruikt GOOGLE_APPLICATION_CREDENTIALS
-            _logger.LogInformation("✔️ StorageClient succesvol geïnitialiseerd via GOOGLE_APPLICATION_CREDENTIALS");
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "❌ Fout bij initialisatie van Google Cloud Storage client");
-            throw;
-        }
+        _storageClient = StorageClient.Create();
     }
 
     public async Task<string> UploadFileAsync(Stream fileStream, string fileName, string contentType)
     {
-        try
-        {
-            var key = $"{Guid.NewGuid()}_{fileName}";
-            await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream);
-            return key;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "❌ Upload mislukt");
-            throw new Exception($"Upload mislukt: {ex.Message}", ex);
-        }
+        var key = $"{Guid.NewGuid()}_{fileName}";
+        await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream);
+        return key;
     }
 
     public async Task<Stream> DownloadFileAsync(string key)
     {
-        try
-        {
-            var memoryStream = new MemoryStream();
-            await _storageClient.DownloadObjectAsync(_bucketName, key, memoryStream);
-            memoryStream.Position = 0;
-            return memoryStream;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "❌ Download mislukt");
-            throw new Exception($"Download mislukt: {ex.Message}", ex);
-        }
+        var memoryStream = new MemoryStream();
+        await _storageClient.DownloadObjectAsync(_bucketName, key, memoryStream);
+        memoryStream.Position = 0;
+        return memoryStream;
+    }
+
+    public string UploadFileToBucket(MemoryStream memoryStream, string filename, string contentType)
+    {
+        var storageObject = _storageClient.UploadObject(_bucketName, filename, contentType, memoryStream);
+        // TODO: IMPORTANT: store the url (MediaLink) somewhere ...
+        return storageObject.MediaLink;
     }
 
     public async Task<bool> DeleteFileAsync(string key)
     {
-        try
-        {
-            await _storageClient.DeleteObjectAsync(_bucketName, key);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "❌ Verwijderen mislukt");
-            throw new Exception($"Verwijderen mislukt: {ex.Message}", ex);
-        }
+        await _storageClient.DeleteObjectAsync(_bucketName, key);
+        return true;
     }
 
     public string GetFileUrl(string key)

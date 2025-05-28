@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User;
@@ -17,7 +18,7 @@ public class ParticipateController : Controller
     private readonly UserManager<IdentityUser> _identityUser;
     private readonly IInvitationManager _invitationManager;
     private readonly ICriteriaManager _criteriaManager;
-    
+
     public ParticipateController(IInvitationManager invitationManager, IPanelManager panelManager,
         IUserManager userManager, UserManager<IdentityUser> user, ICriteriaManager criteriaManager)
     {
@@ -35,12 +36,12 @@ public class ParticipateController : Controller
 
     public IActionResult AcceptedByUser(long panelId, long candidateId, string securityCode)
     {
-        ViewBag.Code = securityCode; 
+        ViewBag.Code = securityCode;
         ViewBag.PanelId = panelId;
 
         // var knownCharacteristics = _criteriaManager.GetKnownCharacterics(candidateId);
         var candidate = _userManager.GetCandidateWithCharacteristics(candidateId);
-        
+
         return View(candidate);
     }
 
@@ -59,8 +60,13 @@ public class ParticipateController : Controller
             var candidate = _userManager.GetCandidate(invitation.Candidate.Id);
 
             return RedirectToAction("AcceptedByUser",
-                new { panelId = invitation.Panel.Id, candidateId = invitation.Candidate.Id, securityCode = model.SecurityCode });
+                new
+                {
+                    panelId = invitation.Panel.Id, candidateId = invitation.Candidate.Id,
+                    securityCode = model.SecurityCode
+                });
         }
+
         return View("RejectedByUser");
     }
 
@@ -71,7 +77,7 @@ public class ParticipateController : Controller
         var formValues = Request.Form;
         // Extract unknown characteristics from the form
         var unknownCharacteristics = new List<CitizenCharacteristic>();
-        
+
         foreach (var key in formValues.Keys)
         {
             if (key.StartsWith("UnknownCharacteristics["))
@@ -90,51 +96,61 @@ public class ParticipateController : Controller
                 }
             }
         }
-        
+
         _userManager.UpdateCandidate(candidate, securityCode);
         _criteriaManager.ChangeCandidateCriteria(candidate.Id, unknownCharacteristics);
 
         return View("ConfirmParticipation", candidate);
     }
 
-    //TODO verkorten volgens lars commentaar
     [HttpPost("SecurityCheck")]
     public IActionResult VerifySecurityCode(string securityCode)
     {
         if (string.IsNullOrWhiteSpace(securityCode))
-            return Error("Please enter a security code.");
-
+        {
+            ModelState.AddModelError("", "Voer een geldige beveiligingscode in.");
+            return View("SecurityCheck", new SecurityCheckViewModel { SecurityCode = securityCode });
+        }
+        
         var invitation = _invitationManager.GetInvitationWithCandidateAndPanelBySecurityCode(securityCode);
-        if (invitation == null || !_invitationManager.VerifyCode(securityCode))
-            return Error("Invalid security code. Please check and try again.");
+        if (invitation == null)
+        {
+            ModelState.AddModelError("", "Geen geldige uitnodiging gevonden voor deze code.");
+            return View("SecurityCheck", new SecurityCheckViewModel { SecurityCode = securityCode });
+        }
 
         if (invitation.Status == Status.USED)
-            return Error("This invitation has already been used.");
-
+        {
+            ModelState.AddModelError("", "Deze Invitatie werdt al gebruikt.");
+            return View("SecurityCheck", new SecurityCheckViewModel { SecurityCode = securityCode });
+        }
+        
         var now = DateTime.UtcNow;
-        if (now < invitation.Period.StartDate)
-            return Error(
-                $"This invitation is not yet valid. It will be active from {invitation.Period.StartDate:dd/MM/yyyy}.");
-
         if (now > invitation.Period.EndDate)
-            return Error($"This invitation has expired since {invitation.Period.EndDate:dd/MM/yyyy}.");
+        {
+            ModelState.AddModelError("", $"Deze Invitatie is verlopen sinds {invitation.Period.EndDate:dd/MM/yyyy}.");
+            return View("SecurityCheck", new SecurityCheckViewModel { SecurityCode = securityCode });
+        }
+        
+        if (now < invitation.Period.StartDate)
+        {
+            ModelState.AddModelError("", $"Deze Invitatie is nog niet geldig. Deze is actief vanaf {invitation.Period.StartDate:dd/MM/yyyy}.");
+            return View("SecurityCheck", new SecurityCheckViewModel { SecurityCode = securityCode });
+        }
 
         return RedirectToAction("Index", new { code = securityCode });
-
-        IActionResult Error(string message)
-        {
-            ModelState.AddModelError("", message);
-            return View("SecurityCheck");
-        }
     }
 
     [HttpGet]
     public IActionResult Index(string code)
     {
-        if (string.IsNullOrEmpty(code) || !_invitationManager.VerifyCode(code))
+        //TODO check wa die doen in git
+        List<ValidationResult> errors = _invitationManager.VerifyCode(code);
+
+        if (errors.Count > 0)
         {
             return BadRequest("Invalid code.");
-        }
+        }        
 
         // Pass the code to the view
         ViewBag.Code = code;

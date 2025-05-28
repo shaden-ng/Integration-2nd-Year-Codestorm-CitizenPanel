@@ -93,15 +93,15 @@ public class MyPanelController : Controller
         string fileName = $"{Guid.NewGuid()}{fileExtension}";
 
         // ➕ Je kan ook lokaal opslaan als back-up of voor debug
-        string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-        if (!Directory.Exists(uploadDir))
-            Directory.CreateDirectory(uploadDir);
-
-        string filePath = Path.Combine(uploadDir, fileName);
-        using (var fileStream = new FileStream(filePath, FileMode.Create))
-        {
-            file.CopyTo(fileStream);
-        }
+        // string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+        // if (!Directory.Exists(uploadDir))
+        //     Directory.CreateDirectory(uploadDir);
+        //
+        // string filePath = Path.Combine(uploadDir, fileName);
+        // using (var fileStream = new FileStream(filePath, FileMode.Create))
+        // {
+        //     file.CopyTo(fileStream);
+        // }
 
         // 🔁 Stuur een publieke GCS-link terug (de app verwacht een URL)
         return $"https://storage.googleapis.com/burgerpanel-bucket/{fileName}";

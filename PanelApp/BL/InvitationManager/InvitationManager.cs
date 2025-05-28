@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Util;
@@ -80,36 +81,23 @@ public class InvitationManager : IInvitationManager
         return _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
     }
 
-    public bool VerifyCode(string securityCode)
+    public List<ValidationResult> VerifyCode(string securityCode)
     {
         var invitation = _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
 
-        if (invitation == null)
-        {
-            return false;
-        }
+        var context = new ValidationContext(invitation);
+        var results = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(invitation, context, results, true);
 
-        // Controleer of de uitnodiging al is gebruikt
-        if (invitation.Status == Status.USED)
+        if (!isValid)
         {
-            return false;
+            // You could log or return these results for debugging:
+            // foreach (var result in results) Console.WriteLine(result.ErrorMessage);
+            return results;
         }
-
-        // Controleer de geldigheidsperiode
-        var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
-        if (now < invitation.Period.StartDate)
-        {
-            return false;
-        }
-
-        if (now > invitation.Period.EndDate)
-        {
-            return false;
-        }
-
-        if (!invitation.IsValid()) return false;
+        
         _invitationRepository.UpdateInvitation(invitation);
-        return true;
+        return results;
     }
 
     public Invitation GetInvitation(long id)
@@ -126,7 +114,7 @@ public class InvitationManager : IInvitationManager
     {
         if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+        // if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
         _invitationRepository.UpdateInvitation(invitation);
     }
@@ -148,7 +136,7 @@ public class InvitationManager : IInvitationManager
     {
         if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+        // if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
         invitation.Status = Status.USED;
 

@@ -19,11 +19,11 @@ public class QuizRepository : IQuizRepository
         return _context.Questions.Include(q => q.Options).ToList();
     }
 
-    public Question ReadQuestionById(long id)
+    public Question ReadQuestion(long id)
     {
         return _context.Questions
             .Include(q => q.Options)
-            .FirstOrDefault(q => q.Id == id);
+            .SingleOrDefault(q => q.Id == id);
     }
 
     public Question CreateQuestion(Question entity)
@@ -93,7 +93,7 @@ public class QuizRepository : IQuizRepository
         var quiz = _context.Quizzes
                             .Include(q => q.Questions)
                             .ThenInclude(qt => qt.Options)
-                            .FirstOrDefault(q => q.Id == quizId);
+                            .SingleOrDefault(q => q.Id == quizId);
         return quiz; 
     }
     

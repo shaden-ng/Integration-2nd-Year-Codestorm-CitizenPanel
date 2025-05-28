@@ -7,6 +7,8 @@ public class Criteria : IValidatableObject
 {
     public long Id { get; set; }
     public bool AskCandidate { get; set; }
+    [Required]
+    [StringLength(500, MinimumLength = 3)]
     public string CriteriaDescription { get; set; }
 
     public ICollection<CitizenCharacteristic> CitizenCharacteristic { get; set; } = new List<CitizenCharacteristic>();
@@ -20,7 +22,7 @@ public class Criteria : IValidatableObject
     {
         List<ValidationResult> errors = new List<ValidationResult>();
         float totalWeight = AnswerOptions.Sum(a => a.Weight);
-        if (totalWeight != 100)
+        if (Math.Abs(totalWeight - 100f) > 0.01f)
         {
             string errorMessage = $"De som van alle percentages voor '{CriteriaDescription ?? "onbekende criteria"}' moet 100 zijn. Momenteel: {totalWeight}.";
             errors.Add(new ValidationResult(errorMessage));

@@ -1,6 +1,8 @@
-﻿namespace PanelApp.UI.Web.Models;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace PanelApp.UI.Web.Models;
 
 public class SecurityCheckViewModel
 {
-    public string securityCode{ get; set; }
+    public string SecurityCode{ get; set; }
 }

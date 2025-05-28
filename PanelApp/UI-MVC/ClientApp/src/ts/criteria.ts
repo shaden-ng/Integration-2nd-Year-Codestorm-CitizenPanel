@@ -1,14 +1,14 @@
-﻿let criteriaIndex = 0;
+﻿let criteriaIndex: number = 0;
 let optionIndexes: Record<number, number> = {};
-let answerOptionsDict = {};
+// let answerOptionsDict = {};
 
 function addAnswerOption(index: number): void {
     if (!(index in optionIndexes)) {
         optionIndexes[index] = 0;
     }
 
-    const answerContainer = document.getElementById(`answerOptionsList_${index}`)!;
-    const optionIdx = optionIndexes[index];
+    const answerContainer: HTMLElement = document.getElementById(`answerOptionsList_${index}`)!;
+    const optionIdx: number = optionIndexes[index];
 
     const html = `
                 <div class="row mb-2">

@@ -20,9 +20,9 @@ public class QuizManager : IQuizManager
         return _quizRepository.ReadAllQuestions();
     }
 
-    public Question GetQuestionById(long questionId)
+    public Question GetQuestion(long questionId)
     {
-        var question = _quizRepository.ReadQuestionById(questionId);
+        var question = _quizRepository.ReadQuestion(questionId);
         if (question == null)
         {
             throw new KeyNotFoundException($"Question with ID {questionId} not found.");
@@ -41,7 +41,7 @@ public class QuizManager : IQuizManager
         if (question == null) throw new ArgumentNullException(nameof(question));
         
         // Verify question exists
-        var existingQuestion = GetQuestionById(question.Id);
+        var existingQuestion = GetQuestion(question.Id);
         if (existingQuestion == null)
         {
             throw new KeyNotFoundException($"Question with ID {question.Id} not found.");
@@ -55,7 +55,7 @@ public class QuizManager : IQuizManager
     public void DeleteQuestion(long questionId)
     {
         // Verify question exists before deletion
-        var question = GetQuestionById(questionId);
+        var question = GetQuestion(questionId);
         if (question == null)
         {
             throw new KeyNotFoundException($"Question with ID {questionId} not found.");
@@ -98,7 +98,7 @@ public class QuizManager : IQuizManager
         if (option == null) throw new ArgumentNullException(nameof(option));
         
         // Verify question exists
-        var question = GetQuestionById(questionId);
+        var question = GetQuestion(questionId);
         if (question == null)
         {
             throw new KeyNotFoundException($"Question with ID {questionId} not found.");
@@ -114,7 +114,7 @@ public class QuizManager : IQuizManager
         if (option == null) throw new ArgumentNullException(nameof(option));
         
         // Verify both question and answer option exist
-        var question = GetQuestionById(questionId);
+        var question = GetQuestion(questionId);
         if (question == null)
         {
             throw new KeyNotFoundException($"Question with ID {questionId} not found.");

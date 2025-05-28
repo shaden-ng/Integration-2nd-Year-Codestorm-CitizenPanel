@@ -82,7 +82,7 @@ public class UserRepository : IUserRepository
     
     public PanelMember ReadPanelMemberByUsername(string username)
     {
-        return _context.PanelMembers.FirstOrDefault(pm => pm.Username == username);
+        return _context.PanelMembers.SingleOrDefault(pm => pm.Username == username);
     }
 
     public Admin ReadCurrentAdmin(string userId)
@@ -101,7 +101,7 @@ public class UserRepository : IUserRepository
         return _context.Users
             .OfType<Admin>()
             .Include(a => a.Name)
-            .FirstOrDefault(a => a.Id == adminId);
+            .SingleOrDefault(a => a.Id == adminId);
     }
 
     public void CreatePanelMember(PanelMember panelMember)

@@ -8,7 +8,7 @@ public class HomePageContent
     public long Id { get; set; }
 
     [Required]
-    [StringLength(100)]
+    [StringLength(500)]
     public string SectionTitle { get; set; } // e.g., "What is a Citizen Panel?"
 
     [Required]

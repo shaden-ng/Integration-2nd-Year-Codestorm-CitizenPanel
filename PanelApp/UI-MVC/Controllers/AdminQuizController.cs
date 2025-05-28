@@ -88,7 +88,7 @@ public class AdminQuizController : Controller
     [HttpGet]
     public IActionResult EditQuestion(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(candidateId);
+        var question = _quizManager.GetQuestion(candidateId);
         if (question == null)
         {
             return NotFound();
@@ -117,7 +117,7 @@ public class AdminQuizController : Controller
 
         try
         {
-            var question = _quizManager.GetQuestionById(model.Id);
+            var question = _quizManager.GetQuestion(model.Id);
             if (question == null)
             {
                 return NotFound();
@@ -188,7 +188,7 @@ public class AdminQuizController : Controller
     
     public IActionResult DeleteConfirmation(long candidateId)
     {
-        var question = _quizManager.GetQuestionById(candidateId);
+        var question = _quizManager.GetQuestion(candidateId);
         if (question == null)
         {
             return NotFound();

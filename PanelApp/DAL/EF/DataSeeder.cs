@@ -30,16 +30,19 @@ public class DataSeeder
                 {
                     SectionKey = "WhatIsCitizenPanel",
                     SectionTitle = "Wat is een burgerpanel?",
-                    SectionContent = "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken.",
+                    SectionContent =
+                        "Een burgerpanel is een groep burgers die samenkomt om mee te denken, advies te geven of beslissingen te beïnvloeden over maatschappelijke thema's. Deelnemers worden geselecteerd op basis van diverse criteria om een representatief beeld van de samenleving te vormen. Via bijeenkomsten, enquêtes of online discussies delen zij hun mening en ervaringen, waarmee beleidsmakers en organisaties beter onderbouwde keuzes kunnen maken.",
                     ImagePath = "/images/citizenPanel2.png"
                 },
                 new HomePageContent
                 {
                     SectionKey = "ParticipateNow",
                     SectionTitle = "Doe nu mee!",
-                    SectionContent = "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!",
+                    SectionContent =
+                        "Wil jij invloed uitoefenen op belangrijke maatschappelijke thema's? Meld je aan voor ons burgerpanel en deel jouw mening! Om te kijken of het panel bij jou past, vragen we je om een korte test te doen. Dit duurt slechts een paar minuten en helpt ons om een diverse groep deelnemers samen te stellen. Klik hieronder om de test te starten en ontdek hoe jij kunt bijdragen!",
                     ImagePath = "/images/citizenPanelCarousel2.png"
                 },
+
                 // Add carousel sections
                 new HomePageContent
                 {
@@ -66,7 +69,6 @@ public class DataSeeder
 
             context.HomePageContents.AddRange(homePageContents);
             context.SaveChanges();
-            Console.WriteLine("✅ HomePageContent saved.");
         }
 
         FullName fullNameKa = new FullName
@@ -86,14 +88,14 @@ public class DataSeeder
             FirstName = "Shaden",
             LastName = "Ng"
         };
-        
+
         Admin admin2 = new Admin
         {
             Password = "Ng2004*",
             Username = "shaden@kdg.be",
             Name = fullNameShaden
         };
-        
+
         FullName fullNameMark = new FullName
         {
             FirstName = "Mark",
@@ -108,7 +110,8 @@ public class DataSeeder
             AdminPlatform = new AdminPlatform()
         };
 
-        AdminPlatform adminPlatform = null;
+        AdminPlatform adminPlatform;
+        
         if (!context.AdminPlatform.Any())
         {
             adminPlatform = new AdminPlatform
@@ -122,10 +125,10 @@ public class DataSeeder
         {
             adminPlatform = context.AdminPlatform.First();
         }
-        
+
         if (adminPlatform == null)
         {
-            adminPlatform = new AdminPlatform { Admins = new List<Admin>(), Organizations = new List<Organization>()};
+            adminPlatform = new AdminPlatform { Admins = new List<Admin>(), Organizations = new List<Organization>() };
             context.AdminPlatform.Add(adminPlatform);
         }
 
@@ -133,7 +136,7 @@ public class DataSeeder
         adminPlatform.Admins.Add(admin);
 
         admin2.AdminPlatform = adminPlatform;
-        
+
         Organization markOrganization = new Organization
         {
             Username = "mark@kdg.be",
@@ -167,18 +170,22 @@ public class DataSeeder
         LotteryCategory lotteryCategory = new LotteryCategory
         {
             Age = 5,
-            Gender = Gender.MALE,
+            // Gender = Gender.MALE,
             Region = Region.BOOM,
             RequiredAnswer = "test"
         };
+
         //Characteristics seeding
-        //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
-        context.Characteristics.AddRange(male,female,driver,biker);
-        
+        CitizenCharacteristic male = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
+        CitizenCharacteristic female = new CitizenCharacteristic
+            { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
+        CitizenCharacteristic driver = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
+        CitizenCharacteristic biker = new CitizenCharacteristic
+            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+        context.Characteristics.AddRange(male, female, driver, biker);
+
         //Seeding to test lottery
         var cand1 = new Candidate
         {
@@ -191,21 +198,18 @@ public class DataSeeder
             Name = new FullName { FirstName = "Janet", LastName = "Done" },
             Characteristics = new List<CitizenCharacteristic> { female, driver },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-
         };
         var cand3 = new Candidate
         {
             Name = new FullName { FirstName = "John", LastName = "Joe" },
             Characteristics = new List<CitizenCharacteristic> { male, biker },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-
         };
         var cand4 = new Candidate
         {
             Name = new FullName { FirstName = "Joe", LastName = "Deer" },
             Characteristics = new List<CitizenCharacteristic> { male, biker },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-
         };
         var cand5 = new Candidate
         {
@@ -224,41 +228,44 @@ public class DataSeeder
             Name = new FullName { FirstName = "Jace", LastName = "Moe" },
             Characteristics = new List<CitizenCharacteristic> { female, driver },
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-
         };
         var cand8 = new Candidate
-        { 
-            Name = new FullName{FirstName="Joanne",LastName="Soso"},
-            Characteristics = new List<CitizenCharacteristic>{female, biker}, 
-            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
+        {
+            Name = new FullName { FirstName = "Joanne", LastName = "Soso" },
+            Characteristics = new List<CitizenCharacteristic> { female, biker },
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
         };
-        
-        context.AddRange(cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8);
+
+        context.AddRange(cand1, cand2, cand3, cand4, cand5, cand6, cand7, cand8);
         context.SaveChanges();
-        
+
         //Creating criteria for lottery
         Criteria maleCriteria = new Criteria
         {
-            CitizenCharacteristic = new List<CitizenCharacteristic>{male},
+            CriteriaDescription = "GENDER",
+            CitizenCharacteristic = new List<CitizenCharacteristic> { male },
             Percentage = 50
         };
         Criteria femaleCriteria = new Criteria
         {
-            CitizenCharacteristic = new List<CitizenCharacteristic>{female},
+            CriteriaDescription = "GENDER",
+            CitizenCharacteristic = new List<CitizenCharacteristic> { female },
             Percentage = 50
         };
         Criteria bikerCriteria = new Criteria
         {
-            CitizenCharacteristic = new List<CitizenCharacteristic>{biker},
+            CriteriaDescription = "TRANSPORT",
+            CitizenCharacteristic = new List<CitizenCharacteristic> { biker },
             Percentage = 50
         };
         Criteria driverCriteria = new Criteria
         {
-            CitizenCharacteristic = new List<CitizenCharacteristic>{driver},
+            CriteriaDescription = "TRANSPORT",
+            CitizenCharacteristic = new List<CitizenCharacteristic> { driver },
             Percentage = 25
         };
-        context.Criteria.AddRange(maleCriteria,femaleCriteria,bikerCriteria,driverCriteria);
-        
+        context.Criteria.AddRange(maleCriteria, femaleCriteria, bikerCriteria, driverCriteria);
+
         // 1. Create and save Panels
         var panels = new List<Panel>
         {
@@ -299,10 +306,10 @@ public class DataSeeder
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
-                ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
+                ReserveesList = new List<Candidate> { cand1, cand2, cand3, cand4, cand5, cand6, cand7, cand8 },
                 PanelCriteria = new PanelCriteria
                 {
-                    Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
+                    Criterias = { maleCriteria, femaleCriteria, driverCriteria, bikerCriteria },
                     Crossed = false
                 },
                 MembersAmount = 4
@@ -362,8 +369,7 @@ public class DataSeeder
 
         context.Panels.AddRange(panels);
 
-        context.SaveChanges(); // ✅ Save to get IDs
-        Console.WriteLine("✅ Panels saved.");
+        context.SaveChanges(); 
 
         //Creating & saving a meeting
         Meeting meeting1 = new Meeting
@@ -383,7 +389,7 @@ public class DataSeeder
             PanelManager = saidOrganization,
             PanelCriteria = new PanelCriteria()
         };
-        
+
         // RecommendationResult recommendation1 = new RecommendationResult
         // {
         //     Title = "Aanbeveling voor duurzame energie",
@@ -406,7 +412,7 @@ public class DataSeeder
         //         }
         //     }
         // };
-        
+
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
@@ -443,8 +449,7 @@ public class DataSeeder
         // panelPages[0].Recommendations.Add(recommendation1);
 
         context.PanelPages.AddRange(panelPages);
-        context.SaveChanges(); // ✅ Save to get PanelPage IDs
-        Console.WriteLine("✅ PanelPages saved.");
+        context.SaveChanges();
 
         // 3. Create and save Posts linked to PanelPages
         foreach (var panelPage in panelPages)
@@ -454,7 +459,8 @@ public class DataSeeder
                 new Post
                 {
                     Title = "Kick-off bijeenkomst succesvol verlopen",
-                    Content = "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
+                    Content =
+                        "Afgelopen dinsdag vond onze eerste bijeenkomst plaats. We hebben kennisgemaakt en de belangrijkste thema's besproken. De energie in de groep was fantastisch!",
                     IsPublic = true,
                     CreatedAt = DateTime.UtcNow.AddDays(-3),
                     PanelPageId = panelPage.Id
@@ -462,7 +468,8 @@ public class DataSeeder
                 new Post
                 {
                     Title = "Belangrijke documenten beschikbaar",
-                    Content = "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
+                    Content =
+                        "Alle deelnemers kunnen nu de achtergronddocumenten downloaden via de panelpagina. Neem deze zeker door voor onze volgende sessie.",
                     IsPublic = true,
                     CreatedAt = DateTime.UtcNow.AddDays(-7),
                     PanelPageId = panelPage.Id
@@ -470,7 +477,8 @@ public class DataSeeder
                 new Post
                 {
                     Title = "Tussenstand: eerste aanbevelingen",
-                    Content = "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
+                    Content =
+                        "We hebben de eerste concept-aanbevelingen geformuleerd. Deze worden momenteel intern besproken en binnenkort met jullie gedeeld.",
                     IsPublic = false,
                     CreatedAt = DateTime.UtcNow.AddDays(-10),
                     PanelPageId = panelPage.Id
@@ -478,7 +486,8 @@ public class DataSeeder
                 new Post
                 {
                     Title = "Inspirerende gastspreker bevestigd",
-                    Content = "Voor onze volgende sessie hebben we een expert op het gebied van " + panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
+                    Content = "Voor onze volgende sessie hebben we een expert op het gebied van " +
+                              panelPage.Panel.Name.Split(' ').First() + " uitgenodigd. Meer details volgen snel!",
                     IsPublic = true,
                     CreatedAt = DateTime.UtcNow.AddDays(-14),
                     PanelPageId = panelPage.Id
@@ -486,7 +495,8 @@ public class DataSeeder
                 new Post
                 {
                     Title = "Terugblik vorige sessie",
-                    Content = "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
+                    Content =
+                        "In onze laatste bijeenkomst hebben we vooral gefocust op praktische oplossingen. Er kwamen veel creatieve ideeën naar voren!",
                     IsPublic = true,
                     CreatedAt = DateTime.UtcNow.AddDays(-21),
                     PanelPageId = panelPage.Id
@@ -497,49 +507,59 @@ public class DataSeeder
             switch (panelPage.Panel.Name)
             {
                 case "Duurzaamheid en Klimaat":
-                    posts.Add(new Post {
+                    posts.Add(new Post
+                    {
                         Title = "Excursie naar duurzaam bedrijf",
-                        Content = "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
+                        Content =
+                            "We organiseren een bezoek aan een lokaal bedrijf dat vooroploopt in circulaire economie. Interesse? Meld je aan via de link in je mailbox.",
                         IsPublic = true,
                         CreatedAt = DateTime.UtcNow.AddDays(-5),
                         PanelPageId = panelPage.Id
                     });
                     break;
-                    
+
                 case "Federale Partijfinanciering":
-                    posts.Add(new Post {
+                    posts.Add(new Post
+                    {
                         Title = "Nieuwe cijfers beschikbaar",
-                        Content = "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
+                        Content =
+                            "De meest recente financiële overzichten van politieke partijen zijn toegevoegd aan onze documentenbank.",
                         IsPublic = true,
                         CreatedAt = DateTime.UtcNow.AddDays(-2),
                         PanelPageId = panelPage.Id
                     });
                     break;
-                    
+
                 case "Toekomst van Mobiliteit":
-                    posts.Add(new Post {
+                    posts.Add(new Post
+                    {
                         Title = "Verkeersmetingen in uw buurt",
-                        Content = "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
+                        Content =
+                            "De eerste resultaten van onze verkeerstellingen zijn binnen. Deze vormen belangrijke input voor onze aanbevelingen.",
                         IsPublic = true,
                         CreatedAt = DateTime.UtcNow.AddDays(-4),
                         PanelPageId = panelPage.Id
                     });
                     break;
-                    
+
                 case "Sociale Inclusie en Gemeenschap":
-                    posts.Add(new Post {
+                    posts.Add(new Post
+                    {
                         Title = "Community activiteit gepland",
-                        Content = "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
+                        Content =
+                            "We organiseren een buurtbijeenkomst om meer input te verzamelen. Alle panelleden zijn van harte welkom!",
                         IsPublic = true,
                         CreatedAt = DateTime.UtcNow.AddDays(-1),
                         PanelPageId = panelPage.Id
                     });
                     break;
-                    
+
                 case "Participatie bij Stedelijke Planning":
-                    posts.Add(new Post {
+                    posts.Add(new Post
+                    {
                         Title = "Plattegronden nieuwe ontwikkeling",
-                        Content = "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
+                        Content =
+                            "De concept-plannen voor het nieuwe stadsdeel zijn nu beschikbaar voor commentaar. Laat je stem horen!",
                         IsPublic = true,
                         CreatedAt = DateTime.UtcNow,
                         PanelPageId = panelPage.Id
@@ -550,9 +570,8 @@ public class DataSeeder
             context.Posts.AddRange(posts);
         }
 
-        context.SaveChanges(); // ✅ Final save
-        Console.WriteLine("✅ Posts saved.");
-        
+        context.SaveChanges(); 
+
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
@@ -603,93 +622,9 @@ public class DataSeeder
         context.Candidates.Add(ka);
         context.Candidates.Add(said);
         context.Candidates.Add(shaden);
-
-        //Seeding to test lottery
-        /*context.Candidates.AddRange(
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Priya",
-                    LastName = "Ng"
-                },
-                Characteristics = new List<CitizenCharacteristic> { female, biker }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Rayan",
-                    LastName = "Boufker"
-                },
-                Characteristics = new List<CitizenCharacteristic> { female, driver }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Abir",
-                    LastName = "Belhadj"
-                },
-                Characteristics = new List<CitizenCharacteristic> { male, biker }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Emelie",
-                    LastName = "Klougbo"
-                },
-                Characteristics = new List<CitizenCharacteristic> { male, biker }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Luna",
-                    LastName = "Molina"
-                },
-                Characteristics = new List<CitizenCharacteristic> { male, driver }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Sky",
-                    LastName = "Leon"
-                },
-                Characteristics = new List<CitizenCharacteristic> { male, driver }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Sean",
-                    LastName = "Delim"
-                },
-                Characteristics = new List<CitizenCharacteristic> { female, driver }
-            },
-            new Candidate
-            {
-                Name = new FullName
-                {
-                    FirstName = "Ryan",
-                    LastName = "Van Den Bossche"
-                },
-                Characteristics = new List<CitizenCharacteristic> { female, biker }
-            });*/
-
         context.SaveChanges();
 
-        /*
-         *
-         */
-        
-
         //Adding candidates to panel
-        
-
-
         if (!context.Candidates.Any())
         {
             context.Candidates.AddRange(
@@ -778,8 +713,7 @@ public class DataSeeder
             // Questions = questionsForQuiz1
         };
         context.Quizzes.Add(quiz1);
-        Console.WriteLine("✅ Quiz1 with original questions saved.");
-            
+
         var quiz2 = new Quiz
         {
             Title = "Ambitieniveau Bepaling Quiz",
@@ -787,13 +721,12 @@ public class DataSeeder
             // Questions = questionsForQuiz2
         };
         context.Quizzes.Add(quiz2);
-        Console.WriteLine("✅ Quiz2 with new questions saved.");
-            
         context.SaveChanges();
-        
+
         // Add Questions, AnswerOptions
         // Seed original questions for Quiz1
-        if (!context.Questions.Any(q => q.Description == "Wat is je voorkeur aanpak?" || q.Description == "Wat is je budget?"))
+        if (!context.Questions.Any(q =>
+                q.Description == "Wat is je voorkeur aanpak?" || q.Description == "Wat is je budget?"))
         {
             var answerOptionsOriginal1 = new List<AnswerOption>
             {
@@ -811,18 +744,20 @@ public class DataSeeder
 
             var originalQuestions = new List<Question>
             {
-                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptionsOriginal1, QuizId = 2},
-                new Question { Description = "Wat is je budget?", Options = answerOptionsOriginal2, QuizId = 2}
+                new Question
+                    { Description = "Wat is je voorkeur aanpak?", Options = answerOptionsOriginal1, QuizId = 2 },
+                new Question { Description = "Wat is je budget?", Options = answerOptionsOriginal2, QuizId = 2 }
             };
 
             context.Questions.AddRange(originalQuestions);
             context.SaveChanges();
-            Console.WriteLine("✅ Original Questions and AnswerOptions saved for Quiz1.");
         }
-        
+
         // Seed new questions for Quiz2
-        var newQuestion1Description = "Beschik je als organisator nog over minstens 6 maanden voordat de input van de participatie klaar moet zijn voor de politieke besluitvorming?";
-        var newQuestion2Description = "Is de gemeente bereid om de realisatie van de voorstellen van het burgerpanel ernstig te overwegen en minstens publiek te motiveren waarom dat niet is gebeurd?";
+        var newQuestion1Description =
+            "Beschik je als organisator nog over minstens 6 maanden voordat de input van de participatie klaar moet zijn voor de politieke besluitvorming?";
+        var newQuestion2Description =
+            "Is de gemeente bereid om de realisatie van de voorstellen van het burgerpanel ernstig te overwegen en minstens publiek te motiveren waarom dat niet is gebeurd?";
         var newQuestion3Description = "Wat is de bedoeling van het participatieproces bij dit vraagstuk?";
 
         if (!context.Questions.Any(q => q.Description == newQuestion1Description))
@@ -832,8 +767,8 @@ public class DataSeeder
                 new AnswerOption { Description = "JA", Value = "JA", Weight = 10 },
                 new AnswerOption { Description = "NEE", Value = "NEE", Weight = 0 }
             };
-            context.Questions.Add(new Question { Description = newQuestion1Description, Options = answerOptionsNew1, QuizId = 1});
-            Console.WriteLine($"✅ Question '{newQuestion1Description}' saved for Quiz2.");
+            context.Questions.Add(new Question
+                { Description = newQuestion1Description, Options = answerOptionsNew1, QuizId = 1 });
         }
 
         if (!context.Questions.Any(q => q.Description == newQuestion2Description))
@@ -843,23 +778,38 @@ public class DataSeeder
                 new AnswerOption { Description = "JA", Value = "JA", Weight = 10 },
                 new AnswerOption { Description = "NEE", Value = "NEE", Weight = 0 }
             };
-            context.Questions.Add(new Question { Description = newQuestion2Description, Options = answerOptionsNew2, QuizId = 1});
-            Console.WriteLine($"✅ Question '{newQuestion2Description}' saved for Quiz2.");
+            context.Questions.Add(new Question
+                { Description = newQuestion2Description, Options = answerOptionsNew2, QuizId = 1 });
         }
 
         if (!context.Questions.Any(q => q.Description == newQuestion3Description))
         {
             var answerOptionsNew3 = new List<AnswerOption>
             {
-                new AnswerOption { Description = "We willen de mening horen van al wie vrijwillig wil deelnemen aan het debat. Iedereen moet kunnen deelnemen.", Value = "A", Weight = 0 },
-                new AnswerOption { Description = "We willen de mening horen van doelgroepen die vaak afwezig blijven bij participatie.", Value = "B", Weight = 5 },
-                new AnswerOption { Description = "We willen de mening horen een representatief staal van participanten horen.", Value = "E", Weight = 10 }
+                new AnswerOption
+                {
+                    Description =
+                        "We willen de mening horen van al wie vrijwillig wil deelnemen aan het debat. Iedereen moet kunnen deelnemen.",
+                    Value = "A", Weight = 0
+                },
+                new AnswerOption
+                {
+                    Description =
+                        "We willen de mening horen van doelgroepen die vaak afwezig blijven bij participatie.",
+                    Value = "B", Weight = 5
+                },
+                new AnswerOption
+                {
+                    Description = "We willen de mening horen een representatief staal van participanten horen.",
+                    Value = "E", Weight = 10
+                }
             };
-            context.Questions.Add(new Question { Description = newQuestion3Description, Options = answerOptionsNew3, QuizId = 1});
-            Console.WriteLine($"✅ Question '{newQuestion3Description}' saved for Quiz2.");
+            context.Questions.Add(new Question
+                { Description = newQuestion3Description, Options = answerOptionsNew3, QuizId = 1 });
         }
+
         context.SaveChanges();
-        
+
         // if (!context.Quizzes.Any())
         // {
         //     var newQuestionDescriptions = new List<string> { newQuestion1Description, newQuestion2Description, newQuestion3Description };
@@ -880,11 +830,12 @@ public class DataSeeder
                 .Where(q => q.Description == "Wat is je voorkeur aanpak?" || q.Description == "Wat is je budget?")
                 .ToList();
         context.SaveChanges();
-        
+
         // Seed Quiz2 with new questions
         quiz1.Questions =
             context.Questions
-                .Where(q => q.Description == newQuestion1Description || q.Description == newQuestion2Description || q.Description == newQuestion3Description)
+                .Where(q => q.Description == newQuestion1Description || q.Description == newQuestion2Description ||
+                            q.Description == newQuestion3Description)
                 .ToList();
         context.SaveChanges();
 
@@ -893,15 +844,14 @@ public class DataSeeder
         {
             var phaseTypes = new List<ProcessPhaseType>
             {
-                new ProcessPhaseType { Name = "Rekruteren van deelnemers"},
-                new ProcessPhaseType { Name = "Bijeenkomsten organiseren"},
-                new ProcessPhaseType { Name = "Dataverzameling en analyse"},
-                new ProcessPhaseType { Name = "Communicatie en disseminatie"}
+                new ProcessPhaseType { Name = "Rekruteren van deelnemers" },
+                new ProcessPhaseType { Name = "Bijeenkomsten organiseren" },
+                new ProcessPhaseType { Name = "Dataverzameling en analyse" },
+                new ProcessPhaseType { Name = "Communicatie en disseminatie" }
             };
-    
+
             context.ProcessPhaseTypes.AddRange(phaseTypes);
             context.SaveChanges();
-            Console.WriteLine("✅ ProcessPhaseTypes saved.");
         }
 
         // Seed AmbitionLevels and ProcessPhaseDetails
@@ -925,14 +875,16 @@ public class DataSeeder
                         {
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers")
+                                    .Id,
                                 Description = "Eenvoudige rekrutering via online kanalen.",
                                 EstimatedBudget = 500,
-                                PlatformFeatureLinks = "[]" 
+                                PlatformFeatureLinks = "[]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren")
+                                    .Id,
                                 Description = "Eén online informatiebijeenkomst.",
                                 EstimatedBudget = 300,
                                 PlatformFeatureLinks = "[]"
@@ -948,21 +900,25 @@ public class DataSeeder
                         {
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers")
+                                    .Id,
                                 Description = "Uitgebreidere rekrutering via meerdere kanalen, inclusief offline.",
                                 EstimatedBudget = 1000,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/RekruteringTool\"]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren")
+                                    .Id,
                                 Description = "Meerdere fysieke en online bijeenkomsten met interactieve workshops.",
                                 EstimatedBudget = 1500,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
+                                PlatformFeatureLinks =
+                                    "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
+                                ProcessPhaseTypeId =
+                                    processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
                                 Description = "Enquêtes en interviews, basis data-analyse.",
                                 EstimatedBudget = 700,
                                 PlatformFeatureLinks = "[\"/PlatformFeatures/SurveyTool\"]"
@@ -978,39 +934,50 @@ public class DataSeeder
                         {
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers").Id,
-                                Description = "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Rekruteren van deelnemers")
+                                    .Id,
+                                Description =
+                                    "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
                                 EstimatedBudget = 2000,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
+                                PlatformFeatureLinks =
+                                    "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren").Id,
-                                Description = "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
+                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Bijeenkomsten organiseren")
+                                    .Id,
+                                Description =
+                                    "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
                                 EstimatedBudget = 3000,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
+                                PlatformFeatureLinks =
+                                    "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
-                                Description = "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
+                                ProcessPhaseTypeId =
+                                    processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
+                                Description =
+                                    "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
                                 EstimatedBudget = 1500,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
+                                PlatformFeatureLinks =
+                                    "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
                             },
                             new ProcessPhase
                             {
-                                ProcessPhaseTypeId = processPhaseTypes.First(p => p.Name == "Communicatie en disseminatie").Id,
-                                Description = "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
+                                ProcessPhaseTypeId = processPhaseTypes
+                                    .First(p => p.Name == "Communicatie en disseminatie").Id,
+                                Description =
+                                    "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
                                 EstimatedBudget = 1000,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/CommsTool\", \"/PlatformFeatures/EventManagement\"]"
+                                PlatformFeatureLinks =
+                                    "[\"/PlatformFeatures/CommsTool\", \"/PlatformFeatures/EventManagement\"]"
                             }
                         }
                     }
                 };
-        
+
                 context.AmbitionLevels.AddRange(ambitionLevels);
                 context.SaveChanges();
-                Console.WriteLine("✅ AmbitionLevels and ProcessPhaseDetails saved.");
             }
         }
 
@@ -1021,19 +988,21 @@ public class DataSeeder
             var openDialogue = new PolicyResource
             {
                 Name = "Open Dialoog",
-                Description = "Een methode waarbij burgers vrijwillig kunnen deelnemen aan open discussies over beleidskwesties.",
+                Description =
+                    "Een methode waarbij burgers vrijwillig kunnen deelnemen aan open discussies over beleidskwesties.",
                 SuitabilityFeedback = "Dit methode is geschikt voor open participatie en informele discussies.",
                 UnsuitabilityFeedback = "Dit methode past minder goed bij uw doelstellingen."
             };
-            
+
             var citizenPanel = new PolicyResource
             {
                 Name = "Burgerpanel",
-                Description = "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
+                Description =
+                    "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
                 SuitabilityFeedback = "Dit methode is geschikt voor een grondig deliberatief proces.",
                 UnsuitabilityFeedback = "Dit methode past minder goed bij uw voorwaarden of doelstellingen."
             };
-            
+
             var focusGroup = new PolicyResource
             {
                 Name = "Focusgroep",
@@ -1041,33 +1010,32 @@ public class DataSeeder
                 SuitabilityFeedback = "Dit methode is geschikt voor gerichte discussies met specifieke groepen.",
                 UnsuitabilityFeedback = "Dit methode past minder goed bij uw doelstellingen."
             };
-            
+
             context.Add(openDialogue);
             context.Add(citizenPanel);
             context.Add(focusGroup);
             context.SaveChanges();
-            
+
             // Get the actual question IDs from the database
-            var timeQuestion = context.Questions.FirstOrDefault(q => 
-                q.Description.Contains("voldoende vrije tijd") || 
+            var timeQuestion = context.Questions.FirstOrDefault(q =>
+                q.Description.Contains("voldoende vrije tijd") ||
                 q.Description.Contains("minstens 6 maanden"));
-        
-            var commitmentQuestion = context.Questions.FirstOrDefault(q => 
-                q.Description.Contains("engageren") || 
+
+            var commitmentQuestion = context.Questions.FirstOrDefault(q =>
+                q.Description.Contains("engageren") ||
                 q.Description.Contains("gemeente bereid"));
-        
-            var goalQuestion = context.Questions.FirstOrDefault(q => 
-                q.Description.Contains("belangrijkste doel") || 
+
+            var goalQuestion = context.Questions.FirstOrDefault(q =>
+                q.Description.Contains("belangrijkste doel") ||
                 q.Description.Contains("bedoeling van het participatieproces"));
-    
+
             if (timeQuestion == null || commitmentQuestion == null || goalQuestion == null)
             {
                 Console.WriteLine("❌ Error: Required questions not found in database!");
                 return;
             }
-    
-            Console.WriteLine($"Using questions - Time: {timeQuestion.Id}, Commitment: {commitmentQuestion.Id}, Goal: {goalQuestion.Id}");
-            
+
+
             // Create rules with correct question IDs
             var citizenPanelTimeRule = new PolicyResourceRule
             {
@@ -1082,18 +1050,21 @@ public class DataSeeder
                     new RuleCondition
                     {
                         QuestionId = timeQuestion.Id, // Question 1 about time availability
-                        RequiredAnswerValue = "NEE" // "NEE" means not enough time, and we want this to trigger unsuitability
+                        RequiredAnswerValue =
+                            "NEE" // "NEE" means not enough time, and we want this to trigger unsuitability
                     }
                 }
             };
-            
+
             var citizenPanelCommitmentRule = new PolicyResourceRule
             {
                 PolicyResourceId = citizenPanel.Id,
                 PolicyResource = citizenPanel,
                 RuleName = "Voldoende commitment",
-                AdviceIfConditionMet = "Er is onvoldoende commitment om de resultaten van het burgerpanel serieus te nemen.",
-                AdviceIfConditionNotMet = "Er is voldoende commitment van de gemeente om de resultaten serieus te nemen.",
+                AdviceIfConditionMet =
+                    "Er is onvoldoende commitment om de resultaten van het burgerpanel serieus te nemen.",
+                AdviceIfConditionNotMet =
+                    "Er is voldoende commitment van de gemeente om de resultaten serieus te nemen.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
                 {
@@ -1104,13 +1075,14 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             var citizenPanelGoalRule = new PolicyResourceRule
             {
                 PolicyResourceId = citizenPanel.Id,
                 PolicyResource = citizenPanel,
                 RuleName = "Passend participatiedoel",
-                AdviceIfConditionMet = "Het participatiedoel (open deelname voor iedereen) past minder goed bij de methodiek van burgerpanels.",
+                AdviceIfConditionMet =
+                    "Het participatiedoel (open deelname voor iedereen) past minder goed bij de methodiek van burgerpanels.",
                 AdviceIfConditionNotMet = "Het burgerpanel past goed bij uw participatiedoel.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
@@ -1122,14 +1094,15 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             // Rules for Open Dialogue - suitable when goal is open participation
             var openDialogueGoalRule = new PolicyResourceRule
             {
                 PolicyResourceId = openDialogue.Id,
                 PolicyResource = openDialogue,
                 RuleName = "Geschikt voor open participatie",
-                AdviceIfConditionMet = "Open Dialoog past uitstekend bij uw doel om iedereen te laten deelnemen aan het debat.",
+                AdviceIfConditionMet =
+                    "Open Dialoog past uitstekend bij uw doel om iedereen te laten deelnemen aan het debat.",
                 LeadsToUnsuitability = false,
                 Conditions = new List<RuleCondition>
                 {
@@ -1140,14 +1113,15 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             // Rules for Open Dialogue - unsuitable when goal is NOT open participation
             var openDialogueUnsuitabilityRuleB = new PolicyResourceRule
             {
                 PolicyResourceId = openDialogue.Id,
                 PolicyResource = openDialogue,
                 RuleName = "Minder geschikt voor specifieke doelgroepen",
-                AdviceIfConditionMet = "Open Dialoog is minder geschikt wanneer uw doel is om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
+                AdviceIfConditionMet =
+                    "Open Dialoog is minder geschikt wanneer uw doel is om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
                 AdviceIfConditionNotMet = "Open Dialoog kan passen bij uw participatiedoel.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
@@ -1159,13 +1133,14 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             var openDialogueUnsuitabilityRuleC = new PolicyResourceRule
             {
                 PolicyResourceId = openDialogue.Id,
                 PolicyResource = openDialogue,
                 RuleName = "Minder geschikt voor leren over beleidsproces",
-                AdviceIfConditionMet = "Open Dialoog is minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
+                AdviceIfConditionMet =
+                    "Open Dialoog is minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
                 AdviceIfConditionNotMet = "Open Dialoog kan passen bij uw participatiedoel.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
@@ -1177,14 +1152,15 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             // Rules for Focus Group - suitable when goal is to hear from underrepresented groups
             var focusGroupGoalRule = new PolicyResourceRule
             {
                 PolicyResourceId = focusGroup.Id,
                 PolicyResource = focusGroup,
                 RuleName = "Geschikt voor specifieke doelgroepen",
-                AdviceIfConditionMet = "Focusgroepen zijn zeer geschikt voor uw doel om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
+                AdviceIfConditionMet =
+                    "Focusgroepen zijn zeer geschikt voor uw doel om specifieke doelgroepen te bereiken die vaak afwezig blijven bij participatie.",
                 LeadsToUnsuitability = false,
                 Conditions = new List<RuleCondition>
                 {
@@ -1195,14 +1171,15 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             // Rules for Focus Group - unsuitable for other goals
             var focusGroupUnsuitabilityRuleA = new PolicyResourceRule
             {
                 PolicyResourceId = focusGroup.Id,
                 PolicyResource = focusGroup,
                 RuleName = "Minder geschikt voor open participatie",
-                AdviceIfConditionMet = "Focusgroepen zijn minder geschikt wanneer uw doel is om iedereen te laten deelnemen aan het debat.",
+                AdviceIfConditionMet =
+                    "Focusgroepen zijn minder geschikt wanneer uw doel is om iedereen te laten deelnemen aan het debat.",
                 AdviceIfConditionNotMet = "Focusgroepen kunnen passen bij uw participatiedoel.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
@@ -1214,13 +1191,14 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             var focusGroupUnsuitabilityRuleC = new PolicyResourceRule
             {
                 PolicyResourceId = focusGroup.Id,
                 PolicyResource = focusGroup,
                 RuleName = "Minder geschikt voor leren over beleidsproces",
-                AdviceIfConditionMet = "Focusgroepen zijn minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
+                AdviceIfConditionMet =
+                    "Focusgroepen zijn minder geschikt wanneer uw primaire doel is om te leren over het beleidsproces.",
                 AdviceIfConditionNotMet = "Focusgroepen kunnen passen bij uw participatiedoel.",
                 LeadsToUnsuitability = true,
                 Conditions = new List<RuleCondition>
@@ -1232,7 +1210,7 @@ public class DataSeeder
                     }
                 }
             };
-            
+
             context.Add(citizenPanelTimeRule);
             context.Add(citizenPanelCommitmentRule);
             context.Add(citizenPanelGoalRule);
@@ -1242,47 +1220,68 @@ public class DataSeeder
             context.Add(focusGroupGoalRule);
             context.Add(focusGroupUnsuitabilityRuleA);
             context.Add(focusGroupUnsuitabilityRuleC);
-            
+
             context.SaveChanges();
-            Console.WriteLine("✅ PolicyResources and Rules seeded.");
         }
         else
         {
             Console.WriteLine("ℹ️ PolicyResources already exist.");
         }
-        
+
         // Ensure Questions for the Exploration Quiz exist
-        const string timeQuestionText = "Heeft u voldoende vrije tijd om deel te nemen aan meerdere sessies en voorbereidend werk?";
-        const string commitmentQuestionText = "Bent u bereid om u te engageren voor de volledige duur van het panelproces?";
+        const string timeQuestionText =
+            "Heeft u voldoende vrije tijd om deel te nemen aan meerdere sessies en voorbereidend werk?";
+        const string commitmentQuestionText =
+            "Bent u bereid om u te engageren voor de volledige duur van het panelproces?";
         const string goalQuestionText = "Wat is uw belangrijkste doel om deel te nemen aan een burgerpanel?";
-        
+
         var qTime = context.Questions.FirstOrDefault(q => q.Description == timeQuestionText);
         if (qTime == null)
         {
-            qTime = new Question { Description = timeQuestionText, QuizId = 1,Options = new List<AnswerOption> { new AnswerOption { Value = "JA", Description = "Ja" }, new AnswerOption { Value = "NEE", Description = "Nee" }} };
+            qTime = new Question
+            {
+                Description = timeQuestionText, QuizId = 1,
+                Options = new List<AnswerOption>
+                {
+                    new AnswerOption { Value = "JA", Description = "Ja" },
+                    new AnswerOption { Value = "NEE", Description = "Nee" }
+                }
+            };
             context.Questions.Add(qTime);
         }
-        
+
         var qCommitment = context.Questions.FirstOrDefault(q => q.Description == commitmentQuestionText);
         if (qCommitment == null)
         {
-            qCommitment = new Question { Description = commitmentQuestionText, QuizId = 1,Options = new List<AnswerOption> { new AnswerOption { Value = "JA", Description = "Ja" }, new AnswerOption { Value = "NEE", Description = "Nee" }} };
+            qCommitment = new Question
+            {
+                Description = commitmentQuestionText, QuizId = 1,
+                Options = new List<AnswerOption>
+                {
+                    new AnswerOption { Value = "JA", Description = "Ja" },
+                    new AnswerOption { Value = "NEE", Description = "Nee" }
+                }
+            };
             context.Questions.Add(qCommitment);
         }
-        
+
         var qGoal = context.Questions.FirstOrDefault(q => q.Description == goalQuestionText);
         if (qGoal == null)
         {
-            qGoal = new Question { Description = goalQuestionText, QuizId = 1,Options = new List<AnswerOption> {
-                new AnswerOption { Value = "A", Description = "A. Ik wil mijn mening delen en gehoord worden." },
-                new AnswerOption { Value = "B", Description = "B. Ik wil bijdragen aan concrete oplossingen." },
-                new AnswerOption { Value = "C", Description = "C. Ik wil leren over het beleidsproces." }
-            }};
+            qGoal = new Question
+            {
+                Description = goalQuestionText, QuizId = 1, Options = new List<AnswerOption>
+                {
+                    new AnswerOption { Value = "A", Description = "A. Ik wil mijn mening delen en gehoord worden." },
+                    new AnswerOption { Value = "B", Description = "B. Ik wil bijdragen aan concrete oplossingen." },
+                    new AnswerOption { Value = "C", Description = "C. Ik wil leren over het beleidsproces." }
+                }
+            };
             context.Questions.Add(qGoal);
         }
+
         context.SaveChanges();
-        Console.WriteLine("✅ Exploration Quiz questions ensured/updated.");
-        
+
         // Ensure "Burgerpanel" PolicyResource exists
         var burgerpanelResource = context.PolicyResources.FirstOrDefault(pr => pr.Name == "Burgerpanel");
         if (burgerpanelResource == null)
@@ -1290,17 +1289,17 @@ public class DataSeeder
             burgerpanelResource = new PolicyResource
             {
                 Name = "Burgerpanel",
-                Description = "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
+                Description =
+                    "Een zorgvuldig geselecteerde groep burgers die representatief is voor de bevolking en diepgaand over een vraagstuk delibereert.",
                 SuitabilityFeedback = "Dit methode is geschikt voor een grondig deliberatief proces.",
                 UnsuitabilityFeedback = "Dit methode past minder goed bij uw voorwaarden of doelstellingen."
             };
             context.PolicyResources.Add(burgerpanelResource);
             context.SaveChanges();
-            Console.WriteLine("✅ Burgerpanel PolicyResource ensured/updated.");
         }
-        
+
         // Explicitly define/update critical rules for Burgerpanel
-        
+
         // Rule 1: Time (Question: qTime, Answer: "NEE" => Unsuitable)
         var ruleTimeName = "Burgerpanel Specifieke Tijdsvereiste (NEE Ongeschikt)";
         var ruleTime = context.PolicyResourceRules
@@ -1313,7 +1312,8 @@ public class DataSeeder
                 PolicyResourceId = burgerpanelResource.Id,
                 RuleName = ruleTimeName,
                 LeadsToUnsuitability = true,
-                AdviceIfConditionMet = "Burgerpanels vereisen doorgaans een significant tijdsengagement. Dit lijkt momenteel niet overeen te komen met uw beschikbaarheid.",
+                AdviceIfConditionMet =
+                    "Burgerpanels vereisen doorgaans een significant tijdsengagement. Dit lijkt momenteel niet overeen te komen met uw beschikbaarheid.",
                 AdviceIfConditionNotMet = "Uw beschikbaarheid lijkt voldoende voor deelname aan een burgerpanel.",
                 Conditions = new List<RuleCondition>
                 {
@@ -1322,7 +1322,7 @@ public class DataSeeder
             };
             context.PolicyResourceRules.Add(ruleTime);
         }
-        
+
         // Rule 2: Commitment (Question: qCommitment, Answer: "NEE" => Unsuitable)
         var ruleCommitmentName = "Burgerpanel Specifieke Commitmentvereiste (NEE Ongeschikt)";
         var ruleCommitment = context.PolicyResourceRules
@@ -1335,7 +1335,8 @@ public class DataSeeder
                 PolicyResourceId = burgerpanelResource.Id,
                 RuleName = ruleCommitmentName,
                 LeadsToUnsuitability = true,
-                AdviceIfConditionMet = "Deelname aan een burgerpanel vraagt om een zeker commitment. Als u aangeeft dit niet te kunnen/willen opbrengen, is dit methode minder geschikt.",
+                AdviceIfConditionMet =
+                    "Deelname aan een burgerpanel vraagt om een zeker commitment. Als u aangeeft dit niet te kunnen/willen opbrengen, is dit methode minder geschikt.",
                 AdviceIfConditionNotMet = "Uw commitment lijkt passend voor een burgerpanel.",
                 Conditions = new List<RuleCondition>
                 {
@@ -1344,7 +1345,7 @@ public class DataSeeder
             };
             context.PolicyResourceRules.Add(ruleCommitment);
         }
-        
+
         // Rule 3: Goal (Question: qGoal, Answer: "A" => Unsuitable)
         var ruleGoalAName = "Burgerpanel Specifiek Doel A (A Ongeschikt)";
         var ruleGoalA = context.PolicyResourceRules
@@ -1357,8 +1358,10 @@ public class DataSeeder
                 PolicyResourceId = burgerpanelResource.Id,
                 RuleName = ruleGoalAName,
                 LeadsToUnsuitability = true,
-                AdviceIfConditionMet = "Hoewel uw mening waardevol is, is het primaire doel van een burgerpanel vaak breder dan enkel meningsuiting en kan een ander type engagement vereisen als dit uw enige doel is.",
-                AdviceIfConditionNotMet = "Uw doelstelling voor deelname kan passen binnen een burgerpanel, mits het niet conflicteert met andere vereisten.",
+                AdviceIfConditionMet =
+                    "Hoewel uw mening waardevol is, is het primaire doel van een burgerpanel vaak breder dan enkel meningsuiting en kan een ander type engagement vereisen als dit uw enige doel is.",
+                AdviceIfConditionNotMet =
+                    "Uw doelstelling voor deelname kan passen binnen een burgerpanel, mits het niet conflicteert met andere vereisten.",
                 Conditions = new List<RuleCondition>
                 {
                     new RuleCondition { QuestionId = qGoal.Id, RequiredAnswerValue = "A" }
@@ -1366,8 +1369,7 @@ public class DataSeeder
             };
             context.PolicyResourceRules.Add(ruleGoalA);
         }
-        
+
         context.SaveChanges();
-        Console.WriteLine("✅ Critical Burgerpanel rules ensured/updated.");
     }
 }

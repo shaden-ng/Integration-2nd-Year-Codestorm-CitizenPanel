@@ -82,14 +82,14 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Recommendations
             .Include(r => r.VoteOptions)
-            .FirstOrDefault(r => r.Id == id);
+            .SingleOrDefault(r => r.Id == id);
     }
 
     public VoteOption ReadVoteOptionWithVotes(long id)
     {
         return _context.VoteOptions
             .Include(v => v.Votes)
-            .FirstOrDefault(v => v.Id == id);
+            .SingleOrDefault(v => v.Id == id);
     }
 
     public void CreateVote(Vote vote)
@@ -105,7 +105,7 @@ public class MeetingRepository : IMeetingRepository
             .ThenInclude(vo => vo.Votes)
             .Include(r => r.PanelPage)
             .ThenInclude(p => p.Panel)
-            .FirstOrDefault(r => r.Id == id);
+            .SingleOrDefault(r => r.Id == id);
     }
     
     public void DeleteVoteOption(VoteOption voteOption)
@@ -120,10 +120,9 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
-    //find ipv firstordefault
     public Meeting ReadMeeting(long id)
     {
-        return _context.Meetings.FirstOrDefault(m => m.Id == id);
+        return _context.Meetings.SingleOrDefault(m => m.Id == id);
     }
     
     public Meeting ReadMeetingWithPanel(long id)
@@ -131,7 +130,7 @@ public class MeetingRepository : IMeetingRepository
         return _context.Meetings
             .Include(m => m.Panel)
             // .ThenInclude(p => p.PanelPage)
-            .FirstOrDefault(m => m.Id == id);
+            .SingleOrDefault(m => m.Id == id);
     }
 
     public void CreateTimeline(Timeline timeline)
@@ -195,7 +194,7 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Steps
             .Include(s => s.Files)
-            .FirstOrDefault(s => s.Id == stepId);
+            .SingleOrDefault(s => s.Id == stepId);
     }
     
     public void DeleteStep(Step step)
@@ -214,7 +213,7 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.PanelPages
             .Include(p => p.Contents)
-            .FirstOrDefault(p => p.Id == panelPageId);
+            .SingleOrDefault(p => p.Id == panelPageId);
     }
 
     public void CreateContent(Content content)
@@ -233,7 +232,7 @@ public class MeetingRepository : IMeetingRepository
     {
         return _context.Meetings
             .Include(m => m.Files)
-            .FirstOrDefault(m => m.Id == meetingId);
+            .SingleOrDefault(m => m.Id == meetingId);
     }
 
 }

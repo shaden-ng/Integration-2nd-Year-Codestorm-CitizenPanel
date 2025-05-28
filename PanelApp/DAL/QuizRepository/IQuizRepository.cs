@@ -7,7 +7,7 @@ public interface IQuizRepository
 {
     // Basic CRUD for Questions
     IEnumerable<Question> ReadAllQuestions();
-    Question ReadQuestionById(long id);
+    Question ReadQuestion(long id);
     Question CreateQuestion(Question question);
     void UpdateQuestion(Question question);
     void DeleteQuestion(long id);
