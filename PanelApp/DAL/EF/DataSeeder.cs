@@ -163,14 +163,6 @@ public class DataSeeder
         context.SaveChanges();
         adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
-
-        LotteryCategory lotteryCategory = new LotteryCategory
-        {
-            Age = 5,
-            Gender = Gender.MALE,
-            Region = Region.BOOM,
-            RequiredAnswer = "test"
-        };
         //Characteristics seeding
         //Characteristic seeding
         CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GESLACHT", CharacteristicValue = "MAN" };
@@ -272,13 +264,11 @@ public class DataSeeder
                 Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
                 Size = 4,
                 Logo = "/images/citizenPanel2.png",
-                LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
                 ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
                 PanelCriteria = new PanelCriteria
                 {
                     Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
-                    Crossed = false
                 },
             },
             new Panel
@@ -287,7 +277,6 @@ public class DataSeeder
                 Description = "Dit panel richt zich op het analyseren en verbeteren...",
                 Size = 100,
                 Logo = "/images/citizenPanel4.png",
-                LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
             },
             new Panel
@@ -296,7 +285,6 @@ public class DataSeeder
                 Description = "Dit panel onderzoekt innovatieve en duurzame manieren...",
                 Size = 120,
                 Logo = "/images/citizenPanel6.jpg",
-                LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
                 PanelCriteria = new PanelCriteria(),
             },
@@ -306,7 +294,6 @@ public class DataSeeder
                 Description = "Het panel streeft naar meer sociale cohesie...",
                 Size = 4,
                 Logo = "/images/citizenPanel3.jpeg",
-                LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
                 PanelCriteria = new PanelCriteria()
             },
@@ -316,7 +303,6 @@ public class DataSeeder
                 Description = "Burgers worden uitgenodigd om deel te nemen aan stedelijke planning...",
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
-                LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
                 PanelCriteria = new PanelCriteria
                 {
@@ -324,25 +310,16 @@ public class DataSeeder
                     {
                         new Criteria
                         {
-                            CriteriaDescription = "VERVOER",
+                            CriteriaDescription = "MAN AUTO",
                             AskCandidate = true,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "AUTO"
-                                },
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "FIETS"
-                                }
+                                male, driver
                             }
                         },
                         new Criteria
                         {
-                            CriteriaDescription = "HOBBY",
+                            CriteriaDescription = "BASKETBAL",
                             AskCandidate = false,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
@@ -350,11 +327,6 @@ public class DataSeeder
                                 {
                                     CharacteristicKey = "HOBBY",
                                     CharacteristicValue = "BASKETBAL"
-                                },
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "HOBBY",
-                                    CharacteristicValue = "VOETBAL"
                                 }
                             }
                         }
@@ -382,7 +354,6 @@ public class DataSeeder
             Description = "Dit is een test panel.",
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
-            LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization,
             PanelCriteria = new PanelCriteria()
         };
@@ -725,21 +696,12 @@ public class DataSeeder
             );
         }
 
-        if (!context.Lotteries.Any())
-        {
-            context.Lotteries.AddRange(
-                new Lottery { Name = "Lottery 1" },
-                new Lottery { Name = "Lottery 2" }
-            );
-        }
-
         context.SaveChanges();
 
         if (!context.Invitations.Any())
         {
             var candidate1 = context.Candidates.OrderBy(c => c.Id).First();
             var panel1 = context.Panels.OrderBy(p => p.Id).First();
-            var lottery1 = context.Lotteries.OrderBy(l => l.Id).First();
 
             context.Invitations.AddRange(
                 new Invitation
@@ -759,7 +721,6 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow.AddMonths(-2),
