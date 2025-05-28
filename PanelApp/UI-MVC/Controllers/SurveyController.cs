@@ -87,7 +87,6 @@ public class SurveyController : Controller
             return NotFound();
         }
 
-        // Add null checks to prevent NullReferenceException
         var model = new SurveyDetailsViewModel
         {
             Id = survey.Id,
@@ -175,22 +174,19 @@ public class SurveyController : Controller
         try
         {
             var surveys = _surveyManager.GetSurveysByPanelId(panelId);
-            
-            // Get the current panel member's email from claims
+
             var userEmail = User.Identity?.Name;
             if (string.IsNullOrEmpty(userEmail))
             {
                 return NotFound("User email not found");
             }
-            
-            // Get the panel member by email
+
             var panelMember = _userManager.GetPanelMemberByEmail(userEmail);
             if (panelMember == null)
             {
                 return NotFound("Panel member not found");
             }
             
-            // Check which surveys the panel member has completed
             var completedSurveys = new List<long>();
             foreach (var survey in surveys)
             {
@@ -218,21 +214,18 @@ public class SurveyController : Controller
     {
         try
         {
-            // Get the current panel member's email from claims
             var userEmail = User.Identity?.Name;
             if (string.IsNullOrEmpty(userEmail))
             {
                 return NotFound("User email not found");
             }
-            
-            // Get the panel member by email
+
             var panelMember = _userManager.GetPanelMemberByEmail(userEmail);
             if (panelMember == null)
             {
                 return NotFound("Panel member not found");
             }
-            
-            // Mark the survey as completed by the panel member
+
             var success = await _surveyManager.MarkSurveyAsCompletedByPanelMember(surveyId, panelMember.Id);
             
             if (success)

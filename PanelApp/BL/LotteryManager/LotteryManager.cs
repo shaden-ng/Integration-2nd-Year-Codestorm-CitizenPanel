@@ -27,13 +27,10 @@ public class LotteryManager : ILotteryManager
     public IEnumerable<(Dictionary<string,string> criteria, double percentage)> CrossCriteriaForLottery(
         Dictionary<string,List<(string value,double percentage)>> characteristicInput) //Pass through to lottery drawing
     {
-        //CROSSING CRITERIA
-        //Grouping characteristics together
         var groupedValues = characteristicInput.Select(kvp =>
             kvp.Value.Select(vp => new KeyValuePair<string, (string, double)>(kvp.Key, vp))
         ).ToList();
 
-        // Cartesian product using aggregate
         var crossed = groupedValues.Aggregate(
             seed: new List<Dictionary<string, (string, double)>> { new() },
             func: (acc, current) =>
@@ -46,8 +43,7 @@ public class LotteryManager : ILotteryManager
                     })
                 ).ToList()
         );
-        
-        //Seperating data into groups
+
         foreach (var combo in crossed)
         {
             var criteria = combo.ToDictionary(kvp => kvp.Key.ToUpper(), kvp => kvp.Value.Item1.ToUpper());

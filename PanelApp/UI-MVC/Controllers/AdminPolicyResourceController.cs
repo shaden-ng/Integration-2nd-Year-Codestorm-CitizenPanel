@@ -16,8 +16,7 @@ namespace PanelApp.UI_MVC.Controllers
         {
             _explorationManager = explorationManager;
         }
-
-        // GET: AdminPolicyResource
+        
         public IActionResult Index()
         {
             var resources = _explorationManager.GetAllPolicyResources();

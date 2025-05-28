@@ -9,7 +9,7 @@ namespace PanelApp.DAL.MeetingRepository;
 public class MeetingRepository : IMeetingRepository
 {
     private readonly PanelAppDbContext _context;
-//later namen bekijken en dubbels weghalen en code cleaner maken
+
     public MeetingRepository(PanelAppDbContext context)
     {
         _context = context;
@@ -119,7 +119,6 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
-    //find ipv firstordefault
     public Meeting ReadMeeting(long id)
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);

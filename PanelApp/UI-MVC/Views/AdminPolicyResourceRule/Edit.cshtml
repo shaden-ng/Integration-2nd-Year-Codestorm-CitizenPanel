@@ -124,7 +124,6 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    @* @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} *@
 
     <script id="all-questions-data" type="application/json" style="display: none;">
         @Html.Raw(Json.Serialize(Model.AvailableQuestions))

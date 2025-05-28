@@ -16,8 +16,6 @@ public interface IMeetingManager
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
     //PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
     PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id); //I'm leaving it here but ????
-
-
     public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id);
     PanelPage GetPanelPage(long panelPageId);
     VoteOption AddVoteOption(long recommendationId);

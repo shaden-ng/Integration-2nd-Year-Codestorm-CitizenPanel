@@ -10,7 +10,5 @@ public class CitizenCharacteristic
     public string CharacteristicKey { get; set; }
     public string CharacteristicValue { get; set; }
     public ICollection<Candidate> Candidates;
-
-    //navigation property
     public Criteria Criteria { get; set; } 
 }

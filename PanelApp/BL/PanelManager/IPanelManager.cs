@@ -11,7 +11,6 @@ public interface IPanelManager
     /*
      * Panels
      */
-
     public Panel AddPanel(string name,string description, int size, string logo, Organization organization, PanelCriteria panelCriteria);
     public void RemovePanel(long panelId);
     public Panel UpdatePanel(long id, string name, string description, int size, string logo);

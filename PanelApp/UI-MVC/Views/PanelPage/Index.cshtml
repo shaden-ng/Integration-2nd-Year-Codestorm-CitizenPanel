@@ -195,7 +195,7 @@
             </h3>
             @if (User.IsInRole("organization"))
             {
-                <a asp-controller="PanelPage" asp-action="CreateProgressPost" asp-route-panelPageId="@Model.Id"
+                <a asp-controller="PanelPage" asp-action="AddProgressPost" asp-route-panelPageId="@Model.Id"
                    class="btn btn-primary btn-sm">
                     <i class="bi bi-plus-circle me-1"></i> Nieuw bericht
                 </a>

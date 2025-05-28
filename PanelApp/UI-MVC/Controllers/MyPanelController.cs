@@ -99,7 +99,6 @@ public class MyPanelController : Controller
 
         if (isDevelopment)
         {
-            // Lokale opslag
             string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
             if (!Directory.Exists(uploadDir))
                 Directory.CreateDirectory(uploadDir);
@@ -110,12 +109,10 @@ public class MyPanelController : Controller
                 await file.CopyToAsync(fileStream);
             }
 
-            // Return lokale URL (voor weergave in browser)
             return $"/uploads/{fileName}";
         }
         else
         {
-            // Upload naar Google Cloud Storage
             using var memoryStream = new MemoryStream();
             await file.CopyToAsync(memoryStream);
             memoryStream.Position = 0;
@@ -126,7 +123,4 @@ public class MyPanelController : Controller
             return _cloudStorageService.GetFileUrl(key);
         }
     }
-
-
-
 }

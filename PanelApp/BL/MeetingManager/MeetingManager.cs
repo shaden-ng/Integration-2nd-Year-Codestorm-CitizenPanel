@@ -143,7 +143,6 @@ public class MeetingManager : IMeetingManager
     
     public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
     {
-// repo?
         var existingVote = voteOption.Votes.FirstOrDefault(v => v.PanelMember.Id == panelMember.Id);
     
         if (existingVote != null)

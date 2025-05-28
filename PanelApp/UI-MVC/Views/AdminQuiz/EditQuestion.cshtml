@@ -17,7 +17,7 @@
 
                         <input type="hidden" asp-for="Id"/>
                         @* @await Html.PartialAsync("_QuestionForm", Model) *@
-                        <partial name="_ValidationScriptsPartial" model="Model" />
+                        <partial name="_QuestionForm" model="Model" />
                         
                         <div id="answerOptionsContainer"></div>
                         <button type="button" class="btn btn-outline-success mb-3" onclick="window.questionForm.addAnswerOption()">
@@ -40,7 +40,6 @@
 </div>
 
 @section Scripts {
-    @* @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } *@
     <partial name="_ValidationScriptsPartial" />
     <script type="module" src="~/dist/question.entry.js"></script>
 }

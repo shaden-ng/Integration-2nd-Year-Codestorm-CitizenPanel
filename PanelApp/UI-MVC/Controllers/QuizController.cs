@@ -18,7 +18,6 @@ public class QuizController : Controller
 
     public IActionResult Index()
     {
-        // Get the quiz questions from the manager
         var quiz = _quizManager.GetQuiz(2);
         if (quiz == null)
         {
@@ -38,13 +37,11 @@ public class QuizController : Controller
 
         var answerIds = dto.AnswerIds.Values.ToList();
         var answers = _quizManager.GetAnswerOptions(answerIds);
-        
-        // Calculate total score from weights
+       
         int totalScore = answers.Sum(a => a.Weight);
 
-        // Get suggested ambition level based on score
         var suggestedAmbitionLevel = _quizManager.GetSuggestedAmbitionLevel(totalScore);
-        // Get all ambition levels for display/selection
+
         var allAmbitionLevels = _quizManager.GetAllAmbitionLevelsWithDetails();
 
         var viewModel = new QuizResultViewModel
@@ -65,7 +62,6 @@ public class QuizController : Controller
         var viewModelJson = HttpContext.Session.GetString("QuizResult");
         if (string.IsNullOrEmpty(viewModelJson))
         {
-            // Redirect to quiz start if no session data
             return RedirectToAction("Index");
         }
 
@@ -109,6 +105,6 @@ public class QuizController : Controller
         
         HttpContext.Session.SetString("QuizResult", JsonSerializer.Serialize(viewModel, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve }));
 
-        return View("ProcessVisualization", viewModel); // Ensure correct view name
+        return View("ProcessVisualization", viewModel); 
     }
 }

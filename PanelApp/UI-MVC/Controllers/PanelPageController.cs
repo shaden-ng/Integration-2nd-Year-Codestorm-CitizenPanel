@@ -645,7 +645,6 @@ public class PanelPageController : Controller
 
         if (isDevelopment)
         {
-            // Lokaal opslaan
             var uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, folder);
             if (!Directory.Exists(uploadDir))
                 Directory.CreateDirectory(uploadDir);
@@ -654,11 +653,10 @@ public class PanelPageController : Controller
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
-            return $"/{folder}/{fileName}"; // Dit is de URL naar wwwroot/...
+            return $"/{folder}/{fileName}"; 
         }
         else
         {
-            // Uploaden naar GCS
             using var memoryStream = new MemoryStream();
             await file.CopyToAsync(memoryStream);
             memoryStream.Position = 0;
@@ -744,7 +742,7 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpGet]
-    public IActionResult CreateProgressPost(long panelPageId)
+    public IActionResult AddProgressPost(long panelPageId)
     {
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
     
@@ -764,7 +762,7 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpPost]
-    public IActionResult CreateProgressPost(ProgressPostViewModel model)
+    public IActionResult AddProgressPost(ProgressPostViewModel model)
     {
         if (!ModelState.IsValid)
         {

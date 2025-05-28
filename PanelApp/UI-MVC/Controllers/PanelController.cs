@@ -20,16 +20,13 @@ public class PanelController: Controller
     [HttpGet]
     public async Task<IActionResult> OngoingPanels()
     {
-        //Fetch the logged-in user
         var loggedInUser = await _userManager.GetUserAsync(User);
 
         if (loggedInUser != null && User.IsInRole("organization"))
         {
-            //Filter panels for the logged-in organization
             var panels = _panelManager.GetPanelsWithPanelPageByOrganization(loggedInUser.Email);
             return View(panels);
         }
-        // If not an organization, fetch all panels or handle accordingly
         var allPanels = _panelManager.GetAllPanelsWithPanelPage();
         return View(allPanels);
     }
