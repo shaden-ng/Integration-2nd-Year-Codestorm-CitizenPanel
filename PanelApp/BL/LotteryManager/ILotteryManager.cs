@@ -9,6 +9,10 @@ public interface ILotteryManager
 {
     public IEnumerable<(Dictionary<string,string> criteria, double percentage)> CrossCriteriaForLottery(
         Dictionary<string, List<(string value, double percentage)>> characteristicInput);
+
+    public IEnumerable<(List<CitizenCharacteristic> characteristics, double percentage)> CrossCharacteristics(
+        List<(CitizenCharacteristic characteristic, double percentage)> characteristicInput);
+    
     //public IEnumerable<Candidate> DrawCandidatesFromCriteria(
        // List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect);
 

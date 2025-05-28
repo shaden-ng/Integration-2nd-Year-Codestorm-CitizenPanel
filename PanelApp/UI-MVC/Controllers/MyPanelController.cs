@@ -5,6 +5,7 @@ using PanelApp.BL;
 using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.LotteryManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 
@@ -19,10 +20,11 @@ public class MyPanelController : Controller
     private readonly ICriteriaManager _criteriaManager;
     private readonly GeoDataService _geoDataService;
     private readonly ICloudStorageService _cloudStorageService;
+    private readonly ILotteryManager _lotteryManager;
 
 
     public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
-        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService,ICloudStorageService cloudStorageService)
+        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService,ICloudStorageService cloudStorageService, ILotteryManager lotteryManager)
     {
         _manager = manager;
         _userManager = userManager;
@@ -30,6 +32,7 @@ public class MyPanelController : Controller
         _criteriaManager = criteriaManager;
         _geoDataService = geoDataService;
         _cloudStorageService = cloudStorageService;
+        _lotteryManager = lotteryManager;
 
     }
 
@@ -70,16 +73,24 @@ public class MyPanelController : Controller
         var criterias = new List<Criteria>();
         foreach (var c in panel.Criterias)
         {
-            criterias.Add(new Criteria
+            foreach (var ao in c.AnswerOptions)
             {
-                AskCandidate = c.AskCandidate,
-                CriteriaDescription = c.CriteriaDescription.ToUpper(),
-                CitizenCharacteristic = c.CitizenCharacteristic,
-                AnswerOptions = c.AnswerOptions
-            });
+                Criteria criteria = new Criteria
+                {
+                    AskCandidate = c.AskCandidate,
+                    CriteriaDescription = ao.Description,
+                    Percentage = ao.Weight,
+                    Crossed = c.Crossed
+                };
+                _criteriaManager.AddCharacteristicToCriteria(criteria, c.CriteriaDescription,ao.Description);
+                criterias.Add(criteria);
+            }
         }
-
-        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
+        //Cross
+        criterias = _criteriaManager.CrossCriteriaCharacteristics(criterias).ToList();
+        
+        //Add
+        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias);
 
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
             Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);

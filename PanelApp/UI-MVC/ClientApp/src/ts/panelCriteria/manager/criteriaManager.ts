@@ -48,6 +48,12 @@ export class CriteriaManager {
                         <input type="checkbox" class="form-check-input" name="Criterias[${index}].AskCandidate" value="true">
                     </div>
                 </div>
+                <div class="row mb-2">
+                    <label class="col-sm-2 col-form-label">Moet deze Criteria gekruisd zijn</label>
+                    <div class="col-sm-10">
+                        <input type="checkbox" class="form-check-input" name="Criterias[${index}].Crossed" value="true">
+                    </div>
+                </div>
                 <p class="text-primary fw-semibold fst-italic">Opgelet! De som van deze criteria moet gelijk zijn aan 100!</p>
             </div>
         `;

@@ -40,5 +40,5 @@ public class CriteriaRepository : ICriteriaRepository
 
     public CitizenCharacteristic ReadCharacteristic(string key, string value)
     {
-        return _context.Characteristics.Single(c => c.CharacteristicKey == key && c.CharacteristicValue == value);    }
+        return _context.Characteristics.SingleOrDefault(c => c.CharacteristicKey == key && c.CharacteristicValue == value);    }
 }

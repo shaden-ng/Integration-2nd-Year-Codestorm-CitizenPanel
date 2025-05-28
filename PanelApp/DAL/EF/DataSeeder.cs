@@ -269,7 +269,6 @@ public class DataSeeder
                 PanelCriteria = new PanelCriteria
                 {
                     Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
-                    Crossed = false
                 },
             },
             new Panel
@@ -311,25 +310,16 @@ public class DataSeeder
                     {
                         new Criteria
                         {
-                            CriteriaDescription = "VERVOER",
+                            CriteriaDescription = "MAN AUTO",
                             AskCandidate = true,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "AUTO"
-                                },
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "FIETS"
-                                }
+                                male, driver
                             }
                         },
                         new Criteria
                         {
-                            CriteriaDescription = "HOBBY",
+                            CriteriaDescription = "BASKETBAL",
                             AskCandidate = false,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
@@ -337,11 +327,6 @@ public class DataSeeder
                                 {
                                     CharacteristicKey = "HOBBY",
                                     CharacteristicValue = "BASKETBAL"
-                                },
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "HOBBY",
-                                    CharacteristicValue = "VOETBAL"
                                 }
                             }
                         }

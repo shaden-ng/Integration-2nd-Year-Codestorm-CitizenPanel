@@ -12,5 +12,5 @@ public class CitizenCharacteristic
     public ICollection<Candidate> Candidates;
 
     //navigation property
-    public Criteria Criteria { get; set; } 
+    public ICollection<Criteria> Criteria { get; set; } 
 }

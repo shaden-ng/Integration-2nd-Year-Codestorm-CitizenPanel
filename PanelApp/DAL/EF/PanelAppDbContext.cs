@@ -280,7 +280,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Criteria>()
             .HasMany(c => c.CitizenCharacteristic)
-            .WithOne(cc => cc.Criteria);
+            .WithMany(cc => cc.Criteria);
 
         // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
         modelBuilder.Entity<AmbitionLevel>()

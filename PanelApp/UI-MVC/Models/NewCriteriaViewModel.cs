@@ -7,6 +7,7 @@ namespace PanelApp.UI.Web.Models;
 public class NewCriteriaViewModel : IValidatableObject
 {
     public bool AskCandidate { get; set; }
+    public bool Crossed { get; set; }
     public string CriteriaDescription { get; set; }
     public List<CitizenCharacteristic> CitizenCharacteristic { get; set; } = new List<CitizenCharacteristic>();
     public List<AnswerOption> AnswerOptions { get; set; } = new List<AnswerOption>();

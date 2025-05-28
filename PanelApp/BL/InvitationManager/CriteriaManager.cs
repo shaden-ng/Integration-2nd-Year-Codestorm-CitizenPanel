@@ -1,5 +1,6 @@
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User;
+using PanelApp.BL.LotteryManager;
 using PanelApp.BL.UserManager;
 using PanelApp.DAL.CriteriaRepository;
 
@@ -9,11 +10,13 @@ public class CriteriaManager : ICriteriaManager
 {
     private readonly ICriteriaRepository _criteriaRepository;
     private readonly IUserManager _userManager;
+    private readonly ILotteryManager _lotteryManager;
 
-    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager)
+    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager, ILotteryManager lotteryManager)
     {
         _criteriaRepository = criteriaRepository;
         _userManager = userManager;
+        _lotteryManager = lotteryManager;
     }
 
     // public ICollection<PanelCriteria> AddPanelCriteria(ICollection<Criteria> criterias, bool crossed/*, int target*/)
@@ -38,11 +41,10 @@ public class CriteriaManager : ICriteriaManager
     // }
 
 
-    public PanelCriteria AddPanelCriteria(List<Criteria> criterias, bool crossed)
+    public PanelCriteria AddPanelCriteria(List<Criteria> criterias)
     {
         PanelCriteria panelCriteria = new PanelCriteria
         {
-            Crossed = crossed,
             Criterias = criterias
         };
 
@@ -81,5 +83,45 @@ public class CriteriaManager : ICriteriaManager
         }
         
         return _criteriaRepository.UpdateCandidateCriteria(outdatedCandidate);
+    }
+
+    public void AddCharacteristicToCriteria(Criteria criteria, string key, string value)
+    {
+        //Validatie: Bestaat de characteristic al?
+        CitizenCharacteristic characteristic =
+            _criteriaRepository.ReadCharacteristic(key.ToUpper(), value.ToUpper());
+        if (characteristic == null)
+        {
+            characteristic = new CitizenCharacteristic
+            {
+                CharacteristicKey = key,
+                CharacteristicValue = value
+            };
+            _criteriaRepository.CreateCitizenCharacteristics(characteristic);
+        }
+        criteria.CitizenCharacteristic.Add(characteristic);
+    }
+
+    public IEnumerable<Criteria> CrossCriteriaCharacteristics(List<Criteria> criterias)
+    {
+        var crossed = criterias.Where(c => c.Crossed);
+        var input = crossed.Select(c => (c.CitizenCharacteristic.First(), c.Percentage)).ToList();
+        criterias.RemoveAll(c => c.Crossed);
+        foreach (var crossedCharacteristics in _lotteryManager.CrossCharacteristics(input))
+        {
+            string description = "";
+            Criteria criteria = new Criteria
+            {
+                Percentage = crossedCharacteristics.percentage
+            };
+            foreach (var characteristic in crossedCharacteristics.characteristics)
+            {
+                AddCharacteristicToCriteria(criteria, characteristic.CharacteristicKey,characteristic.CharacteristicValue);
+                description += characteristic.CharacteristicValue+"-";
+            }
+            criteria.CriteriaDescription = description.Substring(0,description.Length-1);//Trim the final '-' off
+            criterias.Add(criteria);
+        }
+        return criterias;
     }
 }
