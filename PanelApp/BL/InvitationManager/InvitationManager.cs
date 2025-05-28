@@ -63,11 +63,6 @@ public class InvitationManager : IInvitationManager
         return invitation;
     }
 
-    private Candidate GetCandidate(long candidateId)
-    {
-        return _invitationRepository.ReadCandidate(candidateId);
-    }
-
     public byte[] GenerateQrCode(string url)
     {
         using var qrGenerator = new QRCodeGenerator();
@@ -91,47 +86,13 @@ public class InvitationManager : IInvitationManager
 
         if (!isValid)
         {
-            // You could log or return these results for debugging:
-            // foreach (var result in results) Console.WriteLine(result.ErrorMessage);
             return results;
         }
         
         _invitationRepository.UpdateInvitation(invitation);
         return results;
     }
-
-    public Invitation GetInvitation(long id)
-    {
-        return _invitationRepository.ReadInvitationWithPeriod(id);
-    }
-
-    public IEnumerable<Invitation> GetAllInvitations()
-    {
-        return _invitationRepository.ReadAllInvitations();
-    }
-
-    public void ChangeInvitation(Invitation invitation)
-    {
-        if (invitation == null) throw new ArgumentNullException(nameof(invitation));
-
-        // if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
-
-        _invitationRepository.UpdateInvitation(invitation);
-    }
-
-    public void RemoveInvitation(long id)
-    {
-        var invitation = _invitationRepository.ReadInvitationWithPeriod(id);
-        if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
-
-        _invitationRepository.DeleteInvitation(id);
-    }
-
-    public Invitation GetInvitationByCandidate(Candidate candidate)
-    {
-        return _invitationRepository.ReadInvitationByCandidate(candidate);
-    }
-
+    
     public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
     {
         if (invitation == null) throw new ArgumentNullException(nameof(invitation));

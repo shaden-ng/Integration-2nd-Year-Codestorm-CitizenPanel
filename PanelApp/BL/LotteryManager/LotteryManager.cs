@@ -56,25 +56,6 @@ public class LotteryManager : ILotteryManager
         };
     }
     
-    
-
-    /*public IEnumerable<Candidate> DrawCandidatesFromCriteria( //Designed to work best with CrossCriteriaFromLottery method above
-        List<(Dictionary<string, string> criteria,double percentage)> groups, int totalSelect)
-    {
-        var result = new List<Candidate>();
-        var random = new Random();
-
-        foreach (var group in groups)
-        {
-            int drawCount = (int)Math.Round(totalSelect * group.percentage);
-            var matches = _userManager.GetCandidatesByCharacteristics(group.criteria);
-            var selected = matches.OrderBy(x => random.Next()).Take(drawCount).ToList();
-            result.AddRange(selected);
-        }
-
-        return result;
-    }*/
-
     public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
@@ -82,16 +63,7 @@ public class LotteryManager : ILotteryManager
         var newGroups = new List<(Dictionary<string,string>,double)>();
         
         var allCandidates = _userManager.GetAllCandidates();
-        /*var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
-        foreach (var group in groups) //Create the list of candidates with the criteria.
-        {
-            var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
-            foreach (var candidate in candidates)
-            {
-                matchingCandidates.Add(candidate);
-            }
-        }*/
-        //return matchingCandidates;
+
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
     }
     public IEnumerable<Candidate> DrawCandidatesFromPanel(Panel panel)

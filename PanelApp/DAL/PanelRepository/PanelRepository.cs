@@ -71,33 +71,6 @@ public class PanelRepository: IPanelRepository
             .ToList();
     }
 
-    public IdentityUser ReadUserById(string userId)
-    {
-        // return _context.Users.Find(userId); 
-        throw new NotImplementedException();
-    }
-
-    /*
-     * Organizations
-     */
-    public Organization GetOrgByUsername(string userName)
-    {
-        Organization org = _context.Organizations.SingleOrDefault(org => org.Username == userName);
-
-        if (org == null)
-        {
-            // CreateOrganization(); TODO
-        }
-
-        return org;
-    }
-
-    public void CreateOrganization(Organization organization)
-    {
-        _context.Organizations.Add(organization);
-        _context.SaveChanges();
-    }
-
     public Panel ReadPanelWithPanelPage(long panelId)
     {
         return _context.Panels

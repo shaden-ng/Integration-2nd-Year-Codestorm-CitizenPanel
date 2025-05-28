@@ -7,6 +7,7 @@ public class Criteria : IValidatableObject
 {
     public long Id { get; set; }
     public bool AskCandidate { get; set; }
+    
     [Required]
     [StringLength(500, MinimumLength = 3)]
     public string CriteriaDescription { get; set; }

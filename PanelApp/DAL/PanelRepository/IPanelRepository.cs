@@ -21,11 +21,6 @@ public interface IPanelRepository
     public Panel ReadPanel(long panelId);
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
-
-    /*
-     * Users
-     */
-    public IdentityUser ReadUserById(string userId);
     
     /*
      * Organizations

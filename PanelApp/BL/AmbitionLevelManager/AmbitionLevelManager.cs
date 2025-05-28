@@ -95,7 +95,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
         // Remove them from database
         foreach (var phaseDetail in phaseDetailsToRemove)
         {
-            System.Diagnostics.Debug.WriteLine($"Removing phase detail with ID: {phaseDetail.Id}");
             _ambitionLevelRepository.RemovePhaseDetail(phaseDetail);
         }
         
@@ -107,7 +106,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
             // Skip entries with invalid phase type IDs
             if (_processPhaseTypeManager.GetProcessPhaseTypeById(updatedPhaseDetail.ProcessPhaseTypeId) == null)
             {
-                System.Diagnostics.Debug.WriteLine($"Skipping invalid phase type ID: {updatedPhaseDetail.ProcessPhaseTypeId}");
                 continue;
             }
             
@@ -122,7 +120,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
                 
                 _ambitionLevelRepository.UpdatePhaseDetail(existingPhaseDetail);
                 phaseDetailsToKeep.Add(existingPhaseDetail);
-                System.Diagnostics.Debug.WriteLine($"Updated phase detail with ID: {existingPhaseDetail.Id}");
             }
             else if (updatedPhaseDetail.Id == 0)
             {
@@ -138,7 +135,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
                 
                 _ambitionLevelRepository.AddPhaseDetail(newPhaseDetail);
                 phaseDetailsToKeep.Add(newPhaseDetail);
-                System.Diagnostics.Debug.WriteLine($"Added new phase detail, received ID: {newPhaseDetail.Id}");
             }
         }
         existingAmbitionLevel.PhaseDetails = phaseDetailsToKeep;

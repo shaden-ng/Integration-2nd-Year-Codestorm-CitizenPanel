@@ -15,17 +15,13 @@ public interface IMeetingManager
     public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
         double? majorityThresholdPercentage, PanelPage panelPage, Period period, bool isPublic, bool isExecuted,
         string explanation);
-    //PanelPage GetPanelPageWithRecommendationAndVotesAndPanel(long id); //Shouldn't this be in the panel manager????
-    //PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetings(long id); //I'm leaving it here but ????
     PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id); //I'm leaving it here but ????
-
-
+    
     public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id);
     PanelPage GetPanelPage(long panelPageId);
     VoteOption AddVoteOption(long recommendationId);
     VoteOption GetVoteOptionWithVotes(long id);
     Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteType);
-    //void UpdateMeetingSummary(long meetingId, string summary);
     void UpdateMeeting(Meeting meeting);
     public Recommendation GetRecommendationByPanelAndPanelPage(long id);
     public void DeleteVoteOption(long id);

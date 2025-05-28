@@ -7,6 +7,7 @@ public class Timeline
 {
     public long Id { get; set; }
     public long PanelPageId { get; set; }
+    
     [Required]
     [StringLength(50, MinimumLength = 3)]
     public string Title { get; set; }

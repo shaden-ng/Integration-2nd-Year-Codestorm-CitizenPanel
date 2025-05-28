@@ -18,6 +18,7 @@ public class PanelPage
     
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
+    
     [Required]
     public Panel Panel { get; set; }
     public Timeline Timeline { get; set; }

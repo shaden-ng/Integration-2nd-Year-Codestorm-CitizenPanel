@@ -167,13 +167,13 @@ public class DataSeeder
         adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
 
-        LotteryCategory lotteryCategory = new LotteryCategory
-        {
-            Age = 5,
-            // Gender = Gender.MALE,
-            Region = Region.BOOM,
-            RequiredAnswer = "test"
-        };
+        // LotteryCategory lotteryCategory = new LotteryCategory
+        // {
+        //     Age = 5,
+        //     // Gender = Gender.MALE,
+        //     Region = Region.BOOM,
+        //     RequiredAnswer = "test"
+        // };
 
         //Characteristics seeding
         CitizenCharacteristic male = new CitizenCharacteristic
@@ -275,7 +275,7 @@ public class DataSeeder
                 Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
                 Size = 156,
                 Logo = "/images/citizenPanel2.png",
-                LotteryCategory = lotteryCategory,
+                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
                 PanelCriteria = new PanelCriteria(),
             },
@@ -285,7 +285,7 @@ public class DataSeeder
                 Description = "Dit panel richt zich op het analyseren en verbeteren...",
                 Size = 100,
                 Logo = "/images/citizenPanel4.png",
-                LotteryCategory = lotteryCategory,
+                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
             },
             new Panel
@@ -294,7 +294,7 @@ public class DataSeeder
                 Description = "Dit panel onderzoekt innovatieve en duurzame manieren...",
                 Size = 120,
                 Logo = "/images/citizenPanel6.jpg",
-                LotteryCategory = lotteryCategory,
+                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
                 PanelCriteria = new PanelCriteria(),
             },
@@ -304,7 +304,7 @@ public class DataSeeder
                 Description = "Het panel streeft naar meer sociale cohesie...",
                 Size = 90,
                 Logo = "/images/citizenPanel3.jpeg",
-                LotteryCategory = lotteryCategory,
+                // LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
                 ReserveesList = new List<Candidate> { cand1, cand2, cand3, cand4, cand5, cand6, cand7, cand8 },
                 PanelCriteria = new PanelCriteria
@@ -320,7 +320,7 @@ public class DataSeeder
                 Description = "Burgers worden uitgenodigd om deel te nemen aan stedelijke planning...",
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
-                LotteryCategory = lotteryCategory,
+                // LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
                 PanelCriteria = new PanelCriteria
                 {
@@ -385,7 +385,7 @@ public class DataSeeder
             Description = "Dit is een test panel.",
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
-            LotteryCategory = lotteryCategory,
+            // LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization,
             PanelCriteria = new PanelCriteria()
         };

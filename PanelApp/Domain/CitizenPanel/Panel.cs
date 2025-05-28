@@ -25,7 +25,6 @@ public class Panel
     [Required]
     public Organization PanelManager { get; set; }
 
-    // public User PanelManager { get; set; }
     public PanelCriteria PanelCriteria { get; set; }
 
     //invitation
@@ -33,7 +32,7 @@ public class Panel
     public int MembersAmount { get; set; }
     public ICollection<Candidate> ReserveesList { get; set; }
     public ICollection<PanelMember> MembersList { get; set; }
-    public LotteryCategory LotteryCategory { get; set; }
+    // public LotteryCategory LotteryCategory { get; set; }
 
     public ICollection<Invitation> Invitations { get; set; }
 

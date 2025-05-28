@@ -2,8 +2,7 @@
 
 using Google.Cloud.Storage.V1;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using PanelApp.BL.CloudStorageManager;
+
 
 public class CloudStorageService : ICloudStorageService
 {
@@ -29,13 +28,6 @@ public class CloudStorageService : ICloudStorageService
         await _storageClient.DownloadObjectAsync(_bucketName, key, memoryStream);
         memoryStream.Position = 0;
         return memoryStream;
-    }
-
-    public string UploadFileToBucket(MemoryStream memoryStream, string filename, string contentType)
-    {
-        var storageObject = _storageClient.UploadObject(_bucketName, filename, contentType, memoryStream);
-        // TODO: IMPORTANT: store the url (MediaLink) somewhere ...
-        return storageObject.MediaLink;
     }
 
     public async Task<bool> DeleteFileAsync(string key)

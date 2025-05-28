@@ -16,28 +16,6 @@ public class CriteriaManager : ICriteriaManager
         _userManager = userManager;
     }
 
-    // public ICollection<PanelCriteria> AddPanelCriteria(ICollection<Criteria> criterias, bool crossed/*, int target*/)
-    // {
-    //     List<PanelCriteria> panelCriteria = new List<PanelCriteria>();
-    //
-    //     foreach (var criteria in criterias)
-    //     {
-    //         PanelCriteria panelCrit = new PanelCriteria
-    //         {
-    //             Criterias = criterias,
-    //             Crossed = crossed,
-    //             // Target = target,
-    //             // CurrentAmount = 0
-    //         };
-    //     
-    //         //TODO validation
-    //         _criteriaRepository.CreatePanelCriteria(panelCriteria);
-    //     }
-    //     
-    //     return panelCriteria;
-    // }
-
-
     public PanelCriteria AddPanelCriteria(List<Criteria> criterias, bool crossed)
     {
         PanelCriteria panelCriteria = new PanelCriteria

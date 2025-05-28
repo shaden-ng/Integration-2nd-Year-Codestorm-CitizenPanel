@@ -7,6 +7,7 @@ using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;
+using PanelApp.UI.Web.Models.Dto.Meeting;
 using File = PanelApp.BL.Domain.Meeting.File;
 
 

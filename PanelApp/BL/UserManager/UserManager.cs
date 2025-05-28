@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
@@ -91,13 +92,28 @@ public class UserManager : IUserManager
 
     public PanelMember AddPanelMember(Candidate candidate, Panel panel)
     {
-        //TODO : Validation
         var panelMember = new PanelMember
         {
             Candidate = candidate,
             Username = candidate.Name.ToString() ?? ("").ToLower(),
             Panel = panel
         };
+        
+        ValidationContext vc = new ValidationContext(panel);
+        List<ValidationResult> result = new List<ValidationResult>();
+
+        bool isOk = Validator.TryValidateObject(panel, vc, result, validateAllProperties: true);
+        if (!isOk)
+        {
+            string errorMessage = "";
+            foreach (ValidationResult vr in result)
+            {
+                errorMessage += vr.ErrorMessage + "\n";
+            }
+
+            throw new ValidationException(errorMessage);
+        }
+        
         _userRepository.CreatePanelMember(panelMember);
         return panelMember;
     }
