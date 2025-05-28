@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let labels:string[] = [];
     let data:number[] = [];
     let required:number[] = [];
-    var i = 0;
+    let i = 0;
     for (const key in dataset){
         if (dataset.hasOwnProperty(key)){
             if(key!="total"&&key!="reservees"){
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-    if (required[0] != null){
+    if (required[0] != null){ //Does the list of criteria exist?
         checkStatus(data,required)
     }
     
@@ -103,19 +103,33 @@ interface Criteria{
 
 function checkStatus(reservees:number[],required:number[]){
     const allMatch = reservees.every((value, index) => value >= required[index]);
-    const status = document.getElementById("drawingStatus");
-    if (allMatch && !status){
+    
+    const status = document.getElementById("membersAmount"); //Are there already members aka was there already a drawing?
+    console.log(status.getAttribute("value"));
+    if (allMatch){
         const buttonContainer = document.getElementById("buttonContainer");
         if (buttonContainer){
-            const modelId = document.getElementById("modelId").getAttribute("value");
-            if (modelId){
-                const drawButton = document.createElement("button");
-                drawButton.id="drawButton";
-                drawButton.value=modelId;
-                drawButton.setAttribute("class","btn btn-primary rounded-pill shadow-sm")
-                drawButton.innerText="Doe loting";
-                buttonContainer.appendChild(drawButton);
-                initDrawing(); //calls to drawPanelmembers.ts to add a listener to the button
+            if (status.getAttribute("value")=="0"){
+                console.log("Making button");
+                const modelId = document.getElementById("modelId").getAttribute("value");
+                if (modelId){
+                    const drawButton = document.createElement("button");
+                    drawButton.id="drawButton";
+                    drawButton.value=modelId;
+                    drawButton.setAttribute("class","btn btn-primary rounded-pill shadow-sm");
+                    drawButton.innerText="Doe loting";
+                    buttonContainer.appendChild(drawButton);
+                    initDrawing(); //calls to drawPanelmembers.ts to add a listener to the button
+                }
+            }else {
+                const message = document.createElement("h5");
+                console.log("Making message");
+                const image = document.createElement("i");
+                image.setAttribute("class", "bi-hand-thumbs-up");
+                message.setAttribute("class", ""); //fill in styling
+                message.innerHTML = "Loting klaar!";
+                message.insertBefore(image, message.firstChild);
+                buttonContainer.appendChild(message);
             }
         }
     }

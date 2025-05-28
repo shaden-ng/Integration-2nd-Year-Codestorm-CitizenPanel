@@ -24,8 +24,9 @@ export function initDrawing() {
                     console.log("Panel members drawn successfully");
                     const partialContainer = document.getElementById("partialContainer");
                     const status = document.createElement("input");
-                    status.id="drawingStatus"
+                    status.id="membersAmount"
                     status.setAttribute("hidden","hidden");
+                    status.setAttribute("value","1") //Backend value to make sure the partial is reloaded right.
                     partialContainer.appendChild(status);
                     button.remove(); 
                     await reloadPartial(panelId);
@@ -44,15 +45,15 @@ export function initDrawing() {
 async function reloadPartial(panelId){
     const partialContainer = document.getElementById("partialContainer");
     const partial = await fetch(`/PanelPage/GetCandidatePartial?panelId=${encodeURIComponent(panelId)}`)
-    const status = document.getElementById("drawingStatus");
+    const status = document.getElementById("membersAmount");
     partialContainer.innerHTML = await partial.text();
     
     const h2 = document.createElement("h2");
     h2.setAttribute("class","mb-4 mt-5");
-    if (status){
+    if (status.getAttribute("value")!="0"){
         h2.innerText = "Panellid Informatie";
         partialContainer.appendChild(status);
-    } 
+    }
     else h2.innerText = "Kandidaat Informatie";
     partialContainer.insertBefore(h2,partialContainer.firstChild);
 }
