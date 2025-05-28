@@ -12,7 +12,6 @@ public class NewRecommendationViewModel : IValidatableObject
     public List<Recommendation> Recommendations { get; set; }
     public Period Period { get; set; }
     public long PanelPageId { get; set; }
-    public double? MajorityThresholdPercentage { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

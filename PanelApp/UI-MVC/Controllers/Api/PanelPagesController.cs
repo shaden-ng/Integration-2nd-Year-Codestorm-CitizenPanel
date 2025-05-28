@@ -87,7 +87,6 @@ public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long 
             var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
             if (isDevelopment)
             {
-                // Lokale opslag
                 var folder = "uploads/reports";
                 var uploadDir = Path.Combine(_env.WebRootPath, folder);
                 if (!Directory.Exists(uploadDir))
@@ -100,7 +99,6 @@ public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long 
             }
             else
             {
-                // Google Cloud Storage
                 using var memoryStream = new MemoryStream();
                 await file.CopyToAsync(memoryStream);
                 memoryStream.Position = 0;
@@ -142,12 +140,12 @@ public async Task<IActionResult> Summarize(long meetingId)
             i++;
             string content;
 
-            if (file.Path.StartsWith("http")) // GCS-bestand
+            if (file.Path.StartsWith("http")) 
             {
                 using var client = new HttpClient();
                 content = await client.GetStringAsync(file.Path);
             }
-            else // Lokaal bestand
+            else 
             {
                 var absolutePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", file.Path.TrimStart('/'));
                 if (!System.IO.File.Exists(absolutePath))

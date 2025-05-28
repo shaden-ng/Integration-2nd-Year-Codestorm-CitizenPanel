@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace PanelApp.UI.Web.Models.Dto;
 public class ProcessPhaseDetailEditDto
 {
-    public int Id {get; set;} // Important for updating existing items, 0 for new items
+    public int Id {get; set;} 
 
     [Required(ErrorMessage = "Procesfase type is verplicht.")]
     public int ProcessPhaseTypeId { get; set; }

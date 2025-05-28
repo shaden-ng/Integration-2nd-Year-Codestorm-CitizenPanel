@@ -39,7 +39,8 @@ public class PanelManager: IPanelManager
 
     public void RemovePanel(long panelId)
     {
-        _repository.DeletePanel(panelId);
+        var panel = _repository.ReadPanelsWithDetails(panelId);
+        _repository.DeletePanel(panel);
     }
 
     public Panel UpdatePanel(long id, string name, string description, int size, string logo)

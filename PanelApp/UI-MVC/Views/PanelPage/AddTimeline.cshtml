@@ -84,7 +84,7 @@
         <button type="submit" class="btn btn-primary mt-3">Tijdlijn opslaan</button>
     </form>
 
-    <div id="recommendation-options-template" style="display:none;">
+    <div id="recommendation-options-template" class="d-none">
         @foreach (var rec in ViewBag.Recommendations)
         {
             <option value="@rec.Id">@rec.Title</option>

@@ -28,14 +28,27 @@ public class PanelRepository: IPanelRepository
         return panel;
     }
 
-    public void DeletePanel(long panelId)
+    public void DeletePanel(Panel panel)
     {
-        Panel panel = _context.Panels.Find(panelId);
-
         _context.Panels.Remove(panel);
         _context.SaveChanges();
     }
 
+    public Panel ReadPanelsWithDetails(long panelId)
+    {
+        return _context.Panels
+            .Include(p => p.PanelManager) 
+            .Include(p => p.PanelPage) 
+            .Include(p => p.Surveys) 
+            .Include(p => p.Members) 
+            .Include(p => p.ReserveesList) 
+            .ThenInclude(r => r.Characteristics) 
+            .Include(p => p.PanelCriteria) 
+            .ThenInclude(pc => pc.Criterias) 
+            .ThenInclude(c => c.CitizenCharacteristic) 
+            .Single(f => f.Id == panelId);
+    }
+    
     public void CreatePanel(Panel panel)
     {
         _context.Panels.Add(panel);

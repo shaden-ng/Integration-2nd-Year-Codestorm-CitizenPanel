@@ -72,7 +72,7 @@ public class InvitationManager : IInvitationManager
         using var qrGenerator = new QRCodeGenerator();
         using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
         using var qrCode = new PngByteQRCode(qrCodeData);
-        return qrCode.GetGraphic(10); // 10px per module
+        return qrCode.GetGraphic(10);
     }
 
     public Invitation GetInvitationWithCandidateAndPanelBySecurityCode(string securityCode)
@@ -88,15 +88,13 @@ public class InvitationManager : IInvitationManager
         {
             return false;
         }
-
-        // Controleer of de uitnodiging al is gebruikt
+        
         if (invitation.Status == Status.USED)
         {
             return false;
         }
-
-        // Controleer de geldigheidsperiode
-        var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
+        
+        var now = DateTime.UtcNow;
         if (now < invitation.Period.StartDate)
         {
             return false;
@@ -144,7 +142,7 @@ public class InvitationManager : IInvitationManager
         return _invitationRepository.ReadInvitationByCandidate(candidate);
     }
 
-    public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
+    public bool CloseInvitation(Invitation invitation)
     {
         if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 

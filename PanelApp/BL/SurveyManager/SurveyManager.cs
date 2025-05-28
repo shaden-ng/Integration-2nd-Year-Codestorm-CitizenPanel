@@ -39,11 +39,9 @@ public class SurveyManager : ISurveyManager
         {
             throw new ArgumentException($"Panel with ID {panelId} does not exist", nameof(panelId));
         }
-
-        // Create the Google Form
+        
         var (formUrl, formId, editUrl) = await _googleFormsManager.CreateGoogleFormAsync(title, description);
 
-        // Create the survey
         var survey = new Survey
         {
             Panel = panel,
@@ -55,8 +53,7 @@ public class SurveyManager : ISurveyManager
             GoogleFormEditUrl = editUrl,
             IsCompleted = false
         };
-
-        // Save the survey
+        
         _surveyRepository.Create(survey);
 
         _logger.LogInformation($"Created survey with ID {survey.Id} for panel {panelId}");
@@ -120,7 +117,6 @@ public class SurveyManager : ISurveyManager
             throw new ArgumentException($"Survey with ID {surveyId} does not exist", nameof(surveyId));
         }
 
-        // Find the panel member in the panel's member list
         var panel = survey.Panel;
         var panelMember = panel.Members?.FirstOrDefault(pm => pm.Id == panelMemberId);
         
@@ -139,8 +135,7 @@ public class SurveyManager : ISurveyManager
         {
             throw new ArgumentException($"Survey with ID {surveyId} does not exist", nameof(surveyId));
         }
-
-        // Find the panel member in the panel's member list
+        
         var panel = survey.Panel;
         var panelMember = panel.Members?.FirstOrDefault(pm => pm.Id == panelMemberId);
         
@@ -149,7 +144,6 @@ public class SurveyManager : ISurveyManager
             throw new ArgumentException($"Panel member with ID {panelMemberId} does not exist in panel {panel.Id}", nameof(panelMemberId));
         }
 
-        // Mark the survey as completed by the panel member
         return await _googleFormsManager.MarkPanelMemberCompletedForm(survey.GoogleFormId, panelMember.Email);
     }
 
@@ -168,8 +162,7 @@ public class SurveyManager : ISurveyManager
         
         return survey;
     }
-
-    // Made synchronous as repository calls are currently synchronous
+    
     public Survey UpdateSurveyGoogleFormDetails(long surveyId, string actualGoogleFormId) 
     {
         var survey = _surveyRepository.GetById(surveyId);
@@ -208,7 +201,7 @@ public class SurveyManager : ISurveyManager
         if (panelMembers == null || panelMembers.Count == 0)
         {
             _logger.LogWarning($"No panel members found for panel ID {survey.Panel.Id} associated with survey {surveyId}.");
-            return; // No members to send emails to
+            return; 
         }
 
         foreach (var member in panelMembers)
@@ -234,7 +227,6 @@ public class SurveyManager : ISurveyManager
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"Failed to send survey email to {member.Email} for survey {survey.Id}.");
-                // Optionally, collect failures to report or retry
             }
         }
 

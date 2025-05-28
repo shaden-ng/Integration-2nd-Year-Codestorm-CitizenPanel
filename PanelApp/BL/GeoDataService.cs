@@ -26,7 +26,7 @@ public class GeoDataService
     public async Task<string> GetCandidatesAsync()
     {
         var url = $"{_baseUrl}/users";
-        _logger.LogInformation($"Requesting data from URL: {url}"); // Log the URL
+        _logger.LogInformation($"Requesting data from URL: {url}"); 
         
         var request = new HttpRequestMessage(HttpMethod.Get, $"{_baseUrl}/users");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
@@ -35,8 +35,8 @@ public class GeoDataService
         if (!response.IsSuccessStatusCode)
         {
             var errorMessage = $"Failed to get data from {url}. Status code: {response.StatusCode}";
-            _logger.LogError(errorMessage); // Log the error
-            response.EnsureSuccessStatusCode(); // This will throw an exception
+            _logger.LogError(errorMessage); 
+            response.EnsureSuccessStatusCode(); 
         }
         
         return await response.Content.ReadAsStringAsync();

@@ -37,7 +37,6 @@ public class GoogleFormsManager : IGoogleFormsManager
 
             if (!File.Exists(keyPath))
             {
-                 // Attempt to resolve from a common location relative to BL project during development if UI-MVC is the startup
                 string solutionBasePath = AppContext.BaseDirectory.Substring(0, AppContext.BaseDirectory.IndexOf("BL\\\\bin", StringComparison.Ordinal));
                 string potentialPath = Path.Combine(solutionBasePath, "UI-MVC", keyPath);
                 if(File.Exists(potentialPath))
@@ -95,7 +94,6 @@ public class GoogleFormsManager : IGoogleFormsManager
                 ApplicationName = "PanelApp Survey Service"
             });
 
-            // Adding editor permissions for all team members
             var teamEmails = new[]
             {
                 "said.khalaf@student.kdg.be",

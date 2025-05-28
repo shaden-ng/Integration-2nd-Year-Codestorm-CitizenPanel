@@ -69,7 +69,6 @@ public class ParticipateController : Controller
     public IActionResult ConfirmParticipation(Candidate candidate, string securityCode)
     {
         var formValues = Request.Form;
-        // Extract unknown characteristics from the form
         var unknownCharacteristics = new List<CitizenCharacteristic>();
         
         foreach (var key in formValues.Keys)
@@ -90,7 +89,6 @@ public class ParticipateController : Controller
                 }
             }
         }
-        // ✅ Voeg dit hier toe vóór je database-update doet
         if (candidate.DateOfBirth.Kind == DateTimeKind.Unspecified)
         {
             candidate.DateOfBirth = DateTime.SpecifyKind(candidate.DateOfBirth, DateTimeKind.Utc);
@@ -102,7 +100,6 @@ public class ParticipateController : Controller
         return View("ConfirmParticipation", candidate);
     }
 
-    //TODO verkorten volgens lars commentaar
     [HttpPost("SecurityCheck")]
     public IActionResult VerifySecurityCode(string securityCode)
     {
@@ -141,7 +138,6 @@ public class ParticipateController : Controller
             return BadRequest("Invalid code.");
         }
 
-        // Pass the code to the view
         ViewBag.Code = code;
         return View();
     }

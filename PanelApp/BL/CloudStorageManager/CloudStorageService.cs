@@ -22,13 +22,13 @@ public class CloudStorageService : ICloudStorageService
         {
             try
             {
-                _storageClient = StorageClient.Create(); // alleen in productie!
+                _storageClient = StorageClient.Create();
                 _logger.LogInformation("✔️ StorageClient succesvol geïnitialiseerd");
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "❌ Fout bij initialisatie van Google Cloud Storage client");
-                throw; // in productie moet dit falen
+                throw; 
             }
         }
         else
@@ -44,7 +44,7 @@ public class CloudStorageService : ICloudStorageService
             var key = $"{Guid.NewGuid()}_{fileName}";
             await _storageClient.UploadObjectAsync(_bucketName, key, contentType, fileStream,   new UploadObjectOptions
             {
-                PredefinedAcl = PredefinedObjectAcl.PublicRead // 👈 dit maakt het object automatisch publiek
+                PredefinedAcl = PredefinedObjectAcl.PublicRead 
             });
             return key;
         }

@@ -7,12 +7,12 @@ namespace PanelApp.BL.QuizManager;
 public class QuizManager : IQuizManager
 {
     private readonly IQuizRepository _quizRepository;
-    private readonly IAmbitionLevelRepository _ambitionLevelRepository; // Added
+    private readonly IAmbitionLevelRepository _ambitionLevelRepository; 
 
     public QuizManager(IQuizRepository quizRepository, IAmbitionLevelRepository ambitionLevelRepository) // Modified constructor
     {
         _quizRepository = quizRepository;
-        _ambitionLevelRepository = ambitionLevelRepository; // Added
+        _ambitionLevelRepository = ambitionLevelRepository;
     }
     
     public IEnumerable<Question> GetAllQuestions()
@@ -40,7 +40,6 @@ public class QuizManager : IQuizManager
     {
         if (question == null) throw new ArgumentNullException(nameof(question));
         
-        // Verify question exists
         var existingQuestion = GetQuestion(question.Id);
         if (existingQuestion == null)
         {
@@ -54,7 +53,6 @@ public class QuizManager : IQuizManager
 
     public void DeleteQuestion(long questionId)
     {
-        // Verify question exists before deletion
         var question = GetQuestion(questionId);
         if (question == null)
         {
@@ -97,7 +95,6 @@ public class QuizManager : IQuizManager
     {
         if (option == null) throw new ArgumentNullException(nameof(option));
         
-        // Verify question exists
         var question = GetQuestion(questionId);
         if (question == null)
         {
@@ -113,7 +110,6 @@ public class QuizManager : IQuizManager
     {
         if (option == null) throw new ArgumentNullException(nameof(option));
         
-        // Verify both question and answer option exist
         var question = GetQuestion(questionId);
         if (question == null)
         {
@@ -131,7 +127,6 @@ public class QuizManager : IQuizManager
 
     public void DeleteAnswerOption(long optionId)
     {
-        // Verify answer option exists before deletion
         var option = GetAnswerOptionById(optionId);
         
         if (option == null)
@@ -141,8 +136,7 @@ public class QuizManager : IQuizManager
         
         _quizRepository.DeleteAnswerOption(optionId);
     }
-
-    // Quiz specific operations with business logic
+    
     public IEnumerable<AnswerOption> GetAnswerOptions(IEnumerable<long> answerIds)
     {
         if (answerIds == null || !answerIds.Any())
@@ -162,7 +156,6 @@ public class QuizManager : IQuizManager
         return _quizRepository.ReadQuestionsByQuizId(quizId);
     }
 
-    // New implementation for AmbitionLevel
     public AmbitionLevel GetSuggestedAmbitionLevel(int totalScore)
     {
         var ambitionLevel = _ambitionLevelRepository.ReadAmbitionLevelByScore(totalScore);
@@ -191,7 +184,6 @@ public class QuizManager : IQuizManager
         return _ambitionLevelRepository.ReadAllAmbitionLevelsWithDetails();
     }
 
-    // Private validation methods
     private void ValidateQuestion(Question question)
     {
         if (question == null) throw new ArgumentNullException(nameof(question));

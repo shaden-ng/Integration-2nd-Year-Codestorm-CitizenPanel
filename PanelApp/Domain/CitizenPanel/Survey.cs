@@ -8,8 +8,6 @@ public class Survey
     public long Id { get; set; }
     public Organization Organization { get; set; }
     public Panel Panel { get; set; }
-    
-    // Google Forms properties
     public string GoogleFormUrl { get; set; }
     public string GoogleFormId { get; set; }
     public string GoogleFormEditUrl { get; set; }

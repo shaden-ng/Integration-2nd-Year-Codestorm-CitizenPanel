@@ -30,16 +30,6 @@
                     </select>
                 </div>
             </div>
-
-            <div class="form-floating mb-3">
-                <input type="number" name="Recommendations[${recommendationIndex}].MajorityThresholdPercentage"
-                       class="form-control" placeholder="Meerderheidspercentage" min="0" max="100" step="0.1" />
-                <label>Percentage om akkoord te zijn met een aanbeveling (%)</label>
-                <small class="text-muted">Laat leeg voor standaardwaarde (bijv. 50%)</small>
-                <span class="text-danger field-validation-valid"
-                      data-valmsg-for="Recommendations[${recommendationIndex}].MajorityThresholdPercentage"
-                      data-valmsg-replace="true"></span>
-            </div>
             
             <div class="form-floating mb-3">
                 <div class="col-md-6">
@@ -60,7 +50,7 @@
                     <input type="checkbox" asp-for="Recommendations[0].IsPublic" class="form-check-input"/>
                     <label asp-for="Recommendations[0].IsPublic" class="form-check-label">Publiek zichtbaar</label>
                 </div>
-                <small class="text-muted">Publieke aanbevelingen zijn zichtbaar voor alle panelleden</small>
+                <small class="text-muted">Publieke aanbevelingen zijn zichtbaar voor iedereen</small>
             </div>
         </div>
     </div>

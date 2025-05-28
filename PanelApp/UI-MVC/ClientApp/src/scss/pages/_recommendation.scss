@@ -4,8 +4,8 @@
   margin-top: 1rem;
 
   h3 {
-    color: vars.$primary-color;
-    border-bottom: 1px solid vars.$recommendation-border-color;
+    color: vars.$color-primary;
+    border-bottom: 1px solid vars.$color-border-default;
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
   }
@@ -16,22 +16,22 @@
     padding-right: 0.5rem;
   }
 
-  .recommendation-item {
+  &__item {
     margin-bottom: 1rem;
     padding: 1rem;
     border-radius: 0.75rem;
-    background-color: vars.$background-color;
+    background-color: vars.$color-bg-light;
     border: none;
   }
 
-  .recommendation-meta {
+  &__meta {
     display: flex;
     align-items: start;
     margin-bottom: 0.5rem;
 
     .label {
       font-weight: 600;
-      color: vars.$recommendation-color;
+      color: vars.$color-primary;
       margin-right: 0.5rem;
     }
   }
@@ -52,7 +52,7 @@
   .vote-result {
     margin-top: 1rem;
     font-weight: 600;
-    color: vars.$recommendation-color;
+    color: vars.$color-primary;
   }
 
   .countdown-badge {

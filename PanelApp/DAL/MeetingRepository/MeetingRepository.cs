@@ -9,7 +9,7 @@ namespace PanelApp.DAL.MeetingRepository;
 public class MeetingRepository : IMeetingRepository
 {
     private readonly PanelAppDbContext _context;
-//later namen bekijken en dubbels weghalen en code cleaner maken
+
     public MeetingRepository(PanelAppDbContext context)
     {
         _context = context;
@@ -54,13 +54,12 @@ public class MeetingRepository : IMeetingRepository
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
+            .Include(p => p.Panel)
+            .ThenInclude(pm => pm.Members)
             .Include(pp => pp.ProgressPosts)
             .Include(c => c.Contents)
             .Include(pp => pp.Recommendations)
             .ThenInclude(r => r.VoteOptions)
-            .Include(pp => pp.Panel)
-            .ThenInclude(pp=> pp.Meetings)
-            .ThenInclude(m=> m.Files)
             .Include(pp => pp.Posts)
             .Include(t => t.Timeline)
             .ThenInclude(s => s.Steps)
@@ -120,7 +119,6 @@ public class MeetingRepository : IMeetingRepository
         _context.SaveChanges();
     }
 
-    //find ipv firstordefault
     public Meeting ReadMeeting(long id)
     {
         return _context.Meetings.FirstOrDefault(m => m.Id == id);

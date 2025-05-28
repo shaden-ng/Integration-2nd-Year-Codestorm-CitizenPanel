@@ -28,6 +28,7 @@ public class PanelMember
     public PanelMember()
     {
     }
+    
     public PanelMember(FullName name, Gender gender, string email, string password,
         string municipality, DateTime dateOfBirth)
     {

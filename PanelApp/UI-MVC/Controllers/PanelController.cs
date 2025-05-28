@@ -20,16 +20,13 @@ public class PanelController: Controller
     [HttpGet]
     public async Task<IActionResult> OngoingPanels()
     {
-        //Fetch the logged-in user
         var loggedInUser = await _userManager.GetUserAsync(User);
 
         if (loggedInUser != null && User.IsInRole("organization"))
         {
-            //Filter panels for the logged-in organization
             var panels = _panelManager.GetPanelsWithPanelPageByOrganization(loggedInUser.Email);
             return View(panels);
         }
-        // If not an organization, fetch all panels or handle accordingly
         var allPanels = _panelManager.GetAllPanelsWithPanelPage();
         return View(allPanels);
     }
@@ -77,7 +74,15 @@ public class PanelController: Controller
 
         return RedirectToAction("OngoingPanels");
     }
-
+    
+    [Authorize(Roles = "organization, admin")]
+    [HttpPost]
+    public IActionResult DeletePanel(long id)
+    {
+        _panelManager.RemovePanel(id); 
+        return RedirectToAction("OngoingPanels");
+    }
+    
     [HttpGet]
     public IActionResult AboutPanels()
     {
@@ -100,6 +105,7 @@ public class PanelController: Controller
     {
         return View();
     }
+    
     private string ProcessLogoUpload(IFormFile logoFile, string existingLogoPath)
     {
         if (logoFile == null)

@@ -19,7 +19,6 @@ public class RecommendationViewModel : IValidatableObject
     public bool IsPublic { get; set; }
     public bool IsExecuted { get; set; }   
     public string Explanation { get; set; }
-    public double? MajorityThresholdPercentage { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
