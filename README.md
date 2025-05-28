@@ -30,7 +30,7 @@
 ### 🧰 Interactieve Elementen
 
 * **Quizzen:** Test kennis/mening. Quizbeheer voor admins. Resultaten koppelen aan ambitieniveaus.
-* **Enquêtes (Surveys):** Integratie met Google Forms voor feedback/data-verzameling.
+* **Enquêtes (Surveys):** Integratie met Google Forms voor het verzamelen van feedback en data. Om hiervan gebruik te maken, moet de applicatie gedeployed zijn en moet de meest recente versie van het service-account worden gebruikt.
 
 ### 🌐 Technologische Integraties
 
