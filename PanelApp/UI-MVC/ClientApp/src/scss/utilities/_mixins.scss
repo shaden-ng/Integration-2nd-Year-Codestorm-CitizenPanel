@@ -1,5 +1,15 @@
+@use "../base/variables" as vars;
+
 @mixin flex-center {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+@mixin box-shadow {
+  box-shadow: 0 4px 8px vars.$color-shadow;
+}
+
+@mixin transition($props...) {
+  transition: $props;
 }

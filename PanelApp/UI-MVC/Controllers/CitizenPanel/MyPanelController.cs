@@ -2,8 +2,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL;
+using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.InvitationManager;
+using PanelApp.BL.LotteryManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models;
 using PanelApp.UI.Web.Models.ViewModel.CitizenPanel.Panel;
@@ -18,15 +20,21 @@ public class MyPanelController : Controller
     private readonly IWebHostEnvironment _webHostEnvironment;
     private readonly ICriteriaManager _criteriaManager;
     private readonly GeoDataService _geoDataService;
+    private readonly ICloudStorageService _cloudStorageService;
+    private readonly ILotteryManager _lotteryManager;
+
 
     public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
-        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService)
+        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService,ICloudStorageService cloudStorageService, ILotteryManager lotteryManager)
     {
         _manager = manager;
         _userManager = userManager;
         _webHostEnvironment = webHostEnvironment;
         _criteriaManager = criteriaManager;
         _geoDataService = geoDataService;
+        _cloudStorageService = cloudStorageService;
+        _lotteryManager = lotteryManager;
+
     }
 
     [HttpGet]
@@ -47,7 +55,7 @@ public class MyPanelController : Controller
             return View();
         }
 
-        string stringFileName = UploadFile(panel.Logo);
+        string stringFileName = await UploadFileAsync(panel.Logo);
         
         var user = await _userManager.GetUserAsync(User);
         var userEmail = await _userManager.GetEmailAsync(user);
@@ -58,46 +66,65 @@ public class MyPanelController : Controller
         var criterias = new List<Criteria>();
         foreach (var c in panel.Criterias)
         {
-            criterias.Add(new Criteria
+            foreach (var ao in c.AnswerOptions)
             {
-                AskCandidate = c.AskCandidate,
-                CriteriaDescription = c.CriteriaDescription.ToUpper(),
-                CitizenCharacteristic = c.CitizenCharacteristic,
-                AnswerOptions = c.AnswerOptions
-            });
+                Criteria criteria = new Criteria
+                {
+                    AskCandidate = c.AskCandidate,
+                    CriteriaDescription = ao.Description,
+                    Percentage = ao.Weight,
+                    Crossed = c.Crossed
+                };
+                _criteriaManager.AddCharacteristicToCriteria(criteria, c.CriteriaDescription,ao.Description);
+                criterias.Add(criteria);
+            }
         }
-
-        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias, true);
+        //Cross
+        criterias = _criteriaManager.CrossCriteriaCharacteristics(criterias).ToList();
+        
+        //Add
+        var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias);
 
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
             Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);
         return RedirectToAction("AddPanelPage", "PanelPage", new { panelId = addedPanel.Id });
     }
 
-    private string UploadFile(IFormFile file)
+    private async Task<string> UploadFileAsync(IFormFile file)
     {
         if (file == null)
         {
-            // Fallback als geen bestand gekozen
             return "https://storage.googleapis.com/burgerpanel-bucket/CodeStormLogo.png";
         }
 
-        string fileExtension = Path.GetExtension(file.FileName);
-        string fileName = $"{Guid.NewGuid()}{fileExtension}";
+        var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
 
-        // ➕ Je kan ook lokaal opslaan als back-up of voor debug
-        // string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-        // if (!Directory.Exists(uploadDir))
-        //     Directory.CreateDirectory(uploadDir);
-        //
-        // string filePath = Path.Combine(uploadDir, fileName);
-        // using (var fileStream = new FileStream(filePath, FileMode.Create))
-        // {
-        //     file.CopyTo(fileStream);
-        // }
+        string fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
 
-        // 🔁 Stuur een publieke GCS-link terug (de app verwacht een URL)
-        return $"https://storage.googleapis.com/burgerpanel-bucket/{fileName}";
+        if (isDevelopment)
+        {
+            string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+            if (!Directory.Exists(uploadDir))
+                Directory.CreateDirectory(uploadDir);
+
+            string filePath = Path.Combine(uploadDir, fileName);
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(fileStream);
+            }
+
+            return $"/uploads/{fileName}";
+        }
+        else
+        {
+            using var memoryStream = new MemoryStream();
+            await file.CopyToAsync(memoryStream);
+            memoryStream.Position = 0;
+
+            string contentType = file.ContentType;
+
+            string key = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
+            return _cloudStorageService.GetFileUrl(key);
+        }
     }
-
 }

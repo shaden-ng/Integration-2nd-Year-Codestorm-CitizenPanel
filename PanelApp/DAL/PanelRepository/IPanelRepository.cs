@@ -12,7 +12,7 @@ public interface IPanelRepository
      * Managing panels
      */
     public Panel UpdatePanel(Panel panel);
-    void DeletePanel(long panelId);
+    public void DeletePanel(Panel panel);
     public void CreatePanel(Panel panel);
     public Panel ReadPanelWithPanelManager(long panelId);
     public IEnumerable<Panel> ReadAllPanelsWithPanelPage();
@@ -21,6 +21,12 @@ public interface IPanelRepository
     public Panel ReadPanel(long panelId);
 
     public IEnumerable<Panel> ReadPanelsWithPanelPageByOrganization(string organizationEmail);
+    public Panel ReadPanelsWithDetails(long panelId);
+
+    /*
+     * Users
+     */
+    public IdentityUser ReadUserById(string userId);
     
     /*
      * Organizations
@@ -37,9 +43,10 @@ public interface IPanelRepository
     public IEnumerable<Meeting> ReadPanelMeetings(long id);
     
     public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
-    public Panel ReadPanelWithReservees(long id);
+    public Panel ReadPanelWithReserveesAndCriteria(long id);
 
     public IEnumerable<Candidate> ReadPanelReservees(long id);
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId);
+    Panel ReadPanelWithReserveesAndMembersWithCharacteristics(long panelId);
 }

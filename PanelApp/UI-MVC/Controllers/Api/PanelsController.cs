@@ -40,13 +40,14 @@ public class PanelsController : ControllerBase
         foreach(var candidate in panelMembers)
         {
             var member = _userManager.AddPanelMember(candidate,panel);
-            panel.MembersList.Add(member);
+            panel.Members.Add(member);
             var memberDto = new PanelMemberDto();
             memberDto.Name = member.Candidate.Name.ToString();
             foreach (var characteristic in member.Candidate.Characteristics)
             {
                 memberDto.Characteristics.Add(characteristic.CharacteristicValue);
             }
+            panel.MembersAmount++;
             returnList.Add(memberDto);
         }
         _panelManager.UpdatePanel(panel);

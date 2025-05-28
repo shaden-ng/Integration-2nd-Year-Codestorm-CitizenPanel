@@ -17,6 +17,5 @@ public class NewPanelViewModel
     [Required]
     public int Size { get; set; }
     public IFormFile Logo { get; set; }
-    
     public List<NewCriteriaViewModel> Criterias { get; set; } = new List<NewCriteriaViewModel>();
 }

@@ -17,8 +17,7 @@ namespace PanelApp.UI.Web.Controllers.CitizenPanel
         {
             _explorationManager = explorationManager;
         }
-
-        // GET: AdminPolicyResource
+        
         public IActionResult Index()
         {
             var resources = _explorationManager.GetAllPolicyResources();

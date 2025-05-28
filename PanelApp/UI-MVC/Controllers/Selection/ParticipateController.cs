@@ -7,7 +7,6 @@ using PanelApp.BL.Domain.Util;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.UserManager;
-using PanelApp.UI.Web.Models;
 using PanelApp.UI.Web.Models.ViewModel.CitizenPanel.Participate;
 
 namespace PanelApp.UI.Web.Controllers.Selection;
@@ -70,7 +69,6 @@ public class ParticipateController : Controller
     public IActionResult ConfirmParticipation(Candidate candidate, string securityCode)
     {
         var formValues = Request.Form;
-        // Extract unknown characteristics from the form
         var unknownCharacteristics = new List<CitizenCharacteristic>();
 
         foreach (var key in formValues.Keys)
@@ -91,7 +89,11 @@ public class ParticipateController : Controller
                 }
             }
         }
-
+        if (candidate.DateOfBirth.Kind == DateTimeKind.Unspecified)
+        {
+            candidate.DateOfBirth = DateTime.SpecifyKind(candidate.DateOfBirth, DateTimeKind.Utc);
+        }
+        
         _userManager.UpdateCandidate(candidate, securityCode);
         _criteriaManager.ChangeCandidateCriteria(candidate.Id, unknownCharacteristics);
 
@@ -144,9 +146,8 @@ public class ParticipateController : Controller
         if (errors.Count > 0)
         {
             return BadRequest("Invalid code.");
-        }        
-    
-        // Pass the code to the view
+        }
+
         ViewBag.Code = code;
         return View();
     }

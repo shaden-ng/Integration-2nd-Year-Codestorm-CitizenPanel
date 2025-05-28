@@ -57,15 +57,12 @@ public class AmbitionLevelManager : IAmbitionLevelManager
             throw new KeyNotFoundException($"AmbitionLevel with ID {updatedAmbitionLevel.Id} not found");
         }
 
-        // Update basic properties
         existingAmbitionLevel.Name = updatedAmbitionLevel.Name;
         existingAmbitionLevel.MinScore = updatedAmbitionLevel.MinScore;
         existingAmbitionLevel.MaxScore = updatedAmbitionLevel.MaxScore;
 
-        // Handle phase details
         SynchronizePhaseDetails(existingAmbitionLevel, updatedAmbitionLevel.PhaseDetails?.ToList() ?? new List<ProcessPhase>());
-        
-        // Save the updated AmbitionLevel
+ 
         _ambitionLevelRepository.UpdateAmbitionLevel(existingAmbitionLevel);
         _ambitionLevelRepository.SaveChanges(); // Add this line to persist all changes
     }
@@ -91,19 +88,16 @@ public class AmbitionLevelManager : IAmbitionLevelManager
         var phaseDetailsToRemove = existingPhaseDetailsList
             .Where(pd => !updatedPhaseDetailIds.Contains(pd.Id))
             .ToList();
-        
-        // Remove them from database
+
         foreach (var phaseDetail in phaseDetailsToRemove)
         {
             _ambitionLevelRepository.RemovePhaseDetail(phaseDetail);
         }
         
-        // Process all updated and new phase details
         var phaseDetailsToKeep = new List<ProcessPhase>();
         
         foreach (var updatedPhaseDetail in updatedPhaseDetails)
         {
-            // Skip entries with invalid phase type IDs
             if (_processPhaseTypeManager.GetProcessPhaseTypeById(updatedPhaseDetail.ProcessPhaseTypeId) == null)
             {
                 continue;
@@ -111,7 +105,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
             
             if (updatedPhaseDetail.Id != 0 && existingPhaseDetailsById.ContainsKey(updatedPhaseDetail.Id))
             {
-                // Update existing phase detail
                 var existingPhaseDetail = existingPhaseDetailsById[updatedPhaseDetail.Id];
                 existingPhaseDetail.ProcessPhaseTypeId = updatedPhaseDetail.ProcessPhaseTypeId;
                 existingPhaseDetail.Description = updatedPhaseDetail.Description ?? "";
@@ -123,7 +116,6 @@ public class AmbitionLevelManager : IAmbitionLevelManager
             }
             else if (updatedPhaseDetail.Id == 0)
             {
-                // Add new phase detail
                 var newPhaseDetail = new ProcessPhase
                 {
                     ProcessPhaseTypeId = updatedPhaseDetail.ProcessPhaseTypeId,

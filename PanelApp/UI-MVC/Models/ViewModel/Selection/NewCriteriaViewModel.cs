@@ -6,7 +6,8 @@ namespace PanelApp.UI.Web.Models.ViewModel.Selection;
 
 public class NewCriteriaViewModel : IValidatableObject
 {
-    public bool AskCandidate { get; set; }  
+    public bool AskCandidate { get; set; }
+    public bool Crossed { get; set; }
     
     [Required]
     [StringLength(500, MinimumLength = 3)]

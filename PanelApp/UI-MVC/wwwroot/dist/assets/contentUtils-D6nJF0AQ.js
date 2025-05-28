@@ -1,0 +1,2 @@
+function i(e,n){const{textSection:s,imageSection:t,videoSection:o,documentSection:a}=n;switch([s,t,o,a].forEach(c=>c.classList.add("d-none")),e){case"TEXT":s.classList.remove("d-none");break;case"IMAGE":t.classList.remove("d-none");break;case"VIDEO":o.classList.remove("d-none");break;case"DOCUMENT":a.classList.remove("d-none");break}}function d(e,n){e.addEventListener("change",()=>{const s=e.value;i(s,n)})}export{d as s,i as t};
+//# sourceMappingURL=contentUtils-D6nJF0AQ.js.map

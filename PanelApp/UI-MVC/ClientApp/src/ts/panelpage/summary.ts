@@ -22,7 +22,7 @@ export function initSummaryGenerator(){
     async function getSummary(meetingId:Number){
         const response = await fetch(`/api/PanelPages/Summary?meetingId=${encodeURIComponent(meetingId)}`);
         const text = await response.text();
-        summaryDiv.innerHTML = marked.parse(text);
+        summaryDiv.innerHTML = <string>marked.parse(text);
     }
     async function createSummary(){
         const container = document.getElementById("partialFilesContainer");

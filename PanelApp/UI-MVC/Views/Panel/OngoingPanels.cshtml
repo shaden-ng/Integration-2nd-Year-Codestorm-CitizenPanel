@@ -5,8 +5,8 @@
     Layout = "_Layout";
 }
 
-<div class="container mt-5">
-    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+<div class="container mt-5 mb-3">
+    @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization"))
     {
         <div class="mb-4 text-end">
             <a asp-controller="myPanel" asp-action="Add"
@@ -46,42 +46,53 @@
                             @panel.Description
                         </p>
                         <div>
-                            @if (panel.PanelPage != null)
-                            {
-                                <a class="btn btn-primary rounded-pill shadow"
-                                   asp-area="" asp-controller="PanelPage" asp-action="Index"
-                                   asp-route-panelId="@panel.Id">Bekijken<i class="fas fa-arrow-right ms-1"></i>
-                                </a>
-                            }
-                            else
-                            {
-                                @if (User.IsInRole("organization") || User.IsInRole("admin"))
+                            <div class="d-flex justify-content-center gap-2 flex-wrap w-100">
+                                @if (panel.PanelPage != null)
                                 {
-                                    <a class="btn btn-success btn-lg px-3 rounded-pill"
-                                       asp-area="" asp-controller="PanelPage" asp-action="AddPanelPage"
-                                       asp-route-panelId="@panel.Id"><i class="fas fa-edit ms-1">Maak Pagina</i>
+                                    <a class="btn btn-primary rounded-pill d-flex align-items-center"
+                                       asp-area="" asp-controller="PanelPage" asp-action="Index"
+                                       asp-route-panelId="@panel.Id">
+                                        Bekijken <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 }
                                 else
                                 {
-                                    <div
-                                        class="d-flex mb-1 align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25">
-                                        <i class="fas fa-info-circle text-primary me-2 fs-4"></i>
-                                        <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit
-                                            panel.</p>
-                                    </div>
+                                    if (User.IsInRole("organization") || User.IsInRole("admin"))
+                                    {
+                                        <a class="btn btn-success rounded-pill d-flex align-items-center"
+                                           asp-area="" asp-controller="PanelPage" asp-action="AddPanelPage"
+                                           asp-route-panelId="@panel.Id">
+                                            <i class="fas fa-edit me-1"></i> Maak Pagina
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <div class="d-flex mb-1 align-items-center justify-content-center bg-light bg-opacity-75 rounded-3 p-3 mt-3 border border-secondary border-opacity-25 w-100">
+                                            <i class="fas fa-info-circle text-primary me-2 fs-4"></i>
+                                            <p class="text-dark mb-0">Er is momenteel geen pagina beschikbaar voor dit panel.</p>
+                                        </div>
+                                    }
                                 }
-                            }
-                            @if (User.Identity != null && User.Identity.IsAuthenticated && (User.IsInRole("organization") || User.IsInRole("admin")))
-                            {
-                                @if (panel.PanelPage != null)
+
+                                @if (User.Identity != null && User.Identity.IsAuthenticated && (User.IsInRole("organization") || User.IsInRole("admin")))
                                 {
-                                    <a class="btn btn-warning rounded-pill shadow"
-                                       asp-area="" asp-controller="Panel" asp-action="EditPanel"
-                                       asp-route-id="@panel.Id">Bewerk Panel <i class="fas fa-edit ms-1"></i>
-                                    </a>
+                                    if (panel.PanelPage != null)
+                                    {
+                                        <a class="btn btn-warning rounded-pill d-flex align-items-center"
+                                           asp-area="" asp-controller="Panel" asp-action="EditPanel"
+                                           asp-route-id="@panel.Id">
+                                            <i class="fas fa-edit me-1"></i> Bewerk
+                                        </a>
+
+                                        <form asp-controller="Panel" asp-action="DeletePanel" method="post">
+                                            <input type="hidden" name="id" value="@panel.Id" />
+                                            <button type="submit" class="btn btn-danger rounded-pill d-flex align-items-center">
+                                                <i class="fas fa-trash me-1"></i> Verwijder
+                                            </button>
+                                        </form>
+                                    }
                                 }
-                            }
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -166,26 +166,14 @@ public class DataSeeder
         context.SaveChanges();
         adminPlatform.Organizations.Add(markOrganization);
         adminPlatform.Organizations.Add(saidOrganization);
-
-        // LotteryCategory lotteryCategory = new LotteryCategory
-        // {
-        //     Age = 5,
-        //     // Gender = Gender.MALE,
-        //     Region = Region.BOOM,
-        //     RequiredAnswer = "test"
-        // };
-
         //Characteristics seeding
-        CitizenCharacteristic male = new CitizenCharacteristic
-            { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic
-            { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic
-            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic
-            { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
-        context.Characteristics.AddRange(male, female, driver, biker);
-
+        //Characteristic seeding
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GESLACHT", CharacteristicValue = "MAN" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GESLACHT", CharacteristicValue = "VROUW" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "VERVOER", CharacteristicValue = "AUTO" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "VERVOER", CharacteristicValue = "FIETS" };
+        context.Characteristics.AddRange(male,female,driver,biker);
+        
         //Seeding to test lottery
         var cand1 = new Candidate
         {
@@ -230,38 +218,38 @@ public class DataSeeder
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
         };
         var cand8 = new Candidate
-        {
-            Name = new FullName { FirstName = "Joanne", LastName = "Soso" },
-            Characteristics = new List<CitizenCharacteristic> { female, biker },
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+        { 
+            Name = new FullName{FirstName="Joanne",LastName="Soso"},
+            Characteristics = new List<CitizenCharacteristic>{female, biker}, 
+            DateOfBirth =  DateTime.SpecifyKind(new DateTime(2001,04,05), DateTimeKind.Utc), 
         };
-
-        context.AddRange(cand1, cand2, cand3, cand4, cand5, cand6, cand7, cand8);
+        
+        context.AddRange(cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8);
         context.SaveChanges();
 
         //Creating criteria for lottery
         Criteria maleCriteria = new Criteria
         {
-            CriteriaDescription = "GENDER",
-            CitizenCharacteristic = new List<CitizenCharacteristic> { male },
+            CriteriaDescription = "Man",
+            CitizenCharacteristic = new List<CitizenCharacteristic>{male},
             Percentage = 50
         };
         Criteria femaleCriteria = new Criteria
         {
-            CriteriaDescription = "GENDER",
-            CitizenCharacteristic = new List<CitizenCharacteristic> { female },
+            CriteriaDescription = "Vrouw",
+            CitizenCharacteristic = new List<CitizenCharacteristic>{female},
             Percentage = 50
         };
         Criteria bikerCriteria = new Criteria
         {
-            CriteriaDescription = "TRANSPORT",
-            CitizenCharacteristic = new List<CitizenCharacteristic> { biker },
+            CriteriaDescription = "Fietser",
+            CitizenCharacteristic = new List<CitizenCharacteristic>{biker},
             Percentage = 50
         };
         Criteria driverCriteria = new Criteria
         {
-            CriteriaDescription = "TRANSPORT",
-            CitizenCharacteristic = new List<CitizenCharacteristic> { driver },
+            CriteriaDescription = "Autobestuurder",
+            CitizenCharacteristic = new List<CitizenCharacteristic>{driver},
             Percentage = 25
         };
         context.Criteria.AddRange(maleCriteria, femaleCriteria, bikerCriteria, driverCriteria);
@@ -273,11 +261,14 @@ public class DataSeeder
             {
                 Name = "Duurzaamheid en Klimaat",
                 Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
-                Size = 156,
+                Size = 4,
                 Logo = "/images/citizenPanel2.png",
-                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                PanelCriteria = new PanelCriteria(),
+                ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
+                },
             },
             new Panel
             {
@@ -285,7 +276,6 @@ public class DataSeeder
                 Description = "Dit panel richt zich op het analyseren en verbeteren...",
                 Size = 100,
                 Logo = "/images/citizenPanel4.png",
-                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
             },
             new Panel
@@ -294,7 +284,6 @@ public class DataSeeder
                 Description = "Dit panel onderzoekt innovatieve en duurzame manieren...",
                 Size = 120,
                 Logo = "/images/citizenPanel6.jpg",
-                // LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
                 PanelCriteria = new PanelCriteria(),
             },
@@ -302,17 +291,10 @@ public class DataSeeder
             {
                 Name = "Sociale Inclusie en Gemeenschap",
                 Description = "Het panel streeft naar meer sociale cohesie...",
-                Size = 90,
+                Size = 4,
                 Logo = "/images/citizenPanel3.jpeg",
-                // LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
-                ReserveesList = new List<Candidate> { cand1, cand2, cand3, cand4, cand5, cand6, cand7, cand8 },
-                PanelCriteria = new PanelCriteria
-                {
-                    Criterias = { maleCriteria, femaleCriteria, driverCriteria, bikerCriteria },
-                    Crossed = false
-                },
-                MembersAmount = 4
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {
@@ -320,7 +302,6 @@ public class DataSeeder
                 Description = "Burgers worden uitgenodigd om deel te nemen aan stedelijke planning...",
                 Size = 150,
                 Logo = "/images/citizenPanel5.png",
-                // LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
                 PanelCriteria = new PanelCriteria
                 {
@@ -328,25 +309,16 @@ public class DataSeeder
                     {
                         new Criteria
                         {
-                            CriteriaDescription = "VERVOER",
+                            CriteriaDescription = "MAN AUTO",
                             AskCandidate = true,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "AUTO"
-                                },
-                                new CitizenCharacteristic
-                                {
-                                    CharacteristicKey = "VERVOER",
-                                    CharacteristicValue = "FIETS"
-                                }
+                                male, driver
                             }
                         },
                         new Criteria
                         {
-                            CriteriaDescription = "HOBBY",
+                            CriteriaDescription = "BASKETBAL",
                             AskCandidate = false,
                             CitizenCharacteristic = new List<CitizenCharacteristic>
                             {
@@ -385,33 +357,9 @@ public class DataSeeder
             Description = "Dit is een test panel.",
             Size = 10,
             Logo = "/images/citizenPanel3.jpeg",
-            // LotteryCategory = lotteryCategory,
             PanelManager = saidOrganization,
             PanelCriteria = new PanelCriteria()
         };
-
-        // RecommendationResult recommendation1 = new RecommendationResult
-        // {
-        //     Title = "Aanbeveling voor duurzame energie",
-        //     Description = "We bevelen aan om meer te investeren in zonne-energieprojecten in de gemeente.",
-        //     Status = Status.ACTIVE,
-        //     SelectedVoteOptionType = VoteOptionType.OPINION, 
-        //     Period = new Period
-        //     {
-        //         StartDate = DateTime.UtcNow,
-        //         EndDate = DateTime.UtcNow.AddDays(7)
-        //     },
-        //     VoteOptions = new List<VoteOption>
-        //     {
-        //         new VoteOption
-        //         {
-        //             VoteOptionType = VoteOptionType.OPINION,
-        //             AgreeCount = 0,
-        //             DisagreeCount = 0,
-        //             NeutralCount = 0
-        //         }
-        //     }
-        // };
 
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
@@ -657,21 +605,12 @@ public class DataSeeder
             );
         }
 
-        if (!context.Lotteries.Any())
-        {
-            context.Lotteries.AddRange(
-                new Lottery { Name = "Lottery 1" },
-                new Lottery { Name = "Lottery 2" }
-            );
-        }
-
         context.SaveChanges();
 
         if (!context.Invitations.Any())
         {
             var candidate1 = context.Candidates.OrderBy(c => c.Id).First();
             var panel1 = context.Panels.OrderBy(p => p.Id).First();
-            var lottery1 = context.Lotteries.OrderBy(l => l.Id).First();
 
             context.Invitations.AddRange(
                 new Invitation
@@ -691,7 +630,6 @@ public class DataSeeder
                 {
                     Candidate = candidate1,
                     Panel = panel1,
-                    // LotteryId = lottery1.Id,
                     Period = new Period
                     {
                         StartDate = DateTime.UtcNow.AddMonths(-2),
@@ -744,9 +682,8 @@ public class DataSeeder
 
             var originalQuestions = new List<Question>
             {
-                new Question
-                    { Description = "Wat is je voorkeur aanpak?", Options = answerOptionsOriginal1, QuizId = 2 },
-                new Question { Description = "Wat is je budget?", Options = answerOptionsOriginal2, QuizId = 2 }
+                new Question { Description = "Wat is je voorkeur aanpak?", Options = answerOptionsOriginal1, QuizId = 2},
+                new Question { Description = "Wat is je budget?", Options = answerOptionsOriginal2, QuizId = 2}
             };
 
             context.Questions.AddRange(originalQuestions);
@@ -754,10 +691,8 @@ public class DataSeeder
         }
 
         // Seed new questions for Quiz2
-        var newQuestion1Description =
-            "Beschik je als organisator nog over minstens 6 maanden voordat de input van de participatie klaar moet zijn voor de politieke besluitvorming?";
-        var newQuestion2Description =
-            "Is de gemeente bereid om de realisatie van de voorstellen van het burgerpanel ernstig te overwegen en minstens publiek te motiveren waarom dat niet is gebeurd?";
+        var newQuestion1Description = "Beschik je als organisator nog over minstens 6 maanden voordat de input van de participatie klaar moet zijn voor de politieke besluitvorming?";
+        var newQuestion2Description = "Is de gemeente bereid om de realisatie van de voorstellen van het burgerpanel ernstig te overwegen en minstens publiek te motiveren waarom dat niet is gebeurd?";
         var newQuestion3Description = "Wat is de bedoeling van het participatieproces bij dit vraagstuk?";
 
         if (!context.Questions.Any(q => q.Description == newQuestion1Description))
@@ -786,44 +721,16 @@ public class DataSeeder
         {
             var answerOptionsNew3 = new List<AnswerOption>
             {
-                new AnswerOption
-                {
-                    Description =
-                        "We willen de mening horen van al wie vrijwillig wil deelnemen aan het debat. Iedereen moet kunnen deelnemen.",
-                    Value = "A", Weight = 0
-                },
-                new AnswerOption
-                {
-                    Description =
-                        "We willen de mening horen van doelgroepen die vaak afwezig blijven bij participatie.",
-                    Value = "B", Weight = 5
-                },
-                new AnswerOption
-                {
-                    Description = "We willen de mening horen een representatief staal van participanten horen.",
-                    Value = "E", Weight = 10
-                }
+                new AnswerOption { Description = "We willen de mening horen van al wie vrijwillig wil deelnemen aan het debat. Iedereen moet kunnen deelnemen.", Value = "A", Weight = 0 },
+                new AnswerOption { Description = "We willen de mening horen van doelgroepen die vaak afwezig blijven bij participatie.", Value = "B", Weight = 5 },
+                new AnswerOption { Description = "We willen de mening horen een representatief staal van participanten horen.", Value = "E", Weight = 10 }
             };
             context.Questions.Add(new Question
                 { Description = newQuestion3Description, Options = answerOptionsNew3, QuizId = 1 });
         }
 
         context.SaveChanges();
-
-        // if (!context.Quizzes.Any())
-        // {
-        //     var newQuestionDescriptions = new List<string> { newQuestion1Description, newQuestion2Description, newQuestion3Description };
-        //     var questionsForQuiz1 = context.Questions
-        //                                    .Where(q => newQuestionDescriptions.Contains(q.Description))
-        //                                    .ToList();
-        //
-        //     var originalQuestionDescriptions = new List<string> { "Wat is je voorkeur aanpak?", "Wat is je budget?" };
-        //     var questionsForQuiz2 = context.Questions
-        //                                    .Where(q => originalQuestionDescriptions.Contains(q.Description))
-        //                                    .ToList();
-        //     
-        //     
-        // }
+        
         // Seed Quiz1 with original questions
         quiz2.Questions =
             context.Questions
@@ -1371,5 +1278,118 @@ public class DataSeeder
         }
 
         context.SaveChanges();
+        
+        // Create PanelMember if it doesn't exist
+        if (!context.PanelMembers.Any(pm => pm.Email == "said.khalaf@student.kdg.be" || 
+                                           pm.Email == "lid2@example.com" || 
+                                           pm.Email == "lid3@example.com"))
+        {
+            var members = new List<PanelMember>
+            {
+                new PanelMember
+                {
+                    Email = "said.khalaf@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1990, 1, 15), DateTimeKind.Utc),
+                    Name = new FullName { FirstName = "Said", LastName = "Khalaf" },
+                    Gender = Gender.MALE,
+                    Municipality = "Antwerpen",
+                    Username = "said.khalaf",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    SecurityCode = "SEC123",
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "ka.leung@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1985, 5, 20), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Ka", LastName = "Leung"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Gent",
+                    SecurityCode = "SEC456",
+                    Username = "ka.leung",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "anass.elhamdaoui@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(1995, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Anass", LastName = "Elhamdaoui"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "anass.elhamdaoui",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                }, 
+                new PanelMember
+                {
+                    Email = "mark.ng@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Mark", LastName = "Ng"
+                    },
+                    Gender = Gender.MALE,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "mark.ng",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                },
+                new PanelMember
+                {
+                    Email = "jori.roos@student.kdg.be",
+                    DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+                    Name = new FullName
+                    {
+                        FirstName = "Jori", LastName = "Roos"
+                    },
+                    Gender = Gender.ANONYMOUS,
+                    Municipality = "Brussel",
+                    SecurityCode = "SEC789",
+                    Username = "jori.roos",
+                    Password = "Password123",
+                    Votes = new List<Vote>(),
+                    PanelId = 4
+                }
+            };
+
+            context.PanelMembers.AddRange(members);
+            // Also add to Panel's Members collection
+            var neededPanel = context.Panels.Include(p => p.Members).FirstOrDefault(p => p.Id == 4);
+            if (neededPanel != null)
+            {
+                if (neededPanel.Members == null)
+                {
+                    neededPanel.Members = new List<PanelMember>();
+                }
+        
+                foreach (var member in members)
+                {
+                    neededPanel.Members.Add(member);
+                }
+            }
+            else
+            {
+                Console.WriteLine("⚠️ Panel with ID 4 not found.");
+            }
+            context.SaveChanges();
+        }
+        else
+        {
+            Console.WriteLine("ℹ️ PanelMembers already exist.");
+        }
+        
     }
 }

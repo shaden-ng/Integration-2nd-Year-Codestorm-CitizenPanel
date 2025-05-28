@@ -1,8 +1,7 @@
-namespace PanelApp.BL.Domain.Suggestion
+namespace PanelApp.BL.Domain.Suggestion;
+
+public class UserAnswersInput
 {
-    public class UserAnswersInput
-    {
-        public long QuestionId { get; set; }
-        public string AnswerValue { get; set; } = string.Empty;
-    }
+    public long QuestionId { get; set; }
+    public string AnswerValue { get; set; } = string.Empty;
 }

@@ -14,8 +14,6 @@ public class Post
     public string Content { get; set; }
     public bool IsPublic { get; set; }
     public DateTime CreatedAt { get; set; }
-
-    // Relationship with PanelPage
     public long PanelPageId { get; set; }
     public PanelPage PanelPage { get; set; }
 }

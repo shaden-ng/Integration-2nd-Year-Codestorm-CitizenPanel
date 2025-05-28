@@ -54,7 +54,8 @@ public class PanelManager : IPanelManager
 
     public void RemovePanel(long panelId)
     {
-        _repository.DeletePanel(panelId);
+        var panel = _repository.ReadPanelsWithDetails(panelId);
+        _repository.DeletePanel(panel);
     }
 
     public Panel UpdatePanel(long id, string name, string description, int size, string logo)
@@ -163,9 +164,9 @@ public class PanelManager : IPanelManager
         return _repository.ReadPanelMeetings(id);
     }
 
-    public Panel GetPanelWithReservees(long id)
+    public Panel GetPanelWithReserveesAndCriteria(long id)
     {
-        return _repository.ReadPanelWithReservees(id);
+        return _repository.ReadPanelWithReserveesAndCriteria(id);
     }
 
     public IEnumerable<Candidate> GetPanelReservees(long id)
@@ -182,4 +183,10 @@ public class PanelManager : IPanelManager
     {
         return _repository.ReadUnknownCharacteristicsByPanel(panelId);
     }
+
+    public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId)
+    {
+        return _repository.ReadPanelWithReserveesAndMembersWithCharacteristics(panelId);
+    }
+
 }

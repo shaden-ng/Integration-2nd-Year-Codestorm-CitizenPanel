@@ -11,7 +11,6 @@ public interface IPanelManager
     /*
      * Panels
      */
-
     public Panel AddPanel(string name,string description, int size, string logo, Organization organization, PanelCriteria panelCriteria);
     public void RemovePanel(long panelId);
     public Panel UpdatePanel(long id, string name, string description, int size, string logo);
@@ -41,11 +40,12 @@ public interface IPanelManager
     //public Panel GetPanelWithPanelCriteria(long id);
 
     public IEnumerable<Meeting> GetPanelMeetings(long id);
-    public Panel GetPanelWithReservees(long id);
+    public Panel GetPanelWithReserveesAndCriteria(long id);
     public IEnumerable<Candidate> GetPanelReservees(long id);
     public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
 
     public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
 
+    public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId);
 }

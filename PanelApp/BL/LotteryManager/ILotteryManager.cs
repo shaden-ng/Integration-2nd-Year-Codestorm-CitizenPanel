@@ -7,13 +7,12 @@ namespace PanelApp.BL.LotteryManager;
 
 public interface ILotteryManager
 {
-    public IEnumerable<Lottery> GetAllLotteries();
     public IEnumerable<(Dictionary<string,string> criteria, double percentage)> CrossCriteriaForLottery(
         Dictionary<string, List<(string value, double percentage)>> characteristicInput);
 
-    public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
-        List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect);
-
+    public IEnumerable<(List<CitizenCharacteristic> characteristics, double percentage)> CrossCharacteristics(
+        List<(CitizenCharacteristic characteristic, double percentage)> characteristicInput);
+    
     public IEnumerable<Candidate> DrawCandidatesFromPanel(
         Panel panel);
 }

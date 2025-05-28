@@ -28,17 +28,6 @@ function addAnswerOption(index: number): void {
 
     answerContainer.insertAdjacentHTML("beforeend", html);
     optionIndexes[index]++;
-
-    // // Attach event listener to dynamically added fields
-    // document.querySelector(`input[name="Criterias[${index}].AnswerOptions[${optionIdx}].Description"]`)
-    //     .addEventListener('input', function () {
-    //         // Update dictionary when Description is entered
-    //         const description = this.value;
-    //         if (characteristicKey && description) {
-    //             answerOptionsDict[characteristicKey] = description;
-    //             console.log(answerOptionsDict); // You can see the dictionary in the console
-    //         }
-    //     });
 }
 
 function addCriteria(): void {

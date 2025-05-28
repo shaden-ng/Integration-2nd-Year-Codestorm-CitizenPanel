@@ -38,8 +38,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
-    public DbSet<Lottery> Lotteries { get; set; }
-
     public DbSet<Criteria> Criteria { get; set; }
     public DbSet<PanelCriteria> PanelCriteria { get; set; }
     public DbSet<Question> Questions { get; set; }
@@ -220,14 +218,19 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         
         modelBuilder.Entity<Invitation>()
             .OwnsOne(i => i.Period);
-        
 
-            /*modelBuilder.Entity<PanelMember>()
-                .HasOne(panelMember => panelMember.Survey)
-                .WithMany(survey => survey.PanelMembers)
-            // .HasForeignKey(panelMember => panelMember.SurveyId)  
-            .IsRequired();*/
-                
+
+        modelBuilder.Entity<Survey>()
+            .HasOne(s => s.Panel)
+            .WithMany(p => p.Surveys) 
+            .HasForeignKey("PanelId")
+            .IsRequired(); 
+            
+        modelBuilder.Entity<PanelMember>()
+            .HasOne(pm => pm.Panel)
+            .WithMany(p => p.Members) // A Panel has many PanelMembers
+            .HasForeignKey(pm => pm.PanelId) // PanelMember has a PanelId foreign key
+            .IsRequired();
 
             modelBuilder.Entity<AdminPlatform>()
                 .HasMany(ap => ap.Organizations)
@@ -260,8 +263,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Admin>()
             .OwnsOne(c => c.Name);
 
-        /*modelBuilder.Entity<PanelMember>()
-            .OwnsOne(c => c.Name);*/
+        modelBuilder.Entity<PanelMember>()
+            .OwnsOne(c => c.Name);
         
         modelBuilder.Entity<PlanningGroupMember>()
             .OwnsOne(c => c.Name);
@@ -277,7 +280,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Criteria>()
             .HasMany(c => c.CitizenCharacteristic)
-            .WithOne(cc => cc.Criteria);
+            .WithMany(cc => cc.Criteria);
 
         // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
         modelBuilder.Entity<AmbitionLevel>()

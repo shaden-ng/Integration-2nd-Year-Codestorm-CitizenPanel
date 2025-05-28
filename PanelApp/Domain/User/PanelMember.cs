@@ -22,12 +22,12 @@ public class PanelMember: Candidate, IRole
     // public AccessCode AccessCode { get; set; }
     // public string SecurityCode { get; set; }
     public string Criteria { get; set; }
-    public Survey Survey { get; set; }
     public ICollection<Vote> Votes { get; set; }
-    //public long SurveyId { get; set; }
+    
+    public long PanelId { get; set; }
     public Panel Panel { get; set; }
     public Candidate Candidate { get; set; }
-
+    
     public PanelMember()
     {
     }
@@ -35,12 +35,10 @@ public class PanelMember: Candidate, IRole
     public PanelMember(long id, FullName name, string lastName, string email, string password,
         string municipality, DateTime dateOfBirth)
     {
-        Id = id;
-        //Name = name;
-        //Gender = gender;
+        Name = name;
         Email = email;
         Password = password;
-        //Municipality = municipality;
-        //DateOfBirth = dateOfBirth;
+        Municipality = municipality;
+        DateOfBirth = dateOfBirth;
     }
 }

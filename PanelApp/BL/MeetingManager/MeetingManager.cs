@@ -2,13 +2,13 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using System.ComponentModel.DataAnnotations;
-using System.Runtime.InteropServices.JavaScript;
+using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
 using PanelApp.DAL.MeetingRepository;
-using PanelApp.DAL.UserRepository;
+
 using PanelApp.DAL.PanelRepository;
 using File = PanelApp.BL.Domain.Meeting.File;
 
@@ -19,14 +19,17 @@ public class MeetingManager : IMeetingManager
     private readonly IMeetingRepository _meetingRepository;
     private readonly IPanelRepository _panelRepository;
     private readonly string _apiKey;
-    
-    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository, IConfiguration configuration)
+    private readonly ILogger<MeetingManager> _logger;
+
+    public MeetingManager(IMeetingRepository meetingRepository, IPanelRepository panelRepository,
+        IConfiguration configuration, ILogger<MeetingManager> logger)
     {
         _meetingRepository = meetingRepository;
         _panelRepository = panelRepository;
-        _apiKey = configuration["OpenAI:ApiKey"];
-    }   
-    
+        _apiKey = configuration["OpenAi:ApiKey"];
+        _logger = logger;
+    }
+
     public PanelPage AddPanelPage(long panelId, Status status)
     {
         var panel = _panelRepository.ReadPanel(panelId);
@@ -41,7 +44,7 @@ public class MeetingManager : IMeetingManager
         return panelPage;
     }
     
-    public Recommendation AddRecommendation(string title, string description, Status status, double? majorityThresholdPercentage, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
+    public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
     {
         Recommendation recommendation = new Recommendation
         {
@@ -52,8 +55,7 @@ public class MeetingManager : IMeetingManager
             PanelPage = panelPage,
             SelectedVoteOptionType = selectedVoteOptionType,
             Period = period,
-            IsPublic = isPublic,
-            MajorityThresholdPercentage = majorityThresholdPercentage
+            IsPublic = isPublic
         };
  
         var errors = new List<ValidationResult>();
@@ -73,14 +75,13 @@ public class MeetingManager : IMeetingManager
         return recommendation;
     }
     
-    public void DeleteRecommendation(long id)
+    public void RemoveRecommendation(long id)
     {
         var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
         _meetingRepository.DeleteRecommendation(recommendation);
     }
 
-    public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
-        double? majorityThresholdPercentage, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
     {
         var recommendation = _meetingRepository.ReadRecommendation(id);
 
@@ -92,7 +93,6 @@ public class MeetingManager : IMeetingManager
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;
         recommendation.Explanation = explanation;
-        recommendation.MajorityThresholdPercentage = majorityThresholdPercentage;
 
         var errors = new List<ValidationResult>();
         bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);
@@ -143,7 +143,6 @@ public class MeetingManager : IMeetingManager
     
     public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
     {
-// repo?
         var existingVote = voteOption.Votes.FirstOrDefault(v => v.PanelMember.Id == panelMember.Id);
     
         if (existingVote != null)
@@ -209,7 +208,7 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadRecommendationByPanelAndPanelPage(id);
     }
     
-    public void DeleteVoteOption(long id)
+    public void RemoveVoteOption(long id)
     {
         var voteOption = _meetingRepository.ReadVoteOptionWithVotes(id);
         if (voteOption != null)
@@ -237,17 +236,22 @@ public class MeetingManager : IMeetingManager
 
         var body = new
         {
-            model = "gpt-4o-mini",
+            model = "gpt-4.1-nano",
             messages = new[]
             {
                 new { role = "system", content = "U bent een nuttige assistent." },
-                new { role = "user", content = $"Som de inhoud van de volgende rapporten samen in één overzichtelijke samenvatting: \n\n{textToSummarize}" }
+                new { role = "user", content = $"Som de inhoud van de volgende rapporten kort samen in één overzichtelijke samenvatting.: \n\n{textToSummarize}" }
             }
         };
         var json = JsonSerializer.Serialize(body);
         var contentPayload = new StringContent(json, Encoding.UTF8, "application/json");
         var response = await (client.PostAsync("https://api.openai.com/v1/chat/completions", contentPayload));
         var result = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception($"OpenAI API Error: {response.StatusCode} - {result}");
+        }
         using var doc = JsonDocument.Parse(result);
         var message = doc.RootElement
             .GetProperty("choices")[0]
@@ -385,7 +389,7 @@ public class MeetingManager : IMeetingManager
         return file;
     }
 
-    public void DeleteStep(long stepId)
+    public void RemoveStep(long stepId)
     {
         var step = _meetingRepository.ReadStepWithRecommendations(stepId);
         _meetingRepository.DeleteStep(step);

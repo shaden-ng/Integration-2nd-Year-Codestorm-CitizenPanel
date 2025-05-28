@@ -1,4 +1,9 @@
-﻿document.addEventListener("DOMContentLoaded",()=> {
+﻿document.addEventListener('DOMContentLoaded', () => {
+        const modelId = document.getElementById("modelId").getAttribute("value");
+        reloadPartial(modelId);
+    }
+);
+export function initDrawing() {
     const button = document.getElementById("drawButton");
     
     if (button){
@@ -16,11 +21,15 @@
                 })
                 
                 if (response.ok){
-                    //Parse return data
-                    const data = await response.json()
-                    console.log(data);
-                    fillMembersList(data)
                     console.log("Panel members drawn successfully");
+                    const partialContainer = document.getElementById("partialContainer");
+                    const status = document.createElement("input");
+                    status.id="membersAmount"
+                    status.setAttribute("hidden","hidden");
+                    status.setAttribute("value","1") //Backend value to make sure the partial is reloaded right.
+                    partialContainer.appendChild(status);
+                    button.remove(); 
+                    await reloadPartial(panelId);
                 }
                 else{
                     console.error("Failed to draw panel members",response.statusText);
@@ -31,21 +40,22 @@
             
         });
     }
-});
-
-function fillMembersList(list){
-    const membersList = document.getElementById("drawnMembers")
-    list.forEach(member => {
-        console.log(member)
-        const nameField = document.createElement("p");
-        const ul = document.createElement("ul");
-        nameField.innerText=member.name;
-        member.characteristics.forEach(characteristic => {
-            const listEntry = document.createElement("li");
-            listEntry.innerText=characteristic;
-            ul.appendChild(listEntry);
-        });
-        membersList.appendChild(nameField);
-        membersList.appendChild(ul);
-    });
 }
+
+async function reloadPartial(panelId){
+    const partialContainer = document.getElementById("partialContainer");
+    const partial = await fetch(`/PanelPage/GetCandidatePartial?panelId=${encodeURIComponent(panelId)}`)
+    const status = document.getElementById("membersAmount");
+    partialContainer.innerHTML = await partial.text();
+    
+    const h2 = document.createElement("h2");
+    h2.setAttribute("class","mb-4 mt-5");
+    if (status.getAttribute("value")!="0"){
+        h2.innerText = "Panellid Informatie";
+        partialContainer.appendChild(status);
+    }
+    else h2.innerText = "Kandidaat Informatie";
+    partialContainer.insertBefore(h2,partialContainer.firstChild);
+}
+
+

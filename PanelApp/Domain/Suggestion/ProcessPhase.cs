@@ -12,7 +12,7 @@ public class ProcessPhase
     
     [Column(TypeName = "decimal(18,2)")]
     public decimal EstimatedBudget { get; set; }
-    public string PlatformFeatureLinks { get; set; } //Optional
+    public string PlatformFeatureLinks { get; set; }
     
     public int AmbitionLevelId { get; set; }
     public virtual AmbitionLevel AmbitionLevel { get; set; }

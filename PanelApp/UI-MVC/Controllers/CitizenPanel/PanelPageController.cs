@@ -2,13 +2,17 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
+using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
+using PanelApp.BL.SurveyManager;
 using PanelApp.UI.Web.Models;
 using PanelApp.UI.Web.Models.ViewModel.CitizenPanel.PanelPage;
 using PanelApp.UI.Web.Models.ViewModel.Meeting;
@@ -25,17 +29,24 @@ public class PanelPageController : Controller
     private readonly IMeetingManager _meetingManager;
     private readonly IPanelManager _panelManager;
     private readonly IPostManager _postManager;
+    private readonly ISurveyManager _surveyManager;
     private ILogger<PanelPageController> _logger;
     private readonly GeoDataService _geoDataService;
+    private readonly IWebHostEnvironment _webHostEnvironment;
+    private readonly ICloudStorageService _cloudStorageService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger, GeoDataService geoDataService)
+        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager, IWebHostEnvironment webHostEnvironment,
+        ICloudStorageService cloudStorageService)
     {
         _meetingManager = meetingManager;
         _panelManager = panelManager;
         _postManager = postManager;
         _logger = logger;
         _geoDataService = geoDataService;
+        _surveyManager = surveyManager;
+        _webHostEnvironment = webHostEnvironment;
+        _cloudStorageService = cloudStorageService;
     }
 
     [HttpGet]
@@ -43,6 +54,11 @@ public class PanelPageController : Controller
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
+        
+        // Get surveys for this panel
+        var surveys = _surveyManager.GetSurveysByPanelId(panelId);
+        ViewBag.Surveys = surveys;
+        
         return View(panelPage);
     }
 
@@ -62,10 +78,11 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
+    [Authorize(Roles="organization,admin")]
     [HttpGet]
     public IActionResult PanelMembers(long panelId)
     {
-        var panel = _panelManager.GetPanelWithReservees(panelId);
+        var panel = _panelManager.GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(panelId);
         return View(panel);
     }
     
@@ -111,15 +128,11 @@ public class PanelPageController : Controller
     [HttpPost]
     public IActionResult AddRecommendation(NewRecommendationViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            return View(model);
-        }
+        if (!ModelState.IsValid) return View(model);
 
         try
         {
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
-        
             foreach (var rec in model.Recommendations)
             {
                 var period = new Period
@@ -128,9 +141,12 @@ public class PanelPageController : Controller
                     EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
                 };
 
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, rec.MajorityThresholdPercentage, 
-                    new List<VoteOption>(), panelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
-                
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, new List<VoteOption>(), panelPage,
+                    rec.SelectedVoteOptionType,
+                    period,
+                    rec.IsPublic
+                );
+
                 _meetingManager.AddVoteOption(recommendation.Id);
             }
 
@@ -153,7 +169,7 @@ public class PanelPageController : Controller
     {
         try
         {
-            _meetingManager.DeleteRecommendation(id);
+            _meetingManager.RemoveRecommendation(id);
             return Ok();
         }
         catch (Exception ex)
@@ -176,7 +192,6 @@ public class PanelPageController : Controller
         var model = new RecommendationViewModel
         {
             Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
-            MajorityThresholdPercentage = recommendation.MajorityThresholdPercentage, 
             IsPublic = recommendation.IsPublic, IsExecuted = recommendation.IsExecuted, Explanation = recommendation.Explanation,
             Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
         };
@@ -203,7 +218,7 @@ public class PanelPageController : Controller
 
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
 
-            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, model.Status, model.MajorityThresholdPercentage,
+            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, model.Status,
                 panelPage, model.Period, model.IsPublic, model.IsExecuted, model.Explanation
             );
 
@@ -509,7 +524,7 @@ public class PanelPageController : Controller
             var ids = deletedStepIds.Split(',').Select(long.Parse).ToList();
             foreach (var id in ids)
             {
-                _meetingManager.DeleteStep(id);
+                _meetingManager.RemoveStep(id);
             }
         }
 
@@ -519,7 +534,7 @@ public class PanelPageController : Controller
             Title = s.Title,
             Description = s.Description,
             Period = s.Period,
-            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList()
+            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList() ?? new List<Recommendation>()
         }).ToList();
 
         _meetingManager.UpdateTimeline(model.Id, model.Title, updatedSteps);
@@ -622,7 +637,7 @@ public class PanelPageController : Controller
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var path = await SaveFile(contentItem.File, folder);
+                var path = await UploadFileAsync(contentItem.File, folder);
                 _meetingManager.AddContentToPanelPage(panelPage.Id, contentItem.Type, path, contentItem.Visibility);
             }
         }
@@ -630,38 +645,37 @@ public class PanelPageController : Controller
         return RedirectToAction("Index", new { panelId = panelPage.Id });
     }
 
-    private async Task<string> SaveFile(IFormFile file, string folder)
+    private async Task<string> UploadFileAsync(IFormFile file, string folder)
     {
-        var uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", folder);
-        if (!Directory.Exists(uploadDir)) Directory.CreateDirectory(uploadDir);
+        if (file == null || file.Length == 0)
+            return null;
 
-        var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-        var filePath = Path.Combine(uploadDir, fileName);
+        var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
 
-        using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
+        if (isDevelopment)
+        {
+            var uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, folder);
+            if (!Directory.Exists(uploadDir))
+                Directory.CreateDirectory(uploadDir);
 
-        return $"/{folder}/{fileName}";
-    }
+            var filePath = Path.Combine(uploadDir, fileName);
+            using var stream = new FileStream(filePath, FileMode.Create);
+            await file.CopyToAsync(stream);
 
-    //al gebruikt bovenaan
-    [HttpGet]
-    public IActionResult DownloadDocument(string filePath, string fileName)
-    {
-        if (string.IsNullOrEmpty(filePath) || string.IsNullOrEmpty(fileName))
-            return BadRequest("Ongeldige aanvraag");
+            return $"/{folder}/{fileName}"; 
+        }
+        else
+        {
+            using var memoryStream = new MemoryStream();
+            await file.CopyToAsync(memoryStream);
+            memoryStream.Position = 0;
 
-        filePath = filePath.TrimStart('/', '\\');
+            var contentType = file.ContentType;
+            var objectKey = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
 
-        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        var fullPath = Path.Combine(root, filePath);
-
-        if (!System.IO.File.Exists(fullPath))
-            return NotFound();
-
-        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
-        var contentType = "application/octet-stream";
-        return File(fileBytes, contentType, fileName);
+            return _cloudStorageService.GetFileUrl(objectKey);
+        }
     }
 
     [Authorize(Roles = "organization")]
@@ -702,14 +716,12 @@ public class PanelPageController : Controller
             
             if (contentItem.IsDeleted)
             {
-                // Content verwijderen uit de database
                 panelPage.Contents.Remove(existingContent);
                 continue;
             }
 
             existingContent.Visibility = contentItem.Visibility;
-            
-            // Bestaande content updaten indien nodig
+
             if (contentItem.Type == InformationType.TEXT && !string.IsNullOrEmpty(contentItem.Data))
             {
                 existingContent.Type = contentItem.Type;
@@ -728,7 +740,7 @@ public class PanelPageController : Controller
                     _ => throw new ArgumentOutOfRangeException()
                 };
 
-                var path = await SaveFile(contentItem.File, folder);
+                var path = await UploadFileAsync(contentItem.File, folder);
                 existingContent.Type = contentItem.Type;
                 existingContent.Value = path;
             }
@@ -740,7 +752,7 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpGet]
-    public IActionResult CreateProgressPost(long panelPageId)
+    public IActionResult AddProgressPost(long panelPageId)
     {
         var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
     
@@ -760,7 +772,7 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpPost]
-    public IActionResult CreateProgressPost(ProgressPostViewModel model)
+    public IActionResult AddProgressPost(ProgressPostViewModel model)
     {
         if (!ModelState.IsValid)
         {
@@ -833,7 +845,6 @@ public class PanelPageController : Controller
     {
         if (!ModelState.IsValid)
         {
-            // Herlaad recommendations indien nodig
             var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
             model.Recommendations = panelPage.Recommendations?
                 .Select(r => new SelectListItem
@@ -871,5 +882,22 @@ public class PanelPageController : Controller
         _postManager.RemoveProgressPost(post);
 
         return RedirectToAction("Index", new { panelId = panelPageId });
+    }
+
+    [Authorize(Roles="organization,admin")]
+    [HttpGet]
+    public IActionResult GetCandidatePartial(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithReserveesAndMembersWithCharacteristics(panelId);
+        if (!panel.Members.IsNullOrEmpty())
+        {
+            var memberCandidates = new List<Candidate>();
+            foreach (var member in panel.Members)
+            {
+                memberCandidates.Add(member.Candidate);
+            }
+            return PartialView("Partials/CandidateInfo", memberCandidates);
+        }
+        return PartialView("Partials/CandidateInfo", panel.ReserveesList);
     }
 }

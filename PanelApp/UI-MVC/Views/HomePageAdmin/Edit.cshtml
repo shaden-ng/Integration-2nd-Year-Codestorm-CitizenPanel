@@ -29,21 +29,17 @@
             </a>
 
             @{
-                // Split content into carousel slides and regular content
                 var carouselSlides = Model.HomePageContents.Where(c => c.SectionKey.StartsWith("Carousel")).ToList();
                 var regularContent = Model.HomePageContents.Where(c => !c.SectionKey.StartsWith("Carousel")).ToList();
                 
-                // Get the first item (Welcome section)
                 var firstItem = regularContent.FirstOrDefault(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform");
                 
-                // Remove the first item from regularContent to avoid duplication
                 if (firstItem != null)
                 {
                     regularContent = regularContent.Where(c => c.SectionKey != "WelkomBijHetBurgerpanelPlatform").ToList();
                 }
             }
-
-            @* First card with welcome section and carousel images *@
+            
             @if (firstItem != null)
             {
                 <div class="card mb-4 shadow-sm">
@@ -122,7 +118,6 @@
                 </div>
             }
             
-            <!-- Other content sections -->
             @foreach (var item in regularContent)
             {
                 <div class="card mb-4 shadow-sm">
@@ -153,8 +148,7 @@
                                     </div>
                                 </form>
                             </div>
-                            
-                            <!-- Image Upload Section -->
+               
                             <div class="col-lg-4">                                <div class="card">
                                     <div class="card-header bg-light">
                                         <h5 class="mb-0">Sectie Afbeelding</h5>
@@ -179,12 +173,10 @@
                                             <p class="text-muted mb-3">Geen afbeelding</p>
                                         }
                                         
-                                        <!-- Preview Image -->
                                         <div class="mb-3 text-center">
                                             <img id="preview_@item.SectionKey" src="#" alt="Preview" class="img-fluid rounded mb-2" style="max-height: 200px; display: none;" />
                                         </div>
-                                        
-                                        <!-- Upload Form -->
+                             
                                         <form asp-action="UploadImage" method="post" enctype="multipart/form-data">
                                             <input type="hidden" name="sectionKey" value="@item.SectionKey" />
                                             

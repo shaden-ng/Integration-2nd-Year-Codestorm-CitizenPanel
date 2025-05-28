@@ -30,7 +30,7 @@ public class MyPanelsController : ControllerBase
         {
             return NotFound();
         }
-        //convert to DTO for easier json formatting
+
         var returnedList = subs.Select(t => new MunicipalityDto
         {
             Name = t.Item1,
@@ -58,7 +58,7 @@ public class MyPanelsController : ControllerBase
                 Young = sub.young
             });
         }
-        return Ok(new //Returns the total and a list of details to be processed by javascript
+        return Ok(new
         {
             total = data.total,
             subs = subDetails
