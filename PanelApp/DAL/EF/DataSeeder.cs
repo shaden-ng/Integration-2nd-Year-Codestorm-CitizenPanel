@@ -173,10 +173,10 @@ public class DataSeeder
         };
         //Characteristics seeding
         //Characteristic seeding
-        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "MALE" };
-        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GENDER", CharacteristicValue = "FEMALE" };
-        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "CAR" };
-        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "TRANSPORT", CharacteristicValue = "BIKE" };
+        CitizenCharacteristic male = new CitizenCharacteristic { CharacteristicKey = "GESLACHT", CharacteristicValue = "MAN" };
+        CitizenCharacteristic female = new CitizenCharacteristic { CharacteristicKey = "GESLACHT", CharacteristicValue = "VROUW" };
+        CitizenCharacteristic driver = new CitizenCharacteristic { CharacteristicKey = "VERVOER", CharacteristicValue = "AUTO" };
+        CitizenCharacteristic biker = new CitizenCharacteristic { CharacteristicKey = "VERVOER", CharacteristicValue = "FIETS" };
         context.Characteristics.AddRange(male,female,driver,biker);
         
         //Seeding to test lottery
@@ -270,11 +270,16 @@ public class DataSeeder
             {
                 Name = "Duurzaamheid en Klimaat",
                 Description = "Duurzaamheid draait om verantwoord omgaan met natuurlijke hulpbronnen...",
-                Size = 156,
+                Size = 4,
                 Logo = "/images/citizenPanel2.png",
                 LotteryCategory = lotteryCategory,
                 PanelManager = kaOrganization,
-                PanelCriteria = new PanelCriteria(),
+                ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
+                PanelCriteria = new PanelCriteria
+                {
+                    Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
+                    Crossed = false
+                },
             },
             new Panel
             {
@@ -303,13 +308,7 @@ public class DataSeeder
                 Logo = "/images/citizenPanel3.jpeg",
                 LotteryCategory = lotteryCategory,
                 PanelManager = saidOrganization,
-                ReserveesList = new List<Candidate>{cand1,cand2,cand3,cand4,cand5,cand6,cand7,cand8},
-                PanelCriteria = new PanelCriteria
-                {
-                    Criterias = {maleCriteria,femaleCriteria,driverCriteria,bikerCriteria},
-                    Crossed = false
-                },
-                MembersAmount = 4
+                PanelCriteria = new PanelCriteria()
             },
             new Panel
             {

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
 using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.CitizenPanel;
@@ -885,10 +886,10 @@ public class PanelPageController : Controller
     public IActionResult GetCandidatePartial(long panelId)
     {
         var panel = _panelManager.GetPanelWithReserveesAndMembersWithCharacteristics(panelId);
-        if (!panel.MembersList.IsNullOrEmpty())
+        if (!panel.Members.IsNullOrEmpty())
         {
             var memberCandidates = new List<Candidate>();
-            foreach (var member in panel.MembersList)
+            foreach (var member in panel.Members)
             {
                 memberCandidates.Add(member.Candidate);
             }

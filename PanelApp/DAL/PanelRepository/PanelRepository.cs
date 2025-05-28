@@ -217,7 +217,7 @@ public class PanelRepository: IPanelRepository
         return _context.Panels
             .Include(p => p.ReserveesList)
             .ThenInclude(c => c.Characteristics)
-            .Include(p => p.MembersList)
+            .Include(p => p.Members)
             .Single(p => p.Id == panelId);
     }
 
