@@ -5,18 +5,34 @@
     Layout = "_Layout";
 }
 
-<h2>PanelMembers</h2>
-<h3>Reservees Lijst</h3>
-@foreach (var candidate in Model.ReserveesList)
-{
-    <p>@candidate.Name</p>
-}
-<button id="drawButton" value=@Model.Id>Doe Loting</button>
-
-<div id="drawnMembers">
-    <!-- Panelmembers added to the panel will go here-->
+<div class="container py-4">
+    <div class = "card shadow-leg border-0 rounded-4 align-items-center">
+        
+        <h2>Aanmeldingstatus</h2>
+        <div id="participantCard" class="align-items-lg-center p-4">
+            <div class="chart-container w-100">
+                <canvas class="chart-canvas w-100 h-100" id="canvas"
+                        data-total="@Model.Size"
+                        @foreach (var criteria in Model.PanelCriteria.Criterias)
+                        {
+                            <text>data-@criteria.CriteriaDescription ='@Json.Serialize(criteria)'</text>
+                        }
+                        data-reservees='@Json.Serialize(Model.ReserveesList)'>
+                </canvas>
+            </div>
+        </div>
+        <div id="buttonContainer">
+            <input id="modelId" hidden value="@Model.Id"/>
+        </div>
+    </div>
+    <div id="partialContainer">
+        <input hidden value="@Model.MembersAmount" id="membersAmount">
+        <h2 class="mb-4  mt-5">Kandidaat Informatie</h2>
+        <p>Aan het laden...</p>
+    </div>
 </div>
 
 @section Scripts{
     <script src="~/dist/panelmember.entry.js" type="module"></script>
-}
+    <script src="~/dist/participantStatus.entry.js" type="module"></script>
+};

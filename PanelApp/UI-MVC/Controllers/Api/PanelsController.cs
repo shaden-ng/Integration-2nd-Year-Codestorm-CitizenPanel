@@ -46,6 +46,7 @@ public class PanelsController : ControllerBase
             {
                 memberDto.Characteristics.Add(characteristic.CharacteristicValue);
             }
+            panel.MembersAmount++;
             returnList.Add(memberDto);
         }
         _panelManager.UpdatePanel(panel);

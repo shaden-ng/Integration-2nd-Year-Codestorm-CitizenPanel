@@ -129,6 +129,7 @@
       <ItemGroup>
       <Folder Include="Areas\" />
       <Folder Include="Areas\Identity\" />
+      <Folder Include="ClientApp\src\ts\panelmembers\participantStatusChart\" />
       <Folder Include="wwwroot\images\archive\" />
       <Folder Include="wwwroot\uploads\stepfiles\" />
       <Folder Include="wwwroot\uploads\panelpage\" />
