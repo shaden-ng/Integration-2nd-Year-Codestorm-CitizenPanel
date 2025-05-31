@@ -13,14 +13,12 @@ using PanelApp.BL.MeetingManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.BL.PostManager;
 using PanelApp.BL.SurveyManager;
-using PanelApp.UI.Web.Models;
 using PanelApp.UI.Web.Models.ViewModel.CitizenPanel.PanelPage;
 using PanelApp.UI.Web.Models.ViewModel.Meeting;
 using File = PanelApp.BL.Domain.Meeting.File;
 
 namespace PanelApp.UI.Web.Controllers.CitizenPanel;
 
-//addsteptotimeline een file uploaden
 public class PanelPageController : Controller
 {
     private readonly IMeetingManager _meetingManager;
