@@ -8,6 +8,7 @@ namespace PanelApp.BL.Domain.Selection;
 public class Invitation : IValidatableObject
 {
     public long Id { get; set; }
+    [StringLength(8)]
     public string SecurityCode { get; set; } = Guid.NewGuid().ToString("N").Substring(0,8).ToUpper();
     public string Url { get; set; }
     public byte[] QrCode { get; set; }
@@ -17,10 +18,10 @@ public class Invitation : IValidatableObject
     public Panel Panel { get; set; }
     public Candidate Candidate { get; set; }
     
-    public bool IsValid()
-    {
-        return Status == Status.ACTIVE && Period != null && Period.EndDate > Period.StartDate;
-    }
+    // public bool IsValid()
+    // {
+    //     return Status == Status.ACTIVE && Period != null && Period.EndDate > Period.StartDate;
+    // }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -31,26 +32,21 @@ public class Invitation : IValidatableObject
         {
             if (Period.StartDate < DateTime.Today)
             {
-                results.Add(new ValidationResult("Start date cannot be in the past.",
+                results.Add(new ValidationResult("Startdatum kan niet in het verleden liggen.",
                     [nameof(Period.StartDate)]));   
             }
 
             if (Period.EndDate < DateTime.Today)
             {
-                results.Add(new ValidationResult("End date cannot be in the past.",
+                results.Add(new ValidationResult("Einddatum kan niet in het verleden liggen.",
                     [nameof(Period.EndDate)]));
             }
 
             if (Period.StartDate >= Period.EndDate)
             {
-                results.Add(new ValidationResult("Start date must be before the end date.", 
+                results.Add(new ValidationResult("De startdatum moet voor de einddatum liggen.", 
                     [nameof(Period.StartDate), nameof(Period.EndDate)]));
             }
-        }
-        else
-        {
-            results.Add(new ValidationResult("Period is required.",
-                [nameof(Period)]));
         }
 
         return results;

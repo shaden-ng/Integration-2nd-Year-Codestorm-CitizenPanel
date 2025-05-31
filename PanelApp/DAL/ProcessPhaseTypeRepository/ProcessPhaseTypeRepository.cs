@@ -1,6 +1,8 @@
 using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.EF;
-using PanelApp.DAL.ProcessPhaseTypeRepository;
+
+namespace PanelApp.DAL.ProcessPhaseTypeRepository;
+
 public class ProcessPhaseTypeRepository : IProcessPhaseTypeRepository
 {
     private readonly PanelAppDbContext _context;

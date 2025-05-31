@@ -28,13 +28,20 @@ public class GoogleFormsManager : IGoogleFormsManager
     {
         try
         {
-            string keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
+              string keyPath = Environment.GetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS");
+
+if (string.IsNullOrEmpty(keyPath))
+{
+    keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
+}
+/*
+            //string keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
             if (string.IsNullOrEmpty(keyPath))
             {
                 _logger.LogError("Google Cloud Service Account Key Path is not configured in appsettings.json (GoogleCloud:ServiceAccountKeyPath).");
                 throw new InvalidOperationException("Service account key path not configured.");
             }
-
+*/
             if (!File.Exists(keyPath))
             {
                 string solutionBasePath = AppContext.BaseDirectory.Substring(0, AppContext.BaseDirectory.IndexOf("BL\\\\bin", StringComparison.Ordinal));

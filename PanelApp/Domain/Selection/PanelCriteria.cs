@@ -1,4 +1,6 @@
-﻿namespace PanelApp.BL.Domain.Selection;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace PanelApp.BL.Domain.Selection;
 
 public class PanelCriteria
 {

@@ -127,8 +127,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         {
             entity.OwnsOne(c => c.Name, name =>
             {
-                name.Property(n => n.FirstName).HasColumnName("FirstName");
-                name.Property(n => n.LastName).HasColumnName("LastName");
+                name.Property(n => n.FirstName);
+                name.Property(n => n.LastName);
             });
         });
         modelBuilder.Entity<Timeline>()

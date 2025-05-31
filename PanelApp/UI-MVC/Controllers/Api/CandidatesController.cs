@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.UserManager;
 using PanelApp.UI.Web.Models.Dto;
+using PanelApp.UI.Web.Models.Dto.User;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 

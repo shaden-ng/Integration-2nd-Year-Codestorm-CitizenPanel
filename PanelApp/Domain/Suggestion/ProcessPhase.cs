@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PanelApp.BL.Domain.Suggestion;
@@ -5,6 +6,8 @@ namespace PanelApp.BL.Domain.Suggestion;
 public class ProcessPhase
 {
     public int Id { get; set; }
+    
+    [StringLength(50, MinimumLength = 3)]
     public string Description { get; set; }
     
     [Column(TypeName = "decimal(18,2)")]

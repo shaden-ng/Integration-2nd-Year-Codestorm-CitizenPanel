@@ -22,7 +22,7 @@ public class QuizManager : IQuizManager
 
     public Question GetQuestion(long questionId)
     {
-        var question = _quizRepository.ReadQuestionById(questionId);
+        var question = _quizRepository.ReadQuestion(questionId);
         if (question == null)
         {
             throw new KeyNotFoundException($"Question with ID {questionId} not found.");
@@ -40,6 +40,7 @@ public class QuizManager : IQuizManager
     {
         if (question == null) throw new ArgumentNullException(nameof(question));
         
+        // Verify question exists
         var existingQuestion = GetQuestion(question.Id);
         if (existingQuestion == null)
         {
@@ -53,6 +54,7 @@ public class QuizManager : IQuizManager
 
     public void DeleteQuestion(long questionId)
     {
+        // Verify question exists before deletion
         var question = GetQuestion(questionId);
         if (question == null)
         {

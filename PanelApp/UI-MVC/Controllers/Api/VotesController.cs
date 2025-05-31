@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using PanelApp.BL.Domain.Util;
 using PanelApp.BL.MeetingManager;
 using PanelApp.UI.Web.Models.Dto;
+using PanelApp.UI.Web.Models.Dto.Meeting;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 

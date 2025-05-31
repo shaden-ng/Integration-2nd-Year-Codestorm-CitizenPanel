@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Util;
@@ -17,6 +18,8 @@ public class PanelPage
     
     // Relationship with Post
     public ICollection<Post> Posts { get; set; }
+    
+    [Required]
     public Panel Panel { get; set; }
     public Timeline Timeline { get; set; }
     public ICollection<File> Files { get; set; } = new List<File>();

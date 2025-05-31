@@ -43,6 +43,7 @@ public class LotteryManager : ILotteryManager
             yield return (criteria, percentage);
         };
     }
+    
     public IEnumerable<(List<CitizenCharacteristic> characteristics, double percentage)> CrossCharacteristics(
         List<(CitizenCharacteristic characteristic, double percentage)> characteristicInput) //Pass through to lottery drawing
     {
@@ -50,11 +51,11 @@ public class LotteryManager : ILotteryManager
         //Grouping characteristics together by key
         var groupedValues = characteristicInput.GroupBy(c => c.characteristic.CharacteristicKey)
             .Select(g => g.Select(x =>
-                new KeyValuePair<string, (string value, double percentage)>(
-                    g.Key,
-                    (x.characteristic.CharacteristicValue, x.percentage)
+                    new KeyValuePair<string, (string value, double percentage)>(
+                        g.Key,
+                        (x.characteristic.CharacteristicValue, x.percentage)
                     )
-            )
+                )
             ).ToList();
 
         // Cartesian product using aggregate
@@ -83,27 +84,17 @@ public class LotteryManager : ILotteryManager
             yield return(characteristics,percentage);
         };
     }
-
-    /*public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
+    
+    public IEnumerable<Candidate> DrawCandidatesFromIndependentCriteria(
         List<(Dictionary<string, string> criteria, double percentage)> groups, int totalSelect)
     {
 
         var newGroups = new List<(Dictionary<string,string>,double)>();
         
         var allCandidates = _userManager.GetAllCandidates();
-        var matchingCandidates = new HashSet<Candidate>(); //HashSet avoids duplicates 
-        foreach (var group in groups) //Create the list of candidates with the criteria.
-        {
-            var candidates = _userManager.GetCandidatesByCharacteristics(group.criteria);
-            foreach (var candidate in candidates)
-            {
-                matchingCandidates.Add(candidate);
-            }
-        }
-        //return matchingCandidates;
+
         return _lotterySolverService.SolveLotteryWithIndependentCriteria(allCandidates.ToList(), groups, totalSelect);
-    }*/
-    
+    }
     public IEnumerable<Candidate> DrawCandidatesFromPanel(Panel panel)
     {
         var groups = new List<(Dictionary<string,string>,double)>();

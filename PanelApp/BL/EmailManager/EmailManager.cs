@@ -1,5 +1,4 @@
 using PanelApp.BL.Domain.Selection;
-using PanelApp.BL.EmailManager;
 using Resend;
 
 namespace PanelApp.BL.EmailManager;

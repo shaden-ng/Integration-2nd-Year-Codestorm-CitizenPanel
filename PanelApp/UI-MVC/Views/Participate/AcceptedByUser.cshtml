@@ -1,63 +1,72 @@
 @model PanelApp.BL.Domain.User.Candidate
 
 @{
-    ViewBag.Title = "Participate in the Panel";
+    ViewBag.Title = "Deelname bevestigen";
     Layout = "_Layout";
 }
 
-<section>
-    <div class="container mt-5">
-        <div>
-            <h2>Jouw gegevens</h2>
-            <form asp-action="ConfirmParticipation" method="post">
-                <input type="hidden" name="Id" value="@Model.Id"/>
-                <input type="hidden" name="SecurityCode" value="@ViewBag.Code"/>
-
-                <div class="form-group">
-                    <label asp-for="Name.FirstName" class="form-label d-block">Voornaam</label>
-                    <input asp-for="Name.FirstName" class="form-control" required/>
-                </div>
-
-                <div class="form-group">
-                    <label asp-for="Name.LastName" class="form-label d-block">Achternaam</label>
-                    <input asp-for="Name.LastName" class="form-control" required/>
-                </div>
-
-                <div class="form-group">
-                    <label asp-for="Email" class="form-label d-block">Email</label>
-                    <input asp-for="Email" class="form-control" type="email" required/>
-                </div>
+<section class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                <h2 class="mb-4 text-center fw-bold">Vul je gegevens in om te kunnen deelnemen</h2>
                 
-                <div class="form-group">
-                    <label asp-for="DateOfBirth" class="form-label d-block">Geboortedatum</label>
-                    <input asp-for="DateOfBirth" class="form-control" type="date" required/>
-                </div>
-                
-                <div class="mb-4">
-                    <h5 class="mb-3">Jouw kenmerken (bekend)</h5>
-                    <div class="row">
+                <form asp-action="ConfirmParticipation" method="post">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    <input type="hidden" name="SecurityCode" value="@ViewBag.Code" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name.FirstName" class="form-label">Voornaam</label>
+                            <input asp-for="Name.FirstName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Name.LastName" class="form-label">Achternaam</label>
+                            <input asp-for="Name.LastName" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label">E-mailadres</label>
+                            <input asp-for="Email" type="email" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label">Geboortedatum</label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <h5 class="fw-semibold mb-3">Jouw kenmerken (bekend)</h5>
+                    <div class="row g-3">
                         @foreach (var characteristic in Model.Characteristics)
                         {
-                            <div class="col-md-6 mb-3">
-                                <div class="border p-3 rounded bg-light">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
                                     <label class="form-label fw-bold">@characteristic.CharacteristicKey</label>
                                     <input class="form-control" type="text" value="@characteristic.CharacteristicValue" disabled />
                                 </div>
                             </div>
                         }
                     </div>
-                </div>
-                
-                <div id="unknownCharacteristicsList" class="row mb-4">
-                    <h5 class="mb-3">Jouw kenmerken (onbekend)</h5>
-                    <!-- Filled by JS -->
-                </div>
-                
-                <div class="mt-3 d-flex justify-content-between">
-                    <a asp-controller="Participate" asp-action="Index" class="btn btn-secondary">Terug</a>
-                    <button type="submit" class="btn btn-success">Bevestigen</button>
-                </div>
-            </form>
+
+                    <div class="mt-4">
+                        <h5 class="fw-semibold mb-3">Jouw kenmerken (onbekend)</h5>
+                        <div id="unknownCharacteristicsList" class="row g-3">
+                            <!-- JS zal hier extra velden toevoegen -->
+                        </div>
+                    </div>
+
+                    <div class="mt-5 d-flex justify-content-between">
+                        <a asp-controller="Participate" asp-action="Index" asp-route-code="@ViewBag.Code"  class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Terug
+                        </a>
+                        <button type="submit" class="btn btn-success px-4">
+                            Bevestigen <i class="bi bi-check-circle ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </section>

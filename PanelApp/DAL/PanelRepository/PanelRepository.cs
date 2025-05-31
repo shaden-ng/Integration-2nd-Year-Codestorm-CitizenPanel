@@ -95,7 +95,7 @@ public class PanelRepository: IPanelRepository
         // return _context.Users.Find(userId); 
         throw new NotImplementedException();
     }
-    
+
     /*
      * Organizations
      */
@@ -107,6 +107,7 @@ public class PanelRepository: IPanelRepository
         {
             // CreateOrganization(); TODO
         }
+
         return org;
     }
 
@@ -191,6 +192,7 @@ public class PanelRepository: IPanelRepository
             .Include(p => p.ReserveesList)
             .Single(panel => panel.Id == id);
     }
+    
     public Panel ReadPanelWithReserveesAndCriteria(long id)
     {
         return _context.Panels
@@ -199,7 +201,7 @@ public class PanelRepository: IPanelRepository
             .ThenInclude(pc => pc.Criterias)
             .Single(panel => panel.Id == id);
     }
-
+    
     public IEnumerable<Candidate> ReadPanelReservees(long id)
     {
         var panel = ReadPanelWithReservees(id);

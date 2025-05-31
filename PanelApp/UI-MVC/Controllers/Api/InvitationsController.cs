@@ -4,6 +4,7 @@ using PanelApp.BL.EmailManager;
 using PanelApp.BL.InvitationManager;
 using PanelApp.BL.PanelManager;
 using PanelApp.UI.Web.Models.Dto;
+using PanelApp.UI.Web.Models.Dto.Selection;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 

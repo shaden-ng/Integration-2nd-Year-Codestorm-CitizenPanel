@@ -62,7 +62,7 @@ namespace PanelApp.DAL.ExplorationRepository
             return _context.PolicyResourceRules
                 .Include(r => r.Conditions)
                 .Include(r => r.PolicyResource)
-                .FirstOrDefault(r => r.Id == id);
+                .SingleOrDefault(r => r.Id == id);
         }
 
         public IEnumerable<PolicyResourceRule> GetPolicyResourceRulesByResourceId(long policyResourceId)
