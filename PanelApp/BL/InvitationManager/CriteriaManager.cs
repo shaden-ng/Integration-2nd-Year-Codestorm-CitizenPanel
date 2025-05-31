@@ -12,7 +12,8 @@ public class CriteriaManager : ICriteriaManager
     private readonly IUserManager _userManager;
     private readonly ILotteryManager _lotteryManager;
 
-    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager, ILotteryManager lotteryManager)
+    public CriteriaManager(ICriteriaRepository criteriaRepository, IUserManager userManager,
+        ILotteryManager lotteryManager)
     {
         _criteriaRepository = criteriaRepository;
         _userManager = userManager;
@@ -53,13 +54,14 @@ public class CriteriaManager : ICriteriaManager
     public Candidate ChangeCandidateCriteria(long candidateId, List<CitizenCharacteristic> unknownCharacteristics)
     {
         Candidate outdatedCandidate = _userManager.GetCandidate(candidateId);
-        
+
         foreach (var charToLink in unknownCharacteristics)
         {
-            var existingChar = _criteriaRepository.ReadCharacteristic(charToLink.CharacteristicKey, charToLink.CharacteristicValue);
+            var existingChar =
+                _criteriaRepository.ReadCharacteristic(charToLink.CharacteristicKey, charToLink.CharacteristicValue);
             outdatedCandidate.Characteristics.Add(existingChar);
         }
-        
+
         return _criteriaRepository.UpdateCandidateCriteria(outdatedCandidate);
     }
 
@@ -72,34 +74,43 @@ public class CriteriaManager : ICriteriaManager
         {
             characteristic = new CitizenCharacteristic
             {
-                CharacteristicKey = key,
-                CharacteristicValue = value
+                CharacteristicKey = key.ToUpper(),
+                CharacteristicValue = value.ToUpper()
             };
             _criteriaRepository.CreateCitizenCharacteristics(characteristic);
         }
+
         criteria.CitizenCharacteristic.Add(characteristic);
     }
 
     public IEnumerable<Criteria> CrossCriteriaCharacteristics(List<Criteria> criterias)
     {
         var crossed = criterias.Where(c => c.Crossed);
-        var input = crossed.Select(c => (c.CitizenCharacteristic.First(), c.Percentage)).ToList();
-        criterias.RemoveAll(c => c.Crossed);
-        foreach (var crossedCharacteristics in _lotteryManager.CrossCharacteristics(input))
+        var crossedList = crossed.ToList(); // Materialize once
+        if (crossedList.Any())
         {
-            string description = "";
-            Criteria criteria = new Criteria
+            var input = crossedList.Select(c => (c.CitizenCharacteristic.First(), c.Percentage)).ToList();
+            criterias.RemoveAll(c => c.Crossed);
+            foreach (var crossedCharacteristics in _lotteryManager.CrossCharacteristics(input))
             {
-                Percentage = crossedCharacteristics.percentage
-            };
-            foreach (var characteristic in crossedCharacteristics.characteristics)
-            {
-                AddCharacteristicToCriteria(criteria, characteristic.CharacteristicKey,characteristic.CharacteristicValue);
-                description += characteristic.CharacteristicValue+"-";
+                string description = "";
+                Criteria criteria = new Criteria
+                {
+                    Percentage = crossedCharacteristics.percentage
+                };
+                foreach (var characteristic in crossedCharacteristics.characteristics)
+                {
+                    AddCharacteristicToCriteria(criteria, characteristic.CharacteristicKey,
+                        characteristic.CharacteristicValue);
+                    description += characteristic.CharacteristicValue + "-";
+                }
+
+                criteria.CriteriaDescription =
+                    description.Substring(0, description.Length - 1); //Trim the final '-' off
+                criterias.Add(criteria);
             }
-            criteria.CriteriaDescription = description.Substring(0,description.Length-1);//Trim the final '-' off
-            criterias.Add(criteria);
         }
+
         return criterias;
     }
 }

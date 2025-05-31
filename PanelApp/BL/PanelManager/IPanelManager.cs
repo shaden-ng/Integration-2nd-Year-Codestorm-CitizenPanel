@@ -48,4 +48,5 @@ public interface IPanelManager
     public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId);
 
     public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId);
+    void AddCandidateToReservees(Candidate candidate, Panel panel);
 }

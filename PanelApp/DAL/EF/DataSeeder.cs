@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.HomePage;
@@ -6,7 +5,6 @@ using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.Suggestion;
 using PanelApp.BL.Domain.Util;
-using PanelApp.BL.Domain.User.Role;
 using PanelApp.BL.Domain.User;
 
 namespace PanelApp.DAL.EF;
@@ -351,15 +349,15 @@ public class DataSeeder
         context.Meetings.Add(meeting1);
         context.SaveChanges();
 
-        Panel panel = new Panel
-        {
-            Name = "Test Panel",
-            Description = "Dit is een test panel.",
-            Size = 10,
-            Logo = "/images/citizenPanel3.jpeg",
-            PanelManager = saidOrganization,
-            PanelCriteria = new PanelCriteria()
-        };
+        // Panel panel = new Panel
+        // {
+        //     Name = "Test Panel",
+        //     Description = "Dit is een test panel.",
+        //     Size = 10,
+        //     Logo = "/images/citizenPanel3.jpeg",
+        //     PanelManager = saidOrganization,
+        //     PanelCriteria = new PanelCriteria()
+        // };
 
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
@@ -523,39 +521,33 @@ public class DataSeeder
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
-            // Gender = Gender.MALE,
             Email = "ka@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
 
         Candidate said = new Candidate
         {
             Name = fullNameSaid,
-            // Gender = Gender.MALE,
             Email = "said@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
 
         Candidate shaden = new Candidate
         {
             Name = fullNameShaden,
-            // Gender = Gender.MALE,
             Email = "shaden@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, biker }
         };
 
@@ -563,7 +555,7 @@ public class DataSeeder
          * Database seeding
          */
 
-        context.Panels.Add(panel);
+        // context.Panels.Add(panel);
 
         //context.Characteristics.AddRange(male, female, driver, biker);
 
@@ -583,7 +575,6 @@ public class DataSeeder
                         FirstName = "John",
                         LastName = "Doe"
                     },
-                    // Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -592,7 +583,6 @@ public class DataSeeder
                         FirstName = "Jane",
                         LastName = "Smith"
                     },
-                    // Gender = Gender.FEMALE
                 }
             );
         }

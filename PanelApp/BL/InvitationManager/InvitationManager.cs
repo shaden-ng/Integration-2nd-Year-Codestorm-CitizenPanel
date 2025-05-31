@@ -16,14 +16,12 @@ public class InvitationManager : IInvitationManager
 {
     private readonly IInvitationRepository _invitationRepository;
     private readonly IPanelManager _panelManager;
-    private readonly ILotteryManager _lotteryManager;
 
-    public InvitationManager(IInvitationRepository invitationRepository, ILotteryManager lotteryManager,
+    public InvitationManager(IInvitationRepository invitationRepository,
         IPanelManager panelManager)
     {
         _invitationRepository = invitationRepository;
         _panelManager = panelManager;
-        _lotteryManager = lotteryManager;
     }
 
     public Invitation AddInvitation(long panelId, DateTime periodStartDate, DateTime periodEndDate, string knownCharacteristic)
