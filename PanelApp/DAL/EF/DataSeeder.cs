@@ -776,7 +776,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Eenvoudige rekrutering via online kanalen.",
                                 EstimatedBudget = 500,
-                                PlatformFeatureLinks = "[]"
+                                PlatformFeatureLinks = "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -784,7 +784,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Eén online informatiebijeenkomst.",
                                 EstimatedBudget = 300,
-                                PlatformFeatureLinks = "[]"
+                                PlatformFeatureLinks = "https://example.com/"
                             }
                         }
                     },
@@ -801,7 +801,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Uitgebreidere rekrutering via meerdere kanalen, inclusief offline.",
                                 EstimatedBudget = 1000,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/RekruteringTool\"]"
+                                PlatformFeatureLinks = "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -810,7 +810,7 @@ public class DataSeeder
                                 Description = "Meerdere fysieke en online bijeenkomsten met interactieve workshops.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -818,7 +818,7 @@ public class DataSeeder
                                     processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
                                 Description = "Enquêtes en interviews, basis data-analyse.",
                                 EstimatedBudget = 700,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/SurveyTool\"]"
+                                PlatformFeatureLinks = "https://example.com/"
                             }
                         }
                     },
@@ -837,7 +837,7 @@ public class DataSeeder
                                     "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
                                 EstimatedBudget = 2000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -847,7 +847,7 @@ public class DataSeeder
                                     "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
                                 EstimatedBudget = 3000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -857,7 +857,7 @@ public class DataSeeder
                                     "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -867,7 +867,7 @@ public class DataSeeder
                                     "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
                                 EstimatedBudget = 1000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/CommsTool\", \"/PlatformFeatures/EventManagement\"]"
+                                    "https://example.com/"
                             }
                         }
                     }
