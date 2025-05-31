@@ -351,15 +351,15 @@ public class DataSeeder
         context.Meetings.Add(meeting1);
         context.SaveChanges();
 
-        Panel panel = new Panel
-        {
-            Name = "Test Panel",
-            Description = "Dit is een test panel.",
-            Size = 10,
-            Logo = "/images/citizenPanel3.jpeg",
-            PanelManager = saidOrganization,
-            PanelCriteria = new PanelCriteria()
-        };
+        // Panel panel = new Panel
+        // {
+        //     Name = "Test Panel",
+        //     Description = "Dit is een test panel.",
+        //     Size = 10,
+        //     Logo = "/images/citizenPanel3.jpeg",
+        //     PanelManager = saidOrganization,
+        //     PanelCriteria = new PanelCriteria()
+        // };
 
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
@@ -563,7 +563,7 @@ public class DataSeeder
          * Database seeding
          */
 
-        context.Panels.Add(panel);
+        // context.Panels.Add(panel);
 
         //context.Characteristics.AddRange(male, female, driver, biker);
 

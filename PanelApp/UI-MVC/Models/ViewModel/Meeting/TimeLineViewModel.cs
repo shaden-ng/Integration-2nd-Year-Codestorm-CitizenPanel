@@ -3,16 +3,16 @@ using PanelApp.BL.Domain.CitizenPanel;
 
 namespace PanelApp.UI.Web.Models.ViewModel.Meeting;
 
+using System.ComponentModel.DataAnnotations;
+
 public class TimelineViewModel
 {
     public long Id { get; set; }
     public long PanelPageId { get; set; }
-    
-    [Required]
-    [StringLength(50, MinimumLength = 3)]
+
+    [Required(ErrorMessage = "Titel is verplicht.")]
+    [StringLength(100, MinimumLength = 3, ErrorMessage = "Titel moet tussen de 3 en 100 karakters bevatten.")]
     public string Title { get; set; }
-    public BL.Domain.Meeting.Meeting Meeting { get; set; }
-    
-    public PanelPage PanelPage { get; set; }
+
     public List<StepViewModel> Steps { get; set; }
 }
