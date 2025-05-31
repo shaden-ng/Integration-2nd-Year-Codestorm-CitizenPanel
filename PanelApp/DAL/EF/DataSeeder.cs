@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.HomePage;
@@ -6,7 +5,6 @@ using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.Suggestion;
 using PanelApp.BL.Domain.Util;
-using PanelApp.BL.Domain.User.Role;
 using PanelApp.BL.Domain.User;
 
 namespace PanelApp.DAL.EF;
@@ -523,39 +521,33 @@ public class DataSeeder
         Candidate ka = new Candidate
         {
             Name = fullNameKa,
-            // Gender = Gender.MALE,
             Email = "ka@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "Kaleung",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
 
         Candidate said = new Candidate
         {
             Name = fullNameSaid,
-            // Gender = Gender.MALE,
             Email = "said@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
             Municipality = "Antwerpen",
             Username = "said",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, driver }
         };
 
         Candidate shaden = new Candidate
         {
             Name = fullNameShaden,
-            // Gender = Gender.MALE,
             Email = "shaden@kdg.be",
             DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
             Municipality = "Berchem",
             Username = "shaden",
             Password = "Password123",
-            // AccessCode = new AccessCode(),
             Characteristics = new List<CitizenCharacteristic> { male, biker }
         };
 
@@ -583,7 +575,6 @@ public class DataSeeder
                         FirstName = "John",
                         LastName = "Doe"
                     },
-                    // Gender = Gender.MALE
                 },
                 new Candidate
                 {
@@ -592,7 +583,6 @@ public class DataSeeder
                         FirstName = "Jane",
                         LastName = "Smith"
                     },
-                    // Gender = Gender.FEMALE
                 }
             );
         }
@@ -786,7 +776,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Eenvoudige rekrutering via online kanalen.",
                                 EstimatedBudget = 500,
-                                PlatformFeatureLinks = "[]"
+                                PlatformFeatureLinks = "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -794,7 +784,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Eén online informatiebijeenkomst.",
                                 EstimatedBudget = 300,
-                                PlatformFeatureLinks = "[]"
+                                PlatformFeatureLinks = "https://example.com/"
                             }
                         }
                     },
@@ -811,7 +801,7 @@ public class DataSeeder
                                     .Id,
                                 Description = "Uitgebreidere rekrutering via meerdere kanalen, inclusief offline.",
                                 EstimatedBudget = 1000,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/RekruteringTool\"]"
+                                PlatformFeatureLinks = "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -820,7 +810,7 @@ public class DataSeeder
                                 Description = "Meerdere fysieke en online bijeenkomsten met interactieve workshops.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/MeetingPlanner\", \"/PlatformFeatures/WorkshopMaterials\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -828,7 +818,7 @@ public class DataSeeder
                                     processPhaseTypes.First(p => p.Name == "Dataverzameling en analyse").Id,
                                 Description = "Enquêtes en interviews, basis data-analyse.",
                                 EstimatedBudget = 700,
-                                PlatformFeatureLinks = "[\"/PlatformFeatures/SurveyTool\"]"
+                                PlatformFeatureLinks = "https://example.com/"
                             }
                         }
                     },
@@ -847,7 +837,7 @@ public class DataSeeder
                                     "Zeer uitgebreide en gerichte rekrutering, inclusief samenwerking met maatschappelijke organisaties.",
                                 EstimatedBudget = 2000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/AdvancedRekrutering\", \"/PlatformFeatures/PartnerPortaal\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -857,7 +847,7 @@ public class DataSeeder
                                     "Intensief traject van bijeenkomsten, co-creatie sessies en deliberatieve processen.",
                                 EstimatedBudget = 3000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/CoCreationSuite\", \"/PlatformFeatures/DeliberationPlatform\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -867,7 +857,7 @@ public class DataSeeder
                                     "Diepgaande kwalitatieve en kwantitatieve dataverzameling en -analyse, inclusief rapportage.",
                                 EstimatedBudget = 1500,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/AdvancedAnalytics\", \"/PlatformFeatures/ReportingDashboard\"]"
+                                    "https://example.com/"
                             },
                             new ProcessPhase
                             {
@@ -877,7 +867,7 @@ public class DataSeeder
                                     "Brede communicatie van resultaten via diverse kanalen, publieksevenement.",
                                 EstimatedBudget = 1000,
                                 PlatformFeatureLinks =
-                                    "[\"/PlatformFeatures/CommsTool\", \"/PlatformFeatures/EventManagement\"]"
+                                    "https://example.com/"
                             }
                         }
                     }

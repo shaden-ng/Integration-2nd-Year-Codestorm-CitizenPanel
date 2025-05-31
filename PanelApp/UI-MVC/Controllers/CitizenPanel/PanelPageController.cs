@@ -650,13 +650,14 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpPost]
+    [RequestSizeLimit(104857600)] // 100 MB
     public async Task<IActionResult> AddPanelPageContent(AddPanelPageContentViewModel model)
     {
         if (!ModelState.IsValid) return View(model);
 
         var panelPage = _meetingManager.GetPanelPageWithContents(model.PanelPageId);
         if (panelPage == null) return NotFound();
-
+        
         foreach (var contentItem in model.Contents)
         {
             if (contentItem.Type == InformationType.TEXT && !string.IsNullOrEmpty(contentItem.Data))
