@@ -1,5 +1,4 @@
 using PanelApp.BL.Domain.Selection;
-using PanelApp.BL.EmailManager;
 using Resend;
 
 namespace PanelApp.BL.EmailManager;
@@ -38,8 +37,7 @@ public class EmailManager : IEmailManager
          <img src='data:image/png;base64,{Convert.ToBase64String(invitation.QrCode)}' alt='QR Code' />
      </body>
      </html>";
-        
-        // var recipientEmail = "partybeast690@gmail.com"; //TODO vervang door emails uit de database en niet hardcoded
+
         var subject = "";
         await Execute(recipientEmail, subject, htmlMessage);
 

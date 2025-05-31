@@ -1,4 +1,4 @@
-import{d as i}from"./assets/recommendationRestclient-PylB8YpZ.js";let a=1;document.addEventListener("DOMContentLoaded",()=>{var n;(n=document.getElementById("addRecommendationButton"))==null||n.addEventListener("click",d),document.querySelectorAll(".delete-recommendation-btn").forEach(e=>{e.addEventListener("click",l)}),document.querySelectorAll('select[name*="SelectedVoteOptionType"]').forEach((e,t)=>{s(e,t)})});function d(){const n=document.getElementById("recommendations");if(!n)return;const e=document.createElement("div");e.className="recommendation-item card mb-3 p-3 bg-light bg-opacity-10",e.innerHTML=`
+import{d as l}from"./assets/recommendationRestclient-PylB8YpZ.js";let a=1;document.addEventListener("DOMContentLoaded",()=>{var n;(n=document.getElementById("addRecommendationButton"))==null||n.addEventListener("click",d),document.querySelectorAll(".delete-recommendation-btn").forEach(e=>{e.addEventListener("click",i)}),document.querySelectorAll('select[name*="SelectedVoteOptionType"]').forEach((e,t)=>{s(e,t)})});function d(){const n=document.getElementById("recommendations");if(!n)return;const e=document.createElement("div");e.className="recommendation-item card mb-3 p-3 bg-light bg-opacity-10",e.innerHTML=`
         <div class="form-floating mb-3">
             <input type="text" name="Recommendations[${a}].Title" class="form-control" placeholder="Vul je titel in" required />
             <label>Titel aanbeveling</label>
@@ -34,10 +34,10 @@ import{d as i}from"./assets/recommendationRestclient-PylB8YpZ.js";let a=1;docume
                 <label class="form-check-label">Publiek zichtbaar</label>
                 <input type="hidden" name="Recommendations[${a}].IsPublic" value="false" />
             </div>
-            <small class="text-muted">Publieke posts zijn zichtbaar voor alle panelleden</small>
+            <small class="text-muted">Publieke posts zijn zichtbaar voor iedereen</small>
         </div>
         <button type="button" class="btn btn-danger delete-recommendation-btn mt-2 d-flex justify-content-center align-items-center custom-btn-width">
             <i class="bi bi-trash me-1"></i> Verwijderen
         </button>
-    `,n.appendChild(e);const t=e.querySelector(".delete-recommendation-btn");t==null||t.addEventListener("click",l),a++}function s(n,e){const t=document.getElementById(`majorityVoteOptions_${e}`),o=document.getElementById(`opinionVoteOptions_${e}`);n.value==="Majority"?(t.style.display="block",o.style.display="none"):n.value==="Opinion"?(t.style.display="none",o.style.display="block"):(t.style.display="none",o.style.display="none")}async function l(n){const e=n.currentTarget,t=e.closest(".recommendation-item");if(!t||!confirm("Weet je zeker dat je deze aanbeveling wilt verwijderen?"))return;t.remove();const o=e.getAttribute("data-recommendation-id");if(o)try{await i(parseInt(o,10))}catch{alert("Er is iets fout gegaan tijdens het verwijderen.")}}
+    `,n.appendChild(e);const t=e.querySelector(".delete-recommendation-btn");t==null||t.addEventListener("click",i),a++}function s(n,e){const t=document.getElementById(`majorityVoteOptions_${e}`),o=document.getElementById(`opinionVoteOptions_${e}`);n.value==="Majority"?(t.style.display="block",o.style.display="none"):n.value==="Opinion"?(t.style.display="none",o.style.display="block"):(t.style.display="none",o.style.display="none")}async function i(n){const e=n.currentTarget,t=e.closest(".recommendation-item");if(!t||!confirm("Weet je zeker dat je deze aanbeveling wilt verwijderen?"))return;t.remove();const o=e.getAttribute("data-recommendation-id");if(o)try{await l(parseInt(o,10))}catch{alert("Er is iets fout gegaan tijdens het verwijderen.")}}
 //# sourceMappingURL=recommendation.entry.js.map

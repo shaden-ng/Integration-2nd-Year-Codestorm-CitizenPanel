@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Logging;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Util;
@@ -62,17 +63,12 @@ public class InvitationManager : IInvitationManager
         return invitation;
     }
 
-    private Candidate GetCandidate(long candidateId)
-    {
-        return _invitationRepository.ReadCandidate(candidateId);
-    }
-
     public byte[] GenerateQrCode(string url)
     {
         using var qrGenerator = new QRCodeGenerator();
         using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
         using var qrCode = new PngByteQRCode(qrCodeData);
-        return qrCode.GetGraphic(10); // 10px per module
+        return qrCode.GetGraphic(10);
     }
 
     public Invitation GetInvitationWithCandidateAndPanelBySecurityCode(string securityCode)
@@ -80,75 +76,28 @@ public class InvitationManager : IInvitationManager
         return _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
     }
 
-    public bool VerifyCode(string securityCode)
+    public List<ValidationResult> VerifyCode(string securityCode)
     {
         var invitation = _invitationRepository.ReadInvitationWithCandidateAndPanelBySecurityCode(securityCode);
 
-        if (invitation == null)
-        {
-            return false;
-        }
+        var context = new ValidationContext(invitation);
+        var results = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(invitation, context, results, true);
 
-        // Controleer of de uitnodiging al is gebruikt
-        if (invitation.Status == Status.USED)
+        if (!isValid)
         {
-            return false;
+            return results;
         }
-
-        // Controleer de geldigheidsperiode
-        var now = DateTime.UtcNow; // Gebruik UTC voor consistentie
-        if (now < invitation.Period.StartDate)
-        {
-            return false;
-        }
-
-        if (now > invitation.Period.EndDate)
-        {
-            return false;
-        }
-
-        if (!invitation.IsValid()) return false;
+        
         _invitationRepository.UpdateInvitation(invitation);
-        return true;
+        return results;
     }
-
-    public Invitation GetInvitation(long id)
-    {
-        return _invitationRepository.ReadInvitationWithPeriod(id);
-    }
-
-    public IEnumerable<Invitation> GetAllInvitations()
-    {
-        return _invitationRepository.ReadAllInvitations();
-    }
-
-    public void ChangeInvitation(Invitation invitation)
-    {
-        if (invitation == null) throw new ArgumentNullException(nameof(invitation));
-
-        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
-
-        _invitationRepository.UpdateInvitation(invitation);
-    }
-
-    public void RemoveInvitation(long id)
-    {
-        var invitation = _invitationRepository.ReadInvitationWithPeriod(id);
-        if (invitation == null) throw new KeyNotFoundException("Invitation not found.");
-
-        _invitationRepository.DeleteInvitation(id);
-    }
-
-    public Invitation GetInvitationByCandidate(Candidate candidate)
-    {
-        return _invitationRepository.ReadInvitationByCandidate(candidate);
-    }
-
+    
     public bool CloseInvitation(Invitation invitation) //return a bool (the status) to confirm it's closed
     {
         if (invitation == null) throw new ArgumentNullException(nameof(invitation));
 
-        if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
+        // if (!invitation.IsValid()) throw new InvalidOperationException("Invitation is not valid.");
 
         invitation.Status = Status.USED;
 

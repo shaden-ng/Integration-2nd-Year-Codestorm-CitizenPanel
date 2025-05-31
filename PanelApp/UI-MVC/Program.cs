@@ -15,7 +15,7 @@ using PanelApp.BL.UserManager;
 using PanelApp.DAL.CriteriaRepository;
 using PanelApp.DAL.EF;
 using PanelApp.DAL.HomePageRepository;
-using PanelApp.DAL.LotteryRepository;
+// using PanelApp.DAL.LotteryRepository;
 using PanelApp.DAL.MeetingRepository;
 using PanelApp.DAL.PanelRepository;
 using PanelApp.DAL.PostRepository;
@@ -68,7 +68,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
     var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
     
 }  
- 
+
 /*
 var builder = WebApplication.CreateBuilder(args);
 
@@ -113,7 +113,7 @@ builder.Services.AddScoped<IPanelRepository, PanelRepository>();
 builder.Services.AddScoped<IPanelManager, PanelManager>();
 builder.Services.AddScoped<IInvitationRepository, InvitationRepository>();
 builder.Services.AddScoped<IInvitationManager, InvitationManager>();
-builder.Services.AddScoped<ILotteryRepository, LotteryRepository>();
+// builder.Services.AddScoped<ILotteryRepository, LotteryRepository>();
 builder.Services.AddScoped<LotterySolverService>();
 builder.Services.AddScoped<ILotteryManager, LotteryManager>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();

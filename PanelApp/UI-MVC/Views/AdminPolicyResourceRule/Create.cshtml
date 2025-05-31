@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.PolicyResourceRuleViewModel
+@model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceRuleViewModel
 
 @{
     ViewData["Title"] = "Create Rule";
@@ -125,8 +125,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    
+
     <script src="~/dist/adminPolicyResourceRule.entry.js" type="module"></script>
 
     <script id="all-questions-data" type="application/json" style="display: none;">

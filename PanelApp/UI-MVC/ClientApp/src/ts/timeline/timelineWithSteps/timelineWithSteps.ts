@@ -1,4 +1,4 @@
-import { updateAanbevelingOpties, handleDeleteStep } from '../utils/utils';
+import { updateAanbevelingOpties, handleDeleteStep } from '../utils/timelineUtils';
 
 let stapIndex = 0;
 

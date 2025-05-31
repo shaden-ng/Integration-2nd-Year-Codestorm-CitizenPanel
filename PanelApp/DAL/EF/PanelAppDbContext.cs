@@ -38,8 +38,6 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
     public DbSet<Candidate> Candidates { get; set; }
     public DbSet<Invitation> Invitations { get; set; }
-    public DbSet<Lottery> Lotteries { get; set; }
-
     public DbSet<Criteria> Criteria { get; set; }
     public DbSet<PanelCriteria> PanelCriteria { get; set; }
     public DbSet<Question> Questions { get; set; }
@@ -129,8 +127,8 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         {
             entity.OwnsOne(c => c.Name, name =>
             {
-                name.Property(n => n.FirstName).HasColumnName("FirstName");
-                name.Property(n => n.LastName).HasColumnName("LastName");
+                name.Property(n => n.FirstName);
+                name.Property(n => n.LastName);
             });
         });
         modelBuilder.Entity<Timeline>()
@@ -282,7 +280,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Criteria>()
             .HasMany(c => c.CitizenCharacteristic)
-            .WithOne(cc => cc.Criteria);
+            .WithMany(cc => cc.Criteria);
 
         // Configure relationships for AmbitionLevel, ProcessPhaseType, and ProcessPhaseDetail
         modelBuilder.Entity<AmbitionLevel>()

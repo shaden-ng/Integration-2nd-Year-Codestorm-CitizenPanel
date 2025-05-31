@@ -1,26 +1,28 @@
-﻿@model SecurityCheckViewModel
+﻿@model PanelApp.UI.Web.Models.ViewModel.CitizenPanel.Participate.SecurityCheckViewModel
 
 @{
     ViewBag.Title = "Security Check";
     Layout = "_Layout";
 }
 
-<div class="container d-flex justify-content-center align-items-center">
-    <div class="card p-4">
-        <h2 class="text-center mb-4">Security Check</h2>
+<section class="py-5">
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="card rounded-4 shadow p-5">
+            <h2 class="text-center fw-bold mb-4">Beveiligings-Check</h2>
 
-        <form asp-action="VerifySecurityCode" method="post">
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <form asp-action="VerifySecurityCode" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-            <div class="form-group mb-3">
-                <label asp-for="securityCode" class="form-label">Enter your security code:</label>
-                <input asp-for="securityCode" class="form-control" />
-                <span asp-validation-for="securityCode" class="text-danger"></span>
-            </div>
+                <div class="mb-4">
+                    <label asp-for="SecurityCode" class="form-label fw-semibold">Voer je beveiligingscode in:</label>
+                    <input asp-for="SecurityCode" class="form-control form-control-lg" />
+                    <span asp-validation-for="SecurityCode" class="text-danger"></span>
+                </div>
 
-            <div class="text-center">
-                <button type="submit" class="btn btn-primary">Verify</button>
-            </div>
-        </form>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Verifieer</button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
+</section>

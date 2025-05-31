@@ -1,5 +1,5 @@
 ﻿import { drawPanelMembers } from '../restclient/drawPanelmemberRestclient';
-import { fillMembersList } from '../utils/drawPanelmemberUtils';
+import { fillMembersList } from '../utils/panelmemberUtils';
 
 document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("drawButton");

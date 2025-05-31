@@ -3,5 +3,6 @@
 body {
   margin: 0;
   padding-top: 50px;
-  background: linear-gradient(135deg, vars.$body-color 0%, vars.$body-color2 100%);
+  min-height: 100vh;
+  background: linear-gradient(135deg, vars.$color-gradient-start 0%, vars.$color-gradient-end 100%) fixed;
 }

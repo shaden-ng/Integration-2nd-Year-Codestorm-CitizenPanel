@@ -1,4 +1,4 @@
-﻿@model PanelApp.UI.Web.Models.Dto.NewInvitationDto
+﻿@model PanelApp.UI.Web.Models.Dto.Selection.NewInvitationDto
 
 @{
     ViewBag.Title = "Create Invitation";
@@ -6,43 +6,52 @@
 }
 
 <div class="container mt-5">
-    <h2>Uitnodigingen Aanmaken</h2>
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body p-4">
+            <h2 class="mb-4 text-primary">Uitnodigingen Aanmaken</h2>
 
-    <form id="invitationForm" asp-controller="Invitation" asp-action="DownloadInvitationsPdf"
-          asp-route-panelId="@ViewBag.PanelId" method="post" target="_blank">
-        <input type="hidden" id="panelId" value="@ViewBag.PanelId"/>
-        <div class="mb-3">
-            <label asp-for="CandidateAmount" class="form-label">Aantal Uitnodigingen</label>
-            <div>
-                <input id="candidateAmount" type="number" class="form-control" asp-for="CandidateAmount" required>
-                <span asp-validation-for="CandidateAmount" class="text-danger small"></span>
-            </div>
+            <form id="invitationForm" asp-controller="Invitation" asp-action="DownloadInvitationsPdf"
+                  asp-route-panelId="@ViewBag.PanelId" method="post" target="_blank">
+                
+                <input type="hidden" id="panelId" value="@ViewBag.PanelId" />
+
+                <!-- Aantal uitnodigingen -->
+                <div class="mb-4">
+                    <label asp-for="CandidateAmount" class="form-label fw-semibold">Aantal Uitnodigingen</label>
+                    <input id="candidateAmount" type="number" class="form-control" asp-for="CandidateAmount" required />
+                    <span asp-validation-for="CandidateAmount" class="text-danger small"></span>
+                </div>
+
+                <!-- Dynamisch geladen kenmerken -->
+                <div class="mb-4" id="characteristicsList">
+                    <!-- Wordt dynamisch geladen via JS -->
+                </div>
+
+                <!-- Startdatum -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Period.StartDate" class="form-label fw-semibold">Startdatum</label>
+                        <input id="startDate" type="date" class="form-control" asp-for="Period.StartDate" required />
+                        <span asp-validation-for="Period.StartDate" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Einddatum -->
+                    <div class="col-md-6">
+                        <label asp-for="Period.EndDate" class="form-label fw-semibold">Einddatum</label>
+                        <input id="endDate" type="date" class="form-control" asp-for="Period.EndDate" required />
+                        <span asp-validation-for="Period.EndDate" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Verstuur knop -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-download me-2"></i>Aanmaken
+                    </button>
+                </div>
+            </form>
         </div>
-
-        <div class="mb-3" id="characteristicsList">
-            <!-- Dynamic items will be added here -->
-            
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Period.StartDate" class="form-label">Start Datum:</label>
-            <input id="startDate" type="date" class="form-control" asp-for="Period.StartDate" required>
-            <div class="invalid-feedback">
-                Geef een geldige startdatum op.
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Period.EndDate" class="form-label">Eind Datum:</label>
-
-            <div>
-                <input id="endDate" type="date" class="form-control" asp-for="Period.EndDate" required>
-                <span asp-validation-for="Period.EndDate" class="text-danger small"></span>
-            </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Aanmaken</button>
-    </form>
+    </div>
 </div>
 
 @section Scripts {

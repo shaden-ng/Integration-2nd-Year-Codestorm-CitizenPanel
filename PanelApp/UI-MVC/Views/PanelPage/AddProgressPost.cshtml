@@ -1,0 +1,58 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model PanelApp.UI.Web.Models.ViewModel.CitizenPanel.PanelPage.ProgressPostViewModel
+
+@{
+    ViewBag.Title = "Voortgangsbericht aanmaken";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h5 mb-0 text-center">
+                        <i class="bi bi-megaphone me-2"></i>Voortgangsbericht aanmaken
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="PanelPage" asp-action="AddProgressPost" method="post">
+                        <input type="hidden" asp-for="PanelPageId" />
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Title" class="form-control" placeholder="Titel" required />
+                            <label asp-for="Title">Titel</label>
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <textarea asp-for="Content" class="form-control" placeholder="Inhoud" style="height: 150px;" required></textarea>
+                            <label asp-for="Content">Inhoud</label>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRecommendationId" class="form-label">Selecteer aanbeveling</label>
+                            <select asp-for="SelectedRecommendationId" class="form-select" asp-items="Model.Recommendations">
+                                <option value="">-- Selecteer een aanbeveling --</option>
+                            </select>
+                            <span asp-validation-for="SelectedRecommendationId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="ShowChart" class="form-check-input" />
+                            <label asp-for="ShowChart" class="form-check-label">Toon resultaten chart</label>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                            <button type="submit" class="btn btn-primary rounded-pill px-4">
+                                <i class="bi bi-check-circle me-1"></i>Bericht plaatsen
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

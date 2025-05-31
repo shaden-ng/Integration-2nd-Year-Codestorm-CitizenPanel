@@ -1,4 +1,4 @@
-﻿@model EditPanelViewModel
+﻿@model PanelApp.UI.Web.Models.ViewModel.CitizenPanel.Panel.EditPanelViewModel
 
 @{
     ViewBag.Title = "Edit Panel";
@@ -14,7 +14,7 @@
                         <i class="bi bi-pencil-square me-2">Panel Bewerken</i>
                     </h1>
                 </div>
-                <!-- Deelnemers uitnodigen button -->
+
                 <div class="text-end px-4 pt-4">
                     <a asp-controller="Invitation" asp-action="AddInvitation" asp-route-panelId="@Model.Id"
                        class="btn btn-success btn-lg rounded-pill d-inline-flex align-items-center gap-2 shadow-sm">

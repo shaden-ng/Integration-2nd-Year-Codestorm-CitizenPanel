@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
 using PanelApp.UI.Web.Models.Dto;
+using PanelApp.UI.Web.Models.Dto.CitizenPanel;
 
 namespace PanelApp.UI.Web.Controllers.Api;
 
@@ -29,7 +30,7 @@ public class MyPanelsController : ControllerBase
         {
             return NotFound();
         }
-        //convert to DTO for easier json formatting
+
         var returnedList = subs.Select(t => new MunicipalityDto
         {
             Name = t.Item1,
@@ -47,17 +48,17 @@ public class MyPanelsController : ControllerBase
         }
 
         var data = await _geoDataService.GetSubmunicipalityDetails(municipalityCodes);
-        var subDetails = new List<SubmancipalityDto>();
+        var subDetails = new List<SubmunicipalityDto>();
         foreach (var sub in data.Item2)
         {
-            subDetails.Add(new SubmancipalityDto
+            subDetails.Add(new SubmunicipalityDto
             {
                 Name=sub.name,
                 Male=sub.male,
                 Young = sub.young
             });
         }
-        return Ok(new //Returns the total and a list of details to be processed by javascript
+        return Ok(new
         {
             total = data.total,
             subs = subDetails

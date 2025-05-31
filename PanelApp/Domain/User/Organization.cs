@@ -1,7 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.User.Role;
 
-namespace PanelApp.BL.Domain.User.Role;
+namespace PanelApp.BL.Domain.User;
 
 public class Organization: IRole
 {

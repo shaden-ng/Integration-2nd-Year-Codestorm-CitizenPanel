@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.Dto.AmbitionLevelCreateDto
+@model PanelApp.UI.Web.Models.Dto.Suggestion.AmbitionLevel.AmbitionLevelCreateDto
 @using System.Text.Json;
 
 @{ 
@@ -107,6 +107,6 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
     <script src="~/dist/ambitionLevel.entry.js" type="module"></script>
 }

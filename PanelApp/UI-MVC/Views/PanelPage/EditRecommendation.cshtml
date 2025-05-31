@@ -1,5 +1,5 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model RecommendationViewModel
+@model PanelApp.UI.Web.Models.ViewModel.Meeting.RecommendationViewModel
 
 @{
     ViewBag.Title = "Aanbeveling bewerken";
@@ -58,13 +58,6 @@
                         <hr class="my-4" />
 
                         <h5><i class="bi bi-tools me-2"></i>Extra actie</h5>
-
-                        <div class="mb-4">
-                            <label asp-for="MajorityThresholdPercentage" class="form-label">Meerderheidspercentage (%)</label>
-                            <input asp-for="MajorityThresholdPercentage" type="number" min="0" max="100" step="0.1" class="form-control" placeholder="Bijv. 50%" />
-                            <small class="text-muted">Laat leeg om standaardwaarde te gebruiken.</small>
-                            <span asp-validation-for="MajorityThresholdPercentage" class="text-danger"></span>
-                        </div>
                         
                         <div class="form-check form-switch mb-3">
                             <input asp-for="IsExecuted" class="form-check-input" type="checkbox" />

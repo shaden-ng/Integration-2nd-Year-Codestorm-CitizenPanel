@@ -1,9 +1,8 @@
 #nullable enable
 using PanelApp.BL.Domain.Suggestion;
 using PanelApp.DAL.ExplorationRepository;
-using PanelApp.BL.QuizManager; // Added for IQuizManager
-using System.Linq;
-using Microsoft.Extensions.Logging; // Added for LINQ methods
+using PanelApp.BL.QuizManager; 
+using Microsoft.Extensions.Logging; 
 
 namespace PanelApp.BL.ExplorationManager
 {
@@ -11,13 +10,11 @@ namespace PanelApp.BL.ExplorationManager
     {
         private readonly IExplorationRepository _explorationRepository;
         private readonly IQuizManager _quizManager; 
-        private ILogger<ExplorationManager> _logger; 
         
-        public ExplorationManager(IExplorationRepository explorationRepository, IQuizManager quizManager, ILogger<ExplorationManager> logger)
+        public ExplorationManager(IExplorationRepository explorationRepository, IQuizManager quizManager)
         {
             _explorationRepository = explorationRepository;
             _quizManager = quizManager; 
-            _logger = logger; 
         }
 
         public IEnumerable<PolicyResource> GetAllPolicyResources()
@@ -77,12 +74,6 @@ namespace PanelApp.BL.ExplorationManager
 
         public List<PolicySuggestion> EvaluateUserAnswers(long quizId, List<UserAnswersInput> userAnswers)
         {
-            // Add logging for debugging
-            _logger.LogInformation($"Evaluating user answers for quiz ID: {quizId}");
-            foreach (var answer in userAnswers)
-            {
-                _logger.LogInformation($"Question ID: {answer.QuestionId}, Answer Value: {answer.AnswerValue}");
-            }
             var suggestions = new List<PolicySuggestion>();
             var quiz = _quizManager.GetQuiz(quizId); 
 
@@ -94,19 +85,17 @@ namespace PanelApp.BL.ExplorationManager
 
             var allPolicyResources = GetAllPolicyResources();
 
-            // For each policy resource (e.g., burgerberaad, burgerpanel, etc.)
             foreach (var resource in allPolicyResources)
             {
-                // Get all rules for this resource
                 var resourceRules = GetRulesForPolicyResource(resource.Id);
                 
-                bool resourceOverallSuitability = true; // Default to suitable for this resource
+                bool resourceOverallSuitability = true; 
                 var resourceFeedbackMessages = new List<string>();
                 var resourceContributingRulesDescriptions = new List<string>();
 
                 if (!resourceRules.Any())
                 {
-                    resourceOverallSuitability = false; // Default to unsuitable if no rules are defined
+                    resourceOverallSuitability = false; 
                     resourceFeedbackMessages.Add($"Voor {resource.Name} zijn geen specifieke regels gedefinieerd. Het wordt als minder geschikt beschouwd.");
                 }
 
@@ -117,7 +106,7 @@ namespace PanelApp.BL.ExplorationManager
                         bool allConditionsMatch = true;
                         foreach (var condition in rule.Conditions)
                         {
-                            var userAnswer = userAnswers.FirstOrDefault(ua => ua.QuestionId == condition.QuestionId);
+                            var userAnswer = userAnswers.SingleOrDefault(ua => ua.QuestionId == condition.QuestionId);
                             
                             // If this condition doesn't match its required value
                             if (userAnswer?.AnswerValue != condition.RequiredAnswerValue)
@@ -127,7 +116,6 @@ namespace PanelApp.BL.ExplorationManager
                             }
                         }
 
-                        // If all conditions for this rule match
                         if (allConditionsMatch)
                         {
                             if (rule.LeadsToUnsuitability)
@@ -150,8 +138,7 @@ namespace PanelApp.BL.ExplorationManager
                         }
                     }
                 }
-
-                // Create the final suggestion for this resource
+                
                 suggestions.Add(new PolicySuggestion
                 {
                     Resource = resource,

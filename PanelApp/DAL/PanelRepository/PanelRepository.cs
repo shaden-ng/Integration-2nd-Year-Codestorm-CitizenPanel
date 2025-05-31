@@ -28,14 +28,27 @@ public class PanelRepository: IPanelRepository
         return panel;
     }
 
-    public void DeletePanel(long panelId)
+    public void DeletePanel(Panel panel)
     {
-        Panel panel = _context.Panels.Find(panelId);
-
         _context.Panels.Remove(panel);
         _context.SaveChanges();
     }
 
+    public Panel ReadPanelsWithDetails(long panelId)
+    {
+        return _context.Panels
+            .Include(p => p.PanelManager) 
+            .Include(p => p.PanelPage) 
+            .Include(p => p.Surveys) 
+            .Include(p => p.Members) 
+            .Include(p => p.ReserveesList) 
+            .ThenInclude(r => r.Characteristics) 
+            .Include(p => p.PanelCriteria) 
+            .ThenInclude(pc => pc.Criterias) 
+            .ThenInclude(c => c.CitizenCharacteristic) 
+            .Single(f => f.Id == panelId);
+    }
+    
     public void CreatePanel(Panel panel)
     {
         _context.Panels.Add(panel);
@@ -82,7 +95,7 @@ public class PanelRepository: IPanelRepository
         // return _context.Users.Find(userId); 
         throw new NotImplementedException();
     }
-    
+
     /*
      * Organizations
      */
@@ -94,6 +107,7 @@ public class PanelRepository: IPanelRepository
         {
             // CreateOrganization(); TODO
         }
+
         return org;
     }
 
@@ -178,6 +192,7 @@ public class PanelRepository: IPanelRepository
             .Include(p => p.ReserveesList)
             .Single(panel => panel.Id == id);
     }
+    
     public Panel ReadPanelWithReserveesAndCriteria(long id)
     {
         return _context.Panels
@@ -186,7 +201,7 @@ public class PanelRepository: IPanelRepository
             .ThenInclude(pc => pc.Criterias)
             .Single(panel => panel.Id == id);
     }
-
+    
     public IEnumerable<Candidate> ReadPanelReservees(long id)
     {
         var panel = ReadPanelWithReservees(id);

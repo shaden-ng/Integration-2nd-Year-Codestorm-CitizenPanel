@@ -28,16 +28,22 @@ public class GoogleFormsManager : IGoogleFormsManager
     {
         try
         {
-            string keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
+              string keyPath = Environment.GetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS");
+
+if (string.IsNullOrEmpty(keyPath))
+{
+    keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
+}
+/*
+            //string keyPath = _configuration["GoogleCloud:ServiceAccountKeyPath"];
             if (string.IsNullOrEmpty(keyPath))
             {
                 _logger.LogError("Google Cloud Service Account Key Path is not configured in appsettings.json (GoogleCloud:ServiceAccountKeyPath).");
                 throw new InvalidOperationException("Service account key path not configured.");
             }
-
+*/
             if (!File.Exists(keyPath))
             {
-                 // Attempt to resolve from a common location relative to BL project during development if UI-MVC is the startup
                 string solutionBasePath = AppContext.BaseDirectory.Substring(0, AppContext.BaseDirectory.IndexOf("BL\\\\bin", StringComparison.Ordinal));
                 string potentialPath = Path.Combine(solutionBasePath, "UI-MVC", keyPath);
                 if(File.Exists(potentialPath))
@@ -95,7 +101,6 @@ public class GoogleFormsManager : IGoogleFormsManager
                 ApplicationName = "PanelApp Survey Service"
             });
 
-            // Adding editor permissions for all team members
             var teamEmails = new[]
             {
                 "said.khalaf@student.kdg.be",

@@ -1,4 +1,4 @@
-﻿import { SubmunicipalityManager } from "../manager/submuncipality";
+﻿import { SubmunicipalityManager } from "../manager/panelManager";
 
 document.addEventListener("DOMContentLoaded", () => {
     const manager = new SubmunicipalityManager(

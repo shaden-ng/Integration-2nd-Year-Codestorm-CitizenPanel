@@ -16,8 +16,5 @@ public interface IUserRepository
     Admin ReadCurrentAdmin(string userId);
     AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public PanelMember ReadPanelMemberByEmail(string email);
-    
-    
-
     public void CreatePanelMember(PanelMember panelMember);
 }

@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.PolicyResourceViewModel
+@model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceViewModel
 
 @{
     ViewData["Title"] = "Beleidsmiddel maken";
@@ -43,5 +43,5 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

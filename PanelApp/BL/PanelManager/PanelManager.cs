@@ -1,4 +1,5 @@
 using System.Collections;
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.Meeting;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
@@ -10,7 +11,7 @@ using SQLitePCL;
 
 namespace PanelApp.BL.PanelManager;
 
-public class PanelManager: IPanelManager
+public class PanelManager : IPanelManager
 {
     private readonly IPanelRepository _repository;
 
@@ -19,27 +20,42 @@ public class PanelManager: IPanelManager
         _repository = repository;
     }
 
-    public Panel AddPanel(string name, string description, int size, string logo, Organization organization, PanelCriteria panelCriteria)
+    public Panel AddPanel(string name, string description, int size, string logo, Organization organization,
+        PanelCriteria panelCriteria)
     {
-        
         Panel panel = new Panel
+        {
+            Name = name,
+            Description = description,
+            Size = size,
+            Logo = logo,
+            PanelManager = organization,
+            PanelCriteria = panelCriteria
+        };
+
+        ValidationContext vc = new ValidationContext(panel);
+        List<ValidationResult> result = new List<ValidationResult>();
+
+        bool isOk = Validator.TryValidateObject(panel, vc, result, validateAllProperties: true);
+        if (!isOk)
+        {
+            string errorMessage = "";
+            foreach (ValidationResult vr in result)
             {
-                Name = name,
-                Description = description,
-                Size = size,
-                Logo = logo,
-                PanelManager = organization,
-                PanelCriteria = panelCriteria
-            };
-            //TODO validation
-            
-            _repository.CreatePanel(panel);
+                errorMessage += vr.ErrorMessage + "\n";
+            }
+
+            throw new ValidationException(errorMessage);
+        }
+
+        _repository.CreatePanel(panel);
         return panel;
     }
 
     public void RemovePanel(long panelId)
     {
-        _repository.DeletePanel(panelId);
+        var panel = _repository.ReadPanelsWithDetails(panelId);
+        _repository.DeletePanel(panel);
     }
 
     public Panel UpdatePanel(long id, string name, string description, int size, string logo)
@@ -50,7 +66,7 @@ public class PanelManager: IPanelManager
         editPanel.Description = description;
         editPanel.Size = size;
         editPanel.Logo = logo;
-        
+
         _repository.UpdatePanel(editPanel);
         return editPanel;
     }
@@ -65,7 +81,7 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanelWithPanelManager(panelId);
     }
-    
+
     public IEnumerable<Panel> GetAllPanelsWithPanelPage()
     {
         return _repository.ReadAllPanelsWithPanelPage();
@@ -90,32 +106,28 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanelsWithPanelPageByOrganization(organizationEmail);
     }
-    
+
     public Organization GetOrgByUsername(string userId)
     {
         return _repository.ReadOrgByUserName(userId);
-    }
-
-    public Organization AddOrg(string userName, AdminPlatform adminPlatform)
-    {
-        throw new NotImplementedException();
     }
 
     public Organization AddOrg(string userName)
     {
         Organization org = new Organization
         {
-         Username = userName,
-         Password = "",
-         AdminPlatform = new AdminPlatform()
+            Username = userName,
+            Password = "",
+            AdminPlatform = new AdminPlatform()
         };
-        
+
         _repository.CreateOrg(org);
-        
+
         return org;
     }
 
-    public async Task AddOrganizationAsync(string userName, string name, string population, string numberOfProvinces, string identityUserId,
+    public async Task AddOrganizationAsync(string userName, string name, string population, string numberOfProvinces,
+        string identityUserId,
         string email, long adminPlatformId)
     {
         var organization = new Organization
@@ -128,7 +140,7 @@ public class PanelManager: IPanelManager
             Email = email,
             AdminPlatformId = adminPlatformId
         };
-        
+
         await _repository.CreateOrganizationAsync(organization);
     }
 
@@ -141,7 +153,7 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(id);
     }
-    
+
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id)
     {
         return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
@@ -166,7 +178,7 @@ public class PanelManager: IPanelManager
     {
         return _repository.ReadKnownCharacteristicsByPanel(panelId);
     }
-    
+
     public IEnumerable<CitizenCharacteristic> GetUnknownCharacteristicsByPanel(long panelId)
     {
         return _repository.ReadUnknownCharacteristicsByPanel(panelId);

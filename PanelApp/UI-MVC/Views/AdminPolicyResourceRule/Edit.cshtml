@@ -1,4 +1,4 @@
-@model PanelApp.UI.Web.Models.PolicyResourceRuleViewModel
+@model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceRuleViewModel
 
 @{
     ViewData["Title"] = "Edit Rule";
@@ -123,7 +123,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 
     <script id="all-questions-data" type="application/json" style="display: none;">
         @Html.Raw(Json.Serialize(Model.AvailableQuestions))
