@@ -299,7 +299,7 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
             .Property(pd => pd.EstimatedBudget)
             .HasColumnType("decimal(18,2)");
 
-            modelBuilder.Entity<ProcessPhase>().ToTable("ProcessPhaseDetails");
+            //modelBuilder.Entity<ProcessPhase>().ToTable("ProcessPhaseDetails");
 
         
         modelBuilder.Entity<Question>()
