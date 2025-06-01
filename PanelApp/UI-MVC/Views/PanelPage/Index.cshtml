@@ -10,6 +10,19 @@
 
 <div class="container py-5">
 
+    
+    <div class="text-end">
+        @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization"))
+        {
+            <a asp-controller="Invitation" asp-action="AddInvitation" asp-route-panelId="@Model.Panel.Id"
+               class="btn btn-success btn-lg rounded-pill d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-person-plus-fill fs-5"></i>
+                <span class="fw-semibold">Deelnemers uitnodigen</span>
+            </a>
+        }
+    </div>
+    
+
     <div class="text-center mb-5">
         <h1 class="display-5 fw-bold text-primary mb-3">@Model.Panel.Name</h1>
         <div class="d-flex justify-content-center">
@@ -37,13 +50,13 @@
                         </a>
                     }
                 </div>
-                
-                <div class="card-body p-4 d-flex flex-wrap gap-2 mt-3">
+
+                <div class="card-body p-4 d-flex flex-wrap gap-2 mt-3 justify-content-center text-center">
                     @if (Model.Contents != null && Model.Contents.Any())
                     {
                         foreach (var content in Model.Contents)
                         {
-                            var isVisible = false;
+                            bool isVisible;
                             if (User.IsInRole(CustomIdentityConstants.OrganizationRole))
                             {
                                 isVisible = true;
@@ -65,33 +78,40 @@
 
                             if (isVisible)
                             {
-                                if (content.Type == InformationType.TEXT)
+                                switch (content.Type)
                                 {
-                                    <p>@Html.Raw(content.Value)</p>
-                                }
-                                else if (content.Type == InformationType.IMAGE)
-                                {
-                                    <img src="@content.Value" alt="Afbeelding" class="img-fluid rounded mb-3" />
-                                }
-                                else if (content.Type == InformationType.VIDEO)
-                                {
-                                    <div class="ratio ratio-16x9 mb-3">
-                                        <video controls class="w-100">
-                                            <source src="@content.Value" type="video/mp4">
-                                            Your browser does not support the video tag.
-                                        </video>
-                                    </div>
-                                }
-                                else if (content.Type == InformationType.DOCUMENT)
-                                {
-                                    <p><a href="@content.Value" target="_blank">Bekijk bestand</a></p>
+                                    case InformationType.TEXT:
+                                        <div class="w-100 text-center">
+                                            <h2>@Html.Raw(content.Value)</h2>
+                                        </div>
+                                        break;
+                                    case InformationType.IMAGE:
+                                        <div class="text-center w-100">
+                                            <img src="@content.Value" alt="Afbeelding" class="img-fluid rounded mb-3 mx-auto" style="max-width: 80%;" />
+                                        </div>
+                                        break;
+                                    case InformationType.VIDEO:
+                                        <div class="ratio ratio-16x9 mb-3 w-100">
+                                            <video controls class="w-100">
+                                                <source src="@content.Value" type="video/mp4">
+                                                Your browser does not support the video tag.
+                                            </video>
+                                        </div>
+                                        break;
+                                    case InformationType.DOCUMENT:
+                                        <div class="w-100 text-center">
+                                            <p><a href="@content.Value" target="_blank">Bekijk bestand</a></p>
+                                        </div>
+                                        break;
                                 }
                             }
                         }
                     }
                     else
                     {
-                        <p class="text-muted">Geen inhoud beschikbaar.</p>
+                        <div class="w-100 text-center">
+                            <p class="text-muted">Geen inhoud beschikbaar.</p>
+                        </div>
                     }
                 </div>
             </div>
@@ -116,7 +136,7 @@
                     </h3>
                 </div>
                 <div class="card-body p-3 p-md-4">
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization"))
                     {
                         <div class="d-grid mb-3">
                             <a asp-controller="PanelPage"
@@ -189,7 +209,7 @@
     <h3><a asp-controller="PanelPage" asp-action="PanelMembers" asp-route-panelId="@Model.Panel.Id">ZIE PANELMEMBERS</a></h3>
                 <div class="mb-5">
                     <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
-                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
+                    @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization") && Model.Timeline == null)
                     {
                         <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3">
                             Tijdlijn aanmaken
@@ -270,7 +290,7 @@
     <div class="card shadow-sm rounded-4 border-0 mb-4 mb-md-5 mt-4">
         <div class="card-header bg-light py-3 border-0 d-flex align-items-center">
             <h3 class="h5 text-primary mb-0"><i class="bi bi-clock-history me-2"></i>Tijdlijn</h3>
-            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
+            @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization") && Model.Timeline == null)
             {
                 <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" class="btn btn-primary btn-sm ms-auto">
                     <i class="bi bi-plus-circle me-1"></i> Tijdlijn aanmaken
@@ -349,9 +369,9 @@
                                 <i class="bi bi-list-check me-2"></i>Bekijk Alle Surveys
                             </a>
                         </div>
-                    }                    @{
-                        var surveys = ViewBag.Surveys as List<PanelApp.BL.Domain.CitizenPanel.Survey>;
-                        if (surveys != null && surveys.Any())
+                    }                    
+                    @{
+                        if (ViewBag.Surveys is List<Survey> surveys && surveys.Any())
                         {
                             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                                 @foreach (var survey in surveys)
@@ -458,10 +478,11 @@
                                                            class="btn btn-sm btn-outline-warning me-1 rounded-pill" style="font-size: 0.75rem;">
                                                             <i class="bi bi-pencil-square"></i>
                                                         </a>
-                                                        <a href="@Url.Action("DeletePost", "PanelPage", new { postId = post.Id, panelPageId = Model.Id })"
-                                                           class="btn btn-sm btn-outline-danger rounded-pill">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill delete-post-button" 
+                                                                data-bs-toggle="modal" data-bs-target="#deletePostModal" 
+                                                                data-post-id="@post.Id" data-post-title="@post.Title">
                                                             <i class="bi bi-trash"></i>
-                                                        </a>
+                                                        </button>
                                                     </div>
                                                 }
                                             </div>
@@ -482,6 +503,30 @@
                             <p class="text-muted small">Nog geen discussies gestart.</p>
                         </div>
                     }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Post Confirmation Modal -->
+    <div class="modal fade" id="deletePostModal" tabindex="-1" aria-labelledby="deletePostModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deletePostModalLabel">Bevestig Verwijdering</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Weet u zeker dat u de post "<span id="postTitleToDelete"></span>" wilt verwijderen?</p>
+                    <p>Deze actie kan niet ongedaan worden gemaakt.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+                    <form asp-controller="PanelPage" asp-action="DeletePost" method="post" id="deletePostForm">
+                        <input type="hidden" name="postId" id="postIdToDelete" />
+                        <input type="hidden" name="panelPageId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-danger">Verwijderen</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -511,4 +556,12 @@
     <script src="~/dist/recommendation.entry.js" type="module"></script>
     <script src="~/dist/votes.entry.js" type="module"></script>
     <script src="~/dist/progressChart.entry.js" type="module"></script>
+    <script src="~/dist/deletePostModal.entry.js" asp-append-version="true" type="module"></script>
+    <script>
+        // Scroll to top button functionality
+        document.getElementById('scrollTopBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 }

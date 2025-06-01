@@ -298,6 +298,9 @@ public class PanelAppDbContext: IdentityDbContext<IdentityUser>
         modelBuilder.Entity<ProcessPhase>()
             .Property(pd => pd.EstimatedBudget)
             .HasColumnType("decimal(18,2)");
+
+            //modelBuilder.Entity<ProcessPhase>().ToTable("ProcessPhaseDetails");
+
         
         modelBuilder.Entity<Question>()
             .HasOne(q => q.Quiz)

@@ -309,18 +309,23 @@ public class PanelPageController : Controller
     }
     
     [Authorize(Roles = "organization")]
-    [HttpGet]
-    public IActionResult DeletePost(long postId)
+    [HttpPost]
+    public IActionResult DeletePost(long postId, long panelPageId)
     {
         var post = _postManager.GetPost(postId);
         if (post == null)
         {
             return NotFound();
         }
-
+        
         _postManager.RemovePost(post);
+        var panelPage = _meetingManager.GetPanelPage(panelPageId); 
+        if (panelPage == null || panelPage.Panel == null)
+        {
+            return RedirectToAction("Index", "Home");
+        }
 
-        return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
+        return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
 
     [Authorize (Roles = "organization, panelmember")]
