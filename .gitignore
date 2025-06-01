@@ -5,7 +5,7 @@ wwwroot/images/archive/.*
 wwwroot/images/homePage/.*
 
 # Bestanden met gevoelige informatie
-.env
+*.env
 service-account.json
 
 # test
