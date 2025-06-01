@@ -122,8 +122,17 @@ public class PanelPageController : Controller
     [HttpPost]
     public IActionResult AddRecommendation(NewRecommendationViewModel model)
     {
-        if (!ModelState.IsValid) return View(model);
-
+        if (!ModelState.IsValid) 
+        {
+            var panel = _panelManager.GetPanelWithPanelPage(model.PanelId);
+            if (panel != null)
+            {
+                model.PanelName = panel.Name;
+                model.PanelDescription = panel.Description;
+            }
+            return View(model);
+        }
+        
         try
         {
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
