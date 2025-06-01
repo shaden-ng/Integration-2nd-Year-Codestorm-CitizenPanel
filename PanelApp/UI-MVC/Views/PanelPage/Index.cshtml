@@ -10,6 +10,19 @@
 
 <div class="container py-5">
 
+    
+    <div class="text-end">
+        @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization"))
+        {
+            <a asp-controller="Invitation" asp-action="AddInvitation" asp-route-panelId="@Model.Panel.Id"
+               class="btn btn-success btn-lg rounded-pill d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-person-plus-fill fs-5"></i>
+                <span class="fw-semibold">Deelnemers uitnodigen</span>
+            </a>
+        }
+    </div>
+    
+
     <div class="text-center mb-5">
         <h1 class="display-5 fw-bold text-primary mb-3">@Model.Panel.Name</h1>
         <div class="d-flex justify-content-center">
@@ -43,7 +56,7 @@
                     {
                         foreach (var content in Model.Contents)
                         {
-                            var isVisible = false;
+                            bool isVisible;
                             if (User.IsInRole(CustomIdentityConstants.OrganizationRole))
                             {
                                 isVisible = true;
@@ -349,9 +362,9 @@
                                 <i class="bi bi-list-check me-2"></i>Bekijk Alle Surveys
                             </a>
                         </div>
-                    }                    @{
-                        var surveys = ViewBag.Surveys as List<PanelApp.BL.Domain.CitizenPanel.Survey>;
-                        if (surveys != null && surveys.Any())
+                    }                    
+                    @{
+                        if (ViewBag.Surveys is List<Survey> surveys && surveys.Any())
                         {
                             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                                 @foreach (var survey in surveys)
@@ -458,10 +471,11 @@
                                                            class="btn btn-sm btn-outline-warning me-1 rounded-pill" style="font-size: 0.75rem;">
                                                             <i class="bi bi-pencil-square"></i>
                                                         </a>
-                                                        <a href="@Url.Action("DeletePost", "PanelPage", new { postId = post.Id, panelPageId = Model.Id })"
-                                                           class="btn btn-sm btn-outline-danger rounded-pill">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill delete-post-button" 
+                                                                data-bs-toggle="modal" data-bs-target="#deletePostModal" 
+                                                                data-post-id="@post.Id" data-post-title="@post.Title">
                                                             <i class="bi bi-trash"></i>
-                                                        </a>
+                                                        </button>
                                                     </div>
                                                 }
                                             </div>
@@ -482,6 +496,30 @@
                             <p class="text-muted small">Nog geen discussies gestart.</p>
                         </div>
                     }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Post Confirmation Modal -->
+    <div class="modal fade" id="deletePostModal" tabindex="-1" aria-labelledby="deletePostModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deletePostModalLabel">Bevestig Verwijdering</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Weet u zeker dat u de post "<span id="postTitleToDelete"></span>" wilt verwijderen?</p>
+                    <p>Deze actie kan niet ongedaan worden gemaakt.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+                    <form asp-controller="PanelPage" asp-action="DeletePost" method="post" id="deletePostForm">
+                        <input type="hidden" name="postId" id="postIdToDelete" />
+                        <input type="hidden" name="panelPageId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-danger">Verwijderen</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -511,4 +549,12 @@
     <script src="~/dist/recommendation.entry.js" type="module"></script>
     <script src="~/dist/votes.entry.js" type="module"></script>
     <script src="~/dist/progressChart.entry.js" type="module"></script>
+    <script src="~/dist/deletePostModal.entry.js" asp-append-version="true" type="module"></script>
+    <script>
+        // Scroll to top button functionality
+        document.getElementById('scrollTopBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 }
