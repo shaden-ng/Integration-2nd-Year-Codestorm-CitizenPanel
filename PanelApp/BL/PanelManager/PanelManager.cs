@@ -189,4 +189,9 @@ public class PanelManager : IPanelManager
         return _repository.ReadPanelWithReserveesAndMembersWithCharacteristics(panelId);
     }
 
+    public void AddCandidateToReservees(Candidate candidate, Panel panel)
+    {
+        panel.ReserveesList.Add(candidate);
+        _repository.UpdatePanel(panel);
+    }
 }

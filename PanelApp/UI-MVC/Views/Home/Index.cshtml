@@ -20,7 +20,6 @@
 
 
     <div class="text-center m-5">
-        @* Dynamic Content for "What is a Citizen Panel" *@
         @foreach (var content in Model.Where(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform"))
         {
             <h1 class="m-4 fw-bold">@content.SectionTitle</h1>
@@ -72,7 +71,6 @@
         </div>
 
         <div class="row">
-            <!-- First Section -->
             <div class="col-lg-6 col-sm-12">
                 @{
                     var whatIsContent = Model.FirstOrDefault(c => c.SectionKey == "WhatIsCitizenPanel");
@@ -87,7 +85,6 @@
                 }
             </div>
             <div class="col-lg-6 col-sm-12 m-auto text-center">
-                @* Dynamic Content for "What is a Citizen Panel" *@
                 @foreach (var content in Model.Where(c => c.SectionKey == "WhatIsCitizenPanel"))
                 {
                     <h2 class="lead">@content.SectionTitle</h2>
@@ -114,13 +111,11 @@
                 }
             </div>
             <div class="col-lg-6 col-sm-12 order-lg-1 m-auto text-center">
-                @* Dynamic Content for "Participate Now" *@
                 @foreach (var content in Model.Where(c => c.SectionKey == "ParticipateNow"))
                 {
                     <h2 class="lead">@content.SectionTitle</h2>
                     <p>@content.SectionContent</p>
                 }
-                @* <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="Quiz" asp-action="Index"> *@
                 <a class="btn btn-primary btn-lg mt-2" asp-area="" asp-controller="ExplorationQuiz" asp-action="Index">
                     Is burgerpanel iets voor jou?
                 </a>

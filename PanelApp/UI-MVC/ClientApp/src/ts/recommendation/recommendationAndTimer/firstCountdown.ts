@@ -1,15 +1,15 @@
 import { setupStartCountdown } from '../manager/uiManager';
-import { setupEndCountdown } from './secondCountdown'; 
+import { setupEndCountdown } from './secondCountdown';
 
 export function initializeAllCountdowns(): void {
     document.querySelectorAll<HTMLElement>('.list-group-item').forEach(item => {
         setupStartCountdown(item);
-        setupEndCountdown(item);   
+        setupEndCountdown(item);
     });
 }
 
 document.addEventListener('DOMContentLoaded', initializeAllCountdowns);
 
 window.addEventListener('load', () => {
-    setTimeout(initializeAllCountdowns, 1000); 
+    setTimeout(initializeAllCountdowns, 1000);
 });

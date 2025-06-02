@@ -9,7 +9,7 @@ namespace PanelApp.BL.Domain.CitizenPanel;
 public class PanelPage
 {
     public long Id { get; set; }
-    public ICollection<Content> Contents { get; set; } = new List<Content>();
+    public ICollection<Content> Contents { get; set; }
     public ICollection<ProgressPost> ProgressPosts { get; set; }
     // public InformationType InformationType { get; set; }
     public Status Status { get; set; }

@@ -28,7 +28,7 @@
 
                     @for (int i = 0; i < Model.Questions.Count; i++)
                     {
-                        var question = Model.Questions.ElementAt(i); // Using ElementAt for ICollection
+                        var question = Model.Questions.ElementAt(i); 
                         <div class="mb-4 p-3 border rounded bg-light">
                             <h3 class="mb-3">@(i + 1). @question.Description</h3>
 

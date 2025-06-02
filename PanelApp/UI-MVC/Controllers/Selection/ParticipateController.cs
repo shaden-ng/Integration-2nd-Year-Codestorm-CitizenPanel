@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User;
 using PanelApp.BL.Domain.Util;
@@ -71,6 +72,7 @@ public class ParticipateController : Controller
         var formValues = Request.Form;
         var unknownCharacteristics = new List<CitizenCharacteristic>();
 
+        
         foreach (var key in formValues.Keys)
         {
             if (key.StartsWith("UnknownCharacteristics["))
@@ -96,6 +98,9 @@ public class ParticipateController : Controller
         
         _userManager.UpdateCandidate(candidate, securityCode);
         _criteriaManager.ChangeCandidateCriteria(candidate.Id, unknownCharacteristics);
+        Invitation invitation = _invitationManager.GetInvitationWithCandidateAndPanelBySecurityCode(securityCode);
+        Panel panel = _panelManager.GetPanel(invitation.Panel.Id);
+        _panelManager.AddCandidateToReservees(candidate, panel);
 
         return View("ConfirmParticipation", candidate);
     }

@@ -35,7 +35,6 @@ public class MyPanelController : Controller
         _geoDataService = geoDataService;
         _cloudStorageService = cloudStorageService;
         _lotteryManager = lotteryManager;
-
     }
 
     [HttpGet]
@@ -90,7 +89,7 @@ public class MyPanelController : Controller
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias);
 
         var addedPanel = _manager.AddPanel(panel.Name, panel.Description, panel.Size,
-            Path.Combine(/*"/uploads",*/ stringFileName), org, addedPanelCriteria);
+            stringFileName, org, addedPanelCriteria);
         return RedirectToAction("AddPanelPage", "PanelPage", new { panelId = addedPanel.Id });
     }
 

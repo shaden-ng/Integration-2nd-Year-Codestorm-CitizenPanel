@@ -35,7 +35,9 @@ export default defineConfig({
                 progressChart: resolve(__dirname, 'src/ts/recommendationChart/chart/progressChart.ts'),
                 adminPolicyResourceRule: resolve(__dirname, 'src/ts/adminPolicyResourceRule/policyResourceRule/policyResourceRule.ts'),
                 panelmember: resolve(__dirname,'src/ts/panelmembers/drawPanelmembers.ts'),
-                participantStatus: resolve(__dirname,'src/ts/panelmembers/participantStatusChart.ts')
+                participantStatus: resolve(__dirname,'src/ts/panelmembers/participantStatusChart.ts'),
+                deletePanelConfirmation: resolve(__dirname, 'src/ts/myPanel/panel/ongoingPanels.ts'),
+                deletePostModal: resolve(__dirname, 'src/ts/post/deletePostModal.ts'),
             },
             output: {
                 entryFileNames: '[name].entry.js',
