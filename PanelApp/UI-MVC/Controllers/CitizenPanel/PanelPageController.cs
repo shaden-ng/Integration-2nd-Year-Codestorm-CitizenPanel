@@ -487,7 +487,6 @@ public class PanelPageController : Controller
                     : null
             };
 
-
             var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
 
             if (stepVm.Recommendations != null)
@@ -1199,6 +1198,6 @@ public class PanelPageController : Controller
 
         _panelManager.AddMeeting(model.Id, model.Title, model.Description, model.MeetingDate, panel); 
 
-        return RedirectToAction("AddMeetings", new { panelId = panel });
+        return RedirectToAction("AddMeetings", new { panelId = panel.Id });
     }
 }

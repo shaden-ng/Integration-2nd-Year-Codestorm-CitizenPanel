@@ -14,7 +14,6 @@ public class TimelineViewModel
     [Required(ErrorMessage = "Titel is verplicht.")]
     [StringLength(100, MinimumLength = 3, ErrorMessage = "Titel moet tussen de 3 en 100 karakters bevatten.")]
     public string Title { get; set; }
-
     public PeriodTimeline Period { get; set; }
     public List<StepViewModel> Steps { get; set; }
 }
