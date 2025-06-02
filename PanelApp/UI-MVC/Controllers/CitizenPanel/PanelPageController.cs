@@ -479,11 +479,11 @@ public class PanelPageController : Controller
         {
             var period = new PeriodTimeline
             {
-                StartDate = model.Period?.StartDate != null 
-                    ? DateTime.SpecifyKind(model.Period.StartDate.Value, DateTimeKind.Utc) 
+                StartDate = model.Period?.StartDate.HasValue == true
+                    ? DateTime.SpecifyKind(model.Period.StartDate.Value, DateTimeKind.Utc)
                     : null,
-                EndDate = model.Period?.EndDate != null 
-                    ? DateTime.SpecifyKind(model.Period.EndDate.Value, DateTimeKind.Utc) 
+                EndDate = model.Period?.EndDate.HasValue == true
+                    ? DateTime.SpecifyKind(model.Period.EndDate.Value, DateTimeKind.Utc)
                     : null
             };
 
