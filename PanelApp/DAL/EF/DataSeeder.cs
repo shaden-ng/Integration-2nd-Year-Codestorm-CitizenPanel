@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Scaffolding.Metadata;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.HomePage;
 using PanelApp.BL.Domain.Meeting;
@@ -251,6 +252,44 @@ public class DataSeeder
             Percentage = 25
         };
         context.Criteria.AddRange(maleCriteria, femaleCriteria, bikerCriteria, driverCriteria);
+        
+        Candidate ka = new Candidate
+        {
+            Name = fullNameKa,
+            Email = "ka@kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
+            Municipality = "Antwerpen",
+            Username = "Kaleung",
+            Password = "Password123",
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
+        };
+
+        Candidate said = new Candidate
+        {
+            Name = fullNameSaid,
+            Email = "said@kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
+            Municipality = "Antwerpen",
+            Username = "said",
+            Password = "Password123",
+            Characteristics = new List<CitizenCharacteristic> { male, driver }
+        };
+
+        Candidate shaden = new Candidate
+        {
+            Name = fullNameShaden,
+            Email = "shaden@kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
+            Municipality = "Berchem",
+            Username = "shaden",
+            Password = "Password123",
+            Characteristics = new List<CitizenCharacteristic> { male, biker }
+        };
+
+        context.Candidates.Add(ka);
+        context.Candidates.Add(said);
+        context.Candidates.Add(shaden);
+        context.SaveChanges();
 
         // 1. Create and save Panels
         var panels = new List<Panel>
@@ -292,7 +331,8 @@ public class DataSeeder
                 Size = 4,
                 Logo = "/images/citizenPanel3.jpeg",
                 PanelManager = saidOrganization,
-                PanelCriteria = new PanelCriteria()
+                PanelCriteria = new PanelCriteria(),
+                ReserveesList = new List<Candidate>{ka, said, shaden}
             },
             new Panel
             {
@@ -518,51 +558,7 @@ public class DataSeeder
 
         context.SaveChanges(); 
 
-        Candidate ka = new Candidate
-        {
-            Name = fullNameKa,
-            Email = "ka@kdg.be",
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(2002, 09, 09), DateTimeKind.Utc),
-            Municipality = "Antwerpen",
-            Username = "Kaleung",
-            Password = "Password123",
-            Characteristics = new List<CitizenCharacteristic> { male, driver }
-        };
-
-        Candidate said = new Candidate
-        {
-            Name = fullNameSaid,
-            Email = "said@kdg.be",
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(1997, 06, 21), DateTimeKind.Utc),
-            Municipality = "Antwerpen",
-            Username = "said",
-            Password = "Password123",
-            Characteristics = new List<CitizenCharacteristic> { male, driver }
-        };
-
-        Candidate shaden = new Candidate
-        {
-            Name = fullNameShaden,
-            Email = "shaden@kdg.be",
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-            Municipality = "Berchem",
-            Username = "shaden",
-            Password = "Password123",
-            Characteristics = new List<CitizenCharacteristic> { male, biker }
-        };
-
-        /*
-         * Database seeding
-         */
-
-        // context.Panels.Add(panel);
-
-        //context.Characteristics.AddRange(male, female, driver, biker);
-
-        context.Candidates.Add(ka);
-        context.Candidates.Add(said);
-        context.Candidates.Add(shaden);
-        context.SaveChanges();
+        
 
         //Adding candidates to panel
         if (!context.Candidates.Any())
@@ -1286,6 +1282,7 @@ public class DataSeeder
                     Password = "Password123",
                     Votes = new List<Vote>(),
                     SecurityCode = "SEC123",
+                    Candidate = said,
                     PanelId = 4
                 },
                 new PanelMember
@@ -1301,8 +1298,9 @@ public class DataSeeder
                     Username = "ka.leung",
                     Password = "Password123",
                     Votes = new List<Vote>(),
+                    Candidate = ka,
                     PanelId = 4
-                },
+                }/*
                 new PanelMember
                 {
                     Email = "anass.elhamdaoui@student.kdg.be",
@@ -1316,6 +1314,7 @@ public class DataSeeder
                     Username = "anass.elhamdaoui",
                     Password = "Password123",
                     Votes = new List<Vote>(),
+                    Candidate=anass,
                     PanelId = 4
                 }, 
                 new PanelMember
@@ -1331,6 +1330,7 @@ public class DataSeeder
                     Username = "mark.ng",
                     Password = "Password123",
                     Votes = new List<Vote>(),
+                    Candidate = mark
                     PanelId = 4
                 },
                 new PanelMember
@@ -1346,8 +1346,9 @@ public class DataSeeder
                     Username = "jori.roos",
                     Password = "Password123",
                     Votes = new List<Vote>(),
+                    Candidate=jori,
                     PanelId = 4
-                }
+                }*/
             };
 
             context.PanelMembers.AddRange(members);

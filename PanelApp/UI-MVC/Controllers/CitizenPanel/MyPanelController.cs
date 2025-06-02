@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using PanelApp.BL;
 using PanelApp.BL.CloudStorageManager;
 using PanelApp.BL.Domain.Selection;
@@ -63,23 +64,26 @@ public class MyPanelController : Controller
 
 
         var criterias = new List<Criteria>();
-        foreach (var c in panel.Criterias)
+        if (!panel.Criterias.IsNullOrEmpty())
         {
-            foreach (var ao in c.AnswerOptions)
+            foreach (var c in panel.Criterias)
             {
-                Criteria criteria = new Criteria
+                foreach (var ao in c.AnswerOptions)
                 {
-                    AskCandidate = c.AskCandidate,
-                    CriteriaDescription = ao.Description,
-                    Percentage = ao.Weight,
-                    Crossed = c.Crossed
-                };
-                _criteriaManager.AddCharacteristicToCriteria(criteria, c.CriteriaDescription,ao.Description);
-                criterias.Add(criteria);
+                    Criteria criteria = new Criteria
+                    {
+                        AskCandidate = c.AskCandidate,
+                        CriteriaDescription = ao.Description,
+                        Percentage = ao.Weight,
+                        Crossed = c.Crossed
+                    };
+                    _criteriaManager.AddCharacteristicToCriteria(criteria, c.CriteriaDescription,ao.Description);
+                    criterias.Add(criteria);
+                }
             }
+            //Cross
+            criterias = _criteriaManager.CrossCriteriaCharacteristics(criterias).ToList();
         }
-        //Cross
-        criterias = _criteriaManager.CrossCriteriaCharacteristics(criterias).ToList();
         
         //Add
         var addedPanelCriteria = _criteriaManager.AddPanelCriteria(criterias);
