@@ -348,17 +348,56 @@ public class DataSeeder
         };
         context.Meetings.Add(meeting1);
         context.SaveChanges();
+        
+        /*
+         * Promotional video
+         */
 
-        // Panel panel = new Panel
-        // {
-        //     Name = "Test Panel",
-        //     Description = "Dit is een test panel.",
-        //     Size = 10,
-        //     Logo = "/images/citizenPanel3.jpeg",
-        //     PanelManager = saidOrganization,
-        //     PanelCriteria = new PanelCriteria()
-        // };
-
+        PanelMember markPanelMember = new PanelMember
+        {
+            Email = "mark.ng@student.kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+            Name = new FullName
+            {
+                FirstName = "Mark", LastName = "Ng"
+            },
+            Municipality = "Brussel",
+            SecurityCode = "SEC789",
+            Username = "mark.ng",
+            Password = "Password123",
+            Votes = new List<Vote>(),
+        };
+        
+        Panel cityEventpanel = new Panel
+        {
+            Name = "Stad Evenementen",
+            Description = "Dit panel richt zich voornamelijk op het bepalen welke evenementen er in steden moeten plaatsvinden. De deelnemers bespreken onder andere de aard van de evenementen, geschikte locaties, de verwachte impact op de gemeenschap, en hoe deze activiteiten kunnen bijdragen aan culturele verrijking, economische groei en sociale cohesie binnen de stad.",
+            Size = 2000,
+            Logo = "/images/CityEventsLogo.png",
+            PanelManager = saidOrganization,
+            Members = new List<PanelMember>
+            {
+               markPanelMember
+            },
+            PanelPage = new PanelPage(),
+            PanelCriteria = new PanelCriteria()
+        };
+    
+        Panel shopHourspanel = new Panel
+        {
+            Name = "24/7 Winkeluren",
+            Description = "Dit panel focust op winkeluren en de mogelijkheid om winkels 24/7 open te houden.\nDeelnemers bespreken de impact van permanente openingstijden op klanten, personeel, lokale economie, en leefbaarheid. Er wordt gekeken naar regelgeving, voordelen voor nachtwinkels of online retailers, en mogelijke beperkingen per buurt of type winkel.",
+            Size = 1500,
+            Logo = "/images/247Logo.png",
+            PanelManager = saidOrganization,
+            Members = new List<PanelMember>
+            {
+                markPanelMember
+            },
+            PanelPage = new PanelPage(),
+            PanelCriteria = new PanelCriteria()
+        };
+        
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
@@ -555,7 +594,8 @@ public class DataSeeder
          * Database seeding
          */
 
-        // context.Panels.Add(panel);
+        context.Panels.Add(cityEventpanel);
+        context.Panels.Add(shopHourspanel);
 
         //context.Characteristics.AddRange(male, female, driver, biker);
 
