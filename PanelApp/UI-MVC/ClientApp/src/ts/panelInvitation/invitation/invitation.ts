@@ -19,15 +19,15 @@ async function showAllCharacteristics(): Promise<void> {
 
     try {
         const characteristics = await restClient.getCharacteristics(panelId);
+        if (characteristics.length>0){
+            const optionsHtml = characteristics
+                .map(
+                    (char: Characteristic) =>
+                        `<option value="${char.characteristicValue}">${char.characteristicKey}: ${char.characteristicValue}</option>`
+                )
+                .join('');
 
-        const optionsHtml = characteristics
-            .map(
-                (char: Characteristic) =>
-                    `<option value="${char.characteristicValue}">${char.characteristicKey}: ${char.characteristicValue}</option>`
-            )
-            .join('');
-
-        const selectHtml = `
+            const selectHtml = `
             <label for="KnownCharacteristic" class="form-label">Voor welke Bekende Criteria?</label>
             <div>
                 <select name="KnownCharacteristic" id="KnownCharacteristic" class="form-select" required>
@@ -38,8 +38,10 @@ async function showAllCharacteristics(): Promise<void> {
             </div>
         `;
 
-        container.insertAdjacentHTML('beforeend', selectHtml);
-    } catch (error) {
+            container.insertAdjacentHTML('beforeend', selectHtml);
+        }
+        }
+         catch (error) {
         console.error('Error fetching characteristics:', error);
     }
 }
