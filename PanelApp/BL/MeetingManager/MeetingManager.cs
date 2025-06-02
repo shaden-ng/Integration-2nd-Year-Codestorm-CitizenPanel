@@ -298,7 +298,7 @@ public class MeetingManager : IMeetingManager
         return timeline;
     }
     
-    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline) 
     {
         if (period.StartDate.HasValue)
             period.StartDate = DateTime.SpecifyKind(period.StartDate.Value, DateTimeKind.Utc);
@@ -313,7 +313,7 @@ public class MeetingManager : IMeetingManager
             Period = period,
             Timeline = timeline
         };
-        
+
         _meetingRepository.CreateSteps(step);
         return step;
     }
@@ -450,5 +450,10 @@ public class MeetingManager : IMeetingManager
     public void UpdateContent(Content content)
     {
         _meetingRepository.UpdateContent(content);
+    }
+    
+    public Panel GetPanelWithMeetings(long panelId)
+    {
+        return _meetingRepository.ReadPanelWithMeetings(panelId);
     }
 }

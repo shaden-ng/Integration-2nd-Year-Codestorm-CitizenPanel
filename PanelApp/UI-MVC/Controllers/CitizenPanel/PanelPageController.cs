@@ -1144,4 +1144,18 @@ public async Task<IActionResult> EditTimeline(TimelineViewModel model, string de
         }
         return PartialView("Partials/CandidateInfo", panel.ReserveesList);
     }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult AddMeetings(long panelId)
+    {
+        var panel = _meetingManager.GetPanelWithMeetings(panelId);
+    
+        if (panel == null)
+        {
+            return NotFound();
+        }
+
+        return View("AddMeetings", panel);
+    }
 }
