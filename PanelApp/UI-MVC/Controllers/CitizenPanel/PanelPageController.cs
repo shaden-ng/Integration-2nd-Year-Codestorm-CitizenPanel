@@ -478,10 +478,15 @@ public async Task<IActionResult> AddTimeline(TimelineViewModel model)
     foreach (var stepVm in model.Steps)
     {
         var period = new PeriodTimeline
-        {
-            StartDate = stepVm.Period?.StartDate,
-            EndDate = stepVm.Period?.EndDate
-        };
+{
+    StartDate = model.Period?.StartDate != null 
+        ? DateTime.SpecifyKind(model.Period.StartDate.Value, DateTimeKind.Utc) 
+        : null,
+    EndDate = model.Period?.EndDate != null 
+        ? DateTime.SpecifyKind(model.Period.EndDate.Value, DateTimeKind.Utc) 
+        : null
+};
+
 
         var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
 
