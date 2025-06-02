@@ -234,12 +234,4 @@ public class MeetingRepository : IMeetingRepository
             .Include(m => m.Files)
             .SingleOrDefault(m => m.Id == meetingId);
     }
-
-    public Panel ReadPanelWithMeetings(long panelId)
-    {
-        return _context.Panels
-            .Include(p => p.Meetings)
-            .ThenInclude(m => m.Files)
-            .SingleOrDefault(m => m.Id == panelId);
-    }
 }

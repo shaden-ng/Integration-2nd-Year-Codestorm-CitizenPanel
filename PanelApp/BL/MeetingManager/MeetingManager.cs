@@ -451,9 +451,4 @@ public class MeetingManager : IMeetingManager
     {
         _meetingRepository.UpdateContent(content);
     }
-    
-    public Panel GetPanelWithMeetings(long panelId)
-    {
-        return _meetingRepository.ReadPanelWithMeetings(panelId);
-    }
 }

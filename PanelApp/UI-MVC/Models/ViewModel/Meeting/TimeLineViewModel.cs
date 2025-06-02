@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.UI.Web.Models.ViewModel.Meeting;
 
@@ -14,5 +15,6 @@ public class TimelineViewModel
     [StringLength(100, MinimumLength = 3, ErrorMessage = "Titel moet tussen de 3 en 100 karakters bevatten.")]
     public string Title { get; set; }
 
+    public PeriodTimeline Period { get; set; }
     public List<StepViewModel> Steps { get; set; }
 }

@@ -246,4 +246,20 @@ public class PanelRepository: IPanelRepository
             .Include(p => p.PanelManager)
             .Single(panel => panel.Id == id);
     }
+    
+    public Meeting CreateMeeting(Meeting meeting)
+    {
+        _context.Meetings.Add(meeting);
+        _context.SaveChanges();
+        return meeting;
+    }
+    
+    public Panel ReadPanelWithMeeting(long panelId)
+    {
+        return _context.Panels
+            .Include(pp => pp.PanelPage)
+            .Include(p => p.Meetings)
+            .ThenInclude(m => m.Files)
+            .SingleOrDefault(m => m.Id == panelId);
+    }
 }
