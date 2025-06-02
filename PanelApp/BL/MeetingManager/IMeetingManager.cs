@@ -33,7 +33,7 @@ public interface IMeetingManager
     public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline);
     public Step AddRecommendationToStep(long stepId, long recommendationId);
     public Step GetStepWithRecommendations(long stepId);
-    public List<Recommendation> GetUnassignedRecommendations(long panelPageId);
+    public List<Recommendation> GetTimelineWithRecommendations(long panelPageId);
     public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps);
     public void UpdateStep(Step step);
     public File AddFileToStep(long stepId, File file);

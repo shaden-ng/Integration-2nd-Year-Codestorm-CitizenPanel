@@ -13,6 +13,6 @@ public class StepViewModel
     public string Title { get; set; }
     public string Description { get; set; }
     public PeriodTimeline Period { get; set; }
-    public ICollection<long> Recommendations { get; set; } 
+    public List<long> Recommendations { get; set; } 
     public ICollection<IFormFile> UploadedFiles { get; set; }
 }

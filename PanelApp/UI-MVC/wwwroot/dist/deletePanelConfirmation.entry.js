@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",function(){const e=document.getElementById("deletePanelModal");e&&e.addEventListener("show.bs.modal",function(d){const t=d.relatedTarget;if(t){const i=t.getAttribute("data-panel-id"),n=t.getAttribute("data-panel-name"),a=e.querySelector(".modal-title"),l=e.querySelector("#panelNameToDelete"),o=e.querySelector("#panelIdToDelete");a&&(a.textContent="Bevestig Verwijdering van Panel: "+(n||"")),l&&(l.textContent=n||""),o&&(o.value=i||"")}})});
+//# sourceMappingURL=deletePanelConfirmation.entry.js.map

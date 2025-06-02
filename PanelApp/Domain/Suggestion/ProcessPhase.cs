@@ -7,7 +7,7 @@ public class ProcessPhase
 {
     public int Id { get; set; }
     
-    [StringLength(50, MinimumLength = 3)]
+    [StringLength(500, MinimumLength = 3)]
     public string Description { get; set; }
     
     [Column(TypeName = "decimal(18,2)")]

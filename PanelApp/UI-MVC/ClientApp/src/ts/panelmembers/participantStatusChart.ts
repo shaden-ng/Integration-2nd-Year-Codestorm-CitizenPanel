@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     
     const dataset = canvas.dataset;
+    console.log(dataset);
     
     //parsing JSON data from dataset
     const raw = dataset.reservees;
@@ -18,12 +19,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let data:number[] = [];
     let required:number[] = [];
     let i = 0;
-    for (const key in dataset){
+
+    if (Object.keys(dataset).length == 2){
+        labels[0]="Aanmeldingen"
+        data[0]=reservees.length;
+        console.log(reservees.length);
+        required[0]=parseInt(dataset["total"]);
+        console.log(dataset["total"])
+    } 
+    else for (const key in dataset){
         if (dataset.hasOwnProperty(key)){
             if(key!="total"&&key!="reservees"){
-                labels[i] = key
-                //data[i] = round(parseInt(dataset[key])/100*dataset["total"]);
                 const criteria : Criteria = JSON.parse(dataset[key]);
+                labels[i] = criteria.criteriaDescription
                 //count how many people match EVERY criteria
                 let count = 0;
                 reservees.forEach(c => {
@@ -99,18 +107,17 @@ interface Candidate{
 interface Criteria{
     citizenCharacteristic:Characteristic[];
     percentage:number;
+    criteriaDescription:string;
 }
 
 function checkStatus(reservees:number[],required:number[]){
     const allMatch = reservees.every((value, index) => value >= required[index]);
     
     const status = document.getElementById("membersAmount"); //Are there already members aka was there already a drawing?
-    console.log(status.getAttribute("value"));
     if (allMatch){
         const buttonContainer = document.getElementById("buttonContainer");
         if (buttonContainer){
             if (status.getAttribute("value")=="0"){
-                console.log("Making button");
                 const modelId = document.getElementById("modelId").getAttribute("value");
                 if (modelId){
                     const drawButton = document.createElement("button");
