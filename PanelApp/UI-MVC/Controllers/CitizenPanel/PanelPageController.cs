@@ -593,8 +593,8 @@ public async Task<IActionResult> AddStepToTimeline(long timelineId, StepViewMode
 
     var period = new PeriodTimeline
     {
-        StartDate = model.Period?.StartDate,
-        EndDate = model.Period?.EndDate
+        StartDate = model.Period?.StartDate != null ? DateTime.SpecifyKind(model.Period.StartDate.Value, DateTimeKind.Utc) : null,
+        EndDate = model.Period?.EndDate != null ? DateTime.SpecifyKind(model.Period.EndDate.Value, DateTimeKind.Utc) : null
     };
 
     var step = _meetingManager.AddStep(model.Title, model.Description, period, timeline);

@@ -300,6 +300,12 @@ public class MeetingManager : IMeetingManager
     
     public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
     {
+        if (period.StartDate.HasValue)
+            period.StartDate = DateTime.SpecifyKind(period.StartDate.Value, DateTimeKind.Utc);
+
+        if (period.EndDate.HasValue)
+            period.EndDate = DateTime.SpecifyKind(period.EndDate.Value, DateTimeKind.Utc);
+
         var step = new Step
         {
             Title = title,
