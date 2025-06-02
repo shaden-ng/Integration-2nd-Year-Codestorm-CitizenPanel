@@ -22,11 +22,10 @@ public class MyPanelController : Controller
     private readonly ICriteriaManager _criteriaManager;
     private readonly GeoDataService _geoDataService;
     private readonly ICloudStorageService _cloudStorageService;
-    private readonly ILotteryManager _lotteryManager;
 
 
     public MyPanelController(IPanelManager manager, UserManager<IdentityUser> userManager,
-        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService,ICloudStorageService cloudStorageService, ILotteryManager lotteryManager)
+        IWebHostEnvironment webHostEnvironment, ICriteriaManager criteriaManager,GeoDataService geoDataService,ICloudStorageService cloudStorageService)
     {
         _manager = manager;
         _userManager = userManager;
@@ -34,7 +33,6 @@ public class MyPanelController : Controller
         _criteriaManager = criteriaManager;
         _geoDataService = geoDataService;
         _cloudStorageService = cloudStorageService;
-        _lotteryManager = lotteryManager;
     }
 
     [HttpGet]

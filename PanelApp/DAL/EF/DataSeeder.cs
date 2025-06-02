@@ -407,6 +407,28 @@ public class DataSeeder
             Password = "Password123",
             Votes = new List<Vote>(),
         };
+        Recommendation recommendationParkPop = new Recommendation
+        {
+            Title = "Park Pop",
+            Description = "Parkpop wordt georganiseerd in Mechelen, Elke donderdag van 24/06 tot 03/07.",
+            IsPublic = true,
+            SelectedVoteOptionType = VoteOptionType.MAJORITY,
+            Period = new Period
+            {
+                StartDate = DateTime.Now.Add(TimeSpan.FromSeconds(1)),
+                EndDate = new DateTime(2025, 6, 24, 7,12,00)
+            },
+            Status = Status.OPEN,
+            VoteOptions = new List<VoteOption>
+            {
+                new VoteOption
+                {
+                    AgreeCount = 158,
+                    DisagreeCount = 104,
+                    VoteOptionType = VoteOptionType.MAJORITY    
+                }
+            }
+        };
         
         Panel cityEventpanel = new Panel
         {
@@ -419,7 +441,59 @@ public class DataSeeder
             {
                markPanelMember
             },
-            PanelPage = new PanelPage(),
+            PanelPage = new PanelPage
+            {
+                Recommendations = new List<Recommendation>
+                {
+                    recommendationParkPop
+                },
+                Contents = new List<Content>
+                {
+                    new Content
+                    {
+                        Type = InformationType.IMAGE,
+                        Visibility = VisibilityType.PUBLIC,
+                        Value = "/images/CityEventsBanner.jpg"
+                    }
+                },
+                Posts = new List<Post>
+                {
+                    new Post
+                    {
+                        CreatedAt = DateTime.Now,
+                        IsPublic = true,
+                        Title = "TOP!!",
+                        Content = "Ik vind dit een zeer top idee, we hebben nood aan meer evented op andere dagen dan in de weekend",
+                    }
+                },
+                ProgressPosts = new List<ProgressPost>
+                {
+                    new ProgressPost
+                    {
+                        Content = "Mechelen",
+                        CreatedAt = DateTime.Now,
+                        IsPublic = true,
+                        Title = "Park Pop",
+                        Recommendation = recommendationParkPop,
+                        ShowChart = true,
+                        
+                    }
+                },
+                Timeline = new Timeline
+                {
+                    Title = "Park Pop",
+                    Steps = new List<Step>
+                    {
+                        new Step
+                        {
+                            Recommendations = new List<Recommendation>{recommendationParkPop},
+                            Title = "Stemmen op plaats",
+                            Description = "Bepalen welke stad Park Pop georganiseerd wordt",
+                            Period = new PeriodTimeline()
+                        }
+                    }
+                }
+            },
             PanelCriteria = new PanelCriteria()
         };
     
@@ -605,11 +679,6 @@ public class DataSeeder
         context.Panels.Add(shopHourspanel);
 
         //context.Characteristics.AddRange(male, female, driver, biker);
-
-        context.Candidates.Add(ka);
-        context.Candidates.Add(said);
-        context.Candidates.Add(shaden);
-        context.SaveChanges();
 
         //Adding candidates to panel
         if (!context.Candidates.Any())
