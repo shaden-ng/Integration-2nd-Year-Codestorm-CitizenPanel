@@ -9,7 +9,8 @@ public class NewInvitationDto
     public long CandidateAmount { get; set; }
     [Required]
     public Period Period { get; set; }
+
     [Required]
     [StringLength(50, MinimumLength = 3)]
-    public string KnownCharacteristic { get; set; }
+    public string KnownCharacteristic { get; set; } = "NaN";
 }

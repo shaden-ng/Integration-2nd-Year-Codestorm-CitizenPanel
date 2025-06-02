@@ -18,7 +18,9 @@ async function showAllCharacteristics(): void {
 
     const characteristics: Characteristic[] = await response.json();
 
-    const selectHtml = `
+    if (characteristics.length>0){
+
+        const selectHtml = `
             <div class="mb-4">
                 <label for="KnownCharacteristic" class="form-label fw-semibold text-primary">
                     Voor welke Bekende Criteria?
@@ -26,16 +28,17 @@ async function showAllCharacteristics(): void {
                 <select name="KnownCharacteristic" id="KnownCharacteristic" class="form-select" required>
                     <option value="" disabled selected>Maak een keuze</option>
                     ${characteristics.map((char) =>
-        `<option value="${char.characteristicValue}">
+            `<option value="${char.characteristicValue}">
                             ${char.characteristicKey} : ${char.characteristicValue}
                          </option>`
-    ).join('')}
+        ).join('')}
                 </select>
                 <span class="text-danger small"></span>
             </div>
         `;
 
-    container.insertAdjacentHTML("beforeend", selectHtml);
+        container.insertAdjacentHTML("beforeend", selectHtml);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', showAllCharacteristics)

@@ -151,11 +151,19 @@ export class SubmunicipalityManager {
                     label: "mannen",
                     percentage: Math.round((sub.male / total) * 100)
                 });
+                grouped[sub.name].stats.push({
+                    label: "vrouwen",
+                    percentage: Math.round(100 - (sub.male / total) * 100)
+                });
             }
             if (sub.young !== undefined) {
                 grouped[sub.name].stats.push({
                     label: "jongeren",
                     percentage: Math.round((sub.young / total) * 100)
+                });
+                grouped[sub.name].stats.push({
+                    label: "ouderen",
+                    percentage: Math.round(100-(sub.young / total) * 100)
                 });
             }
         });
