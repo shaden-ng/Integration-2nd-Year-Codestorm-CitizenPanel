@@ -131,6 +131,9 @@
       <Folder Include="Areas\Identity\" />
       <Folder Include="ClientApp\src\ts\panelmembers\participantStatusChart\" />
       <Folder Include="wwwroot\images\archive\" />
+      <Folder Include="wwwroot\uploads\panelpage\documents\" />
+      <Folder Include="wwwroot\uploads\panelpage\images\" />
+      <Folder Include="wwwroot\uploads\panelpage\videos\" />
       <Folder Include="wwwroot\uploads\stepfiles\" />
       <Folder Include="wwwroot\uploads\panelpage\" />
       <_ContentIncludedByDefault Remove="Views\Recommendation\RecommendationResult.cshtml" />
