@@ -38,6 +38,8 @@ public interface IPanelManager
 
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
     //public Panel GetPanelWithPanelCriteria(long id);
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id);
+
 
     public IEnumerable<Meeting> GetPanelMeetings(long id);
     public Panel GetPanelWithReserveesAndCriteria(long id);

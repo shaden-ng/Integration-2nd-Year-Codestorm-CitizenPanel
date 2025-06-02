@@ -236,4 +236,14 @@ public class PanelRepository: IPanelRepository
             .Single(p => p.Id == panelId);
     }
 
+    public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id)
+    {
+        return _context.Panels.Include(p => p.PanelCriteria)
+            .ThenInclude(pc => pc.Criterias)
+            .ThenInclude(c => c.CitizenCharacteristic)
+            .Include(p=>p.ReserveesList)
+            .ThenInclude(c => c.Characteristics)
+            .Include(p => p.PanelManager)
+            .Single(panel => panel.Id == id);
+    }
 }

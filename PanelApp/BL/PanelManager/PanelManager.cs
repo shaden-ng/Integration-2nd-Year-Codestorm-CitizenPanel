@@ -158,6 +158,11 @@ public class PanelManager : IPanelManager
     {
         return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
     }
+    
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id)
+    {
+        return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(id);
+    }
 
     public IEnumerable<Meeting> GetPanelMeetings(long id)
     {
