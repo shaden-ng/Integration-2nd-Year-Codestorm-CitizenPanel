@@ -31,8 +31,7 @@ public class PanelPageController : Controller
     private readonly ICloudStorageService _cloudStorageService;
 
     public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
-        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager,
-        IWebHostEnvironment webHostEnvironment,
+        ILogger<PanelPageController> logger, GeoDataService geoDataService, ISurveyManager surveyManager, IWebHostEnvironment webHostEnvironment,
         ICloudStorageService cloudStorageService)
     {
         _meetingManager = meetingManager;
@@ -49,13 +48,11 @@ public class PanelPageController : Controller
     public IActionResult Index(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
-        var panelPage =
-            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(
-                panel.PanelPage.Id);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
 
         var surveys = _surveyManager.GetSurveysByPanelId(panelId);
         ViewBag.Surveys = surveys;
-
+        
         return View(panelPage);
     }
 
@@ -67,7 +64,7 @@ public class PanelPageController : Controller
         return View(new NewPanelPageViewModel
             { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
     }
-
+    
     [HttpGet]
     public IActionResult PanelPage(long id)
     {
@@ -75,23 +72,23 @@ public class PanelPageController : Controller
         return View(panelPage);
     }
 
-    [Authorize(Roles = "organization,admin")]
+    [Authorize(Roles="organization,admin")]
     [HttpGet]
     public IActionResult PanelMembers(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(panelId);
         return View(panel);
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult AddRecommendation(long panelId)
     {
         var panel = _panelManager.GetPanelWithPanelPage(panelId);
         return View(new NewRecommendationViewModel
-        {
-            PanelId = panelId,
-            PanelName = panel.Name,
+        { 
+            PanelId = panelId, 
+            PanelName = panel.Name, 
             PanelDescription = panel.Description,
             PanelPageId = panel.PanelPage.Id
         });
@@ -109,25 +106,23 @@ public class PanelPageController : Controller
                 panelPageViewModel.PanelName = panel.Name;
                 panelPageViewModel.PanelDescription = panel.Description;
             }
-
             return View(panelPageViewModel);
         }
-
+        
         var createdPanelPage =
             _meetingManager.AddPanelPage(panelPageViewModel.PanelId, panelPageViewModel.Status);
         if (createdPanelPage == null)
         {
             ModelState.AddModelError("", "Er is een fout opgetreden bij het aanmaken van de panelpagina.");
         }
-
         return RedirectToAction("Index", "PanelPage", new { panelId = panelPageViewModel.PanelId });
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult AddRecommendation(NewRecommendationViewModel model)
     {
-        if (!ModelState.IsValid)
+        if (!ModelState.IsValid) 
         {
             var panel = _panelManager.GetPanelWithPanelPage(model.PanelId);
             if (panel != null)
@@ -135,10 +130,9 @@ public class PanelPageController : Controller
                 model.PanelName = panel.Name;
                 model.PanelDescription = panel.Description;
             }
-
             return View(model);
         }
-
+        
         try
         {
             var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
@@ -150,8 +144,7 @@ public class PanelPageController : Controller
                     EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
                 };
 
-                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN,
-                    new List<VoteOption>(), panelPage,
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, new List<VoteOption>(), panelPage,
                     rec.SelectedVoteOptionType,
                     period,
                     rec.IsPublic
@@ -169,7 +162,6 @@ public class PanelPageController : Controller
             {
                 ModelState.AddModelError("", errorMessage);
             }
-
             return View(model);
         }
     }
@@ -189,13 +181,12 @@ public class PanelPageController : Controller
             return StatusCode(500, "Er is een fout opgetreden bij het verwijderen van de aanbeveling.");
         }
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult EditRecommendation(long id)
     {
-        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(id);
-        ;
+        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(id);;
         if (recommendation == null)
         {
             return NotFound();
@@ -203,11 +194,9 @@ public class PanelPageController : Controller
 
         var model = new RecommendationViewModel
         {
-            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description,
-            IsPublic = recommendation.IsPublic, IsExecuted = recommendation.IsExecuted,
-            Explanation = recommendation.Explanation,
-            Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id,
-            PanelId = recommendation.PanelPage.Panel.Id
+            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
+            IsPublic = recommendation.IsPublic, IsExecuted = recommendation.IsExecuted, Explanation = recommendation.Explanation,
+            Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
         };
 
         return View(model);
@@ -245,8 +234,8 @@ public class PanelPageController : Controller
         }
     }
 
-    [Authorize(Roles = "organization,admin")]
-    [HttpGet]
+    [Authorize(Roles = "organization,admin")] 
+    [HttpGet] 
     public IActionResult AddPost(long panelPageId)
     {
         ViewBag.Id = panelPageId;
@@ -266,7 +255,6 @@ public class PanelPageController : Controller
         {
             return NotFound("Panel of PanelPage niet gevonden.");
         }
-
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
 
@@ -286,7 +274,7 @@ public class PanelPageController : Controller
             return NotFound("Gerelateerde panelinformatie niet gevonden.");
         }
 
-
+        
         var editPostModel = new EditPostViewModel
         {
             Id = post.Id,
@@ -299,7 +287,7 @@ public class PanelPageController : Controller
 
         return View(editPostModel);
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult EditPost(EditPostViewModel model)
@@ -319,7 +307,7 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = post.PanelPage.Panel.Id });
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult DeletePost(long postId, long panelPageId)
@@ -329,9 +317,9 @@ public class PanelPageController : Controller
         {
             return NotFound();
         }
-
+        
         _postManager.RemovePost(post);
-        var panelPage = _meetingManager.GetPanelPage(panelPageId);
+        var panelPage = _meetingManager.GetPanelPage(panelPageId); 
         if (panelPage == null || panelPage.Panel == null)
         {
             return RedirectToAction("Index", "Home");
@@ -340,7 +328,7 @@ public class PanelPageController : Controller
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
 
-    [Authorize(Roles = "organization, panelmember")]
+    [Authorize (Roles = "organization, panelmember")]
     [HttpGet]
     public IActionResult Download(string filePath, string fileName)
     {
@@ -354,13 +342,12 @@ public class PanelPageController : Controller
         var contentType = "application/octet-stream";
         return File(fileBytes, contentType, fileName);
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult AddTimeline(long panelPageId)
     {
-        var panelPage =
-            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
 
         var recommendations = _meetingManager.GetTimelineWithRecommendations(panelPageId);
         ViewBag.Recommendations = recommendations;
@@ -372,21 +359,19 @@ public class PanelPageController : Controller
         };
         return View(model);
     }
-
+/*
     [HttpPost]
     [Authorize(Roles = "organization")]
     public async Task<IActionResult> AddTimeline(TimelineViewModel model)
     {
-        var panelPage =
-            _meetingManager
-                .GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
-
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId); 
+        
         if (!ModelState.IsValid)
         {
             ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
             return View(model);
         }
-
+        
         var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
 
         if (model.Steps == null || !model.Steps.Any())
@@ -395,7 +380,7 @@ public class PanelPageController : Controller
             ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
             return View(model);
         }
-
+    
         foreach (var stepVm in model.Steps)
         {
             var period = new PeriodTimeline
@@ -413,7 +398,7 @@ public class PanelPageController : Controller
                     _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
                 }
             }
-
+        
             if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
             {
                 foreach (var file in stepVm.UploadedFiles)
@@ -444,15 +429,79 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
+    */
+
+    [HttpPost]
+[Authorize(Roles = "organization")]
+public async Task<IActionResult> AddTimeline(TimelineViewModel model)
+{
+    var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId); 
+    
+    if (!ModelState.IsValid)
+    {
+        ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
+        return View(model);
+    }
+    
+    var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
+
+    if (model.Steps == null || !model.Steps.Any())
+    {
+        ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
+        ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
+        return View(model);
+    }
+
+    foreach (var stepVm in model.Steps)
+    {
+        var period = new PeriodTimeline
+        {
+            StartDate = stepVm.Period?.StartDate,
+            EndDate = stepVm.Period?.EndDate
+        };
+
+        var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
+
+        if (stepVm.Recommendations != null)
+        {
+            foreach (var recommendationId in stepVm.Recommendations)
+            {
+                _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
+            }
+        }
+
+        if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+        {
+            foreach (var file in stepVm.UploadedFiles)
+            {
+                if (file.Length > 0)
+                {
+                    var folder = "uploads/stepfiles";
+                    var filePath = await UploadFileAsync(file, folder);
+
+                    var uploadedFile = new File
+                    {
+                        Name = file.FileName,
+                        Path = filePath
+                    };
+
+                    _meetingManager.AddFileToStep(step.Id, uploadedFile);
+                }
+            }
+        }
+    }
+
+    return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
+}
 
     [HttpGet]
     public IActionResult StepRecommendation(long stepId)
     {
-        var step = _meetingManager.GetStepWithRecommendations(stepId);
+        var step = _meetingManager.GetStepWithRecommendations(stepId); 
         if (step == null)
             return NotFound();
 
-        return View(step);
+        return View(step); 
     }
 
     [Authorize(Roles = "organization")]
@@ -465,11 +514,11 @@ public class PanelPageController : Controller
         ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(timeline.PanelPageId);
         var model = new StepViewModel
         {
-            TimelineId = timelineId,
+            TimelineId = timelineId ,
         };
         return View(model);
     }
-
+/*
     [Authorize(Roles = "organization")]
     [HttpPost]
     public async Task<IActionResult> AddStepToTimeline(long timelineId, StepViewModel model)
@@ -498,7 +547,7 @@ public class PanelPageController : Controller
                 _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
             }
         }
-
+        
         if (model.UploadedFiles != null && model.UploadedFiles.Count > 0)
         {
             foreach (var file in model.UploadedFiles)
@@ -528,6 +577,58 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = timeline.PanelPage.Panel.Id });
     }
+    */
+    [Authorize(Roles = "organization")]
+[HttpPost]
+public async Task<IActionResult> AddStepToTimeline(long timelineId, StepViewModel model)
+{
+    var timeline = _meetingManager.GetTimelineWithSteps(timelineId);
+    if (timeline == null) return NotFound();
+
+    if (!ModelState.IsValid)
+    {
+        ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(timeline.PanelPageId);
+        return View(model);
+    }
+
+    var period = new PeriodTimeline
+    {
+        StartDate = model.Period?.StartDate,
+        EndDate = model.Period?.EndDate
+    };
+
+    var step = _meetingManager.AddStep(model.Title, model.Description, period, timeline);
+
+    if (model.Recommendations != null)
+    {
+        foreach (var recommendationId in model.Recommendations)
+        {
+            _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
+        }
+    }
+
+    if (model.UploadedFiles != null && model.UploadedFiles.Count > 0)
+    {
+        foreach (var file in model.UploadedFiles)
+        {
+            if (file.Length > 0)
+            {
+                var folder = "uploads/stepfiles";
+                var filePath = await UploadFileAsync(file, folder);
+
+                var uploadedFile = new File
+                {
+                    Name = file.FileName,
+                    Path = filePath
+                };
+
+                _meetingManager.AddFileToStep(step.Id, uploadedFile);
+            }
+        }
+    }
+
+    return RedirectToAction("Index", new { panelId = timeline.PanelPage.Panel.Id });
+}
 
     [Authorize(Roles = "organization")]
     [HttpGet]
@@ -556,25 +657,25 @@ public class PanelPageController : Controller
 
         return View(model);
     }
-
+/*
     [Authorize(Roles = "organization")]
     [HttpPost]
     public async Task<IActionResult> EditTimeline(TimelineViewModel model, string deletedStepIds)
     {
-
+        
         if (model.Steps == null || !model.Steps.Any())
         {
             ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
             ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
             return View(model);
         }
-
+        
         if (!ModelState.IsValid)
         {
             ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
             return View(model);
         }
-
+        
         var timeline = _meetingManager.GetTimelineWithSteps(model.Id);
         int currentStepCount = timeline?.Steps?.Count ?? 0;
 
@@ -588,7 +689,6 @@ public class PanelPageController : Controller
                 ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
                 return View(model);
             }
-
             foreach (var id in idsToDelete)
             {
                 _meetingManager.RemoveStep(id);
@@ -601,8 +701,7 @@ public class PanelPageController : Controller
             Title = s.Title,
             Description = s.Description,
             Period = s.Period,
-            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList() ??
-                              new List<Recommendation>()
+            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList() ?? new List<Recommendation>()
         }).ToList();
 
         _meetingManager.UpdateTimeline(model.Id, model.Title, updatedSteps);
@@ -639,7 +738,83 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = model.PanelPageId });
     }
+    */
+    [Authorize(Roles = "organization")]
+[HttpPost]
+public async Task<IActionResult> EditTimeline(TimelineViewModel model, string deletedStepIds)
+{
+    if (model.Steps == null || !model.Steps.Any())
+    {
+        ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
+        ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
+        return View(model);
+    }
 
+    if (!ModelState.IsValid)
+    {
+        ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
+        return View(model);
+    }
+
+    var timeline = _meetingManager.GetTimelineWithSteps(model.Id);
+    int currentStepCount = timeline?.Steps?.Count ?? 0;
+
+    if (!string.IsNullOrEmpty(deletedStepIds))
+    {
+        var idsToDelete = deletedStepIds.Split(',').Select(long.Parse).ToList();
+
+        if (currentStepCount - idsToDelete.Count < 1)
+        {
+            ModelState.AddModelError("", "Er moet minstens één stap overblijven in de tijdlijn.");
+            ViewBag.Recommendations = _meetingManager.GetTimelineWithRecommendations(model.PanelPageId);
+            return View(model);
+        }
+
+        foreach (var id in idsToDelete)
+        {
+            _meetingManager.RemoveStep(id);
+        }
+    }
+
+    var updatedSteps = model.Steps.Select(s => new Step
+    {
+        Id = s.Id,
+        Title = s.Title,
+        Description = s.Description,
+        Period = s.Period,
+        Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList() ?? new List<Recommendation>()
+    }).ToList();
+
+    _meetingManager.UpdateTimeline(model.Id, model.Title, updatedSteps);
+
+    for (int i = 0; i < model.Steps.Count; i++)
+    {
+        var stepVm = model.Steps[i];
+        if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+        {
+            foreach (var file in stepVm.UploadedFiles)
+            {
+                if (file.Length > 0)
+                {
+                    var folder = "uploads/stepfiles";
+                    var filePath = await UploadFileAsync(file, folder);
+
+                    var uploadedFile = new File
+                    {
+                        Name = file.FileName,
+                        Path = filePath
+                    };
+
+                    _meetingManager.AddFileToStep(stepVm.Id, uploadedFile);
+                }
+            }
+        }
+    }
+
+    return RedirectToAction("Index", new { panelId = model.PanelPageId });
+}
+
+    
     [HttpGet]
     public IActionResult StepFiles(long stepId)
     {
@@ -653,7 +828,7 @@ public class PanelPageController : Controller
     public IActionResult GetFiles([FromQuery] long meetingId)
     {
         Meeting meeting = _meetingManager.GetMeetingWithFiles(meetingId);
-        return PartialView("Partials/Files", meeting);
+        return PartialView("Partials/Files",meeting);
     }
 
     [Authorize(Roles = "organization")]
@@ -679,20 +854,19 @@ public class PanelPageController : Controller
 
     [Authorize(Roles = "organization")]
     [HttpPost]
-    [RequestSizeLimit(104857600)]
+    [RequestSizeLimit(104857600)] // 100 MB
     public async Task<IActionResult> AddPanelPageContent(AddPanelPageContentViewModel model)
     {
         if (!ModelState.IsValid) return View(model);
 
         var panelPage = _meetingManager.GetPanelPageWithContents(model.PanelPageId);
         if (panelPage == null) return NotFound();
-
+        
         foreach (var contentItem in model.Contents)
         {
             if (contentItem.Type == InformationType.TEXT && !string.IsNullOrEmpty(contentItem.Data))
             {
-                _meetingManager.AddContentToPanelPage(panelPage.Id, contentItem.Type, contentItem.Data,
-                    contentItem.Visibility);
+                _meetingManager.AddContentToPanelPage(panelPage.Id, contentItem.Type, contentItem.Data, contentItem.Visibility);
             }
             else if ((contentItem.Type == InformationType.IMAGE ||
                       contentItem.Type == InformationType.VIDEO ||
@@ -733,7 +907,7 @@ public class PanelPageController : Controller
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
-            return $"/{folder}/{fileName}";
+            return $"/{folder}/{fileName}"; 
         }
         else
         {
@@ -783,7 +957,7 @@ public class PanelPageController : Controller
             var existingContent = panelPage.Contents.FirstOrDefault(c => c.Id == contentItem.Id);
             if (existingContent == null) continue;
             existingContent.Visibility = contentItem.Visibility;
-
+            
             if (contentItem.IsDeleted)
             {
                 panelPage.Contents.Remove(existingContent);
@@ -799,7 +973,7 @@ public class PanelPageController : Controller
             }
             else if ((contentItem.Type == InformationType.IMAGE ||
                       contentItem.Type == InformationType.VIDEO ||
-                      contentItem.Type == InformationType.DOCUMENT)
+                      contentItem.Type == InformationType.DOCUMENT) 
                      && contentItem.File != null && contentItem.File.Length > 0)
             {
                 var folder = contentItem.Type switch
@@ -824,9 +998,8 @@ public class PanelPageController : Controller
     [HttpGet]
     public IActionResult AddProgressPost(long panelPageId)
     {
-        var panelPage =
-            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
-
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+    
         var model = new ProgressPostViewModel
         {
             PanelPageId = panelPageId,
@@ -837,7 +1010,7 @@ public class PanelPageController : Controller
                     Text = r.Title
                 }).ToList() ?? new List<SelectListItem>()
         };
-
+    
         return View(model);
     }
 
@@ -847,20 +1020,18 @@ public class PanelPageController : Controller
     {
         if (!ModelState.IsValid)
         {
-            var panelPage =
-                _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(
-                    model.PanelPageId);
+            var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
             model.Recommendations = panelPage.Recommendations?
                 .Select(r => new SelectListItem
                 {
                     Value = r.Id.ToString(),
                     Text = r.Title
                 }).ToList() ?? new List<SelectListItem>();
-
+            
             return View(model);
         }
 
-        var recommendation = model.SelectedRecommendationId.HasValue
+        var recommendation = model.SelectedRecommendationId.HasValue 
             ? _meetingManager.GetRecommendation(model.SelectedRecommendationId.Value)
             : null;
 
@@ -874,13 +1045,13 @@ public class PanelPageController : Controller
             IsPublic = true,
             CreatedAt = DateTime.UtcNow
         };
-
+        
         _postManager.AddProgressPost(post);
 
         var panelPages = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(model.PanelPageId);
         return RedirectToAction("Index", new { panelId = panelPages.Panel.Id });
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult EditProgressPost(long progressPostId)
@@ -891,8 +1062,7 @@ public class PanelPageController : Controller
             return NotFound();
         }
 
-        var panelPage =
-            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(post.PanelPageId);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(post.PanelPageId);
 
         var model = new ProgressPostViewModel
         {
@@ -912,16 +1082,14 @@ public class PanelPageController : Controller
 
         return View(model);
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult EditProgressPost(ProgressPostViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            var panelPage =
-                _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(
-                    model.PanelPageId);
+            var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
             model.Recommendations = panelPage.Recommendations?
                 .Select(r => new SelectListItem
                 {
@@ -945,7 +1113,7 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = model.PanelPageId });
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult DeleteProgressPost(long id)
@@ -960,7 +1128,7 @@ public class PanelPageController : Controller
         return RedirectToAction("Index", new { panelId = panelPageId });
     }
 
-    [Authorize(Roles = "organization,admin")]
+    [Authorize(Roles="organization,admin")]
     [HttpGet]
     public IActionResult GetCandidatePartial(long panelId)
     {
@@ -972,24 +1140,8 @@ public class PanelPageController : Controller
             {
                 memberCandidates.Add(member.Candidate);
             }
-
             return PartialView("Partials/CandidateInfo", memberCandidates);
         }
-
         return PartialView("Partials/CandidateInfo", panel.ReserveesList);
-    }
-    
-    [Authorize(Roles = "organization")]
-    [HttpGet]
-    public IActionResult AddMeetings(long panelId)
-    {
-        var panelPage =
-            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelId);
-        if (panelPage == null)
-        {
-            return NotFound();
-        }
-
-        return View("AddMeetings", panelPage.Panel); 
     }
 }
