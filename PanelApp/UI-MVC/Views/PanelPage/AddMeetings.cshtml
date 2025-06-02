@@ -1,0 +1,43 @@
+@model PanelApp.BL.Domain.CitizenPanel.Panel
+
+@{
+    ViewBag.Title = "Meetings";
+    Layout = "_Layout";
+}
+
+<h2>Meetings voor @Model.Name</h2>
+
+<div class="mb-4 p-3 border rounded bg-light">
+    <h5>Nieuwe Meeting Toevoegen</h5>
+    <form asp-controller="PanelPage" asp-action="AddMeeting" method="post">
+        <input type="hidden" name="panelId" value="@Model.Id" />
+
+        <div class="mb-2">
+            <label class="form-label">Titel</label>
+            <input type="text" name="title" class="form-control" required />
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label">Beschrijving</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label">Datum</label>
+            <input type="datetime-local" name="meetingDate" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Voeg Meeting Toe</button>
+    </form>
+</div>
+
+@* <div> *@
+@*     @if (Model.Meetings != null && Model.Meetings.Any()) *@
+@*     { *@
+@*         <partial name="Partials/Meetings" model="Model" /> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <p>Er zijn nog geen meetings gepland.</p> *@
+@*     } *@
+@* </div> *@

@@ -25,15 +25,15 @@ public class Recommendation : IValidatableObject
     
     public bool IsActive()
     {
-        var now = DateTime.Now;
+        var now = DateTime.UtcNow;
         return now >= Period.StartDate && now <= Period.EndDate && Status == Status.OPEN;
     }
 
     public string TimeRemaining()
     {
-        var now = DateTime.Now;
+        var now = DateTime.UtcNow;
         if (!IsActive()) return Status.CLOSED.ToString();
-        
+
         var timeLeft = Period.EndDate - now;
         if (timeLeft.TotalSeconds <= 0) return Status.CLOSED.ToString();
 

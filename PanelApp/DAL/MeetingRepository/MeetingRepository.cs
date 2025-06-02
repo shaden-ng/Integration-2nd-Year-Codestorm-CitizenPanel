@@ -56,6 +56,7 @@ public class MeetingRepository : IMeetingRepository
         return _context.PanelPages
             .Include(p => p.Panel)
             .ThenInclude(pm => pm.Members)
+            .Include(p => p.Panel.Meetings)
             .Include(pp => pp.ProgressPosts)
             .Include(c => c.Contents)
             .Include(pp => pp.Recommendations)
@@ -233,5 +234,4 @@ public class MeetingRepository : IMeetingRepository
             .Include(m => m.Files)
             .SingleOrDefault(m => m.Id == meetingId);
     }
-
 }

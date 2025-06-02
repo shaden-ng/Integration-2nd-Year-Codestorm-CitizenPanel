@@ -31,150 +31,114 @@ public class PanelPagesController : ControllerBase
         _env = env;
         _cloudStorageService = cloudStorageService;
     }
-
     
-  // [Authorize(Roles = "organization")]
-  // [HttpPost("Upload")]
-  // public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
-  // {
-  //     Meeting meeting = _meetingManager.GetMeeting(meetingId);
-  //     if (meeting.Files == null)
-  //     {
-  //         meeting.Files = new List<File>();
-  //     }
-  //     foreach (var file in files)
-  //     {
-  //         if (file.Length > 0)
-  //         {
-  //             Console.WriteLine(file.FileName);
-  //             string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
-  //             if (!Directory.Exists(uploadDir))
-  //             {
-  //                 Directory.CreateDirectory(uploadDir);
-  //             }
-  //             string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-  //             string filePath = Path.Combine(uploadDir, fileName);
-  //             await using var fileStream = new FileStream(filePath, FileMode.Create);
-  //             await file.CopyToAsync(fileStream);
-  //             //Adding files to Meeting
-  //             File uploadedFile = new File
-  //             {
-  //                 Name = file.FileName,
-  //                 Path = uploadDir + '/' + fileName
-  //             };
-  //             meeting.Files.Add(uploadedFile);
-  //         }
-  //     }
-  //     _meetingManager.UpdateMeeting(meeting);
-  //     return Ok();
-  // }
   
-[Authorize(Roles = "organization")]
-[HttpPost("Upload")]
-public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
-{
-    Meeting meeting = _meetingManager.GetMeeting(meetingId);
-    if (meeting.Files == null)
-        meeting.Files = new List<File>();
-
-    foreach (var file in files)
+    [Authorize(Roles = "organization")]
+    [HttpPost("Upload")]
+    public async Task<IActionResult> Upload(List<IFormFile> files, [FromQuery] long meetingId)
     {
-        if (file.Length > 0)
+        Meeting meeting = _meetingManager.GetMeeting(meetingId);
+        if (meeting.Files == null)
+            meeting.Files = new List<File>();
+
+        foreach (var file in files)
         {
-            var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
-            var contentType = file.ContentType;
-            string fileUrl;
-
-            var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
-            if (isDevelopment)
+            if (file.Length > 0)
             {
-                var folder = "uploads/reports";
-                var uploadDir = Path.Combine(_env.WebRootPath, folder);
-                if (!Directory.Exists(uploadDir))
-                    Directory.CreateDirectory(uploadDir);
+                var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                var contentType = file.ContentType;
+                string fileUrl;
 
-                var filePath = Path.Combine(uploadDir, fileName);
-                using var stream = new FileStream(filePath, FileMode.Create);
-                await file.CopyToAsync(stream);
-                fileUrl = $"/{folder}/{fileName}";
+                var isDevelopment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development";
+                if (isDevelopment)
+                {
+                    var folder = "uploads/reports";
+                    var uploadDir = Path.Combine(_env.WebRootPath, folder);
+                    if (!Directory.Exists(uploadDir))
+                        Directory.CreateDirectory(uploadDir);
+
+                    var filePath = Path.Combine(uploadDir, fileName);
+                    using var stream = new FileStream(filePath, FileMode.Create);
+                    await file.CopyToAsync(stream);
+                    fileUrl = $"/{folder}/{fileName}";
+                }
+                else
+                {
+                    using var memoryStream = new MemoryStream();
+                    await file.CopyToAsync(memoryStream);
+                    memoryStream.Position = 0;
+                    var objectKey = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
+                    fileUrl = _cloudStorageService.GetFileUrl(objectKey);
+                }
+
+                var uploadedFile = new File
+                {
+                    Name = file.FileName,
+                    Path = fileUrl
+                };
+                meeting.Files.Add(uploadedFile);
             }
-            else
-            {
-                using var memoryStream = new MemoryStream();
-                await file.CopyToAsync(memoryStream);
-                memoryStream.Position = 0;
-                var objectKey = await _cloudStorageService.UploadFileAsync(memoryStream, fileName, contentType);
-                fileUrl = _cloudStorageService.GetFileUrl(objectKey);
-            }
-
-            var uploadedFile = new File
-            {
-                Name = file.FileName,
-                Path = fileUrl
-            };
-            meeting.Files.Add(uploadedFile);
         }
+
+        _meetingManager.UpdateMeeting(meeting);
+        return Ok();
     }
 
-    _meetingManager.UpdateMeeting(meeting);
-    return Ok();
-}
-
-[Authorize(Roles = "organization")]
-[HttpPost("Summarize")]
-public async Task<IActionResult> Summarize(long meetingId)
-{
-    var meeting = _meetingManager.GetMeetingWithFiles(meetingId);
-    if (!string.IsNullOrWhiteSpace(meeting.Summary))
-        return Ok("Summary already exists. No action taken.");
-
-    if (meeting.Files == null || !meeting.Files.Any())
-        return NoContent();
-
-    var combinedContent = new StringBuilder();
-    int i = 0;
-
-    foreach (var file in meeting.Files)
+    [Authorize(Roles = "organization")]
+    [HttpPost("Summarize")]
+    public async Task<IActionResult> Summarize(long meetingId)
     {
-        try
+        var meeting = _meetingManager.GetMeetingWithFiles(meetingId);
+        if (!string.IsNullOrWhiteSpace(meeting.Summary))
+            return Ok("Summary already exists. No action taken.");
+
+        if (meeting.Files == null || !meeting.Files.Any())
+            return NoContent();
+
+        var combinedContent = new StringBuilder();
+        int i = 0;
+
+        foreach (var file in meeting.Files)
         {
-            i++;
-            string content;
-
-            if (file.Path.StartsWith("http")) 
+            try
             {
-                using var client = new HttpClient();
-                content = await client.GetStringAsync(file.Path);
+                i++;
+                string content;
+
+                if (file.Path.StartsWith("http")) 
+                {
+                    using var client = new HttpClient();
+                    content = await client.GetStringAsync(file.Path);
+                }
+                else 
+                {
+                    var absolutePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", file.Path.TrimStart('/'));
+                    if (!System.IO.File.Exists(absolutePath))
+                        return NotFound($"Lokaal bestand niet gevonden: {absolutePath}");
+
+                    using var reader = new StreamReader(absolutePath);
+                    content = await reader.ReadToEndAsync();
+                }
+
+                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
+                combinedContent.AppendLine(content + "\n\n");
             }
-            else 
+            catch (Exception ex)
             {
-                var absolutePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", file.Path.TrimStart('/'));
-                if (!System.IO.File.Exists(absolutePath))
-                    return NotFound($"Lokaal bestand niet gevonden: {absolutePath}");
-
-                using var reader = new StreamReader(absolutePath);
-                content = await reader.ReadToEndAsync();
+                return StatusCode(500, $"Fout bij lezen van bestand '{file.Name}': {ex.Message}");
             }
+        }
 
-            combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
-            combinedContent.AppendLine(content + "\n\n");
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, $"Fout bij lezen van bestand '{file.Name}': {ex.Message}");
-        }
+        meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        _meetingManager.UpdateMeeting(meeting);
+        return Ok(meeting.Summary);
     }
 
-    meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
-    _meetingManager.UpdateMeeting(meeting);
-    return Ok(meeting.Summary);
-}
 
-
-  [HttpGet("Summary")]
-  public IActionResult GetMeetingSummary(long meetingId)
-  {
-      Meeting meeting = _meetingManager.GetMeeting(meetingId);
-      return Ok(meeting.Summary);
-  }
+    [HttpGet("Summary")]
+    public IActionResult GetMeetingSummary(long meetingId)
+    {
+        Meeting meeting = _meetingManager.GetMeeting(meetingId);
+        return Ok(meeting.Summary);
+    }
 }

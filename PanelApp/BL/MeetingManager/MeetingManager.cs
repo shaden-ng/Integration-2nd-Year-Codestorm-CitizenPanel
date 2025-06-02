@@ -89,7 +89,8 @@ public class MeetingManager : IMeetingManager
         recommendation.Description = description;
         recommendation.Status = status;
         recommendation.PanelPage = panelPage;
-        recommendation.Period = period;
+        period.StartDate = DateTime.SpecifyKind(period.StartDate, DateTimeKind.Utc);
+        period.EndDate = DateTime.SpecifyKind(period.EndDate, DateTimeKind.Utc);
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;
         recommendation.Explanation = explanation;
@@ -297,8 +298,14 @@ public class MeetingManager : IMeetingManager
         return timeline;
     }
     
-    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline) 
     {
+        if (period.StartDate.HasValue)
+            period.StartDate = DateTime.SpecifyKind(period.StartDate.Value, DateTimeKind.Utc);
+
+        if (period.EndDate.HasValue)
+            period.EndDate = DateTime.SpecifyKind(period.EndDate.Value, DateTimeKind.Utc);
+
         var step = new Step
         {
             Title = title,
@@ -306,7 +313,7 @@ public class MeetingManager : IMeetingManager
             Period = period,
             Timeline = timeline
         };
-        
+
         _meetingRepository.CreateSteps(step);
         return step;
     }

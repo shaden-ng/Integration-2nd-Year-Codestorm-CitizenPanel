@@ -38,6 +38,8 @@ public interface IPanelManager
 
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
     //public Panel GetPanelWithPanelCriteria(long id);
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id);
+
 
     public IEnumerable<Meeting> GetPanelMeetings(long id);
     public Panel GetPanelWithReserveesAndCriteria(long id);
@@ -49,4 +51,6 @@ public interface IPanelManager
 
     public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId);
     void AddCandidateToReservees(Candidate candidate, Panel panel);
+    public Panel GetPanelWithMeeting(long panelId);
+    public Meeting AddMeeting(long meetingId, string title, string description, DateTime meetingDate, Panel panel);
 }

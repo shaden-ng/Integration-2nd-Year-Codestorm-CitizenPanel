@@ -158,6 +158,11 @@ public class PanelManager : IPanelManager
     {
         return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(id);
     }
+    
+    public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id)
+    {
+        return _repository.ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(id);
+    }
 
     public IEnumerable<Meeting> GetPanelMeetings(long id)
     {
@@ -193,5 +198,27 @@ public class PanelManager : IPanelManager
     {
         panel.ReserveesList.Add(candidate);
         _repository.UpdatePanel(panel);
+    }
+    
+    public Panel GetPanelWithMeeting(long panelId)
+    {
+        return _repository.ReadPanelWithMeeting(panelId);
+    }
+
+    public Meeting AddMeeting(long meetingId, string title, string description, DateTime meetingDate, Panel panel)
+    {
+
+        var meet = _repository.ReadPanelWithMeeting(meetingId);
+        
+        var meeting = new Meeting
+        {
+            Title = title,
+            Description = description,
+            MeetingDate = DateTime.SpecifyKind(meetingDate, DateTimeKind.Utc),
+            Panel = meet
+        };
+
+        _repository.CreateMeeting(meeting);
+        return meeting;
     }
 }

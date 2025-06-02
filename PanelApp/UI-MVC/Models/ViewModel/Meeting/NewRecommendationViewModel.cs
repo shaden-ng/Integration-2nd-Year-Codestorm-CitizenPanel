@@ -18,8 +18,8 @@ public class NewRecommendationViewModel : IValidatableObject
         var results = new List<ValidationResult>();
         var now = DateTime.Now;
 
-        var startDate = Recommendations[0].Period.StartDate;
-        var endDate = Recommendations[0].Period.EndDate;
+        var startDate = TimeZoneInfo.ConvertTimeFromUtc(Recommendations[0].Period.StartDate, TimeZoneInfo.Local);
+        var endDate = TimeZoneInfo.ConvertTimeFromUtc(Recommendations[0].Period.EndDate, TimeZoneInfo.Local);
 
         if (startDate < now)
         {

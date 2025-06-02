@@ -13,7 +13,7 @@
             <div class="chart-container w-100">
                 <canvas class="chart-canvas w-100 h-100" id="canvas"
                         data-total="@Model.Size"
-                        data-reservees="@Json.Serialize(Model.ReserveesList)"
+                        data-reservees='@Json.Serialize(Model.ReserveesList)'
                         @foreach (var criteria in Model.PanelCriteria.Criterias)
                         {
                             <text>data-@criteria.Id='@Json.Serialize(criteria)'</text>
