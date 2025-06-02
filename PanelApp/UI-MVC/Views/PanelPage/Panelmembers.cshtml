@@ -15,7 +15,7 @@
                         data-total="@Model.Size"
                         @foreach (var criteria in Model.PanelCriteria.Criterias)
                         {
-                            <text>data-@criteria.CriteriaDescription ='@Json.Serialize(criteria)'</text>
+                            <text>data-@criteria.Id ='@Json.Serialize(criteria)'</text>
                         }
                         data-reservees='@Json.Serialize(Model.ReserveesList)'>
                 </canvas>

@@ -83,8 +83,8 @@ public class ParticipateController : Controller
                 {
                     unknownCharacteristics.Add(new CitizenCharacteristic
                     {
-                        CharacteristicKey = characteristicKey,
-                        CharacteristicValue = value
+                        CharacteristicKey = characteristicKey.ToUpper(),
+                        CharacteristicValue = value.ToString().ToUpper()
                     });
                 }
             }
