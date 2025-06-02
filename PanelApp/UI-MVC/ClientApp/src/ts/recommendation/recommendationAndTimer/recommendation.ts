@@ -56,7 +56,7 @@ function addRecommendation(): void {
                 <label class="form-check-label">Publiek zichtbaar</label>
                 <input type="hidden" name="Recommendations[${recommendationIndex}].IsPublic" value="false" />
             </div>
-            <small class="text-muted">Publieke posts zijn zichtbaar voor iedereen</small>
+            <small class="text-muted">Publieke posts zijn zichtbaar voor alle panelleden</small>
         </div>
         <button type="button" class="btn btn-danger delete-recommendation-btn mt-2 d-flex justify-content-center align-items-center custom-btn-width">
             <i class="bi bi-trash me-1"></i> Verwijderen

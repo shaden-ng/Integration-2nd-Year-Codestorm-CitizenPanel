@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",function(){const t=document.getElementById("deletePostModal");t&&t.addEventListener("show.bs.modal",function(s){const e=s.relatedTarget;if(e){const i=e.getAttribute("data-post-id"),o=e.getAttribute("data-post-title"),n=t.querySelector(".modal-title"),d=t.querySelector("#postTitleToDelete"),l=t.querySelector("#postIdToDelete");n&&(n.textContent="Bevestig Verwijdering van Post: "+(o||"")),d&&(d.textContent=o||""),l&&(l.value=i||"")}})});
+//# sourceMappingURL=deletePostModal.entry.js.map

@@ -33,7 +33,6 @@
             }
             else
             {
-                @* General advice section *@
                 
                 var generalAdvice = Model.Where(s => s.Resource == null).ToList();
                 var resourceSpecificAdvice = Model.Where(s => s.Resource != null).ToList();

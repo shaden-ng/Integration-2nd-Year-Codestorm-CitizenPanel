@@ -5,24 +5,15 @@
     Layout = "_Layout";
 }
 
-@if (!ViewData.ModelState.IsValid)
-{
-    <div class="alert alert-danger">
-        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
-        {
-            <div>@error.ErrorMessage</div>
-        }
-    </div>
-}
-
 <div class="container py-5">
     <h2 class="mb-4">Tijdlijn aanmaken</h2>
-    <form asp-action="AddTimeline" method="post" enctype="multipart/form-data">
+    <form asp-controller="PanelPage" asp-action="AddTimeline" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="PanelPageId" />
         <section class="mb-4">
             <div class="mb-3">
-                <label asp-for="Title" class="form-label">Titel</label>
+                <label asp-for="Title" class="form-label">Titel van de tijdlijn</label>
                 <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
             </div>
         </section>
 

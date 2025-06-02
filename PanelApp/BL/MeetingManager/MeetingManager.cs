@@ -281,6 +281,18 @@ public class MeetingManager : IMeetingManager
             Steps = new List<Step>()
         };
         
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(timeline, new ValidationContext(timeline), errors,
+            validateAllProperties: true);
+
+        if (!isValid)
+        {
+            IEnumerable<string> errorMessages = errors.Select(error => error.ErrorMessage); 
+            string errorMessageCombined = string.Join("|", errorMessages);
+
+            throw new ValidationException(errorMessageCombined);
+        }
+        
         _meetingRepository.CreateTimeline(timeline);
         return timeline;
     }
@@ -324,27 +336,16 @@ public class MeetingManager : IMeetingManager
         return _meetingRepository.ReadStepWithRecommendations(stepId);
     }
     
-    public List<Recommendation> GetUnassignedRecommendations(long panelPageId)
+    public List<Recommendation> GetTimelineWithRecommendations(long panelPageId)
     {
         var panelPage = _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
-    
-        var assignedIds = (panelPage.Timeline?.Steps != null)
-            ? panelPage.Timeline.Steps
-                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
-                .Select(r => r.Id)
-                .ToHashSet()
-            : new HashSet<long>();
-    
-        return panelPage.Recommendations?
-            .Where(r => !assignedIds.Contains(r.Id))
-            .ToList() ?? new List<Recommendation>();
+        return panelPage.Recommendations?.ToList() ?? new List<Recommendation>();
     }
     
     public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps)
     {
         var timeline = _meetingRepository.ReadTimelineWithSteps(timelineId);
-        if (timeline == null)
-            return;
+        if (timeline == null) return;
 
         timeline.Title = title;
 
@@ -363,12 +364,15 @@ public class MeetingManager : IMeetingManager
                         .Select(r => _meetingRepository.ReadRecommendationWithVoteOptions(r.Id))
                         .Where(r => r != null)
                         .ToList();
+
                     existingStep.Recommendations = recs;
                 }
                 else
                 {
                     existingStep.Recommendations = new List<Recommendation>();
                 }
+
+                _meetingRepository.UpdateStep(existingStep);
             }
         }
 

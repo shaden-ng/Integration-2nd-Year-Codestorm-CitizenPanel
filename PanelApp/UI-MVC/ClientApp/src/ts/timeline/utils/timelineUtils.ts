@@ -1,22 +1,26 @@
 export function handleDeleteStep(button: HTMLElement): void {
     const stapElement = button.closest('.step-item');
-    const idInput = stapElement?.querySelector('input[name$=".Id"]') as HTMLInputElement;
+    const alleStappen = document.querySelectorAll('.step-item');
 
-    if (idInput && idInput.value) {
-        let deletedInput = document.getElementById('DeletedStepIds') as HTMLInputElement;
-        if (!deletedInput) {
-            deletedInput = document.createElement('input');
-            deletedInput.type = 'hidden';
-            deletedInput.name = 'DeletedStepIds';
-            deletedInput.id = 'DeletedStepIds';
-            deletedInput.value = '';
-            stapElement?.closest('form')?.appendChild(deletedInput);
-        }
-        deletedInput.value += (deletedInput.value ? ',' : '') + idInput.value;
+    if (alleStappen.length <= 1) {
+        alert("Je kunt niet alle stappen verwijderen. Er moet minstens één stap overblijven.");
+        return;
     }
+    
+    if (stapElement) {
+        const idInput = stapElement.querySelector('input[name$=".Id"]') as HTMLInputElement;
+        const deletedIdsInput = document.getElementById("DeletedStepIds") as HTMLInputElement;
 
-    stapElement?.remove();
-    reindexSteps();
+        if (idInput && idInput.value) {
+            const deletedIds = deletedIdsInput.value.split(',').filter(Boolean);
+            deletedIds.push(idInput.value);
+            deletedIdsInput.value = deletedIds.join(',');
+        }
+
+        stapElement.remove();
+        reindexSteps(); 
+        updateAanbevelingOpties(); 
+    }
 }
 
 function reindexSteps(): void {
@@ -34,7 +38,6 @@ function reindexSteps(): void {
 export function updateAanbevelingOpties(): void {
     const selects = Array.from(document.querySelectorAll('select.form-select[multiple][name^="Steps"]')) as HTMLSelectElement[];
     const optiesTemplate = document.getElementById('recommendation-options-template');
-
     if (!optiesTemplate) return;
 
     const geselecteerdeIds = new Set<number>();

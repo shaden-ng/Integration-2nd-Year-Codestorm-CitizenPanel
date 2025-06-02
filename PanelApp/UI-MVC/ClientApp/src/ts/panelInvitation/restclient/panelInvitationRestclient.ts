@@ -16,6 +16,6 @@ async function getCharacteristics(panelId: string): Promise<Characteristic[]> {
     return await response.json();
 }
 
-export default {
+export default  {
     getCharacteristics,
 };

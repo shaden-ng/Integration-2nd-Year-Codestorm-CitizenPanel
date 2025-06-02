@@ -6,21 +6,19 @@ using PanelApp.BL.Domain.Util;
 
 namespace PanelApp.BL.Domain.User;
 
-public class PanelMember: Candidate, IRole
+public class PanelMember:  IRole
 {
-    // public long Id { get; set; }
-    // public string Username { get; set; }
-    // public string Password { get; set; }
+    public long Id { get; set; }
+    public string Username { get; set; }
+    public string Password { get; set; }
     
     [StringLength(50, MinimumLength = 3)]
-    // public string Email { get; set; }
-    // //public DateTime DateOfBirth { get; set; }
-    // public int Age { get; }
-    //public FullName Name { get; set; }
-    //public Gender Gender { get; set; }
-    //public string Municipality { get; set; }
-    // public AccessCode AccessCode { get; set; }
-    // public string SecurityCode { get; set; }
+    public string Email { get; set; }
+    public DateTime DateOfBirth { get; set; }
+    public int Age { get; }
+    public FullName Name { get; set; }
+    public string Municipality { get; set; }
+    public string SecurityCode { get; set; }
     public string Criteria { get; set; }
     public ICollection<Vote> Votes { get; set; }
     

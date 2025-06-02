@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PanelApp.BL.Domain.CitizenPanel;
 using PanelApp.BL.Domain.Selection;
 using PanelApp.BL.Domain.User.Role;
@@ -8,13 +9,12 @@ namespace PanelApp.BL.Domain.User;
 public class Candidate : IRole, IAccountDetails
 {
     public long Id { get; set; }
-
     public FullName Name { get; set; }
     public string Email { get; set; }
-    // public Gender Gender { get; set; }
     public DateTime DateOfBirth { get; set; }
     public string Municipality { get; set; }
-    // public AccessCode AccessCode { get; set; }
+    
+    [StringLength(8)]
     public string SecurityCode { get; set; }
     public ICollection<Invitation> Invitations { get; set; }
     public string Username { get; set; }
