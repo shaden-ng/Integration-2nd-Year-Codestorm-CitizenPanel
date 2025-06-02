@@ -1,0 +1,12 @@
+@model PanelApp.BL.Domain.CitizenPanel.Panel
+
+@{
+    ViewBag.Title = "Meetings";
+    Layout = "_Layout";
+}
+
+<h2>Meetings voor @Model.Name</h2>
+
+<div>
+    <partial name="Partials/Meetings" model="@Model" />
+</div>

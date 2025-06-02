@@ -13,7 +13,8 @@ export class CountdownManager {
     }
 
     private update(endDate: Date): void {
-        const now = new Date();
+        const now = new Date(Date.now() + new Date().getTimezoneOffset() * 60000);
+        // const now = new Date();
         const timeLeft = endDate.getTime() - now.getTime();
 
         if (timeLeft <= 0) {

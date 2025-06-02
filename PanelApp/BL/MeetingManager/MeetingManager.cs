@@ -46,9 +46,6 @@ public class MeetingManager : IMeetingManager
     
     public Recommendation AddRecommendation(string title, string description, Status status, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
     {
-        period.StartDate = DateTime.SpecifyKind(period.StartDate, DateTimeKind.Utc);
-        period.EndDate = DateTime.SpecifyKind(period.EndDate, DateTimeKind.Utc);
-        
         Recommendation recommendation = new Recommendation
         {
             Title = title,
@@ -94,7 +91,6 @@ public class MeetingManager : IMeetingManager
         recommendation.PanelPage = panelPage;
         period.StartDate = DateTime.SpecifyKind(period.StartDate, DateTimeKind.Utc);
         period.EndDate = DateTime.SpecifyKind(period.EndDate, DateTimeKind.Utc);
-        recommendation.Period = period;
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;
         recommendation.Explanation = explanation;
