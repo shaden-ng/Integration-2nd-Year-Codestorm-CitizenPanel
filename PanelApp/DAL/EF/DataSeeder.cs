@@ -596,20 +596,7 @@ public class DataSeeder
         }
 
         context.SaveChanges(); 
-
         
-
-        Candidate shaden = new Candidate
-        {
-            Name = fullNameShaden,
-            Email = "shaden@kdg.be",
-            DateOfBirth = DateTime.SpecifyKind(new DateTime(2001, 04, 05), DateTimeKind.Utc),
-            Municipality = "Berchem",
-            Username = "shaden",
-            Password = "Password123",
-            Characteristics = new List<CitizenCharacteristic> { male, biker }
-        };
-
         /*
          * Database seeding
          */
