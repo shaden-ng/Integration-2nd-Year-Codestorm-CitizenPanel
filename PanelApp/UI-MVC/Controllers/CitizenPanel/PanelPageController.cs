@@ -327,7 +327,7 @@ public class PanelPageController : Controller
 
         return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
     }
-
+/*
     [Authorize (Roles = "organization, panelmember")]
     [HttpGet]
     public IActionResult Download(string filePath, string fileName)
@@ -342,7 +342,30 @@ public class PanelPageController : Controller
         var contentType = "application/octet-stream";
         return File(fileBytes, contentType, fileName);
     }
-    
+    */
+
+    [Authorize(Roles = "organization, panelmember")]
+[HttpGet]
+public IActionResult Download(string filePath, string fileName)
+{
+    // Als het bestand in de cloud zit (GCS-link)
+    if (filePath.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+    {
+        return Redirect(filePath); // browser download rechtstreeks van GCS
+    }
+
+    // Lokaal bestand
+    var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    var fullPath = Path.Combine(root, filePath);
+
+    if (!System.IO.File.Exists(fullPath))
+        return NotFound();
+
+    var fileBytes = System.IO.File.ReadAllBytes(fullPath);
+    var contentType = "application/octet-stream";
+    return File(fileBytes, contentType, fileName);
+}
+
     [Authorize(Roles = "organization")]
     [HttpGet]
     public IActionResult AddTimeline(long panelPageId)
