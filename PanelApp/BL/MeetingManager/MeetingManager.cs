@@ -89,6 +89,8 @@ public class MeetingManager : IMeetingManager
         recommendation.Description = description;
         recommendation.Status = status;
         recommendation.PanelPage = panelPage;
+        period.StartDate = DateTime.SpecifyKind(period.StartDate, DateTimeKind.Utc);
+        period.EndDate = DateTime.SpecifyKind(period.EndDate, DateTimeKind.Utc);
         recommendation.Period = period;
         recommendation.IsPublic = isPublic;
         recommendation.IsExecuted = isExecuted;

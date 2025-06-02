@@ -251,15 +251,15 @@
                             </div>
                         }
 
-                        <div class="mb-5">
-                            <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2>
-                            @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization") && Model.Timeline == null)
-                            {
-                                <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3">
-                                    Tijdlijn aanmaken
-                                </a>
-                            }
-                        </div>
+                        @* <div class="mb-5"> *@
+                        @*     <h2 class="h4 text-primary mb-4 border-bottom pb-2">Tijdlijn</h2> *@
+                        @*     @if (User.Identity is { IsAuthenticated: true } && User.IsInRole("organization") && Model.Timeline == null) *@
+                        @*     { *@
+                        @*         <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" type="button" class="btn btn-primary mb-3"> *@
+                        @*             Tijdlijn aanmaken *@
+                        @*         </a> *@
+                        @*     } *@
+                        @* </div> *@
 
                         @if (User.IsInRole("organization"))
                         {
