@@ -34,7 +34,7 @@ public class PanelsController : ControllerBase
     [HttpPost("Draw")]
     public IActionResult DrawPanelmembersFromReservees(long panelId)
     {
-        var panel = _panelManager.GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(panelId);
+        var panel = _panelManager.GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(panelId);
         var panelMembers = _lotteryManager.DrawCandidatesFromPanel(panel);
         var returnList = new List<PanelMemberDto>();
         foreach(var candidate in panelMembers)
