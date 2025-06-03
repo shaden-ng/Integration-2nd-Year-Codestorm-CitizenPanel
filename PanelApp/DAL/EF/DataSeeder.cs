@@ -398,7 +398,130 @@ public class DataSeeder
         //     PanelManager = saidOrganization,
         //     PanelCriteria = new PanelCriteria()
         // };
+        
+        /*
+         * Promotional video
+         */
 
+        PanelMember markPanelMember = new PanelMember
+        {
+            Email = "mark.ng@student.kdg.be",
+            DateOfBirth = DateTime.SpecifyKind(new DateTime(2004, 8, 10), DateTimeKind.Utc),
+            Name = new FullName
+            {
+                FirstName = "Mark", LastName = "Ng"
+            },
+            Municipality = "Brussel",
+            SecurityCode = "SEC789",
+            Username = "mark.ng",
+            Password = "Password123",
+            Votes = new List<Vote>(),
+        };
+        Recommendation recommendationParkPop = new Recommendation
+        {
+            Title = "Park Pop",
+            Description = "Parkpop wordt georganiseerd in Mechelen, Elke donderdag van 24/06 tot 03/07.",
+            IsPublic = true,
+            SelectedVoteOptionType = VoteOptionType.MAJORITY,
+            Period = new Period
+            {
+                StartDate = new DateTime(2025, 6, 3, 7,12,00),
+                EndDate = new DateTime(2025, 6, 24, 7,12,00)
+            },
+            Status = Status.OPEN,
+            VoteOptions = new List<VoteOption>
+            {
+                new VoteOption
+                {
+                    AgreeCount = 158,
+                    DisagreeCount = 104,
+                    VoteOptionType = VoteOptionType.MAJORITY    
+                }
+            }
+        };
+        
+        Panel cityEventpanel = new Panel
+        {
+            Name = "Stad Evenementen",
+            Description = "Dit panel richt zich voornamelijk op het bepalen welke evenementen er in steden moeten plaatsvinden. De deelnemers bespreken onder andere de aard van de evenementen, geschikte locaties, de verwachte impact op de gemeenschap, en hoe deze activiteiten kunnen bijdragen aan culturele verrijking, economische groei en sociale cohesie binnen de stad.",
+            Size = 2000,
+            Logo = "/images/CityEventsLogo.png",
+            PanelManager = saidOrganization,
+            Members = new List<PanelMember>
+            {
+               markPanelMember
+            },
+            PanelPage = new PanelPage
+            {
+                Recommendations = new List<Recommendation>
+                {
+                    recommendationParkPop
+                },
+                Contents = new List<Content>
+                {
+                    new Content
+                    {
+                        Type = InformationType.IMAGE,
+                        Visibility = VisibilityType.PUBLIC,
+                        Value = "/images/CityEventsBanner.jpg"
+                    }
+                },
+                Posts = new List<Post>
+                {
+                    new Post
+                    {
+                        CreatedAt = DateTime.Now,
+                        IsPublic = true,
+                        Title = "TOP!!",
+                        Content = "Ik vind dit een zeer top idee, we hebben nood aan meer evented op andere dagen dan in de weekend",
+                    }
+                },
+                ProgressPosts = new List<ProgressPost>
+                {
+                    new ProgressPost
+                    {
+                        Content = "Mechelen",
+                        CreatedAt = DateTime.Now,
+                        IsPublic = true,
+                        Title = "Park Pop",
+                        Recommendation = recommendationParkPop,
+                        ShowChart = true,
+                        
+                    }
+                },
+                Timeline = new Timeline
+                {
+                    Title = "Park Pop",
+                    Steps = new List<Step>
+                    {
+                        new Step
+                        {
+                            Recommendations = new List<Recommendation>{recommendationParkPop},
+                            Title = "Stemmen op plaats",
+                            Description = "Bepalen welke stad Park Pop georganiseerd wordt",
+                            Period = new PeriodTimeline()
+                        }
+                    }
+                }
+            },
+            PanelCriteria = new PanelCriteria()
+        };
+    
+        Panel shopHourspanel = new Panel
+        {
+            Name = "24/7 Winkeluren",
+            Description = "Dit panel focust op winkeluren en de mogelijkheid om winkels 24/7 open te houden.\nDeelnemers bespreken de impact van permanente openingstijden op klanten, personeel, lokale economie, en leefbaarheid. Er wordt gekeken naar regelgeving, voordelen voor nachtwinkels of online retailers, en mogelijke beperkingen per buurt of type winkel.",
+            Size = 1500,
+            Logo = "/images/247Logo.png",
+            PanelManager = saidOrganization,
+            Members = new List<PanelMember>
+            {
+                markPanelMember
+            },
+            PanelPage = new PanelPage(),
+            PanelCriteria = new PanelCriteria()
+        };
+        
         // context.Recommendations.Add(recommendation1);
         context.SaveChanges();
 
@@ -557,8 +680,15 @@ public class DataSeeder
         }
 
         context.SaveChanges(); 
-
         
+        /*
+         * Database seeding
+         */
+
+        context.Panels.Add(cityEventpanel);
+        context.Panels.Add(shopHourspanel);
+
+        //context.Characteristics.AddRange(male, female, driver, biker);
 
         //Adding candidates to panel
         if (!context.Candidates.Any())
