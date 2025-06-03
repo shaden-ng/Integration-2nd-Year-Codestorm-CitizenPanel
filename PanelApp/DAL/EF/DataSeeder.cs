@@ -415,7 +415,7 @@ public class DataSeeder
             SelectedVoteOptionType = VoteOptionType.MAJORITY,
             Period = new Period
             {
-                StartDate = DateTime.Now.Add(TimeSpan.FromSeconds(1)),
+                StartDate = new DateTime(2025, 6, 3, 7,12,00),
                 EndDate = new DateTime(2025, 6, 24, 7,12,00)
             },
             Status = Status.OPEN,

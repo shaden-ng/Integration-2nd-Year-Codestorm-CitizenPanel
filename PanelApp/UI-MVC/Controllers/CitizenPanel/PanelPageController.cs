@@ -234,7 +234,7 @@ public class PanelPageController : Controller
         }
     }
 
-    [Authorize(Roles = "organization,admin")] 
+    [Authorize(Roles = "organization,admin,panelmember")] 
     [HttpGet] 
     public IActionResult AddPost(long panelPageId)
     {
@@ -243,7 +243,7 @@ public class PanelPageController : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = "organization")]
+    [Authorize(Roles = "organization,panelmember")]
     public IActionResult AddPost(NewPostViewModel postModel)
     {
         if (!ModelState.IsValid)
