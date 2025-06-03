@@ -1,0 +1,1825 @@
+meetingrepository.cs: using Microsoft.EntityFrameworkCore;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.DAL.EF;
+using File = PanelApp.BL.Domain.Meeting.File;
+
+namespace PanelApp.DAL.MeetingRepository;
+
+public class MeetingRepository : IMeetingRepository
+{
+    private readonly PanelAppDbContext _context;
+//later namen bekijken en dubbels weghalen en code cleaner maken
+    public MeetingRepository(PanelAppDbContext context)
+    {
+        _context = context;
+    }
+    
+    public void CreatePanelPage(PanelPage panelPage)
+    {
+        _context.PanelPages.Add(panelPage);
+        _context.SaveChanges();
+    }
+    
+    public void CreateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Add(recommendation);
+        _context.SaveChanges();
+    }
+
+    public void DeleteRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Remove(recommendation);
+        _context.SaveChanges();
+    }
+    
+    public Recommendation UpdateRecommendation(Recommendation recommendation)
+    {
+        _context.Recommendations.Update(recommendation);
+        _context.SaveChanges();
+        return recommendation;
+    }
+    
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPosts(long id)
+    {
+        return _context.PanelPages
+            .Include(p => p.Panel)
+            .Include(p => p.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .Include(p => p.Posts)
+            .SingleOrDefault(p => p.Id == id);
+    }
+    
+    public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
+    {
+        return _context.PanelPages
+            .Include(c => c.Contents)
+            .Include(pp => pp.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
+            .Include(pp => pp.Panel)
+            .ThenInclude(pp=> pp.Meetings)
+            .ThenInclude(m=> m.Files)
+            .Include(pp => pp.Posts)
+            .Include(t => t.Timeline)
+            .ThenInclude(s => s.Steps)
+            .SingleOrDefault(pp => pp.Id == id);
+    }
+    
+    public PanelPage ReadPanelPage(long panelPageId)
+    {
+        return _context.PanelPages.Find(panelPageId);
+    }
+
+    public void CreateVoteOption(VoteOption voteOption)
+    {
+        _context.VoteOptions.Add(voteOption);
+        _context.SaveChanges();
+    }
+    
+    public Recommendation ReadRecommendationWithVoteOptions(long id)
+    {
+        return _context.Recommendations
+            .Include(r => r.VoteOptions)
+            .FirstOrDefault(r => r.Id == id);
+    }
+
+    public VoteOption ReadVoteOptionWithVotes(long id)
+    {
+        return _context.VoteOptions
+            .Include(v => v.Votes)
+            .FirstOrDefault(v => v.Id == id);
+    }
+
+    public void CreateVote(Vote vote)
+    {
+        _context.Votes.Add(vote);
+        _context.SaveChanges();
+    }
+
+    public Recommendation ReadRecommendationByPanelAndPanelPage(long id)
+    {
+        return _context.Recommendations
+            .Include(r => r.VoteOptions)
+            .ThenInclude(vo => vo.Votes)
+            .Include(r => r.PanelPage)
+            .ThenInclude(p => p.Panel)
+            .FirstOrDefault(r => r.Id == id);
+    }
+    
+    public void DeleteVoteOption(VoteOption voteOption)
+    {
+        _context.VoteOptions.Remove(voteOption);
+        _context.SaveChanges();
+    }
+
+    public void UpdateMeeting(Meeting meeting)
+    {
+        _context.Meetings.Update(meeting);
+        _context.SaveChanges();
+    }
+
+    //find ipv firstordefault
+    public Meeting ReadMeeting(long id)
+    {
+        return _context.Meetings.FirstOrDefault(m => m.Id == id);
+    }
+    
+    public Meeting ReadMeetingWithPanel(long id)
+    {
+        return _context.Meetings
+            .Include(m => m.Panel)
+            // .ThenInclude(p => p.PanelPage)
+            .FirstOrDefault(m => m.Id == id);
+    }
+
+    public void CreateTimeline(Timeline timeline)
+    {
+        _context.Timelines.Add(timeline);
+        _context.SaveChanges();
+    }
+    
+    public void CreateSteps(Step step)
+    {
+        _context.Steps.Add(step);
+        _context.SaveChanges();
+    }
+    
+    public Timeline ReadTimelineWithSteps(long id)
+    {
+        return _context.Timelines
+            .Include(t => t.Steps)
+            .Include(t => t.PanelPage)
+            .ThenInclude(pp => pp.Panel)
+            .SingleOrDefault(t => t.Id == id);
+    }
+
+    public Recommendation ReadRecommendation(long recommendationId)
+    {
+        return _context.Recommendations.Find(recommendationId);
+    }
+
+    public Step ReadStepWithRecommendations(long stepId)
+    {
+        return _context.Steps
+            .Include(f => f.Files)
+            .Include(s => s.Timeline)
+            .ThenInclude(t => t.PanelPage)
+            .Include(s => s.Recommendations)
+            .ThenInclude(r => r.VoteOptions)
+            .ThenInclude(v => v.Votes)
+            .SingleOrDefault(s => s.Id == stepId);
+    }
+    
+    public Timeline UpdateTimeline(Timeline timeline)
+    {
+        _context.Timelines.Update(timeline);
+        _context.SaveChanges();
+        return timeline;
+    }
+    
+    public void UpdateStep(Step step)
+    {
+        _context.Steps.Update(step);
+        _context.SaveChanges();
+    }
+    
+    public void CreateFileToStep(long stepId, File file)
+    {
+        _context.Files.Add(file);
+        _context.SaveChanges();
+    }
+    
+    public Step ReadStepWithFile(long stepId)
+    {
+        return _context.Steps
+            .Include(s => s.Files)
+            .FirstOrDefault(s => s.Id == stepId);
+    }
+    
+    public void DeleteStep(Step step)
+    {
+        _context.Steps.Remove(step);
+        _context.SaveChanges();
+    }
+    
+    public void UpdatePanelPage(PanelPage panelPage)
+    {
+        _context.PanelPages.Update(panelPage);
+        _context.SaveChanges();
+    }
+    
+    public PanelPage ReadPanelPageWithContents(long panelPageId)
+    {
+        return _context.PanelPages
+            .Include(p => p.Contents)
+            .FirstOrDefault(p => p.Id == panelPageId);
+    }
+} meetingmanager.cs: using System.Text;
+using System.Text.Json;
+using Microsoft.Extensions.Configuration;
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices.JavaScript;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.User;
+using PanelApp.BL.Domain.Util;
+using PanelApp.DAL.MeetingRepository;
+using PanelApp.DAL.UserRepository;
+using PanelApp.DAL.PanelRepository;
+using File = PanelApp.BL.Domain.Meeting.File;
+
+namespace PanelApp.BL.MeetingManager;
+
+public class MeetingManager : IMeetingManager
+{
+    private readonly IMeetingRepository _meetingRepository;
+    private readonly IPanelRepository _panelRepository;
+    private readonly string _apiKey;
+    
+    public MeetingManager(IMeetingRepository meetingRepository, IUserRepository userRepository,IPanelRepository panelRepository, IConfiguration configuration)
+    {
+        _meetingRepository = meetingRepository;
+        _panelRepository = panelRepository;
+        _apiKey = configuration["OpenAI:ApiKey"];
+    }   
+    
+    public PanelPage AddPanelPage(long panelId, Status status)
+    {
+        var panel = _panelRepository.ReadPanel(panelId);
+        PanelPage panelPage = new PanelPage
+        {
+            Panel = panel,
+            Status = status
+        };
+        
+        _meetingRepository.CreatePanelPage(panelPage);
+        
+        return panelPage;
+    }
+    
+    public Recommendation AddRecommendation(string title, string description, Status status, double? majorityThresholdPercentage, ICollection<VoteOption> voteOption, PanelPage panelPage, VoteOptionType selectedVoteOptionType, Period period, bool isPublic)
+    {
+        Recommendation recommendation = new Recommendation
+        {
+            Title = title,
+            Description = description,
+            Status = status,
+            VoteOptions = voteOption,
+            PanelPage = panelPage,
+            SelectedVoteOptionType = selectedVoteOptionType,
+            Period = period,
+            IsPublic = isPublic,
+            MajorityThresholdPercentage = majorityThresholdPercentage
+        };
+ 
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors,
+            validateAllProperties: true);
+
+        if (!isValid)
+        {
+            IEnumerable<string> errorMessages = errors.Select(error => error.ErrorMessage); 
+            string errorMessageCombined = string.Join("|", errorMessages);
+
+            throw new ValidationException(errorMessageCombined);
+        }
+        
+        _meetingRepository.CreateRecommendation(recommendation);
+        
+        return recommendation;
+    }
+    
+    public void DeleteRecommendation(long id)
+    {
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(id);
+        _meetingRepository.DeleteRecommendation(recommendation);
+    }
+
+    public Recommendation UpdateRecommendation(long id, string title, string description, Status status,
+        double? majorityThresholdPercentage, PanelPage panelPage, Period period, bool isPublic, bool isExecuted, string explanation)
+    {
+        var recommendation = _meetingRepository.ReadRecommendation(id);
+
+        recommendation.Title = title;
+        recommendation.Description = description;
+        recommendation.Status = status;
+        recommendation.PanelPage = panelPage;
+        recommendation.Period = period;
+        recommendation.IsPublic = isPublic;
+        recommendation.IsExecuted = isExecuted;
+        recommendation.Explanation = explanation;
+        recommendation.MajorityThresholdPercentage = majorityThresholdPercentage;
+
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(recommendation, new ValidationContext(recommendation), errors, true);
+        if (!isValid)
+        {
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
+        }
+
+        _meetingRepository.UpdateRecommendation(recommendation);
+        return recommendation;
+    }
+    
+    public VoteOption AddVoteOption(long recommendationId)
+    {
+        var recommendation = _meetingRepository.ReadRecommendationWithVoteOptions(recommendationId);
+
+        VoteOption voteOption;
+        
+        if (recommendation.SelectedVoteOptionType == VoteOptionType.MAJORITY)
+        {
+            voteOption = new VoteOption
+            {
+                VoteOptionType = VoteOptionType.MAJORITY,
+                Recommendation = recommendation
+            };
+        }
+        else if (recommendation.SelectedVoteOptionType == VoteOptionType.OPINION)
+        {
+            voteOption = new VoteOption
+            {
+                VoteOptionType = VoteOptionType.OPINION,
+                Recommendation = recommendation
+            };
+        }
+        else
+        {
+            throw new Exception("Unknown vote option type");
+        }
+
+        _meetingRepository.CreateVoteOption(voteOption);
+        return voteOption;
+    }
+
+    public VoteOption GetVoteOptionWithVotes(long id)
+    {
+        return _meetingRepository.ReadVoteOptionWithVotes(id); 
+    }
+    
+    public Vote AddVote(PanelMember panelMember, VoteOption voteOption, long amount, VoteDetailType voteDetailType)
+    {
+// repo?
+        var existingVote = voteOption.Votes.FirstOrDefault(v => v.PanelMember.Id == panelMember.Id);
+    
+        if (existingVote != null)
+        {
+            throw new InvalidOperationException("Je hebt al gestemd op deze aanbeveling.");
+        }
+        
+        var vote = new Vote
+        {
+            PanelMember = panelMember,
+            VoteOption = voteOption,
+            Amount = amount,
+            VoteDetailType = voteDetailType
+        };
+
+        switch (voteOption.VoteOptionType)
+        {
+            case VoteOptionType.MAJORITY:
+                if (voteDetailType == VoteDetailType.SUPPORTER)
+                    voteOption.SupporterCount += amount;
+                else if (voteDetailType == VoteDetailType.OPPOSITION)
+                    voteOption.OppositionCount += amount;
+                break;
+
+            case VoteOptionType.OPINION:
+                if (voteDetailType == VoteDetailType.AGREE)
+                    voteOption.AgreeCount += amount;
+                else if (voteDetailType == VoteDetailType.NEUTRAL)
+                    voteOption.NeutralCount += amount;
+                else if (voteDetailType == VoteDetailType.DISAGREE)
+                    voteOption.DisagreeCount += amount;
+                break;
+        }
+        
+        var errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(vote, new ValidationContext(vote), errors, true);
+        if (!isValid)
+        {
+            throw new ValidationException(string.Join("|", errors.Select(e => e.ErrorMessage)));
+        }
+
+        _meetingRepository.CreateVote(vote);
+        return vote;
+    }
+    
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPosts(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPosts(id);
+    }
+    
+    public PanelPage GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
+    {
+        return _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
+    }
+
+    public PanelPage GetPanelPage(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPage(panelPageId);
+    }
+
+    public Recommendation GetRecommendationByPanelAndPanelPage(long id)
+    {
+        return _meetingRepository.ReadRecommendationByPanelAndPanelPage(id);
+    }
+    
+    public void DeleteVoteOption(long id)
+    {
+        var voteOption = _meetingRepository.ReadVoteOptionWithVotes(id);
+        if (voteOption != null)
+        {
+            _meetingRepository.DeleteVoteOption(voteOption);
+        }
+    }
+
+    public void UpdateMeetingSummary(long meetingId, string summary)
+    {
+        var meeting = _meetingRepository.ReadMeeting(meetingId);
+        meeting.Summary = summary;
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    
+    public void UpdateMeeting(Meeting meeting)
+    {
+        _meetingRepository.UpdateMeeting(meeting);
+    }
+    
+    public async Task<String> SummarizeTextFilesWithAi(string textToSummarize)
+    {
+        using var client = new HttpClient();
+        client.DefaultRequestHeaders.Add("Authorization",$"Bearer {_apiKey}");
+
+        var body = new
+        {
+            model = "gpt-4o-mini",
+            messages = new[]
+            {
+                new { role = "system", content = "U bent een nuttige assistent." },
+                new { role = "user", content = $"Som de inhoud van de volgende rapporten samen in één overzichtelijke samenvatting: \n\n{textToSummarize}" }
+            }
+        };
+        var json = JsonSerializer.Serialize(body);
+        var contentPayload = new StringContent(json, Encoding.UTF8, "application/json");
+        var response = await (client.PostAsync("https://api.openai.com/v1/chat/completions", contentPayload));
+        var result = await response.Content.ReadAsStringAsync();
+        using var doc = JsonDocument.Parse(result);
+        var message = doc.RootElement
+            .GetProperty("choices")[0]
+            .GetProperty("message")
+            .GetProperty("content");
+        return message.ToString();
+    }
+
+    public Panel GetPanelFromMeeting(long meetingId)
+    {
+        var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
+        return _panelRepository.ReadPanel(meeting.Panel.Id);
+    }
+
+    public Meeting GetMeeting(long meetingId)
+    {
+        return _meetingRepository.ReadMeeting(meetingId);
+    }
+
+    public Timeline AddTimeline(long panelPageId, string title, List<Step> steps)
+    {
+        var panelPage = _meetingRepository.ReadPanelPage(panelPageId);
+        var timeline = new Timeline
+        {
+            Title = title,
+            PanelPage = panelPage,
+            Steps = new List<Step>()
+        };
+        
+        _meetingRepository.CreateTimeline(timeline);
+        return timeline;
+    }
+    
+    public Step AddStep(string title, string description, PeriodTimeline period, Timeline timeline)
+    {
+        var step = new Step
+        {
+            Title = title,
+            Description = description,
+            Period = period,
+            Timeline = timeline
+        };
+        
+        _meetingRepository.CreateSteps(step);
+        return step;
+    }
+    
+    public Timeline GetTimelineWithSteps(long id)
+    {
+        return _meetingRepository.ReadTimelineWithSteps(id);
+    }
+    
+    public Step AddRecommendationToStep(long stepId, long recommendationId)
+    {
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        var recommendation = _meetingRepository.ReadRecommendation(recommendationId);
+
+        if (recommendation != null)
+        {
+            step.Recommendations.Add(recommendation); 
+            _meetingRepository.UpdateStep(step);   
+        }
+
+        return step;
+    }
+
+
+    public Step GetStepWithRecommendations(long stepId)
+    {
+        return _meetingRepository.ReadStepWithRecommendations(stepId);
+    }
+    
+    public List<Recommendation> GetUnassignedRecommendations(long panelPageId)
+    {
+        var panelPage = _meetingRepository.ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+    
+        var assignedIds = (panelPage.Timeline?.Steps != null)
+            ? panelPage.Timeline.Steps
+                .SelectMany(s => s.Recommendations ?? new List<Recommendation>())
+                .Select(r => r.Id)
+                .ToHashSet()
+            : new HashSet<long>();
+    
+        return panelPage.Recommendations?
+            .Where(r => !assignedIds.Contains(r.Id))
+            .ToList() ?? new List<Recommendation>();
+    }
+    
+    public void UpdateTimeline(long timelineId, string title, List<Step> updatedSteps)
+    {
+        var timeline = _meetingRepository.ReadTimelineWithSteps(timelineId);
+        if (timeline == null)
+            return;
+
+        timeline.Title = title;
+
+        foreach (var updatedStep in updatedSteps)
+        {
+            var existingStep = _meetingRepository.ReadStepWithRecommendations(updatedStep.Id);
+            if (existingStep != null)
+            {
+                existingStep.Title = updatedStep.Title;
+                existingStep.Description = updatedStep.Description;
+                existingStep.Period = updatedStep.Period;
+
+                if (updatedStep.Recommendations != null)
+                {
+                    var recs = updatedStep.Recommendations
+                        .Select(r => _meetingRepository.ReadRecommendationWithVoteOptions(r.Id))
+                        .Where(r => r != null)
+                        .ToList();
+                    existingStep.Recommendations = recs;
+                }
+                else
+                {
+                    existingStep.Recommendations = new List<Recommendation>();
+                }
+            }
+        }
+
+        _meetingRepository.UpdateTimeline(timeline);
+    }
+    
+    public void UpdateStep(Step step)
+    {
+        _meetingRepository.UpdateStep(step);
+    }
+    
+    public File AddFileToStep(long stepId, File file) {
+        var step = _meetingRepository.ReadStepWithFile(stepId);
+
+        file.Step = step;
+        _meetingRepository.CreateFileToStep(stepId, file);
+        
+        return file;
+    }
+
+    public void DeleteStep(long stepId)
+    {
+        var step = _meetingRepository.ReadStepWithRecommendations(stepId);
+        _meetingRepository.DeleteStep(step);
+    }
+
+    public Recommendation GetRecommendation(long recommendationId)
+    {
+        return _meetingRepository.ReadRecommendation(recommendationId);
+    }
+    
+    public void UpdatePanelPage(PanelPage panelPage)
+    {
+        _meetingRepository.UpdatePanelPage(panelPage);
+    }
+    
+    public PanelPage GetPanelPageWithContents(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPageWithContents(panelPageId);
+    }
+} content.cs: using PanelApp.BL.Domain.Util;
+
+namespace PanelApp.BL.Domain.CitizenPanel;
+
+public class Content
+{
+    public long Id { get; set; }
+    public InformationType Type { get; set; } // TEXT, IMAGE, VIDEO
+    public string Value { get; set; } // tekst of pad naar media
+} panelpage.cs: using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
+
+namespace PanelApp.BL.Domain.CitizenPanel;
+
+public class PanelPage
+{
+    public long Id { get; set; }
+    public ICollection<Content> Contents { get; set; } = new List<Content>();
+    // public InformationType InformationType { get; set; }
+    public Status Status { get; set; }
+    public ICollection<Recommendation> Recommendations { get; set; }
+    // public ICollection<Report> Report { get; set; }
+    
+    // Relationship with Post
+    public ICollection<Post> Posts { get; set; }
+    public Panel Panel { get; set; }
+    public Timeline Timeline { get; set; }
+} editpanelpage.ts: document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("contentContainer") as HTMLDivElement;
+    const addBtn = document.getElementById("addContentBtn") as HTMLButtonElement;
+
+    // Startindex is aantal bestaande blokken
+    let index = container.querySelectorAll(".content-block").length;
+
+    function createContentBlock(i: number): HTMLDivElement {
+        const block = document.createElement("div");
+        block.classList.add("mb-3", "border", "p-3", "rounded", "content-block");
+
+        block.innerHTML = `
+            <label>Type</label>
+            <select name="Contents[${i}].Type" class="form-select mb-2 content-type-select">
+                <option value="TEXT">Tekst</option>
+                <option value="IMAGE">Afbeelding</option>
+                <option value="VIDEO">Video</option>
+            </select>
+            <div class="text-section">
+                <label>Tekst</label>
+                <textarea name="Contents[${i}].Data" class="form-control"></textarea>
+            </div>
+            <div class="image-section d-none">
+                <label>Afbeelding uploaden</label>
+                <input type="file" name="Contents[${i}].File" accept="image/*" class="form-control" />
+            </div>
+            <div class="video-section d-none">
+                <label>Video uploaden</label>
+                <input type="file" name="Contents[${i}].File" accept="video/mp4" class="form-control" />
+            </div>
+            <button type="button" class="btn btn-danger btn-sm mt-2 remove-content">Verwijder</button>
+        `;
+
+        setupChangeEvent(block);
+        return block;
+    }
+
+    function setupChangeEvent(block: HTMLDivElement): void {
+        const select = block.querySelector(".content-type-select") as HTMLSelectElement;
+        const textSection = block.querySelector(".text-section")!;
+        const imageSection = block.querySelector(".image-section")!;
+        const videoSection = block.querySelector(".video-section")!;
+
+        select.addEventListener("change", () => {
+            textSection.classList.add("d-none");
+            imageSection.classList.add("d-none");
+            videoSection.classList.add("d-none");
+
+            if (select.value === "TEXT") {
+                textSection.classList.remove("d-none");
+            } else if (select.value === "IMAGE") {
+                imageSection.classList.remove("d-none");
+            } else if (select.value === "VIDEO") {
+                videoSection.classList.remove("d-none");
+            }
+        });
+    }
+
+    // Verwijderfunctie
+    container.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).classList.contains("remove-content")) {
+            const block = (e.target as HTMLElement).closest(".content-block");
+            if (block) block.remove();
+        }
+    });
+
+    // Voeg nieuw blok toe
+    addBtn.addEventListener("click", () => {
+        container.appendChild(createContentBlock(index));
+        index++;
+    });
+}); panelpagecontroller.cs: using System.Text;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NuGet.ContentModel;
+using PanelApp.BL;
+using PanelApp.BL.Domain.CitizenPanel;
+using PanelApp.BL.Domain.Meeting;
+using PanelApp.BL.Domain.Util;
+using PanelApp.BL.MeetingManager;
+using PanelApp.BL.PanelManager;
+using PanelApp.BL.PostManager;
+using PanelApp.UI.Web.Models;
+using File = PanelApp.BL.Domain.Meeting.File;
+
+namespace PanelApp.UI.Web.Controllers;
+
+//onnodige code weghalen later
+// als ik bij aanbevelingen bij tijdlijn toevoegd, bv 3 recommendations en 2 steps,
+// ik voeg 1 recommendaton bij stap 1 en 1 recommendation bij stap 2 dan =>
+// edittimeline ik voeg 1 recommendation toe bij 1 van de stappen dan zal de andere recommendation vrijgegeven worden
+public class PanelPageController : Controller
+{
+    private readonly IMeetingManager _meetingManager;
+    private readonly IPanelManager _panelManager;
+    private readonly IPostManager _postManager;
+    private ILogger<PanelPageController> _logger;
+    private readonly GeoDataService _geoDataService;
+
+    public PanelPageController(IMeetingManager meetingManager, IPanelManager panelManager, IPostManager postManager,
+        ILogger<PanelPageController> logger, GeoDataService geoDataService)
+    {
+        _meetingManager = meetingManager;
+        _panelManager = panelManager;
+        _postManager = postManager;
+        _logger = logger;
+        _geoDataService = geoDataService;
+    }
+    
+    [HttpGet]
+    public IActionResult Index(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panel.PanelPage.Id);
+        return View(panelPage);
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult AddPanelPage(long panelId)
+    {
+        var panel = _panelManager.GetPanelWithPanelPage(panelId);
+        return View(new NewPanelPageViewModel
+            { PanelId = panelId, PanelName = panel.Name, PanelDescription = panel.Description });
+    }
+    
+    [HttpGet]
+    public IActionResult PanelPage(long id)
+    {
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(id);
+        return View(panelPage);
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult AddRecommendation(long panelPageId)
+    {
+        var panel = _panelManager.GetPanelWithPanelPage(panelPageId);
+        return View(new NewRecommendationViewModel
+        { 
+            PanelName = panel.Name, 
+            PanelDescription = panel.Description,
+            PanelPageId = panel.PanelPage.Id
+        });
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public IActionResult AddPanelPage(NewPanelPageViewModel panelPageViewModel)
+    {
+        if (!ModelState.IsValid)
+        {
+            var panel = _panelManager.GetPanelWithPanelPage(panelPageViewModel.PanelId);
+            if (panel != null)
+            {
+                panelPageViewModel.PanelName = panel.Name;
+                panelPageViewModel.PanelDescription = panel.Description;
+            }
+            return View(panelPageViewModel);
+        }
+        
+        var createdPanelPage =
+            _meetingManager.AddPanelPage(panelPageViewModel.PanelId, panelPageViewModel.Status);
+        if (createdPanelPage == null)
+        {
+            ModelState.AddModelError("", "Er is een fout opgetreden bij het aanmaken van de panelpagina.");
+        }
+        return RedirectToAction("Index", "PanelPage", new { panelId = panelPageViewModel.PanelId });
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public IActionResult AddRecommendation(NewRecommendationViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
+        
+            foreach (var rec in model.Recommendations)
+            {
+                var period = new Period
+                {
+                    StartDate = DateTime.SpecifyKind(rec.Period.StartDate, DateTimeKind.Utc),
+                    EndDate = DateTime.SpecifyKind(rec.Period.EndDate, DateTimeKind.Utc)
+                };
+
+                var recommendation = _meetingManager.AddRecommendation(rec.Title, rec.Description, Status.OPEN, rec.MajorityThresholdPercentage, 
+                    new List<VoteOption>(), panelPage, rec.SelectedVoteOptionType, period, rec.IsPublic);
+                
+                _meetingManager.AddVoteOption(recommendation.Id);
+            }
+
+            return RedirectToAction("Index", new { panelId = model.PanelPageId });
+        }
+        catch (ValidationException ex)
+        {
+            var errorMessages = ex.Message.Split('|');
+            foreach (var errorMessage in errorMessages)
+            {
+                ModelState.AddModelError("", errorMessage);
+            }
+            return View(model);
+        }
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpDelete]
+    public IActionResult DeleteRecommendation(long id)
+    {
+        try
+        {
+            _meetingManager.DeleteRecommendation(id);
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error deleting recommendation");
+            return StatusCode(500, "Er is een fout opgetreden bij het verwijderen van de aanbeveling.");
+        }
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult EditRecommendation(long id)
+    {
+        var recommendation = _meetingManager.GetRecommendationByPanelAndPanelPage(id);;
+        if (recommendation == null)
+        {
+            return NotFound();
+        }
+
+        var model = new RecommendationViewModel
+        {
+            Id = recommendation.Id, Title = recommendation.Title, Description = recommendation.Description, 
+            MajorityThresholdPercentage = recommendation.MajorityThresholdPercentage, 
+            IsPublic = recommendation.IsPublic, IsExecuted = recommendation.IsExecuted, Explanation = recommendation.Explanation,
+            Period = recommendation.Period, PanelPageId = recommendation.PanelPage.Id, PanelId = recommendation.PanelPage.Panel.Id
+        };
+
+        return View(model);
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public IActionResult EditRecommendation(RecommendationViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var recommendation = _meetingManager.GetRecommendation(model.Id);
+            if (recommendation == null)
+            {
+                return NotFound();
+            }
+
+            var panelPage = _meetingManager.GetPanelPage(model.PanelPageId);
+
+            _meetingManager.UpdateRecommendation(model.Id, model.Title, model.Description, model.Status, model.MajorityThresholdPercentage,
+                panelPage, model.Period, model.IsPublic, model.IsExecuted, model.Explanation
+            );
+
+            return RedirectToAction("Index", new { panelId = model.PanelId });
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError("", ex.Message);
+            return View(model);
+        }
+    }
+
+    [Authorize(Roles = "organization,admin")] 
+    [HttpGet] 
+    public IActionResult AddPost(long panelPageId)
+    {
+        ViewBag.Id = panelPageId;
+        return View(new NewPostViewModel { PanelPageId = panelPageId });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "organization")]
+    public IActionResult AddPost(NewPostViewModel postModel)
+    {
+        if (!ModelState.IsValid)
+            return View(postModel);
+        _postManager.AddPost(postModel.PanelPageId, postModel.Title, postModel.Content, postModel.IsPublic);
+
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPosts(postModel.PanelPageId);
+        if (panelPage == null || panelPage.Panel == null)
+        {
+            return NotFound("Panel of PanelPage niet gevonden.");
+        }
+        return RedirectToAction("Index", new { panelId = panelPage.Id });
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult EditPost(long postId)
+    {
+        var post = _postManager.GetPost(postId);
+        if (post == null)
+        {
+            return NotFound();
+        }
+
+        if (post.PanelPage == null || post.PanelPage.Panel == null)
+        {
+            _logger.LogError($"PanelPage or Panel not found for Post ID: {postId}");
+            return NotFound("Gerelateerde panelinformatie niet gevonden.");
+        }
+
+        
+        var editPostModel = new EditPostViewModel
+        {
+            Id = post.Id,
+            Title = post.Title,
+            Content = post.Content,
+            IsPublic = post.IsPublic,
+            PanelPageId = post.PanelPage.Id
+        };
+
+        return View(editPostModel);
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public IActionResult EditPost(EditPostViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var post = _postManager.GetPost(model.Id);
+        if (post == null)
+        {
+            return NotFound();
+        }
+
+        _postManager.UpdatePost(model.Id, model.Title, model.Content, model.IsPublic);
+
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Id });
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult DeletePost(long postId)
+    {
+        var post = _postManager.GetPost(postId);
+        if (post == null)
+        {
+            return NotFound();
+        }
+
+        _postManager.RemovePost(post);
+
+        return RedirectToAction("Index", new { panelId = post.PanelPage.Id });
+    }
+    
+    [Authorize(Roles = "organization,panelmember")]
+    [HttpPost]
+    public async Task<IActionResult> Upload(List<IFormFile> files, long meetingId)
+    {
+        var combinedContent = new StringBuilder();
+        var i = 0;
+        Meeting meeting = _meetingManager.GetMeeting(meetingId);
+        if (meeting.Files == null)
+        {
+            meeting.Files = new List<File>();
+        }
+        foreach (var file in files)
+        {
+            if (file.Length > 0)
+            {
+                Console.WriteLine(file.FileName);
+                i++;
+                using var reader = new StreamReader(file.OpenReadStream());
+                string content = await reader.ReadToEndAsync();
+                
+                //Turning files into strings for summarizing
+                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
+                combinedContent.AppendLine(content + "\n\n");
+                
+                //Saving files to a reports directory
+                string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/reports");
+                if (!Directory.Exists(uploadDir))
+                {
+                    Directory.CreateDirectory(uploadDir);
+                }
+                string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                string filePath = Path.Combine(uploadDir, fileName);
+                await using var fileStream = new FileStream(filePath, FileMode.Create);
+                await file.CopyToAsync(fileStream);
+                //Adding files to Meeting
+                File uploadedFile = new File
+                {
+                    Name = file.FileName,
+                    Path = "uploads/reports/" + fileName
+                };
+                meeting.Files.Add(uploadedFile);
+            }
+        }
+        //DISABLE THE SUMMARIZE WHEN TESTING.
+        //meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString()); 
+        _meetingManager.UpdateMeeting(meeting);
+        var panel = _meetingManager.GetPanelFromMeeting(meetingId);
+        return RedirectToAction("Index", new {panelId = panel.Id});
+    }
+
+    [Authorize (Roles = "organization, panelmember")]
+    [HttpGet]
+    public IActionResult Download(string filePath, string fileName)
+    {
+        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        var fullPath = Path.Combine(root, filePath);
+
+        if (!System.IO.File.Exists(fullPath))
+            return NotFound();
+
+        var fileBytes = System.IO.File.ReadAllBytes(fullPath);
+        var contentType = "application/octet-stream";
+        return File(fileBytes, contentType, fileName);
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult AddTimeline(long panelPageId)
+    {
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(panelPageId);
+
+        var recommendations = _meetingManager.GetUnassignedRecommendations(panelPageId);
+        ViewBag.Recommendations = recommendations;
+
+        var model = new TimelineViewModel
+        {
+            PanelPageId = panelPage.Id,
+            Steps = new List<StepViewModel>()
+        };
+        return View(model);
+    }
+    
+    [HttpPost]
+    [Authorize(Roles = "organization")]
+    public async Task<IActionResult> AddTimeline(TimelineViewModel model)
+    {
+        var panelPage = _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
+        var timeline = _meetingManager.AddTimeline(model.PanelPageId, model.Title, new List<Step>());
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+        
+        if (model.Steps == null || !model.Steps.Any())
+        {
+            ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
+            _meetingManager.GetPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(model.PanelPageId);
+            ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
+            return View(model);
+        }
+    
+        foreach (var stepVm in model.Steps)
+        {
+            var period = new PeriodTimeline
+            {
+                StartDate = stepVm.Period?.StartDate,
+                EndDate = stepVm.Period?.EndDate
+            };
+
+            var step = _meetingManager.AddStep(stepVm.Title, stepVm.Description, period, timeline);
+
+            if (stepVm.Recommendations != null)
+            {
+                foreach (var recommendationId in stepVm.Recommendations)
+                {
+                    _meetingManager.AddRecommendationToStep(step.Id, recommendationId);
+                }
+            }
+        
+            if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+            {
+                foreach (var file in stepVm.UploadedFiles)
+                {
+                    if (file.Length > 0)
+                    {
+                        string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/stepfiles");
+                        if (!Directory.Exists(uploadDir))
+                            Directory.CreateDirectory(uploadDir);
+
+                        string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                        string filePath = Path.Combine(uploadDir, fileName);
+
+                        using var fileStream = new FileStream(filePath, FileMode.Create);
+                        await file.CopyToAsync(fileStream);
+
+                        var uploadedFile = new File
+                        {
+                            Name = file.FileName,
+                            Path = "uploads/stepfiles/" + fileName
+                        };
+
+                        _meetingManager.AddFileToStep(step.Id, uploadedFile);
+                    }
+                }
+            }
+        }
+
+        return RedirectToAction("Index", new { panelId = panelPage.Panel.Id });
+    }
+    
+    [HttpGet]
+    public IActionResult StepRecommendation(long stepId)
+    {
+        var step = _meetingManager.GetStepWithRecommendations(stepId); 
+        if (step == null)
+            return NotFound();
+
+        return View(step); 
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult AddStepToTimeline(long timelineId)
+    {
+        var timeline = _meetingManager.GetTimelineWithSteps(timelineId);
+        if (timeline == null) return NotFound();
+
+        ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(timeline.PanelPageId);
+        var model = new StepViewModel
+        {
+            TimelineId = timelineId ,
+        };
+        return View(model);
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public IActionResult AddStepToTimeline(long timelineId, StepViewModel model)
+    {
+        var timeline = _meetingManager.GetTimelineWithSteps(timelineId);
+        if (timeline == null) return NotFound();
+        
+        if (!ModelState.IsValid)
+        {
+            ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(timeline.PanelPageId);
+            return View(model);
+        }
+
+        var period = model.Period;
+        var step = _meetingManager.AddStep(model.Title, model.Description, period, timeline);
+
+        if (model.Recommendations != null)
+        {
+            foreach (var recId in model.Recommendations)
+            {
+                _meetingManager.AddRecommendationToStep(step.Id, recId);
+            }
+        }
+
+        return RedirectToAction("Index", new { panelId = timeline.PanelPage.Panel.Id });
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult EditTimeline(long timelineId)
+    {
+        var timeline = _meetingManager.GetTimelineWithSteps(timelineId);
+        if (timeline == null)
+            return NotFound();
+
+        var model = new TimelineViewModel
+        {
+            Id = timeline.Id,
+            PanelPageId = timeline.PanelPageId,
+            Title = timeline.Title,
+            Steps = timeline.Steps?.Select(s => new StepViewModel
+            {
+                Id = s.Id,
+                Title = s.Title,
+                Description = s.Description,
+                Period = s.Period,
+                Recommendations = s.Recommendations?.Select(r => r.Id).ToList() ?? new List<long>()
+            }).ToList() ?? new List<StepViewModel>()
+        };
+
+        ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(timeline.PanelPageId);
+
+        return View(model);
+    }
+
+    [Authorize(Roles = "organization")]
+    [HttpPost]
+    public async Task<IActionResult> EditTimeline(TimelineViewModel model, string deletedStepIds)
+    {
+        
+        if (model.Steps == null || !model.Steps.Any())
+        {
+            ModelState.AddModelError("", "Een tijdlijn moet minstens één stap hebben.");
+            ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
+            return View(model);
+        }
+        
+        if (!ModelState.IsValid)
+        {
+            ViewBag.Recommendations = _meetingManager.GetUnassignedRecommendations(model.PanelPageId);
+            return View(model);
+        }
+        
+        if (!string.IsNullOrEmpty(deletedStepIds))
+        {
+            var ids = deletedStepIds.Split(',').Select(long.Parse).ToList();
+            foreach (var id in ids)
+            {
+                _meetingManager.DeleteStep(id);
+            }
+        }
+
+        var updatedSteps = model.Steps.Select(s => new Step
+        {
+            Id = s.Id,
+            Title = s.Title,
+            Description = s.Description,
+            Period = s.Period,
+            Recommendations = s.Recommendations?.Select(rid => new Recommendation { Id = rid }).ToList()
+        }).ToList();
+
+        _meetingManager.UpdateTimeline(model.Id, model.Title, updatedSteps);
+
+        for (int i = 0; i < model.Steps.Count; i++)
+        {
+            var stepVm = model.Steps[i];
+            if (stepVm.UploadedFiles != null && stepVm.UploadedFiles.Count > 0)
+            {
+                foreach (var file in stepVm.UploadedFiles)
+                {
+                    if (file.Length > 0)
+                    {
+                        string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/stepfiles");
+                        if (!Directory.Exists(uploadDir))
+                            Directory.CreateDirectory(uploadDir);
+
+                        string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                        string filePath = Path.Combine(uploadDir, fileName);
+
+                        using var fileStream = new FileStream(filePath, FileMode.Create);
+                        await file.CopyToAsync(fileStream);
+
+                        var uploadedFile = new File
+                        {
+                            Name = file.FileName,
+                            Path = "uploads/stepfiles/" + fileName
+                        };
+                        _meetingManager.AddFileToStep(stepVm.Id, uploadedFile);
+                    }
+                }
+            }
+        }
+
+        return RedirectToAction("Index", new { panelId = model.PanelPageId });
+    }
+    
+    [HttpGet]
+    public IActionResult StepFiles(long stepId)
+    {
+        var step = _meetingManager.GetStepWithRecommendations(stepId);
+        if (step == null || step.Files == null)
+            return NotFound();
+        return View(step.Files);
+    }
+    
+    [Authorize(Roles = "organization")]
+    [HttpGet]
+    public IActionResult EditPanelPage(long panelPageId)
+    {
+        var panelPage = _meetingManager.GetPanelPageWithContents(panelPageId);
+        if (panelPage == null) return NotFound();
+
+        var model = new EditPanelPageViewModel
+        {
+            PanelPageId = panelPage.Id,
+            Contents = panelPage.Contents.Select(c => new ContentViewModel
+            {
+                Index = c.Id,
+                Type = c.Type,
+                Data = c.Value,
+            }).ToList()
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "organization")]
+    public async Task<IActionResult> EditPanelPage(EditPanelPageViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+
+        var panelPage = _meetingManager.GetPanelPageWithContents(model.PanelPageId);
+        if (panelPage == null) return NotFound();
+
+        foreach (var contentItem in model.Contents)
+        {
+            if (contentItem.Type == InformationType.TEXT && !string.IsNullOrEmpty(contentItem.Data))
+            {
+                panelPage.Contents.Add(new Content
+                {
+                    Type = contentItem.Type,
+                    Value = contentItem.Data
+                });
+            }
+            else if ((contentItem.Type == InformationType.IMAGE || contentItem.Type == InformationType.VIDEO) &&
+                     contentItem.File != null && contentItem.File.Length > 0)
+            {
+                var folder = contentItem.Type == InformationType.IMAGE
+                    ? "uploads/panelpage/images"
+                    : "uploads/panelpage/videos";
+
+                var path = await SaveFile(contentItem.File, folder);
+
+                panelPage.Contents.Add(new Content
+                {
+                    Type = contentItem.Type,
+                    Value = path
+                });
+            }
+        }
+
+        _meetingManager.UpdatePanelPage(panelPage);
+        return RedirectToAction("Index", new { panelId = panelPage.Id });
+    }
+
+    private async Task<string> SaveFile(IFormFile file, string folder)
+    {
+        var uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", folder);
+        if (!Directory.Exists(uploadDir)) Directory.CreateDirectory(uploadDir);
+
+        var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+        var filePath = Path.Combine(uploadDir, fileName);
+
+        using var stream = new FileStream(filePath, FileMode.Create);
+        await file.CopyToAsync(stream);
+
+        return $"/{folder}/{fileName}";
+    }
+} contentviewmodel.cs: using Microsoft.AspNetCore.Http;
+using PanelApp.BL.Domain.Util;
+
+namespace PanelApp.UI.Web.Models;
+
+public class ContentViewModel
+{
+    public long Index { get; set; }
+    public InformationType Type { get; set; }
+    public string Data { get; set; } // Voor tekst
+    public IFormFile File { get; set; } // Voor bestand (image/video)
+} editpanelpageviewmodel.cs: using System.Collections.Generic;
+
+namespace PanelApp.UI.Web.Models;
+
+public class EditPanelPageViewModel
+{
+    public long PanelPageId { get; set; }
+    public List<ContentViewModel> Contents { get; set; } = new();
+} editpanelpage.cshtml: @using PanelApp.BL.Domain.Util
+@model PanelApp.UI.Web.Models.EditPanelPageViewModel
+@{
+    ViewBag.Title = "Hulpmiddelen Bewerken";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2>Hulpmiddelen Bewerken</h2>
+    <form asp-action="EditPanelPage" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="PanelPageId" />
+
+        <div id="contentContainer">
+            @for (int i = 0; i < Model.Contents.Count; i++)
+            {
+                <div class="mb-3 border p-3 rounded content-block">
+                    <input type="hidden" asp-for="Contents[i].Index" value="@i" />
+
+                    <label>Type</label>
+                    <select asp-for="Contents[i].Type" class="form-select mb-2 content-type-select">
+                        <option value="TEXT">Tekst</option>
+                        <option value="IMAGE">Afbeelding</option>
+                        <option value="VIDEO">Video</option>
+                    </select>
+
+                    <div class="text-section @(Model.Contents[i].Type == InformationType.TEXT ? "" : "d-none")">
+                        <label>Tekst</label>
+                        <textarea asp-for="Contents[i].Data" class="form-control"></textarea>
+                    </div>
+
+                    <div class="image-section @(Model.Contents[i].Type == InformationType.IMAGE ? "" : "d-none")">
+                        <label>Afbeelding uploaden</label>
+                        <input type="file" asp-for="Contents[i].File" class="form-control" accept="image/*" />
+                        @if (!string.IsNullOrEmpty(Model.Contents[i].Data))
+                        {
+                            <img src="@Model.Contents[i].Data" alt="Preview" style="max-height: 100px;" class="mt-2 img-thumbnail" />
+                        }
+                    </div>
+
+                    <div class="video-section @(Model.Contents[i].Type == InformationType.VIDEO ? "" : "d-none")">
+                        <label>Video uploaden</label>
+                        <input type="file" asp-for="Contents[i].File" class="form-control" accept="video/mp4" />
+                        @if (!string.IsNullOrEmpty(Model.Contents[i].Data))
+                        {
+                            <video controls style="max-height: 100px;" class="mt-2 img-thumbnail">
+                                <source src="@Model.Contents[i].Data" type="video/mp4" />
+                                Video niet ondersteund
+                            </video>
+                        }
+                    </div>
+
+                    <button type="button" class="btn btn-danger btn-sm mt-2 remove-content">Verwijder</button>
+                </div>
+            }
+        </div>
+
+        <button type="button" id="addContentBtn" class="btn btn-secondary">Add Content</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/editPanelpage.entry.js" type="module"></script>
+} index.cshtml: @using PanelApp.BL.Domain.Util
+@model PanelApp.BL.Domain.CitizenPanel.PanelPage
+
+@{
+    ViewBag.Title = "Panel Pagina - " + Model.Panel.Name;
+    Layout = "_Layout";
+}
+
+@* tijdlijn requirements plaatsen (bv tijd niet in het verleden)? panelmanager en repo opkuisen later *@
+@* tijdlijn en aanbevelingen kunnen door panelmembers ook gemaakt worden??? neen, denk ik toch *@
+@* de aanbevelingen onderscheiden tussen => als niet uitgevoerd is dan aanbeveling uitzetten en dan status op niet uitgevoerd zetten, alsook zetten wanneer een aanbeveling begint *@
+@* als ik aanbevelingen edit dan reset het alles => een update knop maken *@
+
+<div class="container py-5">
+    <input asp-for="Id" name="Id" value="@Model.Id" type="hidden"/>
+
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary mb-3">@Model.Panel.Name</h1>
+        <div class="d-flex justify-content-center">
+            <div class="border-bottom border-primary border-2" style="width: 100px;"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content Column (Information) -->
+        <div class="col-lg-7 col-md-6 mb-4 mb-md-0">
+            <!-- Information Card -->
+            <div class="card shadow-lg rounded-4 border-0 mb-5 h-100">
+                <div class="card-header bg-primary bg-opacity-10 py-3 border-0 d-flex justify-content-between align-items-center">
+                    <h3 class="card-title text-center text-dark mb-0 flex-grow-1">
+                        <i class="bi bi-tools me-2"></i>Hulpmiddelen voor jouw bijdrage
+                    </h3>
+                    @if (User.IsInRole("organization"))
+                    {
+                        <a asp-controller="PanelPage" asp-action="EditPanelPage" asp-route-panelPageId="@Model.Id"
+                           class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-pencil-square me-1"></i>Bewerken
+                        </a>
+                    }
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @if (Model.Contents != null && Model.Contents.Any())
+                    {
+                        @foreach (var content in Model.Contents.OrderBy(c => c.Id))
+                        {
+                            switch (content.Type)
+                            {
+                                case InformationType.TEXT:
+                                    <div class="mb-3">@Html.Raw(content.Value)</div>
+                                    break;
+                                case InformationType.IMAGE:
+                                    <img src="@content.Value" alt="Afbeelding" class="img-fluid rounded mb-3" />
+                                    break;
+                                case InformationType.VIDEO:
+                                    <video controls class="w-100 rounded mb-3">
+                                        <source src="@content.Value" type="video/mp4" />
+                                        Jouw browser ondersteunt geen video.
+                                    </video>
+                                    break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">Geen inhoud beschikbaar.</p>
+                    }
+                    
+
+                    <div class="bg-primary bg-opacity-10 p-4 rounded-3 mt-4">
+                        <h5 class="text-dark d-flex align-items-center mb-3">
+                            <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                            Waarom deze informatie belangrijk is:
+                        </h5>
+                        <p class="text-dark mb-0">
+                            Deze voorbereidingen helpen jou als panellid om een goed geïnformeerde en constructieve bijdrage te leveren aan de aanbevelingen die worden opgesteld in dit project.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 col-md-6">
+            <div class="card shadow-sm rounded-4 border-0 mb-4">
+                <div class="card-header bg-light py-3 border-0">
+                    <h3 class="h5 text-primary mb-0"><i class="bi bi-lightbulb me-2"></i>Aanbevelingen</h3>
+                </div>
+                <div class="card-body p-3 p-md-4">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization"))
+                    {
+                        <div class="d-grid mb-3">
+                            <a asp-controller="PanelPage" asp-action="AddRecommendation" asp-route-panelId="@Model.Panel.Id"
+                               class="btn btn-success rounded-pill">
+                                <i class="bi bi-plus-circle me-2"></i>Aanbeveling Toevoegen
+                            </a>
+                        </div>
+                    }
+                    <partial name="_VoteRecommendationPartial" model="Model.Recommendations"/>
+                </div>
+            </div>
+
+            <!-- Meeting Section -->
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-header bg-light py-3 border-0">
+                    <h3 class="h5 text-primary mb-0"><i class="bi bi-calendar-event me-2"></i>Meetings</h3>
+                </div>
+                <div class="card-body p-3 p-md-4">
+                    @if (Model.Panel.Meetings != null && Model.Panel.Meetings.Any())
+                    {
+                        foreach (var meeting in Model.Panel.Meetings)
+                        {
+                            <div class="mb-3 p-3 border rounded-3 bg-light-subtle">
+                                <h4 class="h6 text-dark mb-2">Meeting Details</h4>
+                                <form asp-action="Upload" method="post" enctype="multipart/form-data" class="mb-2">
+                                    <div class="mb-2">
+                                        <label for="fileUpload-@meeting.Id" class="form-label small">Upload uw rapporten:</label>
+                                        <input type="file" id="fileUpload-@meeting.Id" name="files" multiple accept=".txt,.doc,.pdf,.docx" class="form-control form-control-sm">
+                                    </div>
+                                    <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" type="submit">
+                                        <i class="bi bi-upload me-1"></i>Uploaden
+                                    </button>
+                                    <input type="hidden" name="meetingId" value="@meeting.Id"/>
+                                </form>
+                                @if (meeting.Files != null && meeting.Files.Any())
+                                {
+                                    <h5 class="h6 text-muted mt-2 mb-1 small">Beschikbare rapporten:</h5>
+                                    <div class="list-group list-group-flush list-group-sm">
+                                        @foreach (var file in meeting.Files)
+                                        {
+                                            <a asp-action="Download" asp-route-filePath="@file.Path" asp-route-fileName="@file.Name" class="list-group-item list-group-item-action d-flex align-items-center py-1 px-2 small">
+                                                <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                                                @file.Name
+                                            </a>
+                                        }
+                                    </div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(meeting.Summary))
+                                {
+                                    <h5 class="h6 text-muted mt-2 mb-1 small">Samenvatting:</h5>
+                                    <p class="text-dark small mb-0">@meeting.Summary</p>
+                                }
+                            </div>
+                            @if (Model.Panel.Meetings.Last() != meeting)
+                            {
+                                <hr class="my-3">
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-calendar-x fs-3 text-muted mb-2"></i>
+                            <p class="text-muted small">Er zijn momenteel geen meetings gepland.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm rounded-4 border-0 mb-4 mb-md-5 mt-4">
+        <div class="card-header bg-light py-3 border-0 d-flex align-items-center">
+            <h3 class="h5 text-primary mb-0"><i class="bi bi-clock-history me-2"></i>Tijdlijn</h3>
+            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("organization") && Model.Timeline == null)
+            {
+                <a asp-controller="PanelPage" asp-action="AddTimeline" asp-route-panelPageId="@Model.Id" class="btn btn-primary btn-sm ms-auto">
+                    <i class="bi bi-plus-circle me-1"></i> Tijdlijn aanmaken
+                </a>
+            }
+        </div>
+        <div class="card-body">
+            @if (Model.Timeline != null)
+            {
+                <h4 class="mb-4 text-dark">@Model.Timeline.Title</h4>
+                <div class="timeline position-relative ps-5 ms-3 border-start border-3 border-primary">
+                    @if (User.IsInRole("organization"))
+                    {
+                        <div class="d-flex justify-content-end mb-3">
+                            <a asp-action="EditTimeline" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-pencil-square me-1"></i>Tijdlijn bewerken
+                            </a>
+                        </div>
+                    }
+                    @foreach (var step in Model.Timeline.Steps)
+                    {
+                        <div class="d-flex mb-4 align-items-start position-relative">
+                            <div class="timeline-time text-end pe-4 flex-shrink-0">
+                                <div class="fw-bold">@step.Period.StartDate?.ToString("dd MMM yyyy")</div>
+                                <div class="small text-muted">@step.Period.StartDate?.ToString("HH:mm") - @step.Period.EndDate?.ToString("HH:mm")</div>
+                            </div>
+                            <div class="timeline-marker bg-primary position-relative"></div>
+                            <div class="timeline-content card shadow-sm ms-2 p-0 flex-grow-1">
+                                <div class="card-header bg-primary bg-opacity-75 text-white rounded-top d-flex align-items-center">
+                                    <span class="me-auto">@step.Title</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-2">@step.Description</p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <a asp-action="StepRecommendation" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Bekijk aanbevelingen
+                                        </a>
+                                        <a asp-action="StepFiles" asp-route-stepId="@step.Id" class="btn btn-outline-info btn-sm">
+                                            Bekijk bestanden
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="text-center mt-4">
+                        <a asp-action="AddStepToTimeline" asp-controller="PanelPage" asp-route-timelineId="@Model.Timeline.Id" class="btn btn-success rounded-pill px-4">
+                            <i class="bi bi-plus-circle me-2"></i>Stap toevoegen
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>Er is nog geen tijdlijn beschikbaar.
+                </div>
+            }
+        </div>
+    </div>
+
+
+    <!-- Discussion Forum Section (Full Width Below) -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-lg rounded-4 border-0">
+                <div class="card-header bg-light py-3 border-0">
+                    <h2 class="h4 text-primary mb-0"><i class="bi bi-chat-dots me-2"></i>Discussieforum</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    @if (User.IsInRole("organization"))
+                    {
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start mb-4">
+                            <a href="@Url.Action("AddPost", "PanelPage", new { panelPageId = Model.Id })" class="btn btn-info text-white rounded-pill px-4">
+                                <i class="bi bi-plus-circle me-2"></i>Nieuwe Post Toevoegen
+                            </a>
+                        </div>
+                    }
+
+                    @if (Model.Posts != null && Model.Posts.Any())
+                    {
+                        var postsToDisplay = User.IsInRole("organization") ? Model.Posts.OrderByDescending(p => p.CreatedAt).ToList() : Model.Posts.Where(p => p.IsPublic).OrderByDescending(p => p.CreatedAt).ToList();
+                        for (int i = 0; i < postsToDisplay.Count; i++)
+                        {
+                            var post = postsToDisplay[i];
+                            if (i % 3 == 0) // Start a new row for every 3rd post (0, 3, 6, ...)
+                            {
+                                @:<div class="row">
+                                }
+
+                                <div class="col-lg-4 col-md-6 mb-4"> @* Each post takes 1/3 of large screens, 1/2 of medium screens *@
+                                    <div class="card h-100 shadow-sm border-0 rounded-3"> @* Added h-100 for equal height cards in a row *@
+                                        <div class="card-body p-3 d-flex flex-column"> @* Added d-flex flex-column for footer alignment *@
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="bg-secondary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+                                                    <i class="bi bi-person-fill text-secondary"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold small">Panel Beheerder</h6>
+                                                    <small class="text-muted" style="font-size: 0.75rem;">@post.CreatedAt.ToString("dd MMM yyyy, HH:mm")</small>
+                                                </div>
+                                            </div>
+                                            <h5 class="card-title fw-bold mt-2 h6">@post.Title</h5>
+                                            <p class="card-text small mb-2 flex-grow-1">@post.Content</p> @* Added flex-grow-1 to push footer down *@
+                                            <div class="d-flex align-items-center justify-content-between border-top pt-2 mt-auto"> @* Added mt-auto to stick to bottom *@
+                                                <div class="btn-group btn-group-sm">
+                                                    <button class="btn btn-sm btn-outline-secondary me-1 rounded-pill" style="font-size: 0.75rem;">
+                                                        <i class="bi bi-hand-thumbs-up"></i> Like
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-secondary rounded-pill" style="font-size: 0.75rem;">
+                                                        <i class="bi bi-chat-left-text"></i> Reactie
+                                                    </button>
+                                                </div>
+                                                @if (User.IsInRole("organization"))
+                                                {
+                                                    <div class="btn-group btn-group-sm">
+                                                        <a href="@Url.Action("EditPost", "PanelPage", new { postId = post.Id })"
+                                                           class="btn btn-sm btn-outline-warning me-1 rounded-pill" style="font-size: 0.75rem;">
+                                                            <i class="bi bi-pencil-square"></i>
+                                                        </a>
+                                                        <a href="@Url.Action("DeletePost", "PanelPage", new { postId = post.Id, panelPageId = Model.Id })"
+                                                           class="btn btn-sm btn-outline-danger rounded-pill" style="font-size: 0.75rem;"
+                                                           onclick="return confirm('Weet je zeker dat je deze post wilt verwijderen?')">
+                                                            <i class="bi bi-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                if ((i + 1) % 3 == 0 || (i + 1) == postsToDisplay.Count) // Close row after 3 posts or if it's the last post
+                                {
+                                    @:</div> <!-- /.row -->
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 bg-light rounded-3">
+                            <i class="bi bi-chat-square-text fs-3 text-muted mb-2"></i>
+                            <p class="text-muted small">Nog geen discussies gestart.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons (Moved to the bottom of the page) -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a asp-action="OngoingPanels" asp-controller="Panel" class="btn btn-outline-secondary btn-lg rounded-pill px-4 me-md-2 shadow-sm">
+                    <i class="bi bi-arrow-left me-2"></i>Terug
+                </a>
+                <a href="#" id="scrollTopBtn" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                    Naar boven <i class="bi bi-arrow-up ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/dist/startCountdown.entry.js" type="module"></script>
+    <script src="~/dist/countdown.entry.js" type="module"></script>
+    <script src="~/dist/recommendation.entry.js" type="module"></script>
+    <script src="~/dist/votes.entry.js" type="module"></script>
+}
