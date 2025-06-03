@@ -382,12 +382,22 @@ public class DataSeeder
         context.SaveChanges(); 
 
         //Creating & saving a meeting
-        Meeting meeting1 = new Meeting
-        {
-            Panel = panels[0]
-        };
-        context.Meetings.Add(meeting1);
-        context.SaveChanges();
+        // Meeting meeting1 = new Meeting
+        // {
+        //     Panel = panels[0]
+        // };
+        // context.Meetings.Add(meeting1);
+        // context.SaveChanges();
+
+        // Panel panel = new Panel
+        // {
+        //     Name = "Test Panel",
+        //     Description = "Dit is een test panel.",
+        //     Size = 10,
+        //     Logo = "/images/citizenPanel3.jpeg",
+        //     PanelManager = saidOrganization,
+        //     PanelCriteria = new PanelCriteria()
+        // };
         
         /*
          * Promotional video

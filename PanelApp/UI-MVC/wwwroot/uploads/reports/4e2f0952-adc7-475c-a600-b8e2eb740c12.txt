@@ -1,0 +1,416 @@
+customerdata.kt: package com.example.bestelmanager.data
+
+import com.example.bestelmanager.R
+import com.example.bestelmanager.model.Customer
+
+class CustomerData {
+
+    private val customers = listOf(
+        Customer(1, "John Doe", "john@example.com", "+1234567890", "1985-05-15", "Alipay", true, R.drawable.persoon1, 1500.50),
+        Customer(2, "Alice Smith", "alice@example.com", "+1987654321", "1990-10-20", "IDEAL", false, R.drawable.persoon2, 800.75),
+        Customer(3, "Bob Johnson", "bob@example.com", "+1122334455", "1978-03-08", "IDEAL", true, R.drawable.persoon3, 2300.20),
+        Customer(4, "Emma Davis", "emma@example.com", "+4455667788", "1995-08-25", "Alipay", false, R.drawable.persoon4, 400.25),
+        Customer(5, "Sarah Johnson", "sarah@example.com", "+1122334455", "1980-07-20", "Paypal", false, R.drawable.persoon5, 1200.75),
+        Customer(6, "Michael Brown", "michael@example.com", "+9988776655", "1972-12-05", "Alipay", true, R.drawable.persoon6, 2200.50),
+        Customer(7, "Jessica Smith", "jessica@example.com", "+1122334455", "1988-04-15", "IDEAL", true, R.drawable.persoon7, 900.25),
+        Customer(8, "David Smith", "david@example.com", "+1122334455", "1983-11-30", "Paypal", false, R.drawable.persoon8, 600.00),
+        Customer(9, "Laura Wilson", "laura@example.com", "+9988776655", "1992-02-25", "Alipay", true, R.drawable.persoon9, 1500.75),
+        Customer(10, "Kevin Martinez", "kevin@example.com", "+1122334455", "1987-09-10", "Paypal", false, R.drawable.persoon10, 800.50),
+        Customer(11, "Rachel Brown", "rachel@example.com", "+9988776655", "1975-06-15", "IDEAL", true, R.drawable.persoon11, 1800.25),
+        Customer(12, "Daniel Garcia", "daniel@example.com", "+1122334455", "1981-01-20", "Alipay", false, R.drawable.persoon12, 400.00),
+        Customer(13, "Megan Taylor", "megan@example.com", "+9988776655", "1989-08-05", "Alipay", true, R.drawable.persoon13, 1300.75),
+        Customer(14, "Andrew Bowser", "andrew@example.com", "+1122334455", "1994-03-10", "PayPal", false, R.drawable.persoon14, 700.50),
+        Customer(15, "Olivia Martinez", "olivia@example.com", "+9988776655", "1984-10-15", "IDEAL", true, R.drawable.persoon15, 1600.25)
+    )
+
+    fun getCustomers(): Array<Customer> {
+        return customers.toTypedArray()
+    }
+
+    fun updateCustomerName(customerId: Int, newName: String) {
+        val customer = customers.find { it.id == customerId }
+        customer?.name = newName
+    }
+}
+orderdata.kt: package com.example.bestelmanager.data
+
+import com.example.bestelmanager.model.Order
+
+class OrderData {
+
+    private val orders = listOf(
+        Order(1, 1, listOf("Laptop", "Smartphone", "Headphones"), "2024-04-10", 1200.00, 3, true),
+        Order(2, 2, listOf("Tablet", "Charger"), "2024-04-12", 300.50, 2, false),
+        Order(3, 3, listOf("Camera", "SD Card"), "2024-04-09", 600.25, 2, true),
+        Order(4, 4, listOf("Smartwatch"), "2024-04-11", 500.00, 1, true),
+        Order(5, 4, listOf("Bluetooth Speaker", "Wireless Earbuds"), "2024-04-13", 100.50, 2, false),
+        Order(6, 4, listOf("Coffee Maker", "Mug"), "2024-04-14", 300.00, 2, true),
+        Order(7, 7, listOf("Keyboard", "Mouse"), "2024-04-15", 80.00, 2, true),
+        Order(8, 7, listOf("Monitor", "Webcam"), "2024-04-16", 350.00, 2, false),
+        Order(9, 9, listOf("Printer", "Printer Paper"), "2024-04-17", 200.00, 2, true),
+        Order(10, 9, listOf("External Hard Drive"), "2024-04-18", 80.00, 1, true)
+    )
+
+    fun getAllOrders(): List<Order> {
+        return orders
+    }
+
+    fun getNumberOfOrdersForCustomer(customerId: Int): Int {
+        return orders.count { it.customerId == customerId }
+    }
+}
+ customer.kt: package com.example.bestelmanager.model
+
+data class Customer(
+    val id: Int,
+    var name: String,
+    val email: String,
+    val phone: String,
+    val birthdate: String,
+    val paymentMethod: String,
+    val loyaltyMember: Boolean,
+    val image: Int,
+    val totalSpent: Double
+) order.kt: package com.example.bestelmanager.model
+
+data class Order(
+    val id: Int,
+    val customerId: Int,
+    val products: List<String>,
+    val orderDate: String,
+    val totalPrice: Double,
+    val totalProducts: Int,
+    val delivered: Boolean
+)
+ color.kt: package com.example.bestelmanager.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val Purple80 = Color(0xFFD0BCFF)
+val PurpleGrey80 = Color(0xFFCCC2DC)
+val Pink80 = Color(0xFFEFB8C8)
+
+val Purple40 = Color(0xFF6650a4)
+val PurpleGrey40 = Color(0xFF625b71)
+val Pink40 = Color(0xFF7D5260) theme.kt: package com.example.bestelmanager.ui.theme
+
+import android.app.Activity
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+
+private val DarkColorScheme = darkColorScheme(
+    primary = Purple80,
+    secondary = PurpleGrey80,
+    tertiary = Pink80
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = Purple40,
+    secondary = PurpleGrey40,
+    tertiary = Pink40
+    /* Other default colors to override
+    background = Color(0xFFFFFBFE),
+    surface = Color(0xFFFFFBFE),
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onTertiary = Color.White,
+    onBackground = Color(0xFF1C1B1F),
+    onSurface = Color(0xFF1C1B1F),
+    */
+)
+
+@Composable
+fun BestelManagerTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
+        darkTheme -> DarkColorScheme
+        else -> LightColorScheme
+    }
+
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
+} type.kt: package com.example.bestelmanager.ui.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+// Set of Material typography styles to start with
+val Typography = Typography(
+    bodyLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
+        letterSpacing = 0.5.sp
+    )
+    /* Other default text styles to override
+    titleLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+        letterSpacing = 0.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.5.sp
+    )
+    */
+) mainactivity.kt: package com.example.bestelmanager
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.bestelmanager.model.Customer
+import com.example.bestelmanager.data.CustomerData
+import com.example.bestelmanager.data.OrderData
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            OrderOverview()
+        }
+    }
+}
+
+@Composable
+fun OrderOverview() {
+    val customerData = remember { CustomerData() }
+    val orderData = remember { OrderData() }
+    val customers = remember { customerData.getCustomers() }
+    var currentId by remember { mutableIntStateOf(0) }
+    var editingName by remember { mutableStateOf(false) }
+
+    LaunchedEffect(currentId) {
+        editingName = false
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            ImageAndCustomerInfo(
+                customer = customers[currentId],
+                editingName = editingName,
+                onToggleEditingName = { editingName = it },
+                onUpdateName = { newName ->
+                    customerData.updateCustomerName(customers[currentId].id, newName)
+                }
+            )
+
+            val numberOfOrders = remember(currentId) {
+                orderData.getNumberOfOrdersForCustomer(customers[currentId].id)
+            }
+
+            Text(
+                text = "Number of Orders: $numberOfOrders",
+                fontSize = 24.sp
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Button(
+                    onClick = {
+                        if (currentId > 0) {
+                            currentId--
+                        }
+                    },
+                    enabled = currentId > 0
+                ) {
+                    Text("Previous")
+                }
+
+                Button(
+                    onClick = {
+                        if (currentId < customers.size - 1) {
+                            currentId++
+                        }
+                    },
+                    enabled = currentId < customers.size - 1
+                ) {
+                    Text("Next")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ImageAndCustomerInfo(
+    customer: Customer,
+    editingName: Boolean,
+    onToggleEditingName: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    onUpdateName: (String) -> Unit
+) {
+    var newName by remember { mutableStateOf(customer.name) }
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                painter = painterResource(id = customer.image),
+                contentDescription = "Customer Image",
+                modifier = Modifier
+                    .size(300.dp)
+                    .padding(16.dp)
+            )
+            if (editingName) {
+                TextField(
+                    value = newName,
+                    onValueChange = { newName = it },
+                    label = { Text("New Name") },
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+            } else {
+                Text(
+                    text = customer.name,
+                    fontSize = 36.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .clickable { onToggleEditingName(true) }
+                )
+            }
+            Text(
+                text = customer.email,
+                fontSize = 24.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            Text(
+                text = "Total Spent: $${customer.totalSpent}",
+                fontSize = 24.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        }
+
+        Button(
+            onClick = {
+                onUpdateName(newName)
+                onToggleEditingName(false)
+                newName = customer.name
+            },
+            enabled = newName.isNotBlank() && newName != customer.name
+        ) {
+            Text("Update Name")
+        }
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun DefaultPreview() {
+    OrderOverview()
+}
+strings.xml: <resources>
+    <string name="app_name">Order Overview</string>
+    <string name="customer_list_title">Customer List</string>
+    <string name="customer_image_desc">Customer Image</string>
+    <string name="new_name">New Name</string>
+    <string name="update_name">Update Name</string>
+    <string name="total_spent">Total Spent: $%1$.2f</string>
+    <string name="number_of_orders">Number of Orders: %1$d</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="order_id">Order ID</string>
+    <string name="date">Date</string>
+    <string name="total">Total</string>
+    <string name="products">Products</string>
+    <string name="delivered">Delivered</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="customer_image">Customer Image</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="save">Save</string>
+    <string name="add_order">Add Order</string>
+
+    <string name="app_name_nl">Bestellingsoverzicht</string>
+    <string name="customer_list_title_nl">Klantlijst</string>
+    <string name="customer_image_desc_nl">Klant Afbeelding</string>
+    <string name="new_name_nl">Nieuwe Naam</string>
+    <string name="update_name_nl">Naam Bijwerken</string>
+    <string name="total_spent_nl">Totaal Besteed: $%1$.2f</string>
+    <string name="number_of_orders_nl">Aantal Bestellingen: %1$d</string>
+    <string name="previous_nl">Vorige</string>
+    <string name="next_nl">Volgende</string>
+    <string name="order_id_nl">Bestelnummer</string>
+    <string name="date_nl">Datum</string>
+    <string name="total_nl">Totaal</string>
+    <string name="products_nl">Producten</string>
+    <string name="delivered_nl">Bezorgd</string>
+    <string name="yes_nl">Ja</string>
+    <string name="no_nl">Nee</string>
+    <string name="customer_image_nl">Klant Afbeelding</string>
+    <string name="customer_name_nl">Klantnaam</string>
+    <string name="save_nl">Opslaan</string>
+    <string name="add_order_nl">Bestelling Toevoegen</string>
+</resources>
+ colors.xml: <?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources> themes.xml: <?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.BestelManager" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

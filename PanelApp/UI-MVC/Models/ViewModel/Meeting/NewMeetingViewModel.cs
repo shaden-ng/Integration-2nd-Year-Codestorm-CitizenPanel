@@ -8,7 +8,7 @@ public class NewMeetingViewModel
     public string Title { get; set; }
     public string Description { get; set; }
     public String Summary { get; set; }
-    public Panel Panel { get; set; }
+    public PanelPage PanelPage { get; set; }
     public DateTime MeetingDate { get; set; }
     public ICollection<IFormFile> Files { get; set; }
 }

@@ -1174,30 +1174,31 @@ public class PanelPageController : Controller
     
     [Authorize(Roles = "organization")]
     [HttpGet]
-    public IActionResult AddMeetings(long panelId)
+    public IActionResult AddMeeting(long panelPageId)
     {
-        var panel = _panelManager.GetPanelWithMeeting(panelId);
+        var panel = _meetingManager.GetPanelPageWithMeeting(panelPageId);
     
         if (panel == null)
         {
             return NotFound();
         }
 
-        return View("AddMeetings", panel);
+        return View("AddMeeting", panel);
     }
     
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult AddMeeting(NewMeetingViewModel model)
     {
-        var panel = _panelManager.GetPanelWithMeeting(model.Id);
-        if (panel == null)
+        var panelPage = _meetingManager.GetPanelPageWithMeeting(model.Id);
+        
+        if (panelPage == null)
         {
             return NotFound();
         }
 
-        _panelManager.AddMeeting(model.Id, model.Title, model.Description, model.MeetingDate, panel); 
+        _meetingManager.AddMeeting(panelPage.Id, model.Title, model.Description); 
 
-        return RedirectToAction("AddMeetings", new { panelId = panel.Id });
+        return RedirectToAction("Index", new { panelId = panelPage.Id });
     }
 }

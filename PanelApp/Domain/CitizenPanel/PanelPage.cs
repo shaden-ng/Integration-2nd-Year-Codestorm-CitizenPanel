@@ -22,5 +22,6 @@ public class PanelPage
     [Required]
     public Panel Panel { get; set; }
     public Timeline Timeline { get; set; }
+    public ICollection<Meeting.Meeting> Meetings { get; set; }
     public ICollection<File> Files { get; set; } = new List<File>();
 }

@@ -45,5 +45,6 @@ public interface IMeetingManager
     public Content AddContentToPanelPage(long panelPageId, InformationType informationType, string value,
         VisibilityType visibility);
     public void UpdateContent(Content content);
-    // public Panel GetPanelWithMeetings(long panelId);
+    public PanelPage GetPanelPageWithMeeting(long panelId);
+    public Meeting AddMeeting(long panelpageId, string title, string description);
 }

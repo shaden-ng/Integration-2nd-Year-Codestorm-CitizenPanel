@@ -1,11 +1,11 @@
-﻿@model PanelApp.BL.Domain.CitizenPanel.Panel
+﻿@model PanelApp.BL.Domain.CitizenPanel.PanelPage
 
 @foreach (var meeting in Model.Meetings)
 {
     <div class="mb-3 p-3 border rounded-3 bg-light-subtle">
         <h4 class="h6 text-dark mb-2">@meeting.Title</h4>
         <p>@meeting.Description</p>
-        <p>Datum: @meeting.MeetingDate.ToString("dd MMM yyyy")</p>
+        @* <p>Datum van aanmaak: @meeting.MeetingDate.ToString("dd MMM yyyy")</p> *@
         
         @if (User.IsInRole("organization"))
         {
