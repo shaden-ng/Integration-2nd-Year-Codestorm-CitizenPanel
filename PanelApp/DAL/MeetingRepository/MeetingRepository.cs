@@ -54,9 +54,9 @@ public class MeetingRepository : IMeetingRepository
     public PanelPage ReadPanelPageWithRecommendationAndVotesAndPanelAndMeetingsAndFilesAndPosts(long id)
     {
         return _context.PanelPages
+            .Include(m => m.Meetings)
             .Include(p => p.Panel)
             .ThenInclude(pm => pm.Members)
-            .Include(p => p.Panel.Meetings)
             .Include(pp => pp.ProgressPosts)
             .Include(c => c.Contents)
             .Include(pp => pp.Recommendations)
@@ -128,8 +128,7 @@ public class MeetingRepository : IMeetingRepository
     public Meeting ReadMeetingWithPanel(long id)
     {
         return _context.Meetings
-            .Include(m => m.Panel)
-            // .ThenInclude(p => p.PanelPage)
+            // .Include(m => m.Panel)
             .SingleOrDefault(m => m.Id == id);
     }
 
@@ -233,5 +232,20 @@ public class MeetingRepository : IMeetingRepository
         return _context.Meetings
             .Include(m => m.Files)
             .SingleOrDefault(m => m.Id == meetingId);
+    }
+    
+    public Meeting CreateMeeting(Meeting meeting)
+    {
+        _context.Meetings.Add(meeting);
+        _context.SaveChanges();
+        return meeting;
+    }
+    
+    public PanelPage ReadPanelPageWithMeeting(long panelId)
+    {
+        return _context.PanelPages
+            .Include(p => p.Meetings)
+            .ThenInclude(m => m.Files)
+            .SingleOrDefault(m => m.Id == panelId);
     }
 }

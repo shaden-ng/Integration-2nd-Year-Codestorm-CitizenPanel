@@ -382,12 +382,12 @@ public class DataSeeder
         context.SaveChanges(); 
 
         //Creating & saving a meeting
-        Meeting meeting1 = new Meeting
-        {
-            Panel = panels[0]
-        };
-        context.Meetings.Add(meeting1);
-        context.SaveChanges();
+        // Meeting meeting1 = new Meeting
+        // {
+        //     Panel = panels[0]
+        // };
+        // context.Meetings.Add(meeting1);
+        // context.SaveChanges();
 
         // Panel panel = new Panel
         // {

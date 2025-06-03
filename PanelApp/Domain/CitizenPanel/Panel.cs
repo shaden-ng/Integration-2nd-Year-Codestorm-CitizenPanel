@@ -34,6 +34,5 @@ public class Panel
     // public ICollection<SelectionLottery> SelectionLotteries { get; set; }
     public ICollection<Survey> Surveys { get; set; }
     public PanelPage PanelPage { get; set; }
-    public ICollection<Meeting.Meeting> Meetings { get; set; }
     public long InvitationId { get; set; }
 }

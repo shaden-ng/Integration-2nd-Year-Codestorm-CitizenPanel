@@ -8,7 +8,7 @@ public class Meeting
     public string Title { get; set; }
     public string Description { get; set; }
     public String Summary { get; set; }
-    public Panel Panel { get; set; }
+    public PanelPage PanelPage { get; set; }
     public DateTime MeetingDate { get; set; }
     public ICollection<File> Files { get; set; } = new List<File>();
 }

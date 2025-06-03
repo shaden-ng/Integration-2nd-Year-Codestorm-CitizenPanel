@@ -1,0 +1,47 @@
+@model PanelApp.BL.Domain.CitizenPanel.PanelPage
+
+@{
+    ViewBag.Title = "Nieuwe Meeting Toevoegen";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                <div class="card-header bg-primary text-white py-3 d-flex align-items-center">
+                    <i class="bi bi-calendar-plus me-2 fs-5"></i>
+                    <h5 class="mb-0 text-white">Nieuwe Meeting Toevoegen</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="PanelPage" asp-action="AddMeeting" method="post">
+                        <input type="hidden" name="Id" value="@Model.Id" />
+                        
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-semibold">Titel</label>
+                            <input type="text" id="title" name="title" class="form-control form-control-lg" placeholder="Vul een titel in" required />
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-semibold">Beschrijving</label>
+                            <textarea id="description" name="description" class="form-control" rows="4" placeholder="Voeg een beschrijving toe..." required></textarea>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-plus-circle-fill"></i> Voeg Meeting Toe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a asp-controller="PanelPage" asp-action="Index" asp-route-panelId="@Model.Id"
+                   class="btn btn-outline-secondary rounded-pill px-4">
+                    <i class="bi bi-arrow-left me-1"></i> Terug naar panelpagina
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

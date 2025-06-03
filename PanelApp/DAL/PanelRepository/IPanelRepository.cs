@@ -40,16 +40,14 @@ public interface IPanelRepository
      */
     public AdminPlatform ReadAdminPlatform(long adminPlatformId);
     public Panel ReadPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
-    public IEnumerable<Meeting> ReadPanelMeetings(long id);
+    // public IEnumerable<Meeting> ReadPanelMeetings(long id);
     
     public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristics(long id);
     public Panel ReadPanelWithReserveesAndCriteria(long id);
 
-    public IEnumerable<Candidate> ReadPanelReservees(long id);
+    // public IEnumerable<Candidate> ReadPanelReservees(long id);
     public IEnumerable<CitizenCharacteristic> ReadKnownCharacteristicsByPanel(long panelId);
     public IEnumerable<CitizenCharacteristic> ReadUnknownCharacteristicsByPanel(long panelId);
     Panel ReadPanelWithReserveesAndMembersWithCharacteristics(long panelId);
     public Panel ReadPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id);
-    public Meeting CreateMeeting(Meeting meeting);
-    public Panel ReadPanelWithMeeting(long panelId);
 }

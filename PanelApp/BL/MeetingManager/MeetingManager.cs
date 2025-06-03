@@ -264,7 +264,7 @@ public class MeetingManager : IMeetingManager
     public Panel GetPanelFromMeeting(long meetingId)
     {
         var meeting = _meetingRepository.ReadMeetingWithPanel(meetingId);
-        return _panelRepository.ReadPanel(meeting.Panel.Id);
+        return _panelRepository.ReadPanel(meeting.Id);
     }
 
     public Meeting GetMeeting(long meetingId)
@@ -450,5 +450,24 @@ public class MeetingManager : IMeetingManager
     public void UpdateContent(Content content)
     {
         _meetingRepository.UpdateContent(content);
+    }
+    
+    public PanelPage GetPanelPageWithMeeting(long panelPageId)
+    {
+        return _meetingRepository.ReadPanelPageWithMeeting(panelPageId);
+    }
+
+    public Meeting AddMeeting(long panelpageId, string title, string description)
+    {
+        var meet = _meetingRepository.ReadPanelPageWithMeeting(panelpageId);
+        var meeting = new Meeting
+        {
+            Title = title,
+            Description = description,
+            PanelPage = meet
+        };
+
+        _meetingRepository.CreateMeeting(meeting);
+        return meeting;
     }
 }

@@ -180,11 +180,11 @@ public class PanelRepository: IPanelRepository
             .Single(panel => panel.Id == id);
     }
 
-    public IEnumerable<Meeting> ReadPanelMeetings(long id)
-    {
-        return _context.Meetings
-            .Where(m => m.Panel == ReadPanel(id));
-    }
+    // public IEnumerable<Meeting> ReadPanelMeetings(long id)
+    // {
+    //     return _context.Meetings
+    //         .Where(m => m.Panel == ReadPanel(id));
+    // }
 
     public Panel ReadPanelWithReservees(long id)
     {
@@ -245,21 +245,5 @@ public class PanelRepository: IPanelRepository
             .ThenInclude(c => c.Characteristics)
             .Include(p => p.PanelManager)
             .Single(panel => panel.Id == id);
-    }
-    
-    public Meeting CreateMeeting(Meeting meeting)
-    {
-        _context.Meetings.Add(meeting);
-        _context.SaveChanges();
-        return meeting;
-    }
-    
-    public Panel ReadPanelWithMeeting(long panelId)
-    {
-        return _context.Panels
-            .Include(pp => pp.PanelPage)
-            .Include(p => p.Meetings)
-            .ThenInclude(m => m.Files)
-            .SingleOrDefault(m => m.Id == panelId);
     }
 }

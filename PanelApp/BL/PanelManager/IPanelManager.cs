@@ -41,9 +41,9 @@ public interface IPanelManager
     public Panel GetPanelWithPanelCriteriaAndCharacteristicsAndReserveesWithCharacteristicsAndPanelManager(long id);
 
 
-    public IEnumerable<Meeting> GetPanelMeetings(long id);
+    // public IEnumerable<Meeting> GetPanelMeetings(long id);
     public Panel GetPanelWithReserveesAndCriteria(long id);
-    public IEnumerable<Candidate> GetPanelReservees(long id);
+    // public IEnumerable<Candidate> GetPanelReservees(long id);
     public Panel GetPanelWithPanelCriteriaAndCriteriaAndCitizenCharacteristicsAndAnswerOptions(long id);
 
     public IEnumerable<CitizenCharacteristic> GetKnownCharacteristicsByPanel(long panelId);
@@ -51,6 +51,4 @@ public interface IPanelManager
 
     public Panel GetPanelWithReserveesAndMembersWithCharacteristics(long panelId);
     void AddCandidateToReservees(Candidate candidate, Panel panel);
-    public Panel GetPanelWithMeeting(long panelId);
-    public Meeting AddMeeting(long meetingId, string title, string description, DateTime meetingDate, Panel panel);
 }
