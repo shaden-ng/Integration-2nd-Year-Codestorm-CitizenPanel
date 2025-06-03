@@ -425,8 +425,8 @@ public class DataSeeder
             SelectedVoteOptionType = VoteOptionType.MAJORITY,
             Period = new Period
             {
-                StartDate = new DateTime(2025, 6, 3, 7,12,00),
-                EndDate = new DateTime(2025, 6, 24, 7,12,00)
+                StartDate = DateTime.SpecifyKind(new DateTime(2025, 6, 3, 7, 12, 00), DateTimeKind.Local).ToUniversalTime(),
+                EndDate = DateTime.SpecifyKind(new DateTime(2025, 6, 24, 7, 12, 00), DateTimeKind.Local).ToUniversalTime()
             },
             Status = Status.OPEN,
             VoteOptions = new List<VoteOption>
@@ -470,7 +470,7 @@ public class DataSeeder
                 {
                     new Post
                     {
-                        CreatedAt = DateTime.Now,
+                        CreatedAt = DateTime.UtcNow,
                         IsPublic = true,
                         Title = "TOP!!",
                         Content = "Ik vind dit een zeer top idee, we hebben nood aan meer evented op andere dagen dan in de weekend",
@@ -481,7 +481,7 @@ public class DataSeeder
                     new ProgressPost
                     {
                         Content = "Mechelen",
-                        CreatedAt = DateTime.Now,
+                        CreatedAt = DateTime.UtcNow,
                         IsPublic = true,
                         Title = "Park Pop",
                         Recommendation = recommendationParkPop,
