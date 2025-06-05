@@ -26,7 +26,7 @@ public class MeetingManager : IMeetingManager
     {
         _meetingRepository = meetingRepository;
         _panelRepository = panelRepository;
-        #_apiKey = configuration["OpenAi:ApiKey"];
+        //_apiKey = configuration["OpenAi:ApiKey"];
         _logger = logger;
         
          var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
