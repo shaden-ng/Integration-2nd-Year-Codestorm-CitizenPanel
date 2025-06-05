@@ -60,7 +60,7 @@ public class MeetingManager : IMeetingManager
         }
     }
 }
-    }
+    
 
     public PanelPage AddPanelPage(long panelId, Status status)
     {
