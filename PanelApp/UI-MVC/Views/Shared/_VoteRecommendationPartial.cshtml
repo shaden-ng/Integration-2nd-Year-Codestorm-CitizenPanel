@@ -26,22 +26,29 @@
                         </div>
 
 
+
                         @if (recommendation.IsActive() && recommendation.IsPublic || User.IsInRole("organization") || User.IsInRole("panelmember"))
                         {
                             <div class="mb-2">
-                                @if (!recommendation.IsActive())
-                                {
-                                    <span class="badge bg-info countdown-start-badge"
-                                          data-startdate="@recommendation.Period.StartDate.ToUniversalTime().ToString("o")">
-                                        Afgesloten
-                                    </span>
-                                }
-                                else
+                                @* @if (!recommendation.IsActive()) *@
+                                @* { *@
+                                @*     <span class="badge bg-info countdown-start-badge" *@
+                                @*           data-startdate="@recommendation.Period.StartDate.ToString("o")"> *@
+                                @*         Afgesloten *@
+                                @*     </span> *@
+                                @* } *@
+                                @if (recommendation.IsActive())
                                 {
                                     <span class="badge bg-success countdown-badge"
-                                          data-enddate="@recommendation.Period.EndDate.ToUniversalTime().ToString("o")">
+                                          data-enddate="@recommendation.Period.EndDate.ToString("o")">
                                         @recommendation.TimeRemaining()
                                     </span>
+                                    <!-- Voeg dit toe voor debugdoeleinden -->
+                                    @* <div>End date: @recommendation.Period?.EndDate.ToString("o")</div> *@
+                                    @* <div>Is active: @(recommendation.IsActive() ? "Ja" : "Nee")</div> *@
+                                } else
+                                {
+                                    <span class="badge bg-secondary">Niet actief</span>
                                 }
                             </div>
                         }

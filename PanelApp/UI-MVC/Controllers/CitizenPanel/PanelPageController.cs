@@ -201,7 +201,7 @@ public class PanelPageController : Controller
 
         return View(model);
     }
-
+    
     [Authorize(Roles = "organization")]
     [HttpPost]
     public IActionResult EditRecommendation(RecommendationViewModel model)
@@ -233,6 +233,7 @@ public class PanelPageController : Controller
             return View(model);
         }
     }
+
 
     [Authorize(Roles = "organization,admin,panelmember")] 
     [HttpGet] 

@@ -52,7 +52,6 @@ function createContentBlock(index: number): HTMLDivElement {
             <label>Zichtbaarheid</label>
             <select name="Contents[${index}].Visibility" class="form-select">
                 <option value="0">Alleen panelleden</option>
-                <option value="1">Alleen planningsgroep</option>
                 <option value="2">Iedereen (publiek)</option>
             </select>
         </div>

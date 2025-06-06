@@ -1,9 +1,9 @@
-import { setupStartCountdown } from '../manager/uiManager';
+// import { setupStartCountdown } from '../manager/uiManager';
 import { setupEndCountdown } from './secondCountdown';
 
 export function initializeAllCountdowns(): void {
     document.querySelectorAll<HTMLElement>('.list-group-item').forEach(item => {
-        setupStartCountdown(item);
+        // setupStartCountdown(item);
         setupEndCountdown(item);
     });
 }

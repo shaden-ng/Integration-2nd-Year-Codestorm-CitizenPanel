@@ -68,11 +68,6 @@
                                 isVisible = content.Visibility == VisibilityType.PANELMEMBER ||
                                             content.Visibility == VisibilityType.PUBLIC;
                             }
-                            else if (User.IsInRole(CustomIdentityConstants.PlanningGroupRole))
-                            {
-                                isVisible = content.Visibility == VisibilityType.PLANNINGGROUP ||
-                                            content.Visibility == VisibilityType.PUBLIC;
-                            }
                             else
                             {
                                 isVisible = content.Visibility == VisibilityType.PUBLIC;
@@ -178,7 +173,7 @@
                                     </a>
                                 </div>
                             }
-
+                            
                             <partial name="Partials/Meetings"/>
                         }
                         else

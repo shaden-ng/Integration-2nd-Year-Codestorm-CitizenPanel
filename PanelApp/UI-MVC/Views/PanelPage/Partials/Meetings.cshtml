@@ -1,36 +1,41 @@
 ﻿@model PanelApp.BL.Domain.CitizenPanel.PanelPage
 
-@foreach (var meeting in Model.Meetings)
+@if (!Model.Meetings.Any())
 {
-    <div class="mb-3 p-3 border rounded-3 bg-light-subtle">
-        <h4 class="h6 text-dark mb-2">@meeting.Title</h4>
-        <p>@meeting.Description</p>
-        @* <p>Datum van aanmaak: @meeting.MeetingDate.ToString("dd MMM yyyy")</p> *@
-        
-        @if (User.IsInRole("organization"))
-        {
-            <form enctype="multipart/form-data" class="mb-2" id="uploadForm">
-                <div class="mb-2">
-                    <label for="fileUpload-@meeting.Id" class="form-label small">Upload uw rapporten:</label>
-                    <input type="file" id="fileUpload-@meeting.Id" name="files" multiple accept=".txt,.doc,.pdf,.docx" class="form-control form-control-sm">
-                </div>
-                <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" type="submit">
-                    <i class="bi bi-upload me-1"></i>Uploaden
-                </button>
-                <input type="hidden" name="meetingId" value="@meeting.Id"/>
-            </form>
-        }
-        
-        <div id="partialFilesContainer">
-            @if (meeting.Files != null && meeting.Files.Any())
-            {
-                <partial name="Partials/Files" model="@meeting"/>
-            }
-        </div>
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle me-2"></i>Er is nog geen meeting voor dit panel.
     </div>
-    
-    @if (Model.Meetings.Last() != meeting)
+}
+else
+{
+    @foreach (var meeting in Model.Meetings)
     {
-        <hr class="my-3">
+        <div class="mb-3 p-3 border rounded-3 bg-light-subtle">
+            <h4 class="h6 text-dark mb-2">@meeting.Title</h4>
+            <p>@meeting.Description</p>
+            @if (User.IsInRole("organization"))
+            {
+                <form enctype="multipart/form-data" class="mb-2" id="uploadForm">
+                    <div class="mb-2">
+                        <label for="fileUpload-@meeting.Id" class="form-label small">Upload uw rapporten:</label>
+                        <input type="file" id="fileUpload-@meeting.Id" name="files" multiple accept=".txt,.doc,.pdf,.docx" class="form-control form-control-sm">
+                    </div>
+                    <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" type="submit">
+                        <i class="bi bi-upload me-1"></i>Uploaden
+                    </button>
+                    <input type="hidden" name="meetingId" value="@meeting.Id"/>
+                </form>
+            }
+            <div id="partialFilesContainer">
+                @if (meeting.Files != null && meeting.Files.Any())
+                {
+                    <partial name="Partials/Files" model="@meeting"/>
+                }
+            </div>
+        </div>
+        @if (Model.Meetings.Last() != meeting)
+        {
+            <hr class="my-3">
+        }
     }
 }

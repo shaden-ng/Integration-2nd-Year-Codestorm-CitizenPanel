@@ -24,20 +24,20 @@
             <div class="form-floating mb-3" id="majorityVoteOptions_0">
                 <div class="form-group mt-3">
                     <label asp-for="Period">Type stemoptie</label>
-                    <select name="RecommendationResults[0].SelectedVoteOptionType" class="form-control">
+                    <select name="Recommendations[0].SelectedVoteOptionType" class="form-control">
                         <option value="Majority">Meerderheid (Voor/Tegen)</option>
                         <option value="Opinion">Mening (Eens/Oneens/Neutraal)</option>
                     </select>
                 </div>
             </div>
             
-            <div class="form-floating mb-3">
-                <div class="col-md-6">
-                    <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label>
-                    <input type="datetime-local" asp-for="Recommendations[0].Period.StartDate" class="form-control"/>
-                </div>
-                <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span>
-            </div>
+            @* <div class="form-floating mb-3"> *@
+            @*     <div class="col-md-6"> *@
+            @*         <label asp-for="Recommendations[0].Period.StartDate" class="form-label">Startdatum</label> *@
+            @*         <input type="datetime-local" asp-for="Recommendations[0].Period.StartDate" class="form-control"/> *@
+            @*     </div> *@
+            @*     <span asp-validation-for="Recommendations[0].Period.StartDate" class="text-danger"></span> *@
+            @* </div> *@
             <div class="form-floating mb-3">
                 <div class="col-md-6">
                     <label asp-for="Recommendations[0].Period.EndDate" class="form-label">Einddatum</label>

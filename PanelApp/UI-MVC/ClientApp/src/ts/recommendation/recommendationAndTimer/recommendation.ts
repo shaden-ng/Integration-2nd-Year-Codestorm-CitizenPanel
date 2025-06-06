@@ -38,12 +38,7 @@ function addRecommendation(): void {
             </select>
             <label class="form-label">Type stemoptie</label>
         </div>
-        <div class="form-floating mb-3">
-            <div class="col-md-6">
-                <label class="form-label">Startdatum</label>
-                <input type="datetime-local" name="Recommendations[${recommendationIndex}].Period.StartDate" class="form-control" />
-                <span class="text-danger field-validation-valid" data-valmsg-for="Recommendations[${recommendationIndex}].Period.StartDate" data-valmsg-replace="true"></span>
-            </div>
+        <div class="form-floating mb-3">    
             <div class="col-md-6">
                 <label class="form-label">Einddatum</label>
                 <input type="datetime-local" name="Recommendations[${recommendationIndex}].Period.EndDate" class="form-control" />

@@ -25,15 +25,14 @@ public class Recommendation : IValidatableObject
     
     public bool IsActive()
     {
-        var now = DateTime.UtcNow;
-        return now >= Period.StartDate && now <= Period.EndDate && Status == Status.OPEN;
+        var now = DateTime.Now;
+        return Status == Status.OPEN && now <= Period.EndDate;
     }
-
     public string TimeRemaining()
     {
-        var now = DateTime.UtcNow;
+        var now = DateTime.Now;
         if (!IsActive()) return Status.CLOSED.ToString();
-
+        
         var timeLeft = Period.EndDate - now;
         if (timeLeft.TotalSeconds <= 0) return Status.CLOSED.ToString();
 
@@ -43,28 +42,13 @@ public class Recommendation : IValidatableObject
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var results = new List<ValidationResult>();
-        var now = DateTime.Now;
+        var today = DateTime.UtcNow.Date;
 
-        if (!IsExecuted)
+        if (Period != null && Period.EndDate.Date < today)
         {
-            if (Period.StartDate < now)
-            {
-                results.Add(new ValidationResult(
-                    "Begin datum en tijd kunnen niet in het verleden zijn",
-                    new[] { "Period.StartDate" }));
-            }
-            if (Period.EndDate == Period.StartDate)
-            {
-                results.Add(new ValidationResult(
-                    "Einddatum en tijd mogen niet gelijk zijn aan de startdatum en tijd",
-                    new[] { "Period.EndDate" }));
-            }
-            else if (Period.StartDate > Period.EndDate)
-            {
-                results.Add(new ValidationResult(
-                    "De startdatum en tijd moeten vóór de einddatum en tijd liggen.",
-                    new[] { "Period.StartDate", "Period.EndDate" }));
-            }
+            results.Add(new ValidationResult(
+                "Einddatum mag niet in het verleden liggen.", 
+                new[] { nameof(Period.EndDate) }));
         }
 
         return results;
