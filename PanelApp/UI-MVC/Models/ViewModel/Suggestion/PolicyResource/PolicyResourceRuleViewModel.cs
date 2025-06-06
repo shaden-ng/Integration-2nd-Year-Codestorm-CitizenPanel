@@ -6,47 +6,47 @@ namespace PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource
     public class PolicyResourceRuleViewModel
     {
         public long Id { get; set; }
-        
-        [Required(ErrorMessage = "Rule name is required")]
-        [Display(Name = "Rule Name")]
+
+        [Required(ErrorMessage = "Regelnaam is verplicht")]
+        [Display(Name = "Regelnaam")]
         public string RuleName { get; set; }
-        
-        [Required(ErrorMessage = "Policy resource is required")]
-        [Display(Name = "Policy Resource")]
+
+        [Required(ErrorMessage = "Beleidsbron is verplicht")]
+        [Display(Name = "Beleidsbron")]
         public long PolicyResourceId { get; set; }
-        
-        [Display(Name = "Available Policy Resources")]
+
+        [Display(Name = "Beschikbare Beleidsbronnen")]
         public IEnumerable<BL.Domain.Suggestion.PolicyResource> AvailablePolicyResources { get; set; } = new List<BL.Domain.Suggestion.PolicyResource>();
-        
-        [Display(Name = "Leads to Unsuitability")]
+
+        [Display(Name = "Leidt tot Ongeschiktheid")]
         public bool LeadsToUnsuitability { get; set; }
-        
-        [Display(Name = "Advice If Condition Met")]
+
+        [Display(Name = "Advies indien voorwaarde voldaan is")]
         public string AdviceIfConditionMet { get; set; }
-        
-        [Display(Name = "Advice If Condition Not Met")]
+
+        [Display(Name = "Advies indien voorwaarde niet voldaan is")]
         public string AdviceIfConditionNotMet { get; set; }
-        
-        [Display(Name = "Rule Conditions")]
+
+        [Display(Name = "Regelvoorwaarden")]
         public List<RuleConditionViewModel> Conditions { get; set; } = new List<RuleConditionViewModel>();
-        
-        [Display(Name = "Available Questions")]
+
+        [Display(Name = "Beschikbare Vragen")]
         public IEnumerable<Question> AvailableQuestions { get; set; } = new List<Question>();
     }
-    
+
     public class RuleConditionViewModel
     {
         public long Id { get; set; }
-        
-        [Required(ErrorMessage = "Question is required")]
-        [Display(Name = "Question")]
+
+        [Required(ErrorMessage = "Vraag is verplicht")]
+        [Display(Name = "Vraag")]
         public long QuestionId { get; set; }
-        
-        [Required(ErrorMessage = "Required answer value is required")]
-        [Display(Name = "Required Answer Value")]
+
+        [Required(ErrorMessage = "Vereiste antwoordwaarde is verplicht")]
+        [Display(Name = "Vereiste Antwoordwaarde")]
         public string RequiredAnswerValue { get; set; }
     }
-    
+
     public class PolicyResourceRuleListViewModel
     {
         public IEnumerable<PolicyResourceRule> Rules { get; set; }

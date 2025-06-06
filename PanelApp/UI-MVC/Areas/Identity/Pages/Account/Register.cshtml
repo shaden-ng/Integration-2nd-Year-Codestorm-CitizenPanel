@@ -12,12 +12,12 @@
         <div class="col-12 col-md-6 d-flex align-items-center p-4 bg-white">
             <section class="w-100">
                 <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-                    <h2>Maak een nieuw account aan.</h2>
+                    <h2>Maak een nieuw account aan</h2>
                     <hr />
                     <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
                     <div class="form-floating mb-3">
                         <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="naam@voorbeeld.com" />
-                        <label asp-for="Input.Email">E-mail</label>
+                        <label asp-for="Input.Email">Email</label>
                         <span asp-validation-for="Input.Email" class="text-danger"></span>
                     </div>
                     <div class="form-floating mb-3">

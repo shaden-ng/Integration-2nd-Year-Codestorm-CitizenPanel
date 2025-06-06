@@ -466,17 +466,7 @@
                                             <h5 class="card-title fw-bold mt-2 h6">@post.Title</h5>
                                             <p class="card-text small mb-2 flex-grow-1">@post.Content</p> @* Added flex-grow-1 to push footer down *@
                                             <div
-                                                class="d-flex align-items-center justify-content-between border-top pt-2 mt-auto"> @* Added mt-auto to stick to bottom *@
-                                                <div class="btn-group btn-group-sm">
-                                                    <button class="btn btn-sm btn-outline-secondary me-1 rounded-pill"
-                                                            style="font-size: 0.75rem;">
-                                                        <i class="bi bi-hand-thumbs-up"></i> Like
-                                                    </button>
-                                                    <button class="btn btn-sm btn-outline-secondary rounded-pill"
-                                                            style="font-size: 0.75rem;">
-                                                        <i class="bi bi-chat-left-text"></i> Reactie
-                                                    </button>
-                                                </div>
+                                                class="d-flex align-items-center justify-content-between pt-2 mt-auto"> @* Added mt-auto to stick to bottom *@
                                                 @if (User.IsInRole("organization"))
                                                 {
                                                     <div class="btn-group btn-group-sm">
