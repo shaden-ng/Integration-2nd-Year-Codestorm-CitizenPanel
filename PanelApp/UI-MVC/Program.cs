@@ -65,7 +65,7 @@ builder.Services.AddDbContext<PanelAppDbContext>(dbContextOptionsBuilder =>
         });
 
     }
-    var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
+    //var openApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? throw new InvalidOperationException("OpenAI API key not found.");
     
 }  
 

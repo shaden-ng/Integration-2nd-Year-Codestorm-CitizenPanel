@@ -26,9 +26,41 @@ public class MeetingManager : IMeetingManager
     {
         _meetingRepository = meetingRepository;
         _panelRepository = panelRepository;
-        _apiKey = configuration["OpenAi:ApiKey"];
+        //_apiKey = configuration["OpenAi:ApiKey"];
         _logger = logger;
+        
+         var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+
+    if (env != "Development")
+    {
+        _apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+
+        if (!string.IsNullOrWhiteSpace(_apiKey))
+        {
+            _logger.LogInformation("✔️ OpenAI API key succesvol opgehaald uit environment (Production)");
+        }
+        else
+        {
+            _logger.LogError("❌ OpenAI API key niet gevonden in environment (Production)");
+            throw new InvalidOperationException("Geen geldige OpenAI API key gevonden in environment.");
+        }
     }
+    else
+    {
+        _apiKey = configuration["OpenAi:ApiKey"];
+
+        if (!string.IsNullOrWhiteSpace(_apiKey))
+        {
+            _logger.LogInformation("✔️ OpenAI API key succesvol opgehaald uit appsettings (Development)");
+        }
+        else
+        {
+            _logger.LogError("❌ OpenAI API key niet gevonden in appsettings (Development)");
+            throw new InvalidOperationException("Geen geldige OpenAI API key gevonden in appsettings.");
+        }
+    }
+}
+    
 
     public PanelPage AddPanelPage(long panelId, Status status)
     {

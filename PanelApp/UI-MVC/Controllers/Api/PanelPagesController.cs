@@ -83,7 +83,7 @@ public class PanelPagesController : ControllerBase
         _meetingManager.UpdateMeeting(meeting);
         return Ok();
     }
-
+/*
     [Authorize(Roles = "organization")]
     [HttpPost("Summarize")]
     public async Task<IActionResult> Summarize(long meetingId)
@@ -133,6 +133,64 @@ public class PanelPagesController : ControllerBase
         _meetingManager.UpdateMeeting(meeting);
         return Ok(meeting.Summary);
     }
+*/
+    [Authorize(Roles = "organization")]
+    [HttpPost("Summarize")]
+    public async Task<IActionResult> Summarize(long meetingId)
+    {
+        var meeting = _meetingManager.GetMeetingWithFiles(meetingId);
+        if (!string.IsNullOrWhiteSpace(meeting.Summary))
+            return Ok("Summary already exists. No action taken.");
+
+        if (meeting.Files == null || !meeting.Files.Any())
+            return NoContent();
+
+        var combinedContent = new StringBuilder();
+        int i = 0;
+
+        foreach (var file in meeting.Files)
+        {
+            try
+            {
+                // Alleen .txt bestanden toelaten
+                if (!file.Path.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                i++;
+                string content;
+
+                if (file.Path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                {
+                    using var client = new HttpClient();
+                    content = await client.GetStringAsync(file.Path); // GCS download (publiek)
+                }
+                else
+                {
+                    var absolutePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", file.Path.TrimStart('/'));
+                    if (!System.IO.File.Exists(absolutePath))
+                        return NotFound($"Lokaal bestand niet gevonden: {absolutePath}");
+
+                    using var reader = new StreamReader(absolutePath);
+                    content = await reader.ReadToEndAsync();
+                }
+
+                combinedContent.AppendLine($"--- Inhoud File {i} ---\n");
+                combinedContent.AppendLine(content + "\n\n");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Fout bij lezen van bestand '{file.Name}': {ex.Message}");
+            }
+        }
+
+        meeting.Summary = await _meetingManager.SummarizeTextFilesWithAi(combinedContent.ToString());
+        _meetingManager.UpdateMeeting(meeting);
+        return Ok(meeting.Summary);
+    }
+
+
+
+
 
 
     [HttpGet("Summary")]
