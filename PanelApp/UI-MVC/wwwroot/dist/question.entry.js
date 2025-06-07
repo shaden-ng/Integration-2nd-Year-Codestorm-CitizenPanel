@@ -7,11 +7,11 @@ function l(e){if(!e)throw new Error("Required element not found");return e}funct
                 </div>
                 <input type="hidden" name="Options[${t}].Id" value="0" />
                 <div class="form-group mb-2">
-                    <label class="form-label">Option Description</label>
+                    <label class="form-label">Optiebeschrijving</label>
                     <input name="Options[${t}].Description" class="form-control" required />
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Weight (0-100)</label>
+                    <label class="form-label">Gewicht (0-100)</label>
                     <input name="Options[${t}].Weight" class="form-control" type="number" min="0" max="100" value="0" required />
                 </div>
             </div>`}return{addAnswerOption:a,removeAnswerOption:i}}async function b(e){if(!(await fetch(`/api/questions/${e}`,{method:"DELETE"})).ok)throw new Error(`Failed to delete question ${e}`)}function w(e="deleteQuestionModal"){const s=document.getElementById(e),n=l(s),a=l(n.querySelector("#deleteQuestionForm")),i=l(n.querySelector("#questionIdToDelete")),m=l(n.querySelector("#questionToDelete")),p=window.bootstrap,t=new p.Modal(n);document.addEventListener("click",o=>{const r=o.target.closest(".delete-question-btn");if(r instanceof HTMLElement){const c=r.dataset.questionId,d=r.dataset.questionDescription;c&&d&&g(parseInt(c,10),d,t,i,m)}}),a.addEventListener("submit",async o=>{o.preventDefault();const u=parseInt(i.value,10);try{await b(u),location.reload()}catch(r){alert("Error deleting question."),console.error(r)}})}function g(e,s,n,a,i){a.value=e.toString(),i.textContent=s,n.show()}window.questionForm=f();w();

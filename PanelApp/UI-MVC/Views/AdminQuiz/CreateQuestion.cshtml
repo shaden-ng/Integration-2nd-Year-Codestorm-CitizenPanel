@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.ViewModel.Suggestion.Quiz.QuestionAdminViewModel
 
 @{
-    ViewData["Title"] = "Create New Question";
+    ViewData["Title"] = "Nieuwe Vraag Maken";
 }
 
 <div class="container mt-4">
@@ -9,7 +9,7 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="mb-0">Create New Question</h2>
+                    <h2 class="mb-0">Nieuwe Vraag Maken</h2>
                 </div>
                 <div class="card-body">
                     <form asp-action="CreateQuestion" method="post">
@@ -20,10 +20,10 @@
 
                         <div class="d-flex justify-content-between">
                             <a asp-action="Index" class="btn btn-outline-secondary">
-                                <i class="fas fa-arrow-left"></i> Back to List
+                                <i class="fas fa-arrow-left"></i> Terug naar lijst
                             </a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save"></i> Create Question
+                                <i class="fas fa-save"></i> Vraag aanmaken
                             </button>
                         </div>
                     </form>

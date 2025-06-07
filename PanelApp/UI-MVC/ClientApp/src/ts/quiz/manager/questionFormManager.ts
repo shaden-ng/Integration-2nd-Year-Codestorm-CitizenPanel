@@ -43,11 +43,11 @@ export function createQuestionFormManager(containerId: string = 'answerOptionsCo
                 </div>
                 <input type="hidden" name="Options[${index}].Id" value="0" />
                 <div class="form-group mb-2">
-                    <label class="form-label">Option Description</label>
+                    <label class="form-label">Optiebeschrijving</label>
                     <input name="Options[${index}].Description" class="form-control" required />
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Weight (0-100)</label>
+                    <label class="form-label">Gewicht (0-100)</label>
                     <input name="Options[${index}].Weight" class="form-control" type="number" min="0" max="100" value="0" required />
                 </div>
             </div>`;

@@ -1,43 +1,43 @@
 @model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceViewModel
 
 @{
-    ViewData["Title"] = "Beleidsmiddel maken";
+    ViewData["Title"] = "Beleidsmiddel aanmaken";
     Layout = "_Layout";
 }
 
-<div class="container mt-4">
-    <h1>Beleidsmiddel maken</h1>
+<div class="container mt-5">
+    <h1>Beleidsmiddel aanmaken</h1>
 
     <form asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        
+
         <div class="form-group mb-3">
             <label asp-for="Name" class="control-label">Naam</label>
             <input asp-for="Name" class="form-control" />
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mb-3">
-            <label asp-for="Description" class="control-label"></label>
-            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <label asp-for="Description" class="control-label">Beschrijving</label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Beschrijf het beleidsmiddel hier..."></textarea>
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mb-3">
-            <label asp-for="SuitabilityFeedback" class="control-label"></label>
-            <textarea asp-for="SuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback to display when this resource is suitable"></textarea>
+            <label asp-for="SuitabilityFeedback" class="control-label">Feedback bij geschiktheid</label>
+            <textarea asp-for="SuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback die getoond wordt wanneer dit beleidsmiddel geschikt is"></textarea>
             <span asp-validation-for="SuitabilityFeedback" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mb-3">
-            <label asp-for="UnsuitabilityFeedback" class="control-label"></label>
-            <textarea asp-for="UnsuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback to display when this resource is unsuitable"></textarea>
+            <label asp-for="UnsuitabilityFeedback" class="control-label">Feedback bij ongeschiktheid</label>
+            <textarea asp-for="UnsuitabilityFeedback" class="form-control" rows="3" placeholder="Feedback die getoond wordt wanneer dit beleidsmiddel ongeschikt is"></textarea>
             <span asp-validation-for="UnsuitabilityFeedback" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mt-4">
-            <button type="submit" class="btn btn-primary">Creëren</button>
-            <a asp-action="Index" class="btn btn-secondary">Terug naar lijst</a>
+            <button type="submit" class="btn btn-primary">Aanmaken</button>
+            <a asp-action="Index" class="btn btn-secondary">Terug naar de lijst</a>
         </div>
     </form>
 </div>

@@ -6,7 +6,7 @@ public class Contact
 {
     public long Id { get; set; }
     [Required]
-    [StringLength(50, MinimumLength = 3, ErrorMessage = "Name kan niet meer dan 50 en minder dan 3 karakters zijn.")]
+    [StringLength(50, MinimumLength = 3, ErrorMessage = "Naam kan niet meer dan 50 en minder dan 3 karakters zijn.")]
     public string Name { get; set; }
     [Required]
     [StringLength(50, MinimumLength = 3, ErrorMessage = "Onderwerp kan niet meer dan 50 en minder dan 3 karakters zijn.")]

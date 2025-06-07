@@ -1,7 +1,7 @@
 @model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceRuleViewModel
 
 @{
-    ViewData["Title"] = "Edit Rule";
+    ViewData["Title"] = "Regel bewerken";
     Layout = "_Layout";
 }
 
@@ -12,13 +12,13 @@
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <input type="hidden" asp-for="Id" />
         <input type="hidden" asp-for="PolicyResourceId" />
-        
+
         <div class="form-group mb-3">
             <label asp-for="RuleName" class="control-label"></label>
             <input asp-for="RuleName" class="form-control" />
             <span asp-validation-for="RuleName" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mb-3">
             <div class="form-check">
                 <input asp-for="LeadsToUnsuitability" class="form-check-input" />
@@ -26,22 +26,22 @@
                 <small class="form-text text-muted">Selecteer dit als het voldoen aan de voorwaarden ertoe leidt dat de beleidsresource ongeschikt is.</small>
             </div>
         </div>
-        
+
         <div class="form-group mb-3">
             <label asp-for="AdviceIfConditionMet" class="control-label"></label>
-            <textarea asp-for="AdviceIfConditionMet" class="form-control" rows="3" placeholder="Advice to display when all rule conditions are met"></textarea>
+            <textarea asp-for="AdviceIfConditionMet" class="form-control" rows="3" placeholder="Advies weergeven wanneer aan alle regelvoorwaarden is voldaan"></textarea>
             <span asp-validation-for="AdviceIfConditionMet" class="text-danger"></span>
         </div>
-        
+
         <div class="form-group mb-3">
             <label asp-for="AdviceIfConditionNotMet" class="control-label"></label>
-            <textarea asp-for="AdviceIfConditionNotMet" class="form-control" rows="3" placeholder="Advice to display when rule conditions are not met (optional)"></textarea>
+            <textarea asp-for="AdviceIfConditionNotMet" class="form-control" rows="3" placeholder="Advies weergeven wanneer niet aan de regelvoorwaarden wordt voldaan (optioneel)"></textarea>
             <span asp-validation-for="AdviceIfConditionNotMet" class="text-danger"></span>
         </div>
-        
+
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Regel Voorwaarden</h5>
+                <h5 class="mb-0">Regelvoorwaarden</h5>
                 <button type="button" class="btn btn-sm btn-primary" id="addConditionBtn">Voorwaarde toevoegen</button>
             </div>
             <div class="card-body">
@@ -57,9 +57,9 @@
                                         <button type="button" class="btn btn-sm btn-danger remove-condition">Verwijderen</button>
                                     </div>
                                     <input type="hidden" name="Conditions[@i].Id" value="@Model.Conditions[i].Id" />
-                                    
+
                                     <div class="form-group mb-2">
-                                        <label>Vraag</label>                                        
+                                        <label>Vraag</label>
                                         <select class="form-control" name="Conditions[@i].QuestionId" required>
                                             <option value="">-- Selecteer een vraag --</option>
                                             @foreach (var question in Model.AvailableQuestions)
@@ -105,7 +105,7 @@
                         }
                     }
                 </div>
-                
+
                 @if (Model.Conditions == null || !Model.Conditions.Any())
                 {
                     <div class="alert alert-info">
@@ -114,7 +114,7 @@
                 }
             </div>
         </div>
-        
+
         <div class="form-group mt-4 mb-3">
             <button type="submit" class="btn btn-primary">Opslaan</button>
             <a asp-action="Index" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-secondary">Terug naar lijst</a>
@@ -128,7 +128,6 @@
     <script id="all-questions-data" type="application/json" style="display: none;">
         @Html.Raw(Json.Serialize(Model.AvailableQuestions))
     </script>
-    
+
     <script src="~/dist/adminPolicyResourceRule.entry.js" type="module"></script>
 }
-

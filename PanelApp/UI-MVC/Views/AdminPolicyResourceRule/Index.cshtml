@@ -1,12 +1,12 @@
 @model PanelApp.UI.Web.Models.ViewModel.Suggestion.PolicyResource.PolicyResourceRuleListViewModel
 
 @{
-    ViewData["Title"] = "Rules for " + Model.PolicyResourceName;
+    ViewData["Title"] = "Regels voor open dialoog";
     Layout = "_Layout";
 }
 
 <div class="container mt-4">
-    <h1>Rules for @Model.PolicyResourceName</h1>
+    <h1>Regels voor open dialoog</h1>
     <p>
         <a asp-action="Create" asp-route-policyResourceId="@Model.PolicyResourceId" class="btn btn-primary">Nieuwe regel maken</a>
         <a asp-controller="AdminPolicyResource" asp-action="Index" class="btn btn-secondary">Terug naar beleidsmiddelen</a>

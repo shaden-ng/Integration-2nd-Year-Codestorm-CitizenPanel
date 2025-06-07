@@ -4,22 +4,20 @@
         ViewData["Title"] = "Home Page";
     }
 
-    <div class="d-flex justify-content-end mb-2">
-        @if (User.IsInRole("admin"))
-        {
-            <a class="btn btn-warning btn-group-sm rounded-top-circle px-4 mt-4"
-               asp-area=""
-               asp-controller="HomePageAdmin"
-               asp-action="Edit">
-                <i class="bi bi-pencil me-1"></i>
-                Bewerk Inhoud
-            </a>
-
-        }
-    </div>
-
-
     <div class="text-center m-5">
+        <div class="d-flex justify-content-end mt-5">
+            @if (User.IsInRole("admin"))
+            {
+                <a class="btn btn-warning btn-group-sm rounded-top-circle px-4 mt-4"
+                   asp-area=""
+                   asp-controller="HomePageAdmin"
+                   asp-action="Edit">
+                    <i class="bi bi-pencil me-1"></i>
+                    Bewerk Inhoud
+                </a>
+
+            }
+        </div>
         @foreach (var content in Model.Where(c => c.SectionKey == "WelkomBijHetBurgerpanelPlatform"))
         {
             <h1 class="m-4 fw-bold">@content.SectionTitle</h1>
