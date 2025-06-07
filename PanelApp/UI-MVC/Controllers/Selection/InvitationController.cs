@@ -107,7 +107,7 @@ public class InvitationController : Controller
                                     {
                                         text.Span("\nLink: ");
                                         text.Hyperlink("https://codestorm.be/Participate/SecurityCheck",
-                                            "https://codestorm.be//Participate/SecurityCheck");
+                                            "https://codestorm.be/Participate/SecurityCheck");
                                         text.Span($"\nBeveiligingcode: '{invitation.SecurityCode}'");
                                     });
                                 });
