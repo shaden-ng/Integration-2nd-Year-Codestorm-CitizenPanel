@@ -98,8 +98,8 @@ namespace PanelApp.UI.Web.Areas.Identity.Pages.Account
             [Display(Name = "Populatie (bv. aantal inwoners)")]
             public string Population { get; set; }
 
-            [Required(ErrorMessage = "Aantal provincies is verplicht.")]
-            [Display(Name = "Aantal Provincies")]
+            [Required(ErrorMessage = "Aantal deelgemeentes zijn verplicht.")]
+            [Display(Name = "Aantal Deelgemeentes")]
             public string NumberOfProvinces { get; set; }
         }
 

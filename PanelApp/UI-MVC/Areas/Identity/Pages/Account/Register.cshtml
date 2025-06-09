@@ -42,13 +42,13 @@
                     </div>
                     <div class="form-floating mb-3">
                         <input asp-for="Input.NumberOfProvinces" class="form-control" aria-required="true" placeholder="Aantal Provincies" />
-                        <label asp-for="Input.NumberOfProvinces">Aantal Provincies</label>
+                        <label asp-for="Input.NumberOfProvinces">Aantal Deelgemeentes</label>
                         <span asp-validation-for="Input.NumberOfProvinces" class="text-danger"></span>
                     </div>
                     <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Registreren</button>
                 </form>
                 <div class="mt-3">
-                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Heb je al een account? Log in</a>
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Heb je al een account? Log in.</a>
                 </div>
             </section>
         </div>
