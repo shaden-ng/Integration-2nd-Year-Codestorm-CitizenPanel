@@ -50,8 +50,9 @@ public class InvitationManager : IInvitationManager
         };
 
         // string invitationUrl = "https://localhost:5097/Participate/SecurityCheck" + invitation.SecurityCode;
-        string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vevang voor deployment
+        string invitationUrl = "https://codestorm.be/Participate/SecurityCheck"; //TODO vervang voor deployment
         string qrCodeUrl = $"https://codestorm.be/Participate/SecurityCheck/{invitation.SecurityCode}";
+        // string qrCodeUrl = $"https://localhost:5097/Participate/SecurityCheck/{invitation.SecurityCode}";
         
         invitation.QrCode = GenerateQrCode(qrCodeUrl);
         invitation.Url = invitationUrl;

@@ -157,10 +157,15 @@ public class ParticipateController : Controller
         return View();
     }
 
-    [HttpGet]
-    public IActionResult SecurityCheck()
+    [HttpGet("Participate/SecurityCheck/{code?}")]
+    public IActionResult SecurityCheck(string code = "")
     {
-        return View();
+        var model = new SecurityCheckViewModel
+        {
+            SecurityCode = code
+        };
+        
+        return View(model);
     }
 
     [HttpGet]
